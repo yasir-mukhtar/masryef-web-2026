@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "design/hifi-v2/page.src.html"
+        ],
+        "createdAt": "2026-10-15T13:42:17.818Z",
+        "reason": "Claude (designer): the client's 44-character headline at 72px runs to 2 lines (152px of an 860px hero); label, intro, both buttons and the proof line all sit above the fold. Matches the measured references: Brex 72px for 36 characters, Wahed 72px for 40."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "design/hifi-v2/page.src.html"
+        ],
+        "createdAt": "2026-10-15T13:42:17.900Z",
+        "reason": "Claude (designer): Inter is not the interface font here; it renders only the single Cyrillic word 'Русский' in the language switcher, because Mona Sans has no Cyrillic."
+      }
+    ]
+  }
+}
