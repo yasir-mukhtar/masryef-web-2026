@@ -1,0 +1,9 @@
+# local tooling
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# render output
+out/
