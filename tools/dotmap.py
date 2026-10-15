@@ -1,6 +1,6 @@
 """Build a dotted land map (single SVG path of dots) from a world-atlas TopoJSON file.
 
-Usage: python3 -I dotmap.py <land-50m.json> <out.json>
+Usage: python3 -I dotmap.py <land-50m.json> <out.json> [width_px]
 Writes JSON with the dots path, the map size and projected office pin positions.
 """
 import json
@@ -9,8 +9,8 @@ import sys
 LON0, LON1 = 28.0, 152.0    # map window, degrees east
 LAT0, LAT1 = 48.0, -46.0    # top, bottom (degrees north)
 STEP = 1.55                 # degrees between dots
-W = 800                     # svg width in px
-R = 2.45                    # dot radius in px
+W = int(sys.argv[3]) if len(sys.argv) > 3 else 800   # svg width in px
+R = round(2.45 * W / 800, 2)                        # dot radius in px
 
 topo = json.load(open(sys.argv[1]))
 sx, sy = topo["transform"]["scale"]

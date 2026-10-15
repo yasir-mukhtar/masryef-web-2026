@@ -1,0 +1,507 @@
+{
+  "measured": "15 Oct 2026, desktop 1440px, computed styles + pixel shares of the full page",
+  "references": [
+    {
+      "key": "stripe",
+      "name": "Stripe",
+      "url": "https://stripe.com",
+      "tag": "Client reference",
+      "good": [
+        "Navy ink (#061B31) instead of black, with a softer slate for body text.",
+        "Light weight (Söhne 300) even at 48–56px: confident, never loud.",
+        "One expressive gradient; every other section is quiet white with 1px lines."
+      ],
+      "type": "Söhne 300 · H1 48 · H2 32–56 · body 16–18",
+      "colors": [
+        [
+          "#061B31",
+          "ink"
+        ],
+        [
+          "#50617A",
+          "body"
+        ],
+        [
+          "#533AFD",
+          "accent"
+        ],
+        [
+          "#0D1738",
+          "dark"
+        ]
+      ],
+      "shape": "Buttons 4px · cards 6px · 1px borders",
+      "space": "Sections 96px · side margins 104px",
+      "accent": "9.6% (gradient art)"
+    },
+    {
+      "key": "jeton",
+      "name": "Jeton",
+      "url": "https://www.jeton.com",
+      "tag": "Client reference",
+      "good": [
+        "One brand colour used with total conviction.",
+        "Very large type (72–155px) with a lot of air around it.",
+        "Few elements per screen; each screen makes one point."
+      ],
+      "type": "Sequel Sans 450–500 · display 72–155 · body 16",
+      "colors": [
+        [
+          "#F73B20",
+          "brand"
+        ],
+        [
+          "#360802",
+          "ink"
+        ],
+        [
+          "#FFFFFF",
+          "white"
+        ],
+        [
+          "#6B3843",
+          "dark"
+        ]
+      ],
+      "shape": "Cards 16–24px · pill chips",
+      "space": "Sections 120–200px",
+      "accent": "23.5% (colour fields)"
+    },
+    {
+      "key": "itscraft",
+      "name": "Craft",
+      "url": "https://itscraft.com",
+      "tag": "Client reference",
+      "good": [
+        "Editorial voice: a semi-serif in light weights.",
+        "Condensed display type sets a strong, mature tone.",
+        "Deep green with one bright green kept for actions."
+      ],
+      "type": "ABC Arizona Flare 300–400 · display 48–182 · body 18",
+      "colors": [
+        [
+          "#1D3023",
+          "dark"
+        ],
+        [
+          "#2A1A1D",
+          "ink"
+        ],
+        [
+          "#EAE6DF",
+          "paper *"
+        ],
+        [
+          "#26D862",
+          "action"
+        ]
+      ],
+      "shape": "Buttons 4–8px",
+      "space": "Sections about 100px",
+      "accent": "5%",
+      "note": "* Warm paper is the broken white we avoid."
+    },
+    {
+      "key": "brex",
+      "name": "Brex",
+      "url": "https://www.brex.com",
+      "tag": "Related · orange accent",
+      "good": [
+        "Closest palette to Masryef: white, near-black and orange.",
+        "Orange only on buttons and key numbers (3% of the page), so it reads as a signal.",
+        "Medium-weight type, a tidy grid and a clear three-level hierarchy."
+      ],
+      "type": "Inter 500 · H1 72 · H2 48 · H3 24–36 · body 16",
+      "colors": [
+        [
+          "#15191E",
+          "ink"
+        ],
+        [
+          "#60646C",
+          "body"
+        ],
+        [
+          "#FF3D00",
+          "accent"
+        ],
+        [
+          "#000710",
+          "dark"
+        ]
+      ],
+      "shape": "Buttons 8–10px · cards 12px",
+      "space": "Side margins 72px",
+      "accent": "3.1%"
+    },
+    {
+      "key": "payoneer",
+      "name": "Payoneer",
+      "url": "https://www.payoneer.com",
+      "tag": "Related · finance",
+      "good": [
+        "Every section heading is the same size (48px): a calm, predictable rhythm.",
+        "Generous 120px of space above and below every section.",
+        "Dark and white sections alternate to pace a long page."
+      ],
+      "type": "Avenir Next 400–500 · H1 56 · H2 48 · body 16–18",
+      "colors": [
+        [
+          "#15151B",
+          "ink · dark"
+        ],
+        [
+          "#444444",
+          "body"
+        ],
+        [
+          "#46319B",
+          "accent"
+        ],
+        [
+          "#AA95FF",
+          "numbers"
+        ]
+      ],
+      "shape": "Pill buttons · cards 12–16px",
+      "space": "Sections 120px · side margins 80px",
+      "accent": "5.5%"
+    },
+    {
+      "key": "monzo",
+      "name": "Monzo",
+      "url": "https://monzo.com",
+      "tag": "Related · navy + warm accent",
+      "good": [
+        "Navy with a hot coral accent: the same pairing as Masryef navy and orange.",
+        "Navy text instead of black, with 60% navy for secondary text.",
+        "Bold but friendly, with real photography instead of stock scenes."
+      ],
+      "type": "Monzo Sans 700–800 · H2 39–49 · body 16–20",
+      "colors": [
+        [
+          "#091723",
+          "ink"
+        ],
+        [
+          "#112231",
+          "dark"
+        ],
+        [
+          "#FF4F40",
+          "accent"
+        ],
+        [
+          "#FFFFFF",
+          "white"
+        ]
+      ],
+      "shape": "Pill buttons · cards 32–64px (too round for us)",
+      "space": "Sections 64px · side margins 64–88px",
+      "accent": "8.3%"
+    },
+    {
+      "key": "mercury",
+      "name": "Mercury",
+      "url": "https://mercury.com",
+      "tag": "Related · night mood",
+      "good": [
+        "A night palette done with restraint: one atmospheric image, no glow effects.",
+        "Medium display weight (480) with slightly open letter spacing.",
+        "Text tinted just off pure white (#EDEDF3) so it sits softly on dark."
+      ],
+      "type": "Arcadia 360–480 · H1 49–65 · H2 42 · body 18",
+      "colors": [
+        [
+          "#171721",
+          "dark"
+        ],
+        [
+          "#EDEDF3",
+          "text"
+        ],
+        [
+          "#C3C3CC",
+          "body"
+        ],
+        [
+          "#5266EB",
+          "accent"
+        ]
+      ],
+      "shape": "Pill buttons 40px · cards 12px",
+      "space": "Narrow 1024px reading column",
+      "accent": "0.1%"
+    },
+    {
+      "key": "ramp",
+      "name": "Ramp",
+      "url": "https://ramp.com",
+      "tag": "Related · discipline",
+      "good": [
+        "One weight (400) for the whole site: hierarchy from size and space only.",
+        "Ten text sizes, repeated exactly from section to section.",
+        "The accent (lime) is 0.4% of the page: essentially one button."
+      ],
+      "type": "Lausanne 400 · H1 64 · H2 40–48 · H3 24 · body 14–16",
+      "colors": [
+        [
+          "#0C0A08",
+          "ink"
+        ],
+        [
+          "#6D6C6B",
+          "body"
+        ],
+        [
+          "#EFF02A",
+          "accent"
+        ],
+        [
+          "#1A1919",
+          "dark"
+        ]
+      ],
+      "shape": "Buttons 6–8px · cards 12–16px",
+      "space": "Sections 128px · side margins 64px",
+      "accent": "0.4%"
+    },
+    {
+      "key": "wahed",
+      "name": "Wahed",
+      "url": "https://wahed.com",
+      "tag": "Islamic finance",
+      "good": [
+        "Islamic finance can look modern: “A wealth of tradition, meets the future.”",
+        "Mostly white (73% of the page); a soft warm glow is the only effect.",
+        "Large headings (60–72px) with tight but not cramped letter spacing."
+      ],
+      "type": "URW Geometric 600 · H1 72 · H2 48–60 · body 15–18",
+      "colors": [
+        [
+          "#242424",
+          "ink"
+        ],
+        [
+          "#4A4A4A",
+          "body"
+        ],
+        [
+          "#F8D234",
+          "accent"
+        ],
+        [
+          "#FFFFFF",
+          "white"
+        ]
+      ],
+      "shape": "Pill buttons · cards 16–24px",
+      "space": "Side margins 80px",
+      "accent": "0.5%"
+    }
+  ],
+  "numbers": {
+    "columns": [
+      "White area",
+      "Accent area",
+      "Dark area",
+      "Text sizes",
+      "Display weight",
+      "Corners (button / card)"
+    ],
+    "rows": [
+      [
+        "Stripe",
+        55.9,
+        9.6,
+        17.7,
+        9,
+        "300",
+        "4 / 6"
+      ],
+      [
+        "Brex",
+        44.6,
+        3.1,
+        22.4,
+        8,
+        "500",
+        "8–10 / 12"
+      ],
+      [
+        "Payoneer",
+        31.4,
+        5.5,
+        27.6,
+        11,
+        "400–500",
+        "pill / 12–16"
+      ],
+      [
+        "Monzo",
+        46.6,
+        8.3,
+        19.1,
+        9,
+        "700–800",
+        "pill / 32–64"
+      ],
+      [
+        "Mercury",
+        2.4,
+        0.1,
+        73.4,
+        10,
+        "480",
+        "pill / 12"
+      ],
+      [
+        "Ramp",
+        64.0,
+        0.4,
+        11.7,
+        10,
+        "400",
+        "6–8 / 12–16"
+      ],
+      [
+        "Wahed",
+        72.8,
+        0.5,
+        7.6,
+        9,
+        "600",
+        "pill / 16–24"
+      ],
+      [
+        "Jeton",
+        54.2,
+        23.5,
+        1.6,
+        9,
+        "500",
+        "pill / 16–24"
+      ],
+      [
+        "Craft",
+        0.0,
+        5.0,
+        5.5,
+        11,
+        "300–400",
+        "4–8 / –"
+      ],
+      [
+        "Masryef v1",
+        3.2,
+        21.3,
+        38.1,
+        16,
+        "600",
+        "pill / 14–44"
+      ],
+      [
+        "Masryef v2 (target)",
+        55,
+        3,
+        30,
+        7,
+        "400",
+        "8 / 12"
+      ]
+    ],
+    "note": "White area = share of the full-page screenshot that is pure or near-pure white. Accent area = strongly coloured pixels. v1 had 28% cream (broken white) instead of white."
+  },
+  "principles": [
+    [
+      "Pure white does the heavy lifting",
+      "Most references are 45–73% white. Sections are separated by space and 1px lines, not by tinted backgrounds.",
+      "Ramp 64% · Wahed 73% · v1 3% (28% cream)"
+    ],
+    [
+      "One accent, used rarely",
+      "The accent marks what to do next: the main button and a few key numbers. Used as wallpaper, it stops meaning anything.",
+      "Brex 3.1% · Ramp 0.4% · v1 21%"
+    ],
+    [
+      "Ink is a colour",
+      "Headings in navy or tinted near-black, body text in a softer slate. Never pure black, never one grey for everything.",
+      "Stripe #061B31 · Monzo #091723"
+    ],
+    [
+      "Big type, normal weight",
+      "Display sizes of 48–72px set in light to medium weights with −1 to −2% letter spacing. Hierarchy comes from size and space, not heaviness.",
+      "Stripe 300 · Ramp 400 · v1 600 at −4.8%"
+    ],
+    [
+      "Few sizes, repeated",
+      "8–11 text sizes across a whole page, and every section heading the same size.",
+      "Brex 8 · Stripe 9 · v1 16"
+    ],
+    [
+      "A strict grid and rhythm",
+      "One content width and the same space above and below every section, so the page reads as one system.",
+      "Payoneer 120px · Ramp 128px · v1 120–160px"
+    ],
+    [
+      "Small, consistent corners",
+      "4–12px on buttons and cards. Large radii read as playful, not as a financial institution.",
+      "Stripe 4–6px · Brex 8–12px · v1 14–44px"
+    ],
+    [
+      "One expressive moment",
+      "Each site allows itself one big gesture (a gradient, a landscape, a glow) and keeps everything else quiet.",
+      "v1 had five: arc, glows, gradient card, orange field, sunrise panel"
+    ]
+  ],
+  "details": [
+    [
+      "brex-stats",
+      "Brex · numbers",
+      "Orange is used on the figures only. Labels stay ink and slate, and nothing is boxed."
+    ],
+    [
+      "payoneer-dark",
+      "Payoneer · dark section",
+      "A full-width dark section with the same 48px heading as the light ones keeps a long page paced."
+    ]
+  ],
+  "mobbin": [
+    [
+      "stripe-globe",
+      "Stripe · Global payments",
+      "https://mobbin.com/sites/sections/4e30933c-7533-4812-ba94-eb510facc2f8",
+      "A dotted globe with thin arcs: map art that stays quiet. Model for the office map."
+    ],
+    [
+      "ramp-stats",
+      "Ramp · Stats",
+      "https://mobbin.com/sites/sections/b3c99307-fd22-4b51-8d0b-11bc1d750391",
+      "Big numbers in regular weight, with no boxes and no icons. Model for the impact numbers."
+    ],
+    [
+      "origin-hero",
+      "Origin · Wealth hero",
+      "https://mobbin.com/sites/sections/b447e3fe-cbd4-419e-964d-2e207d4be48e",
+      "A dark, calm hero for wealth management: a night mood without effects."
+    ],
+    [
+      "titan-cta",
+      "Titan · Wealth call to action",
+      "https://mobbin.com/sites/sections/2c78880c-8844-4588-93a6-d13ff6b36b96",
+      "A 1px border, generous space and one button: a quiet card style."
+    ],
+    [
+      "tempo-hero",
+      "Tempo · Payments hero",
+      "https://mobbin.com/sites/sections/a40eeb88-f168-4ab0-8054-8100ebea2dbb",
+      "A big regular-weight headline, small body text and two compact buttons."
+    ],
+    [
+      "mistral-cta",
+      "Mistral AI · Colour band",
+      "https://mobbin.com/sites/sections/94256eb9-bbfe-420e-9246-6acb5efef9bf",
+      "One full-colour band can work, but only once. We keep orange for buttons instead."
+    ]
+  ]
+}

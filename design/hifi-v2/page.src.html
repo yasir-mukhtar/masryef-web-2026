@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>Masryef — Home (hi-fi v2)</title>
+<style>
+@font-face{font-family:"Mona Sans";src:url(data:font/woff2;base64,{{FONT_MONA_LATIN}}) format("woff2");font-weight:300 700;font-style:normal;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Mona Sans";src:url(data:font/woff2;base64,{{FONT_MONA_EXT}}) format("woff2");font-weight:300 700;font-style:normal;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+@font-face{font-family:"Noto Sans Arabic";src:url(data:font/woff2;base64,{{FONT_ARABIC}}) format("woff2");font-weight:400 600;}
+@font-face{font-family:"Inter";src:url(data:font/woff2;base64,{{FONT_INTER_CYR}}) format("woff2");font-weight:400 600;}
+
+/* ---------- tokens (see design/hifi-v2/tokens.json) ---------- */
+:root{
+  --white:#FFFFFF;
+  --navy-900:#0B1838; --navy-950:#07112A; --navy-800:#142450; --navy-line:#283450;
+  --ink:#0B1838; --ink-700:#3F4B66; --ink-500:#5F6B85;
+  --line-200:#E4E8F0; --line-300:#CBD3E1; --line-400:#848FA9;
+  --mist-300:#B6C1D9; --mist-500:#8C98B5;
+  --orange:#F49830; --amber:#FFC46B; --blue:#709CD0; --blue-ink:#2F5E9E; --map-dot:#C9D5EA;
+  --space-4:4px; --space-8:8px; --space-12:12px; --space-16:16px; --space-24:24px; --space-32:32px;
+  --space-48:48px; --space-64:64px; --space-96:96px; --space-128:128px;
+  --radius-8:8px; --radius-12:12px; --radius-16:16px; --radius-pill:999px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:1440px;min-width:1440px;background:var(--white)}
+body{font-family:"Mona Sans",system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd,figure,form{margin:0;padding:0}
+ul{list-style:none}
+a{color:inherit;text-decoration:none}
+.page{width:1440px;overflow:hidden}
+.wrap{width:1200px;margin:0 auto}
+
+/* ---------- type scale: 72 · 48 · 22 · 20 · 18 · 16 · 14 ---------- */
+.t-display{font-size:72px;line-height:76px;font-weight:400;letter-spacing:-.02em}
+.t-heading{font-size:48px;line-height:56px;font-weight:400;letter-spacing:-.015em}
+.t-title-l{font-size:22px;line-height:30px;font-weight:500;letter-spacing:-.005em}
+.t-lede{font-size:20px;line-height:30px;font-weight:400}
+.t-title-s{font-size:18px;line-height:26px;font-weight:500}
+.t-body{font-size:16px;line-height:26px;font-weight:400}
+.t-small{font-size:14px;line-height:20px;font-weight:500}
+.t-caption{font-size:14px;line-height:20px;font-weight:400}
+
+/* ---------- shared ---------- */
+.label{display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;font-weight:500;color:var(--ink-500)}
+.label i{display:block;width:20px;height:2px;border-radius:1px;background:var(--orange)}
+.dark .label{color:var(--mist-500)}
+.section{padding:128px 0}
+.section--rule .wrap{border-top:1px solid var(--line-200);padding-top:128px}
+.section--rule{padding-top:0}
+.head{display:grid;grid-template-columns:690px 486px;column-gap:24px;align-items:end;margin-bottom:64px}
+.head .label{margin-bottom:16px}
+.head .lede{color:var(--ink-700)}
+.dark .head .lede{color:var(--mist-300)}
+.ink-700{color:var(--ink-700)}
+.ink-500{color:var(--ink-500)}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:8px;font-size:16px;line-height:16px;font-weight:500;white-space:nowrap}
+.btn--m{height:40px;padding:0 16px;font-size:14px;line-height:14px}
+.btn--primary{background:var(--orange);color:var(--ink)}
+.btn--secondary{background:var(--white);color:var(--ink);border:1px solid var(--line-300)}
+.btn--ghost{color:var(--white);border:1px solid rgba(255,255,255,.32)}
+.link{display:inline-flex;font-size:16px;line-height:26px;font-weight:500;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:2px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;color:var(--ink);border:1px solid var(--line-300);border-radius:999px;padding:7px 15px;white-space:nowrap}
+.chip b{display:block;width:6px;height:6px;border-radius:3px;background:var(--orange)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:860px;background:var(--navy-900);color:var(--white);overflow:hidden}
+.hero__art{position:absolute;left:0;top:0;width:1440px;height:860px}
+.nav{position:relative;z-index:2;height:88px;padding:0 120px;display:flex;align-items:center}
+.nav__logo{display:block;width:104px;height:54px}
+.nav__links{display:flex;gap:32px;margin-left:64px;font-size:16px;line-height:26px;color:var(--mist-300)}
+.nav__actions{display:flex;align-items:center;gap:24px;margin-left:auto}
+.nav__lang{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;color:var(--mist-300)}
+.hero__copy{position:absolute;z-index:2;left:120px;top:200px;width:792px}
+.hero .label{color:var(--mist-500)}
+.hero h1{margin:16px 0 24px;color:var(--white)}
+.hero__lede{width:588px;color:var(--mist-300)}
+.hero__ctas{display:flex;gap:12px;margin-top:48px}
+.hero__proof{margin-top:32px;font-size:16px;line-height:26px;color:var(--mist-500)}
+.hero__proof b{font-weight:500;color:var(--white)}
+
+/* ---------- credentials ---------- */
+.creds{border-bottom:1px solid var(--line-200)}
+.creds .wrap{height:168px;display:flex;align-items:center}
+.creds__label{width:180px;font-size:14px;line-height:20px;font-weight:500;color:var(--ink-500)}
+.creds__logos{display:flex;align-items:center;gap:64px;margin-left:48px}
+.creds__logos img{display:block}
+.creds__divider{width:1px;height:64px;background:var(--line-200);margin:0 auto}
+.creds__members{display:flex;gap:48px}
+.member b{display:block;font-size:16px;line-height:26px;font-weight:500;color:var(--ink)}
+.member span{display:block;font-size:14px;line-height:20px;color:var(--ink-500)}
+
+/* ---------- services ---------- */
+.services__grid{display:grid;grid-template-columns:repeat(3,384px);gap:24px}
+.card{position:relative;border:1px solid var(--line-200);border-radius:12px;padding:32px;display:flex;flex-direction:column;background:var(--white)}
+.card__icon{display:block;width:24px;height:24px}
+.card .chip{position:absolute;right:24px;top:24px}
+.card h3{margin:48px 0 12px}
+.card p{color:var(--ink-700)}
+.card ul{margin-top:24px}
+.card li{display:flex;align-items:center;gap:12px;font-size:14px;line-height:20px;font-weight:500;color:var(--ink);padding:12px 0;border-top:1px solid var(--line-200)}
+.card li i{display:block;flex:none;width:6px;height:6px;border-radius:3px;background:var(--blue)}
+.card--cta{background:var(--navy-900);border-color:var(--navy-900);color:var(--white);justify-content:space-between}
+.card--cta h3{margin:0 0 12px}
+.card--cta p{color:var(--mist-300)}
+.card--cta .btn{align-self:flex-start}
+
+/* ---------- audience ---------- */
+.audience__grid{display:grid;grid-template-columns:486px 588px;column-gap:126px}
+.audience h2{margin-bottom:24px}
+.audience__more{margin-top:48px;color:var(--ink-700)}
+.audience__more .link{margin-top:4px}
+.segs{border-top:1px solid var(--ink)}
+.seg{padding:24px 0;border-bottom:1px solid var(--line-200)}
+.verticals{margin-top:48px}
+.verticals .t-small{color:var(--ink-500);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ---------- process ---------- */
+.dark{background:var(--navy-900);color:var(--white)}
+.process .head h2{width:640px}
+.journey{position:relative;height:24px;margin-bottom:32px}
+.journey svg{position:absolute;left:0;top:0}
+.steps{display:grid;grid-template-columns:repeat(6,180px);column-gap:24px}
+.step .n{font-size:14px;line-height:20px;font-weight:500;color:var(--mist-500);margin-bottom:12px}
+.step h3{margin-bottom:8px}
+.step p{font-size:16px;line-height:26px;color:var(--mist-300)}
+.after{margin-top:64px;display:flex;align-items:center;justify-content:space-between;background:var(--navy-800);border:1px solid var(--navy-line);border-radius:12px;padding:24px 24px 24px 32px}
+.after__text{display:flex;align-items:center;gap:24px}
+.after__text b{font-size:14px;line-height:20px;font-weight:500;color:var(--orange)}
+
+/* ---------- why ---------- */
+.why__top{display:grid;grid-template-columns:792px 384px;column-gap:24px;align-items:end}
+.why__top .label{margin-bottom:16px}
+.why__lede{color:var(--ink-700)}
+.pillars{display:grid;grid-template-columns:repeat(3,384px);gap:24px;margin-top:64px}
+.pillar{border-top:1px solid var(--ink);padding-top:24px}
+.pillar h3{margin-bottom:12px}
+.pillar p{color:var(--ink-700)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border:1px solid var(--line-200);border-radius:12px}
+.fact{padding:32px}
+.fact + .fact{border-left:1px solid var(--line-200)}
+.fact h3{margin-bottom:8px}
+.fact p{color:var(--ink-700)}
+
+/* ---------- impact ---------- */
+.impact{position:relative;height:840px}
+.impact__copy{width:486px}
+.impact h2{margin:16px 0 48px}
+.stats{display:grid;grid-template-columns:1fr 1fr;column-gap:24px}
+.stat{border-top:1px solid var(--line-200);padding:24px 0}
+.stat b{display:block;font-size:48px;line-height:56px;font-weight:400;letter-spacing:-.015em;white-space:nowrap}
+.stat span{display:block;margin-top:4px;font-size:14px;line-height:20px;color:var(--ink-500)}
+.impact__map{position:absolute;left:620px;top:168px;width:720px;height:546px}
+.pin-label{position:absolute;z-index:2;display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:500;color:var(--ink);background:var(--white);border:1px solid var(--line-200);border-radius:999px;padding:7px 11px;white-space:nowrap;box-shadow:0 1px 2px rgba(11,24,56,.06),0 6px 16px rgba(11,24,56,.08)}
+.pin-label i{font-style:normal;color:var(--ink-500);font-weight:400}
+
+/* ---------- awards ---------- */
+.awards .head h2{width:600px}
+.awards__row{display:grid;grid-template-columns:repeat(6,180px);column-gap:24px}
+.award img{display:block;width:180px;height:180px;border-radius:8px}
+.award .yr{margin:24px 0 8px;font-size:14px;line-height:20px;font-weight:500;color:var(--orange)}
+.award h3{color:var(--white)}
+.award p{margin-top:8px;font-size:14px;line-height:20px;color:var(--mist-500)}
+
+/* ---------- faq ---------- */
+.faq__grid{display:grid;grid-template-columns:384px 690px;column-gap:126px}
+.faq h2{margin-bottom:24px}
+.faq__help{color:var(--ink-700);width:340px}
+.faq__links{display:flex;align-items:center;gap:24px;margin-top:32px}
+.qas{border-top:1px solid var(--ink)}
+.qa{padding:24px 0;border-bottom:1px solid var(--line-200)}
+.qa__q{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.qa svg{flex:none;margin-top:3px}
+.qa__a{margin-top:12px;width:600px;color:var(--ink-700)}
+
+/* ---------- contact ---------- */
+.contact__grid{display:grid;grid-template-columns:588px 486px;column-gap:126px;align-items:start}
+.contact h2{margin:16px 0 24px}
+.contact__lede{color:var(--ink-700)}
+.direct{margin-top:48px;border-top:1px solid var(--ink);display:grid;grid-template-columns:160px 1fr}
+.direct dt,.direct dd{padding:16px 0;border-bottom:1px solid var(--line-200);font-size:16px;line-height:26px}
+.direct dt{color:var(--ink-500)}
+.direct dd{margin:0;font-weight:500}
+.form{border:1px solid var(--line-200);border-radius:16px;padding:31px}
+.form h3{margin-bottom:24px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{margin-bottom:24px}
+.field label{display:block;font-size:14px;line-height:20px;font-weight:500;margin-bottom:8px}
+.input{height:48px;border:1px solid var(--line-400);border-radius:8px}
+.input--area{height:128px}
+.form .btn{width:100%;margin-top:8px}
+.form small{display:block;margin-top:16px;font-size:14px;line-height:20px;color:var(--ink-500)}
+
+/* ---------- footer ---------- */
+.footer{background:var(--navy-950);color:var(--white);padding:96px 0 48px}
+.footer__top{display:grid;grid-template-columns:282px 180px repeat(3,1fr);column-gap:24px;padding-bottom:64px}
+.footer__brand svg{display:block;margin-bottom:24px}
+.footer h4{margin:0 0 16px;font-size:14px;line-height:20px;font-weight:500;color:var(--mist-500)}
+.footer p,.footer li{font-size:16px;line-height:26px;color:var(--mist-300)}
+.footer li + li{margin-top:8px}
+.footer .strong{color:var(--white);font-weight:500}
+.footer__brand p + p{margin-top:4px}
+.footer__legal{border-top:1px solid var(--navy-line);padding-top:24px;display:flex;justify-content:space-between;font-size:14px;line-height:20px;color:var(--mist-500)}
+.footer__row{display:flex;gap:24px}
+.footer__row .on{color:var(--white);font-weight:500}
+.ar{font-family:"Noto Sans Arabic",sans-serif}
+.cy{font-family:"Inter",sans-serif}
+</style>
+</head>
+<body>
+<main class="page">
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="hero" data-section="hero" aria-label="Header">
+  {{HERO_ART}}
+  <nav class="nav" aria-label="Main">
+    <a href="/" aria-label="Masryef home">{{LOGO_NAV}}</a>
+    <div class="nav__links"><a href="/about-us/">About</a><a href="/our-services/">Services</a><a href="/insights/">Insights</a><a href="/contact-us/">Contact</a></div>
+    <div class="nav__actions">
+      <span class="nav__lang">{{ICON_GLOBE}}EN{{ICON_CHEVRON}}</span>
+      <a class="btn btn--m btn--primary" href="#contact">Let’s talk</a>
+    </div>
+  </nav>
+  <div class="hero__copy">
+    <p class="label"><i></i>Your trusted partner in Shariah solutions</p>
+    <h1 class="t-display">Your journey in Islamic finance begins here.</h1>
+    <p class="hero__lede t-lede">Tailored Shariah solutions for fintechs, banks and businesses, backed by a proven track record and industry recognition.</p>
+    <div class="hero__ctas">
+      <a class="btn btn--primary" href="#contact">Let’s talk</a>
+      <a class="btn btn--ghost" href="#services">Explore services</a>
+    </div>
+    <p class="hero__proof">Trusted by <b>100+ clients</b> across <b>10+ countries</b></p>
+  </div>
+</header>
+
+<!-- ================= CREDENTIALS ================= -->
+<section class="creds" id="credentials" data-section="credentials" aria-label="Registrations and memberships">
+  <div class="wrap">
+    <p class="creds__label">Registered Shariah advisor with</p>
+    <div class="creds__logos">
+      <img src="data:image/png;base64,{{IMG_SC}}" alt="Securities Commission Malaysia" width="{{SC_W}}" height="60">
+      <img src="data:image/png;base64,{{IMG_LABUAN}}" alt="Labuan Financial Services Authority" width="{{LABUAN_W}}" height="38">
+      <img src="data:image/png;base64,{{IMG_SKM}}" alt="Suruhanjaya Koperasi Malaysia" width="{{SKM_W}}" height="50">
+    </div>
+    <span class="creds__divider"></span>
+    <div class="creds__members">
+      <div class="member"><b>MDEC</b><span>Shariah advisor panel</span></div>
+      <div class="member"><b>FinTech Association of Malaysia</b><span>Associate member</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="section services" id="services" data-section="services" aria-label="Services">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label"><i></i>Services</p>
+        <h2 class="t-heading">Let’s build the right<br>solution for you.</h2>
+      </div>
+      <p class="lede t-body">We’re here to guide you with a customized approach tailored to your goals. Whether you’re launching a fintech startup or enhancing your banking products, we’re with you every step of the way.</p>
+    </div>
+    <div class="services__grid">
+      <article class="card">
+        {{ICON_ENDORSE}}<span class="chip"><b></b>Flagship</span>
+        <h3 class="t-title-l">Shariah Endorsement</h3>
+        <p class="t-body">Shariah advisory, certification and compliance screening, all the way to your final endorsement.</p>
+        <ul><li><i></i>Shariah advisory and endorsement</li><li><i></i>Shariah certification &amp; compliance screening</li><li><i></i>Final Shariah endorsement</li></ul>
+      </article>
+      <article class="card">
+        {{ICON_STRATEGY}}
+        <h3 class="t-title-l">Islamic Finance Business &amp; Operational Strategy</h3>
+        <p class="t-body">Digital finance and fintech strategy, plus the governance framework to run it.</p>
+        <ul><li><i></i>Digital finance and fintech strategy</li><li><i></i>Governance framework development</li></ul>
+      </article>
+      <article class="card">
+        {{ICON_PRODUCT}}
+        <h3 class="t-title-l">Product &amp; System Development</h3>
+        <p class="t-body">Islamic finance products structured for scale and built into your systems.</p>
+        <ul><li><i></i>Islamic finance product structuring</li><li><i></i>System integration</li></ul>
+      </article>
+      <article class="card">
+        {{ICON_AUDIT}}
+        <h3 class="t-title-l">Shariah Review &amp; Audit</h3>
+        <p class="t-body">Independent Shariah review and audit to ensure ongoing compliance and risk mitigation.</p>
+      </article>
+      <article class="card">
+        {{ICON_TRAINING}}
+        <h3 class="t-title-l">Training &amp; Capacity Building</h3>
+        <p class="t-body">Islamic finance training that builds Shariah know-how inside your team.</p>
+      </article>
+      <article class="card card--cta">
+        <div>
+          <h3 class="t-title-l">Not sure where to start?</h3>
+          <p class="t-body">Tell us what you’re building and we’ll point you to the right service.</p>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:32px"><a class="btn btn--m btn--primary" href="#contact">Let’s talk</a><a class="btn btn--m btn--ghost" href="/our-services/">All services</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AUDIENCE ================= -->
+<section class="section section--rule audience" id="audience" data-section="audience" aria-label="Who we serve">
+  <div class="wrap">
+    <div class="audience__grid">
+      <div>
+        <h2 class="t-heading">Who we work with</h2>
+        <p class="t-lede ink-700">From licensed banks to fintech startups, we advise across every corner of Islamic finance.</p>
+        <p class="audience__more t-body">Not sure where you fit?<br><a class="link" href="#contact">Talk to an advisor</a></p>
+      </div>
+      <div>
+        <div class="segs">
+          <div class="seg"><h3 class="t-title-l">Banks &amp; Islamic financial institutions</h3></div>
+          <div class="seg"><h3 class="t-title-l">Fintech startups</h3></div>
+          <div class="seg"><h3 class="t-title-l">Fund &amp; asset management companies</h3></div>
+          <div class="seg"><h3 class="t-title-l">Digital exchanges &amp; regulated digital asset platforms</h3></div>
+          <div class="seg"><h3 class="t-title-l">Corporates entering Islamic finance</h3></div>
+          <div class="seg"><h3 class="t-title-l">Digital platforms &amp; technology providers</h3></div>
+        </div>
+        <div class="verticals">
+          <p class="t-small">Fintech verticals we advise</p>
+          <div class="chips"><span class="chip">P2P financing</span><span class="chip">Equity crowdfunding</span><span class="chip">Robo-advisory</span><span class="chip">Micro-financing</span><span class="chip">Insurtech</span><span class="chip">Digital banks</span><span class="chip">E-wallets</span><span class="chip">Digital assets</span><span class="chip">BNPL</span><span class="chip">Payment gateways</span><span class="chip">Embedded finance</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section dark process" id="process" data-section="process" aria-label="How we work">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="label"><i></i>How we work</p>
+        <h2 class="t-heading">From idea to endorsement.</h2>
+      </div>
+      <p class="lede t-body">Masryef supports both advisory and implementation, including system development, process design, regulatory framework and Shariah governance framework setup, as well as post-launch review and audit.</p>
+    </div>
+    <div class="journey">{{JOURNEY}}</div>
+    <div class="steps">{{STEPS}}</div>
+    <div class="after">
+      <div class="after__text"><b>After launch</b><span class="t-title-s">Independent Shariah review &amp; audit keeps your product compliant as it grows.</span></div>
+      <a class="btn btn--m btn--ghost" href="#contact">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="section why" id="why" data-section="why" aria-label="Why Masryef">
+  <div class="wrap">
+    <div class="why__top">
+      <div>
+        <p class="label"><i></i>Why Masryef</p>
+        <h2 class="t-heading">Islamic finance should be dynamic, smart, and built for the future.</h2>
+      </div>
+      <p class="why__lede t-body">Every solution is tailored to meet your specific needs and challenges. Our mission is to empower you with the right strategies and insights to scale, innovate, and stay ahead, without any headaches.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar"><h3 class="t-title-l">Digital-first</h3><p class="t-body">Leader in Shariah-compliant digital finance. From embedded fintech models to seamless integrations. We help your business stay relevant and ready for tomorrow.</p></div>
+      <div class="pillar"><h3 class="t-title-l">Holistic approach</h3><p class="t-body">We go beyond Shariah compliance. From product ideation to post-launch audits, we provide 360° advisory, strategy, and Shariah endorsement. All in one place.</p></div>
+      <div class="pillar"><h3 class="t-title-l">Dynamic solutions</h3><p class="t-body">Markets evolve. So should Islamic finance. We create agile, market-aligned, Shariah-compliant products that meet user demands and trends.</p></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><h3 class="t-title-l">50+ years</h3><p class="t-body">of combined senior experience across Islamic banking and investment in Malaysia, the GCC and wider Asia.</p></div>
+      <div class="fact"><h3 class="t-title-l">Boutique firm</h3><p class="t-body">Based in Kuala Lumpur, with offices in Dubai and Perth.</p></div>
+      <div class="fact"><h3 class="t-title-l">Diverse scholars</h3><p class="t-body">Inclusive collaboration with Shariah scholars from various backgrounds.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= IMPACT ================= -->
+<section class="section section--rule impact" id="impact" data-section="impact" aria-label="Impact and reach">
+  <div class="wrap">
+    <div class="impact__copy">
+      <p class="label"><i></i>Impact and reach</p>
+      <h2 class="t-heading">Proven across<br>10+ countries.</h2>
+      <div class="stats">
+        <div class="stat"><b>100+</b><span>clients advised</span></div>
+        <div class="stat"><b>200+</b><span>products structured</span></div>
+        <div class="stat"><b>RM 15bn+</b><span>in Shariah-compliant transactions</span></div>
+        <div class="stat"><b>90%+</b><span>client retention</span></div>
+        <div class="stat"><b>40+</b><span>Malaysian financial institutions</span></div>
+        <div class="stat"><b>10+</b><span>countries</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="impact__map">{{MAP}}</div>
+  {{PIN_LABELS}}
+</section>
+
+<!-- ================= AWARDS ================= -->
+<section class="section dark awards" id="awards" data-section="awards" aria-label="Awards">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="t-heading">Award-winning,<br>year after year.</h2>
+      <p class="lede t-body">We won’t lie: countless hours, endless meetings and way too many cups of coffee went into these. And of course, we’re here to help you win too.</p>
+    </div>
+    <div class="awards__row">{{AWARDS}}</div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section faq" id="faq" data-section="faq" aria-label="FAQ">
+  <div class="wrap">
+    <div class="faq__grid">
+      <div>
+        <h2 class="t-heading">Frequently asked questions</h2>
+        <p class="faq__help t-body">Can’t find your question? Our advisors are happy to help.</p>
+        <div class="faq__links"><a class="btn btn--m btn--secondary" href="#contact">Talk to us</a><a class="link" href="/faq/">See all 17 questions</a></div>
+      </div>
+      <div class="qas">{{QAS}}</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section section--rule contact" id="contact" data-section="contact" aria-label="Contact">
+  <div class="wrap">
+    <div class="contact__grid">
+      <div>
+        <p class="label"><i></i>Get in touch and let’s talk</p>
+        <h2 class="t-heading">Turn your vision into a Shariah-compliant success story.</h2>
+        <p class="contact__lede t-lede">We’d love to hear from you. Drop us a message, and let’s explore how we can work together.</p>
+        <dl class="direct">
+          <dt>Email</dt><dd>info@masryef.com</dd>
+          <dt>Malaysia</dt><dd>+603 2697 2692</dd>
+          <dt>UAE</dt><dd>(04) 235 9909</dd>
+          <dt>Australia</dt><dd>+61 414 009 804</dd>
+        </dl>
+      </div>
+      <form class="form" aria-label="Contact form">
+        <h3 class="t-title-l">Send us a message</h3>
+        <div class="row2">
+          <div class="field"><label>Name *</label><div class="input"></div></div>
+          <div class="field"><label>Email *</label><div class="input"></div></div>
+        </div>
+        <div class="field"><label>Company</label><div class="input"></div></div>
+        <div class="field"><label>Message *</label><div class="input input--area"></div></div>
+        <a class="btn btn--primary" href="#">Send message</a>
+        <small>Protected by reCAPTCHA.</small>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer" id="footer" data-section="footer" aria-label="Footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        {{LOGO_FOOTER}}
+        <p class="strong">Masryef Advisory Sdn Bhd</p>
+        <p>201901030636 (1339966-H)</p>
+        <p><a class="strong" href="mailto:info@masryef.com">info@masryef.com</a></p>
+        <p><a href="https://www.linkedin.com/in/masryef-group-327116171/">Masryef Group on LinkedIn</a></p>
+      </div>
+      <div><h4>Company</h4><ul><li>About</li><li>Services</li><li>Insights</li><li>Contact</li><li>FAQ</li></ul></div>
+      <div><h4>Kuala Lumpur (HQ)</h4><p>17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur</p><p class="strong" style="margin-top:12px">+603 2697 2692</p></div>
+      <div><h4>Dubai</h4><p>Garhoud Community, Office 302, Dubai, United Arab Emirates</p><p class="strong" style="margin-top:12px">(04) 235 9909</p></div>
+      <div><h4>Perth</h4><p>202/37 Barrack St, Perth WA 6000</p><p class="strong" style="margin-top:12px">+61 414 009 804</p></div>
+    </div>
+    <div class="footer__legal">
+      <div class="footer__row"><span>© 2026 Masryef Advisory Sdn Bhd</span><span>Privacy policy</span><span>Terms of use</span></div>
+      <div class="footer__row"><span class="on">English</span><span class="ar">العربية</span><span>O‘zbek</span><span class="cy">Русский</span></div>
+    </div>
+  </div>
+</footer>
+
+</main>
+</body>
+</html>

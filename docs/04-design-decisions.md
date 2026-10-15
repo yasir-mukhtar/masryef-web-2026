@@ -1,6 +1,8 @@
 # 04 · Design decisions
 
-What the hi-fi design is built on, and why. The visual version is the **Design system snapshot** board on the Figma page **05 Hi-fi design**.
+What the first hi-fi design (v1) is built on, and why. The visual version is the **Design system snapshot** board on the Figma page **05 Hi-fi design**.
+
+> **Superseded visually by v2.** The concept, content and copy below still apply. The colour, type, shape and spacing rules were replaced after the visual style benchmark: see [05 · Visual style benchmark and hi-fi v2](05-visual-style-benchmark.md).
 
 ## Concept: Horizon
 
