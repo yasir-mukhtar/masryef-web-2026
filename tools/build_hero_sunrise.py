@@ -418,9 +418,11 @@ hero.ready.then(() => {
 scene_b2 = json.loads(json.dumps(scene_b))
 scene_b2.update({
     "sunDisc": False,
-    "light": {"angle": 24, "depth": 70},
-    "scrim": {"x1": 1000, "a": 0.95, "hold": 0.72, "mid": 0.92},
-    "scrimTop": {"y1": 220, "a": 0.9},
+    "light": {"angle": 34, "depth": 70},
+    # the glow is rings around the globe (round, following the planet) rather than a radial sky cut
+    # back by straight-edged shading, which made the haze look boxy
+    "skyMode": "halo", "haloReach": 600, "haloMid": 0.3, "haloLight": 1.9,
+    "scrim": None,
     "tweak": {
         "morning": {"zen": "#123F96", "mid": "#2A6CCB", "hor": "#7FB4EE"},
         "midday": {"zen": "#1A63D6", "mid": "#3B86E8", "hor": "#8CC4F6", "glow": "#FFFFFF", "glowA": 0.36, "glowR": 640,

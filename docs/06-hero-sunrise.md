@@ -78,7 +78,7 @@ Mona Sans stays for headings only. The type scale is unchanged; only the body ty
 |---|---|---|---|
 | A · Horizon | 4.9 : 1 | "Trusted by…" line, 9:30 am | 4.5 : 1 |
 | B · Globe | 4.5 : 1 (4.48) | "Kuala Lumpur" pin label, 2:45 pm: just under the line, fixed in B2 | 4.5 : 1 |
-| B2 · Globe, iteration 2 | 4.7 : 1 | "EN" in the menu, 2:30 pm | 4.5 : 1 |
+| B2 · Globe, iteration 2 | 4.7 : 1 | "EN" in the menu, 9:30 am | 4.5 : 1 |
 | C · Window | Text is on white (v2 colours) | | 4.5 : 1 |
 | D · Live sky | 7.2 : 1 | "EN" in the menu, 1:00 pm | 4.5 : 1 |
 
@@ -112,7 +112,7 @@ Mona Sans stays for headings only. The type scale is unchanged; only the body ty
 | [`design/hero-sunrise/src/sunrise.js`](../design/hero-sunrise/src/sunrise.js) | The engine: sky colours for each moment, the sun's path, the Earth and the drag |
 | `design/hero-sunrise/data/land-mask.png` | The world's land as a small black-and-white map (from Natural Earth), sampled into dots |
 | `design/hero-sunrise/fonts/funnel-latin.woff2` | Funnel Sans (SIL Open Font License) |
-| [`design/previews/`](../design/previews) | `hero-a-horizon-day.jpg` … the eight moments for each alternative; `hero-b-vs-b2-midday.jpg` compares noon before and after |
+| [`design/previews/`](../design/previews) | `hero-a-horizon-day.jpg` … the eight moments for each alternative; `hero-b-vs-b2-midday.jpg` compares noon before and after; `hero-b2-glow-before-after.jpg` shows the glow's shape before and after the second round |
 | `tools/build_hero_sunrise.py` | Builds the four prototypes from the engine, fonts and map |
 | `tools/landmask.py` | Makes the land map |
 | `tools/render_hero.js` | Screenshots, the contrast check over 24 hours, and the still frames for Figma |
@@ -155,12 +155,17 @@ Feedback on B: the sun doesn't need to be shown as a small bright object; it is 
 | **The sun** | A small bright disc that rises, arcs and sets | No disc. The light sits still behind the globe's upper right edge; only its colour and strength change through the day |
 | **Noon** | Deep, high-altitude blue (`#0B275F` at the top) | Bright, clear blue: `#1A63D6` at the top, `#3B86E8` in the middle, `#8CC4F6` near the globe, with a white haze where the light sits |
 | **Morning and golden hour** | Deep blues | Lifted to sit between night and the new noon |
-| **Text over the sky** | Light grey-blue body text | All white, with the top of the sky (behind the menu) and the copy's side kept a little deeper so every line reads at every hour |
+| **The glow** | A sky that brightens towards the globe all round | Rings of light that hug the globe and fade away from where the light sits, so the haze keeps the planet's round shape |
+| **Text over the sky** | Light grey-blue body text | All white. The far side of the sky, where the copy and menu sit, stays deep because the glow fades out before it gets there, so every line reads at every hour |
 | **Logo** | Orange arc, blue lettering | Orange arc, white lettering: the blue lettering disappeared into the brighter sky. Masryef should confirm this reversed version |
 | **Pin labels** | White text with a soft shadow | White text on a small dark pill, readable over the dotted land |
 
 Everything else is unchanged: the same 60-second day, the same globe, pins, drag and pause control.
 
+**Second round of feedback:** the glow looked square-ish. The first B2 kept the text readable with two straight-edged shadings (one across the top of the sky, one down the copy's side), and together they cut the haze into a rectangle. They are gone. The glow is now drawn as rings centred on the globe, strongest on the side of the light and fading around the planet, so it follows the Earth's curve at every moment of the day. The light sits a little further round to the right (34° from the top) to keep the haze away from the copy.
+
+![The glow before (left, cut into a rectangle) and after (right, rings around the globe), at morning and sunset](../design/previews/hero-b2-glow-before-after.jpg)
+
 - **Prototype:** [`design/hero-sunrise/alt-b2-globe.html`](../design/hero-sunrise/alt-b2-globe.html)
 - **Figma:** a new section on page 07, below the four rows: **Hero v3.1 · B2 · Globe · iteration 2**, with eight frames (`B2 · Globe / 01 Sunrise` to `/ 08 Predawn`) and its own flow, `Hero B2 · Globe, iteration 2 — day loop`.
-- **Engine:** three new scene settings make this possible without touching the other alternatives: `sunDisc: false` hides the disc, `light` pins the light to a spot behind the globe, and `tweak` retunes named moments of the day (here morning, midday and golden hour).
+- **Engine:** new scene settings make this possible without touching the other alternatives: `sunDisc: false` hides the disc, `light` pins the light to a spot behind the globe, `skyMode: 'halo'` draws the glow as rings around the globe, and `tweak` retunes named moments of the day (here morning, midday and golden hour).

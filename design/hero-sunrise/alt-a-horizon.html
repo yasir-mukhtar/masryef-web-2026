@@ -470,7 +470,9 @@ button{font:inherit}
       sctx.setTransform(k, 0, 0, k, 0, 0);
       sctx.globalCompositeOperation = 'source-over';
       let g0;
-      if (scene.skyMode === 'radial') { // a whole globe: the sky brightens towards its limb all round
+      if (scene.skyMode === 'halo') { // deep sky; the glow is added below as rings around the globe
+        g0 = rgba(P.zen);
+      } else if (scene.skyMode === 'radial') { // a whole globe: the sky brightens towards its limb all round
         g0 = sctx.createRadialGradient(E.cx, E.cy, E.r, E.cx, E.cy, E.r + (scene.skyReach || 900));
         g0.addColorStop(0, rgba(P.hor));
         g0.addColorStop(1 - (scene.midStop || 0.55), rgba(P.mid));
@@ -483,6 +485,29 @@ button{font:inherit}
       }
       sctx.fillStyle = g0;
       sctx.fillRect(0, 0, W, H);
+      if (scene.skyMode === 'halo') {
+        // an atmosphere that hugs the globe: rings centred on the Earth, fading away from the light,
+        // so the glow keeps the planet's round shape and the far side of the sky stays deep
+        const reach = scene.haloReach || 420;
+        bctx.setTransform(k, 0, 0, k, 0, 0);
+        bctx.globalCompositeOperation = 'source-over';
+        bctx.clearRect(0, 0, W, H);
+        const ring = bctx.createRadialGradient(E.cx, E.cy, E.r - 2, E.cx, E.cy, E.r + reach);
+        ring.addColorStop(0, rgba(P.hor, 1));
+        ring.addColorStop(scene.haloMid || 0.35, rgba(P.mid, 0.85));
+        ring.addColorStop(1, rgba(P.mid, 0));
+        bctx.fillStyle = ring;
+        bctx.fillRect(0, 0, W, H);
+        bctx.globalCompositeOperation = 'destination-in';
+        const lr = E.r * (scene.haloLight || 1.7);
+        const m = bctx.createRadialGradient(foot.x, foot.y, 0, foot.x, foot.y, lr);
+        m.addColorStop(0, 'rgba(0,0,0,1)');
+        m.addColorStop(0.5, 'rgba(0,0,0,0.7)');
+        m.addColorStop(1, 'rgba(0,0,0,0)');
+        bctx.fillStyle = m;
+        bctx.fillRect(0, 0, W, H);
+        sctx.drawImage(band, 0, 0, W, H);
+      }
       if (P.glowA > 0.005) { // broad glow around the sun, already visible while it is below the limb
         const gx = glowAt ? glowAt.x : sun.x, gy = glowAt ? glowAt.y : Math.max(sun.y, horizonY - 400);
         const r = P.glowR * (1.15 - 0.3 * clamp(sun.e, 0, 1));
