@@ -8,7 +8,9 @@ A proposal for a new home page for [masryef.com](https://masryef.com/). The desi
 
 Full-page previews: [current site](design/previews/current-home-desktop.jpg) · [lo-fi wireframe](design/previews/lofi-home-desktop.jpg) · [hi-fi v1](design/previews/hifi-home-desktop.jpg) · [hi-fi v2](design/previews/hifi-v2-home-desktop.jpg)
 
-**New: the sunrise hero, four alternatives.** The sky moves through a whole day and the Earth turns (you can drag it). Open [`design/hero-sunrise/index.html`](design/hero-sunrise/index.html) in a browser to try them, or read [the notes](docs/06-hero-sunrise.md).
+**Latest: B2, an iteration on the globe hero** (no sun disc, a brighter noon): [`design/hero-sunrise/alt-b2-globe.html`](design/hero-sunrise/alt-b2-globe.html) · [notes](docs/06-hero-sunrise.md#7-iteration-b2--globe).
+
+**The sunrise hero, four alternatives.** The sky moves through a whole day and the Earth turns (you can drag it). Open [`design/hero-sunrise/index.html`](design/hero-sunrise/index.html) in a browser to try them, or read [the notes](docs/06-hero-sunrise.md).
 
 ![Alternative A, Horizon, through the day](design/previews/hero-a-horizon-day.jpg)
 
@@ -31,7 +33,7 @@ Next, the hero: keep the sunrise, but make it move. The sun rises from behind th
 | 04 Lo-fi wireframe | The 12 winning sections combined into one greyscale page with real content, with notes beside each section |
 | 05 Hi-fi design | Version 1: the desktop page (1440px) and its design-system board: concept, color variables, type scale and components |
 | 06 Visual style benchmark | Nine finance sites measured (type, colour, corners, spacing, how much of each page is white, dark or accent), what they share, six Mobbin references and the rules for v2 |
-| 07 Hi-fi v2 | Version 2: the same page rebuilt on those rules, with the v2 components beside it. Built from the **Masryef v2** variables and **v2/** text styles. To the right: **the sunrise hero, four alternatives**, eight moments of the day each, with a playable prototype, hero components and the new **v2.1/** body styles in Funnel Sans |
+| 07 Hi-fi v2 | Version 2: the same page rebuilt on those rules, with the v2 components beside it. Built from the **Masryef v2** variables and **v2/** text styles. To the right: **the sunrise hero, four alternatives**, eight moments of the day each, with a playable prototype, hero components and the new **v2.1/** body styles in Funnel Sans. Below them, the section **Hero v3.1 · B2 · Globe · iteration 2** |
 
 ## This repository
 
@@ -41,7 +43,7 @@ Next, the hero: keep the sunrise, but make it move. The sun rises from behind th
 | [`design/hifi/`](design/hifi) | Version 1: source of the hi-fi page (`page.src.html`), the built single-file page (`index.html`, open it in a browser), the v1 cover (`cover.html`), and the assets, fonts and map data they use |
 | [`design/hifi-v2/`](design/hifi-v2) | Version 2: page source, design tokens (`tokens.json`), the built page (`index.html`), the current Figma cover (`cover.html`), assets, fonts and map data |
 | [`design/style-benchmark/`](design/style-benchmark) | Data and styles for the visual style benchmark board (page 06) |
-| [`design/hero-sunrise/`](design/hero-sunrise) | The sunrise hero: four single-file prototypes (`alt-a-horizon.html` … `alt-d-live.html`), an overview page (`index.html`), the engine (`src/sunrise.js`), the land map and Funnel Sans |
+| [`design/hero-sunrise/`](design/hero-sunrise) | The sunrise hero: single-file prototypes (`alt-a-horizon.html` … `alt-d-live.html`, plus `alt-b2-globe.html`), an overview page (`index.html`), the engine (`src/sunrise.js`), the land map and Funnel Sans |
 | [`design/previews/`](design/previews) | Full-page images: the current site, the lo-fi wireframe, hi-fi v1 and hi-fi v2, both covers, and the hero alternatives (key frame and a day of eight moments each) |
 | [`tools/`](tools) | Small scripts used to capture the live site, extract its copy, draw the dotted map, trace the logo, build the hi-fi pages and covers, measure reference sites and build the benchmark board |
 

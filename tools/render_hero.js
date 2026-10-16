@@ -13,6 +13,7 @@ const { chromium } = require(process.env.PLAYWRIGHT_PATH || '/opt/node22/lib/nod
 const ALTS = {
   a: { file: 'alt-a-horizon.html', w: 1440, h: 860, lon: 112 },
   b: { file: 'alt-b-globe.html', w: 1440, h: 860, lon: 100 },
+  e: { file: 'alt-b2-globe.html', w: 1440, h: 860, lon: 100 },   // B2 · Globe, iteration 2
   c: { file: 'alt-c-window.html', w: 1440, h: 940, lon: 110 },
   d: { file: 'alt-d-live.html', w: 1440, h: 860, lon: null },
 };
@@ -48,7 +49,7 @@ async function setHour(page, alt, h) {
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM || undefined });
   fs.mkdirSync(out.endsWith('.json') ? path.dirname(out) : out, { recursive: true });
-  const which = (rest.find(r => /^[abcd]+$/.test(r)) || 'abcd').split('');
+  const which = (rest.find(r => /^[abcde]+$/.test(r)) || 'abcde').split('');
 
   if (mode === 'shots') {
     const dpr = +(rest.find(r => /^\d(\.\d+)?$/.test(r)) || 1);
@@ -83,7 +84,7 @@ async function setHour(page, alt, h) {
           const c2 = canvas.getContext('2d');
           await flat.decode(); c2.drawImage(flat, 0, 0);
           const sx = canvas.width / cr.width;
-          const targets = [...document.querySelectorAll('.nav__links a, .nav__lang, .label, .display, .lede, .proof, .btn--ghost, .hint, .live > span, .live__time, .track__ticks span, .window__proof, .pin em')]
+          const targets = [...document.querySelectorAll('.nav__links a, .nav__lang, .label, .display, .lede, .proof, .btn--ghost, .hint, .live > span, .live__time, .track__ticks span, .window__proof, .pin em, .chip__name')]
             .filter(el => el.closest('.hero') && getComputedStyle(el).opacity !== '0' && el.offsetParent !== null);
           const out = {};
           for (const el of targets) {
@@ -95,8 +96,19 @@ async function setHour(page, alt, h) {
             const x1 = Math.min(canvas.width, Math.ceil((b.right - cr.left) * sx)), y1 = Math.min(canvas.height, Math.ceil((b.bottom - cr.top) * sx));
             if (x1 <= x0 || y1 <= y0) continue;
             const d = c2.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+            // backgrounds the text sits on inside the hero (a pill, a label backdrop) are composited
+            // over the sky, outermost first, the way the browser paints them
+            const layers = [];
+            for (let n = el; n && !n.classList.contains('hero'); n = n.parentElement) {
+              const m = (getComputedStyle(n).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+              if (m.length >= 3 && (m.length === 3 || m[3] > 0)) layers.unshift([m[0], m[1], m[2], m.length > 3 ? m[3] : 1]);
+            }
             const ls = [];
-            for (let i = 0; i < d.length; i += 16) ls.push(lum(d[i], d[i + 1], d[i + 2]));
+            for (let i = 0; i < d.length; i += 16) {
+              let r = d[i], g = d[i + 1], bl = d[i + 2];
+              for (const [lr, lg, lb, la] of layers) { r = lr * la + r * (1 - la); g = lg * la + g * (1 - la); bl = lb * la + bl * (1 - la); }
+              ls.push(lum(r, g, bl));
+            }
             ls.sort((a, b) => a - b);
             const bg = ls[Math.floor(ls.length * 0.98)];
             const col = parse(getComputedStyle(el).color);

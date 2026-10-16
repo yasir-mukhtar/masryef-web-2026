@@ -411,9 +411,38 @@ hero.ready.then(() => {
 });
 """
 
+# ======================================================================================
+# B2 · Globe, iteration 2 — no sun disc: the light stays behind the globe and only the sky's
+# colours tell the time; a brighter blue at noon, so the copy's side of the sky stays deeper
+# ======================================================================================
+scene_b2 = json.loads(json.dumps(scene_b))
+scene_b2.update({
+    "sunDisc": False,
+    "light": {"angle": 24, "depth": 70},
+    "scrim": {"x1": 1000, "a": 0.95, "hold": 0.72, "mid": 0.92},
+    "scrimTop": {"y1": 220, "a": 0.9},
+    "tweak": {
+        "morning": {"zen": "#123F96", "mid": "#2A6CCB", "hor": "#7FB4EE"},
+        "midday": {"zen": "#1A63D6", "mid": "#3B86E8", "hor": "#8CC4F6", "glow": "#FFFFFF", "glowA": 0.36, "glowR": 640,
+                   "band": ["#F2F8FF", "#FFFFFF", "#D4E9FF", "#9CCBF5"], "bandH": 230, "bandA": 0.9, "spread": 1300,
+                   "wing": ["#D4E9FF", "#B5DAFF", "#6FB0F0"], "wingA": 0.7,
+                   "earthTop": "#173C7E", "earthBot": "#0D2656", "land": "#DCE7F7", "landA": 0.22},
+        "golden": {"zen": "#133C8C", "mid": "#2C62B8", "hor": "#86AEDF"},
+    },
+})
+css_b2 = css_b + """
+.hero--b2{--on-sky-1:#FFFFFF;--on-sky-2:#FFFFFF}
+.hero--b2 .pin em{padding:2px 8px;border-radius:999px;background:rgba(7,17,42,.62);text-shadow:none;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+"""
+body_b2 = body_b.replace('class="hero hero--b"', 'class="hero hero--b hero--b2"')
+# the brand-blue wordmark disappears into a bright noon sky: use the reversed (white) wordmark; the arc stays orange
+assert body_b2.count(f'fill="{ns["BLUE"]}"') == 1
+body_b2 = body_b2.replace(f'fill="{ns["BLUE"]}"', 'fill="#FFFFFF"')
+
 ALTS = [
     ("alt-a-horizon.html", "Masryef — Sunrise hero A · Horizon", "", body_a, js_a, scene_a),
     ("alt-b-globe.html", "Masryef — Sunrise hero B · Globe", css_b, body_b, js_b, scene_b),
+    ("alt-b2-globe.html", "Masryef — Sunrise hero B2 · Globe, iteration 2", css_b2, body_b2, js_b, scene_b2),
     ("alt-c-window.html", "Masryef — Sunrise hero C · Window", css_c, body_c, js_c, scene_c),
     ("alt-d-live.html", "Masryef — Sunrise hero D · Live sky", css_d, body_d, js_d, scene_d),
 ]
@@ -426,6 +455,7 @@ for name, title, css, body, js, scene in ALTS:
 CARDS = [
     ("A", "Horizon", "alt-a-horizon.html", "hero-a-horizon", "The v2 layout brought to life: a wide curve of Earth, the sun rising behind it at centre right. A 60-second day loop. Drag the Earth to spin it.", "Recommended"),
     ("B", "Globe", "alt-b-globe.html", "hero-b-globe", "The whole planet rises from the bottom right, lit from behind, with pins for Kuala Lumpur, Dubai and Perth. Drag the globe in any direction.", ""),
+    ("B2", "Globe, iteration 2", "alt-b2-globe.html", "hero-b2-globe", "B without a sun disc: the light stays behind the globe and only the sky’s colours change through the day, with a brighter blue at noon.", "Latest"),
     ("C", "Window", "alt-c-window.html", "hero-c-window", "A calm white page; the day plays inside a framed window under the headline, like Stripe’s panel.", ""),
     ("D", "Live sky", "alt-d-live.html", "hero-d-live", "The sky over Kuala Lumpur right now. Drag the day dial to move the sun through 24 hours.", "Bold option"),
 ]

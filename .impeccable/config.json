@@ -101,6 +101,24 @@
         ],
         "createdAt": "2026-10-16T00:01:50.227Z",
         "reason": "Claude (designer): the 15 Oct brief says 'Mona sans is only for headings', so Mona Sans is kept for headings by request; body text is Funnel Sans. Whether to replace Mona Sans is still an open question for the client (docs/06, section 6)."
+      },
+      {
+        "rule": "oversized-h1",
+        "value": "*",
+        "files": [
+          "design/hero-sunrise/alt-b2-globe.html"
+        ],
+        "createdAt": "2026-10-16T01:33:56.812Z",
+        "reason": "Claude (designer): same headline and 72px size as the v2 page (2 lines, 152px); in every hero alternative the label, intro, both buttons and the time pill sit above the fold at 1440x860."
+      },
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "files": [
+          "design/hero-sunrise/alt-b2-globe.html"
+        ],
+        "createdAt": "2026-10-16T01:33:56.825Z",
+        "reason": "Claude (designer): the 15 Oct brief says 'Mona sans is only for headings', so Mona Sans is kept for headings by request; body text is Funnel Sans. Whether to replace Mona Sans is still an open question for the client (docs/06, section 6)."
       }
     ]
   }

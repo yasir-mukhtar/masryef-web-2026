@@ -27,6 +27,9 @@ const CLIPS = {
   // B: predawn to late morning; drag the globe sideways and down at 7 s
   b: { file: 'alt-b-globe.html', w: 1440, h: 860, seconds: 24, startHour: 5.0,
     frame: (t, s) => ({ sec: s.sec0 + t, lon: 100 - 1.2 * t - dragOffset(t, 7, 1.4, 55, 2), tilt: -34 + 10 * Math.sin(Math.PI * ease((t - 7) / 4)), cursor: cursorPath(t, 7, 1.4, [980, 640], [1260, 700]) }) },
+  // B2: one full 60-second day without a sun disc; a drag on the globe at 20 s
+  e: { file: 'alt-b2-globe.html', w: 1440, h: 860, seconds: 60, startHour: 4.9,
+    frame: (t, s) => ({ sec: s.sec0 + t, lon: 100 - 1.2 * t - dragOffset(t, 20, 1.4, 55, 2), tilt: -34 + 10 * Math.sin(Math.PI * ease((t - 20) / 4)), cursor: cursorPath(t, 20, 1.4, [980, 640], [1260, 700]) }) },
   // C: predawn to morning inside the window
   c: { file: 'alt-c-window.html', w: 1440, h: 940, seconds: 20, startHour: 5.0,
     frame: (t, s) => ({ sec: s.sec0 + t, lon: 110 - 0.4 * t }) },

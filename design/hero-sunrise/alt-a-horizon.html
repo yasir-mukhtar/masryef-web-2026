@@ -219,7 +219,8 @@ button{font:inherit}
       return o;
     });
   }
-  const PALETTES = { deep: compile(DEEP), light: compile(lighten(DEEP)) };
+  const RAW = { deep: DEEP, light: lighten(DEEP) };
+  const PALETTES = { deep: compile(RAW.deep), light: compile(RAW.light) };
 
   function samplePalette(keys, h) {
     h = ((h % 24) + 24) % 24;
@@ -366,7 +367,10 @@ button{font:inherit}
     const ctx = canvas.getContext('2d');
     const W = scene.width, H = scene.height;
     const E = scene.earth, S = scene.sun;
-    const keys = PALETTES[scene.palette || 'deep'];
+    // a scene may retune moments of the day by name, e.g. { midday: { zen: '#1A63D6' } }
+    const keys = scene.tweak
+      ? compile(RAW[scene.palette || 'deep'].map(k => Object.assign({}, k, scene.tweak[k.name] || {})))
+      : PALETTES[scene.palette || 'deep'];
     const warp = makeWarp(scene.loop || LOOP);
     const D2R = Math.PI / 180;
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -461,7 +465,7 @@ button{font:inherit}
       sctx.drawImage(band, 0, 0, W, H);
     }
 
-    function paintSoft(P, sun, foot, horizonY) {
+    function paintSoft(P, sun, foot, horizonY, glowAt) {
       // sky layer: gradient, glow, atmosphere, scrim
       sctx.setTransform(k, 0, 0, k, 0, 0);
       sctx.globalCompositeOperation = 'source-over';
@@ -480,7 +484,7 @@ button{font:inherit}
       sctx.fillStyle = g0;
       sctx.fillRect(0, 0, W, H);
       if (P.glowA > 0.005) { // broad glow around the sun, already visible while it is below the limb
-        const gx = sun.x, gy = Math.max(sun.y, horizonY - 400);
+        const gx = glowAt ? glowAt.x : sun.x, gy = glowAt ? glowAt.y : Math.max(sun.y, horizonY - 400);
         const r = P.glowR * (1.15 - 0.3 * clamp(sun.e, 0, 1));
         const g = sctx.createRadialGradient(gx, gy, 0, gx, gy, r);
         g.addColorStop(0, rgba(P.glow, P.glowA));
@@ -497,12 +501,20 @@ button{font:inherit}
       if (scene.scrim) { // the copy's side stays a little deeper (the sky is darker away from the sun)
         const sc = sctx.createLinearGradient(scene.scrim.x0 || 0, 0, scene.scrim.x1, 0);
         sc.addColorStop(0, rgba(P.zen, scene.scrim.a));
-        sc.addColorStop(0.55, rgba(P.zen, scene.scrim.a * 0.6));
+        sc.addColorStop(scene.scrim.hold || 0.55, rgba(P.zen, scene.scrim.a * (scene.scrim.mid || 0.6)));
         sc.addColorStop(1, rgba(P.zen, 0));
         sctx.fillStyle = sc;
         sctx.fillRect(0, 0, W, H);
       }
-      if (sun.e > -0.08) { // the sun disc and its bloom; the Earth layer above hides what is below the limb
+      if (scene.scrimTop) { // and the top of the sky (where the menu sits) stays deeper, like a real zenith
+        const st = sctx.createLinearGradient(0, 0, 0, scene.scrimTop.y1);
+        st.addColorStop(0, rgba(P.zen, scene.scrimTop.a));
+        st.addColorStop(0.5, rgba(P.zen, scene.scrimTop.a * 0.55));
+        st.addColorStop(1, rgba(P.zen, 0));
+        sctx.fillStyle = st;
+        sctx.fillRect(0, 0, W, scene.scrimTop.y1);
+      }
+      if (scene.sunDisc !== false && sun.e > -0.08) { // the sun disc and its bloom; the Earth layer hides what is below the limb
         const sr = S.r || 12;
         const bloom = sctx.createRadialGradient(sun.x, sun.y, 0, sun.x, sun.y, sr * 9);
         bloom.addColorStop(0, rgba(P.sun, 0.95));
@@ -537,11 +549,18 @@ button{font:inherit}
     function render(h, lon0, tilt, force) {
       const P = samplePalette(keys, h);
       const sun = sunAt(h);
-      const foot = limbFoot(sun.x, sun.y);
+      // where the light meets the Earth's edge: follows the sun, or stays put behind the globe
+      // (scene.light = { angle: degrees clockwise from the top, depth: how far behind the edge })
+      let foot = limbFoot(sun.x, sun.y), glowAt = null;
+      if (scene.light) {
+        const a = scene.light.angle * D2R, d = E.r - (scene.light.depth || 60);
+        foot = { x: E.cx + E.r * Math.sin(a), y: E.cy - E.r * Math.cos(a) };
+        glowAt = { x: E.cx + d * Math.sin(a), y: E.cy - d * Math.cos(a) };
+      }
       const horizonY = E.cy - E.r;
       const now = performance.now();
       if (force || hq || lastSoft.h === null || Math.abs(h - lastSoft.h) > 0.04 || now - lastSoft.at > (scene.softInterval || 33)) {
-        paintSoft(P, sun, foot, horizonY);
+        paintSoft(P, sun, foot, horizonY, glowAt);
         lastSoft.at = now; lastSoft.h = h;
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
