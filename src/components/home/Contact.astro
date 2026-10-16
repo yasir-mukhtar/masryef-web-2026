@@ -2,7 +2,9 @@
 /* 09 · Contact, "dusk" (Figma 08.09). The sun has set behind the Earth; the curve of the planet
    carries on into the footer. Picking what you're working on fills the "About" line of the form,
    and the office clocks show the time in each city (both in src/scripts/home.js). The form opens
-   the visitor's email app until a form service is connected. */
+   the visitor's email app until a form service is connected. The About line folds into the form
+   when a topic is picked, and a question handed over from the FAQ glows briefly in the message
+   box, so the visitor sees where it went. */
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
@@ -76,12 +78,16 @@ const offices = [
     <form class="form" action="mailto:info@masryef.com" method="post" enctype="text/plain" data-contact-form novalidate>
       <h3 class="h-title-l form__title">Send us a message</h3>
       <div class="about" data-about hidden>
-        <span>About</span>
-        <b data-about-text></b>
-        <input type="hidden" name="about" value="" data-about-input />
-        <button class="about__clear" type="button" aria-label="Clear the topic" data-about-clear>
-          <Icon name="close" size={16} color="#5F6B85" />
-        </button>
+        <div class="about__clip">
+          <div class="about__bar">
+            <span>About</span>
+            <b data-about-text></b>
+            <input type="hidden" name="about" value="" data-about-input />
+            <button class="about__clear" type="button" aria-label="Clear the topic" data-about-clear>
+              <Icon name="close" size={16} color="#5F6B85" />
+            </button>
+          </div>
+        </div>
       </div>
       <div class="row2">
         <div class="field">
@@ -171,8 +177,18 @@ const offices = [
       border-color 0.2s ease,
       color 0.2s ease;
   }
+  /* the check grows into a picked chip rather than popping in */
   .intent__chip :global(svg) {
-    display: none;
+    flex: none;
+    width: 0;
+    margin-right: -8px;
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+      width 0.25s var(--ease-out),
+      margin-right 0.25s var(--ease-out),
+      opacity 0.2s ease,
+      transform 0.25s var(--ease-out);
   }
   .intent__chip:hover {
     border-color: rgba(255, 255, 255, 0.5);
@@ -183,7 +199,10 @@ const offices = [
     color: var(--navy-900);
   }
   .intent__chip[aria-pressed='true'] :global(svg) {
-    display: block;
+    width: 16px;
+    margin-right: 0;
+    opacity: 1;
+    transform: none;
   }
 
   .offices {
@@ -257,7 +276,27 @@ const offices = [
   .form__title {
     margin-bottom: 20px;
   }
+  /* a one-row grid that folds between 0fr and 1fr; home.js toggles .is-off */
   .about {
+    display: grid;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows 0.4s var(--ease-out);
+  }
+  .about.is-off {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.3s var(--ease-out),
+      visibility 0s linear 0.3s;
+  }
+  .about[hidden] {
+    display: none;
+  }
+  .about__clip {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .about__bar {
     display: flex;
     align-items: center;
     gap: 10px;
@@ -268,10 +307,11 @@ const offices = [
     background: #fff4e6;
     font-size: 14px;
     line-height: 20px;
-    animation: about-in 0.3s ease;
+    transition: opacity 0.3s ease 0.05s;
   }
-  .about[hidden] {
-    display: none;
+  .is-off .about__bar {
+    opacity: 0;
+    transition: opacity 0.15s ease;
   }
   .about span {
     color: var(--ink-500);
@@ -298,6 +338,19 @@ const offices = [
     from {
       opacity: 0;
       transform: translateY(-4px);
+    }
+  }
+  /* a question handed over from the FAQ */
+  .field textarea.is-handed {
+    animation: handed 1.6s ease 0.55s;
+  }
+  @keyframes handed {
+    25% {
+      background-color: #fff7ec;
+      box-shadow: 0 0 0 4px rgba(244, 152, 48, 0.32);
+    }
+    100% {
+      box-shadow: 0 0 0 4px rgba(244, 152, 48, 0);
     }
   }
   .row2 {
@@ -354,6 +407,10 @@ const offices = [
   .form__error:empty,
   .form__done:empty {
     display: none;
+  }
+  .form__error,
+  .form__done {
+    animation: about-in 0.3s ease;
   }
   .form__error {
     margin: -4px 0 16px;

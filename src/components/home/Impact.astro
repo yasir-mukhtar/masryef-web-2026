@@ -1,15 +1,17 @@
 ---
 /* 06 · Impact and reach, "numbers drawn in dots" (Figma 08.06). Each figure has its own picture
-   made of the hero globe's dots; numbers count up once when they scroll into view (home.js). */
+   made of the hero globe's dots; numbers count up once when they scroll into view (home.js), and
+   each picture fills in with its number: the dots rise row by row, the bars grow left to right,
+   the ring turns to 90%, the cluster and the sunburst spread from their centre. */
 import SunMark from '../SunMark.astro';
 import art from '../../data/art.json';
 
 const pins = art.map.pins;
 const stats = [
-  { value: 100, suffix: '+', label: 'clients advised', art: 'dots-100', w: 156, h: 128 },
-  { value: 200, suffix: '+', label: 'products structured', art: 'dots-200', w: 168, h: 128 },
-  { value: 90, suffix: '%+', label: 'client retention', art: 'ring-90', w: 140, h: 132 },
-  { value: 40, suffix: '+', label: 'Malaysian financial institutions', art: 'cluster-40', w: 140, h: 132 },
+  { value: 100, suffix: '+', label: 'clients advised', art: 'dots-100', w: 156, h: 128, reveal: 'rise' },
+  { value: 200, suffix: '+', label: 'products structured', art: 'dots-200', w: 168, h: 128, reveal: 'sweep' },
+  { value: 90, suffix: '%+', label: 'client retention', art: 'ring-90', w: 140, h: 132, reveal: 'turn' },
+  { value: 40, suffix: '+', label: 'Malaysian financial institutions', art: 'cluster-40', w: 140, h: 132, reveal: 'bloom' },
 ];
 ---
 
@@ -44,14 +46,14 @@ const stats = [
               {s.suffix}
             </p>
             <p class="cap">{s.label}</p>
-            <img class="art tile__art" src={`/art/${s.art}.svg`} width={s.w} height={s.h} alt="" loading="lazy" />
+            <img class="art tile__art" src={`/art/${s.art}.svg`} width={s.w} height={s.h} alt="" loading="lazy" data-reveal={s.reveal} />
           </div>
         ))
       }
       <div class="tile tile--wide">
         <p class="num num--xl"><span>RM </span><span data-count="15" data-suffix="bn+">15bn+</span></p>
         <p class="cap">in Shariah-compliant transactions.</p>
-        <img class="art tile__burst" src="/art/sunburst.svg" width="700" height="240" alt="" loading="lazy" />
+        <img class="art tile__burst" src="/art/sunburst.svg" width="700" height="240" alt="" loading="lazy" data-reveal="burst" />
       </div>
     </div>
   </div>
@@ -90,6 +92,31 @@ const stats = [
   .tile__art {
     right: 0;
     bottom: 0;
+  }
+
+  /* each picture is masked open as its number counts (home.js moves --p from 0 to 1); without
+     the count --p is unset and the whole picture shows. The soft edge keeps dots from popping. */
+  [data-reveal] {
+    --reveal: linear-gradient(#000, #000);
+    -webkit-mask-image: var(--reveal);
+    mask-image: var(--reveal);
+  }
+  [data-reveal='rise'] {
+    --reveal: linear-gradient(to top, #000 calc(var(--p, 1) * 125% - 25%), transparent calc(var(--p, 1) * 125%));
+  }
+  [data-reveal='sweep'] {
+    --reveal: linear-gradient(to right, #000 calc(var(--p, 1) * 125% - 25%), transparent calc(var(--p, 1) * 125%));
+  }
+  /* the ring's first dot is straight above its centre, the empty one comes last */
+  [data-reveal='turn'] {
+    --reveal: conic-gradient(from -18deg at 54.3% 50%, #000 calc(var(--p, 1) * 380deg - 20deg), transparent calc(var(--p, 1) * 380deg));
+  }
+  [data-reveal='bloom'] {
+    --reveal: radial-gradient(circle at 54.3% 50%, #000 calc(var(--p, 1) * 80% - 15%), transparent calc(var(--p, 1) * 80%));
+  }
+  /* the sunburst's rings are centred below the tile's edge */
+  [data-reveal='burst'] {
+    --reveal: radial-gradient(circle at 61.4% 112%, #000 calc(var(--p, 1) * 120% - 20%), transparent calc(var(--p, 1) * 120%));
   }
 
   .tile--map {

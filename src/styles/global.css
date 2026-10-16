@@ -73,6 +73,10 @@ svg {
   outline: 2px solid var(--amber);
   outline-offset: 2px;
 }
+::selection {
+  background: var(--amber);
+  color: var(--navy-900);
+}
 
 .sr-only {
   position: absolute;

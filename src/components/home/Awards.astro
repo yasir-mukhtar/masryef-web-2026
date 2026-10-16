@@ -1,7 +1,8 @@
 ---
 /* 07 · Awards, "hall of fame" (Figma 08.07). A dusk band with the awards as a roll of large
    titles. Hovering a row lights it in gold and shows its photo (home.js keeps one row
-   active); below 1024px every row shows a small photo instead. */
+   active, and sets --dir so the photo follows the pointer up or down the list); below 1024px
+   every row shows a small photo instead. */
 import SunMark from '../SunMark.astro';
 
 const awards = [
@@ -210,10 +211,11 @@ const awards = [
       0 24px 60px rgba(0, 0, 0, 0.45),
       0 0 0 1px rgba(255, 255, 255, 0.12);
     opacity: 0;
-    transform: translateY(8px) rotate(-2deg);
+    /* leaving: it drifts on in the direction the pointer went, and fades quickly */
+    transform: translateY(calc(var(--dir, 1) * 18px)) rotate(-2deg);
     transition:
-      opacity 0.3s ease,
-      transform 0.4s ease;
+      opacity 0.2s ease,
+      transform 0.35s var(--ease-out);
     pointer-events: none;
   }
   .row.is-active {
@@ -224,8 +226,16 @@ const awards = [
   .row.is-active .row__photo {
     opacity: 1;
   }
+  /* arriving: from the side the pointer came from, settling straight */
   .row.is-active .row__photo {
     transform: none;
+    animation: photo-in 0.45s var(--ease-out);
+  }
+  @keyframes photo-in {
+    from {
+      opacity: 0;
+      transform: translateY(calc(var(--dir, 1) * -18px)) rotate(-2deg);
+    }
   }
   .row.is-active .row__title {
     color: var(--amber);
@@ -281,6 +291,9 @@ const awards = [
     }
     .row.is-active .row__title {
       max-width: none;
+    }
+    .row.is-active .row__photo {
+      animation: none;
     }
   }
 </style>

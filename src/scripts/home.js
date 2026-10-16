@@ -14,6 +14,21 @@ function withHero(fn) {
   else document.addEventListener('masryef:hero', e => fn(e.detail), { once: true });
 }
 
+/* A moment that plays once, the first time something comes into view. It is only armed (.is-pending,
+   which may hold parts back) when the element starts below the fold, so nothing is ever hidden
+   from visitors without JS, with reduced motion, or who land on the page mid-way. */
+function armOnce(el, play, { target = el, ...io } = {}) {
+  if (reduce || !el || !('IntersectionObserver' in window)) return;
+  if (el.getBoundingClientRect().top < window.innerHeight) return;
+  el.classList.add('is-pending');
+  const obs = new IntersectionObserver(es => {
+    if (!es.some(e => e.isIntersecting)) return;
+    obs.disconnect();
+    play();
+  }, io);
+  obs.observe(target);
+}
+
 /* 01 · Credentials: the hero's globe carries on under the band, turning with it */
 function credentialsGlobe(hero) {
   const canvas = document.querySelector('[data-cred-globe]');
@@ -112,36 +127,144 @@ function fitArtboards() {
   $$('[data-fit-stage]').forEach(s => { fit(s); ro.observe(s); });
 }
 
-/* 03 · Who we work with: one sky open at a time */
+/* Keep an element where it is on screen while the layout above it animates: every frame, scroll by
+   however far it has moved. Stops early if the visitor scrolls, so it never fights them, and a new
+   hold replaces the one before. */
+let releaseHold = () => {};
+function holdInPlace(el, ms) {
+  releaseHold();
+  const html = document.documentElement;
+  const top = el.getBoundingClientRect().top, t0 = performance.now();
+  let stopped = false;
+  const stop = () => { stopped = true; };
+  releaseHold = stop;
+  const inputs = ['wheel', 'touchstart', 'keydown'];
+  inputs.forEach(t => window.addEventListener(t, stop, { passive: true }));
+  html.style.scrollBehavior = 'auto'; // the page's smooth scrolling would turn each step into a glide
+  const frame = now => {
+    const d = el.getBoundingClientRect().top - top;
+    if (!stopped && Math.abs(d) >= 0.5) window.scrollBy(0, d);
+    if (!stopped && now - t0 < ms) return requestAnimationFrame(frame);
+    html.style.scrollBehavior = '';
+    inputs.forEach(t => window.removeEventListener(t, stop));
+  };
+  requestAnimationFrame(frame);
+}
+
+/* 02 · Services: the first time the certificate comes into view it is signed, stamped and marked
+   ready (Services.astro) */
+function endorse() {
+  const cert = document.querySelector('[data-endorse]');
+  armOnce(cert, () => cert.classList.add('is-endorsed'), { threshold: 0.5 });
+}
+
+/* 03 · Who we work with: one sky open at a time. Wide screens always keep one open and the columns
+   glide to their new widths; stacked, a sky folds open under its heading, the open one can be
+   closed, and the tapped heading stays still while a sky above it folds away. */
 function skies() {
-  const panels = $$('[data-sky-panel]');
+  const list = document.querySelector('[data-skies]');
+  if (!list) return;
+  const panels = $$('[data-sky-panel]', list);
   const stacked = window.matchMedia('(max-width: 1199px)');
+  let last = panels.find(p => p.classList.contains('is-open')) || panels[0];
+
+  const set = open => {
+    panels.forEach(q => {
+      const on = q === open;
+      q.classList.toggle('is-open', on);
+      if (!on) q.classList.remove('is-entering');
+      q.querySelector('.sky__head').setAttribute('aria-expanded', String(on));
+    });
+    if (open) {
+      open.classList.add('is-entering');
+      last = open;
+    }
+    list.style.setProperty('--cols', panels.map(q => (q === last ? 'var(--open)' : 'var(--closed)')).join(' '));
+  };
+
+  // every body stays rendered from now on, so it can fade and fold; the CSS hides the closed ones
+  panels.forEach(p => { p.querySelector('.sky__body').hidden = false; });
+  list.classList.add('is-live');
+
   panels.forEach(p => {
     const head = p.querySelector('.sky__head');
     head.addEventListener('click', () => {
-      if (p.classList.contains('is-open')) return;
-      const before = head.getBoundingClientRect().top;
-      panels.forEach(q => {
-        const on = q === p;
-        q.classList.toggle('is-open', on);
-        q.querySelector('.sky__head').setAttribute('aria-expanded', String(on));
-        q.querySelector('.sky__body').hidden = !on;
-      });
-      // stacked panels: keep the tapped heading where it was while the one above closes
-      if (stacked.matches) window.scrollBy(0, head.getBoundingClientRect().top - before);
+      const open = p.classList.contains('is-open');
+      if (open && !stacked.matches) return;
+      if (stacked.matches) holdInPlace(head, 650);
+      set(open ? null : p);
     });
+  });
+  // back on a wide screen with every sky closed: reopen the last one
+  stacked.addEventListener('change', e => {
+    if (!e.matches && !panels.some(p => p.classList.contains('is-open'))) set(last);
   });
 }
 
-/* 06 · Impact: the numbers count up once, the first time they come into view */
+/* 04 · How we work, the sun's path. Wide screens: drawn once as the arc comes into view; the line
+   climbs from 01 at the sun's pace, each dot and step lights as the line reaches it (its data-k is
+   its share of the arc), then the sun takes its glow and the after-launch loop follows. Stacked:
+   the line down the steps fills to the point the visitor is reading, and each dot lights as the
+   line reaches it. */
+function sunPath() {
+  const sec = document.querySelector('[data-sun-path]');
+  if (!sec || reduce) return;
+  const wide = window.matchMedia('(min-width: 1200px)');
+  const arc = sec.querySelector('.ps-arc');
+  const marks = $$('[data-k]', sec).map(el => ({ el, k: +el.dataset.k }));
+
+  if (arc && wide.matches) {
+    armOnce(sec, () => {
+      const t0 = performance.now();
+      const frame = now => {
+        const t = Math.min(1, (now - t0) / 1800);
+        const p = 0.5 - Math.cos(Math.PI * t) / 2;
+        arc.style.strokeDashoffset = (1 - p).toFixed(4);
+        marks.forEach(m => m.el.classList.toggle('is-lit', p >= m.k - 0.005));
+        if (t < 1) requestAnimationFrame(frame);
+        else sec.classList.add('is-endorsed');
+      };
+      requestAnimationFrame(frame);
+    }, { target: arc, threshold: 0.7 });
+  }
+
+  const list = sec.querySelector('.steps');
+  const items = $$('.step', list);
+  let queued = 0;
+  const update = () => {
+    queued = 0;
+    if (wide.matches) return;
+    const r = list.getBoundingClientRect();
+    const reading = window.innerHeight * 0.62 - r.top;
+    list.style.setProperty('--fill', Math.min(1, Math.max(0, reading / r.height)).toFixed(4));
+    items.forEach(li => li.classList.toggle('is-reached', li.offsetTop + 12 <= reading));
+  };
+  const queue = () => { if (!queued) queued = requestAnimationFrame(update); };
+  sec.classList.add('is-tracking');
+  update();
+  new IntersectionObserver(es => {
+    if (es[0].isIntersecting) {
+      window.addEventListener('scroll', queue, { passive: true });
+      queue();
+    } else window.removeEventListener('scroll', queue);
+  }).observe(list);
+  window.addEventListener('resize', queue);
+}
+
+/* 06 · Impact: the numbers count up once, the first time they come into view, and each number's
+   picture fills in with it (--p, 0 to 1; the masks are in Impact.astro) */
 function countUp() {
   const els = $$('[data-count]');
   if (reduce || !els.length || !('IntersectionObserver' in window)) return;
+  const pictureOf = el => el.closest('.tile')?.querySelector('[data-reveal]');
   const run = el => {
     const to = +el.dataset.count, suffix = el.dataset.suffix || '', t0 = performance.now();
+    const pic = pictureOf(el);
     const step = now => {
       const t = Math.min(1, (now - t0) / 1400);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - t, 3))) + suffix;
+      const e = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(to * e) + suffix;
+      if (pic) pic.style.setProperty('--p', e.toFixed(3));
       if (t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
@@ -152,18 +275,33 @@ function countUp() {
     run(e.target);
   }), { threshold: 0.6 });
   els.forEach(el => {
-    if (el.getBoundingClientRect().top > window.innerHeight) el.textContent = '0' + (el.dataset.suffix || '');
+    if (el.getBoundingClientRect().top > window.innerHeight) {
+      el.textContent = '0' + (el.dataset.suffix || '');
+      pictureOf(el)?.style.setProperty('--p', '0');
+    }
     io.observe(el);
   });
 }
 
-/* 07 · Awards: the row under the pointer lights up and shows its photo */
+/* 07 · Awards: the row under the pointer lights up and shows its photo. The photo travels with the
+   pointer: moving down the list, the old one sinks away and the new one arrives from above
+   (--dir, used in Awards.astro), so it reads as one photo following along. */
 function awards() {
+  const roll = document.querySelector('[data-roll]');
   const rows = $$('[data-roll-row]');
-  rows.forEach(r => r.addEventListener('mouseenter', () => rows.forEach(x => x.classList.toggle('is-active', x === r))));
+  let at = rows.findIndex(r => r.classList.contains('is-active'));
+  rows.forEach((r, i) => r.addEventListener('mouseenter', () => {
+    if (i === at) return;
+    roll.style.setProperty('--dir', i > at ? '1' : '-1');
+    rows.forEach(x => x.classList.toggle('is-active', x === r));
+    at = i;
+  }));
 }
 
-/* 08 · FAQ: topics filter the suggestions; a suggestion becomes the open question */
+/* 08 · FAQ: topics filter the suggestions; a suggestion becomes the open question. Where the
+   browser has view transitions, the picked chip travels up into the thread as the asked question
+   and the remaining chips slide to their new places (the styles are in home.css); elsewhere, and
+   when the thread has to scroll into view first, the question simply appears. */
 function faq(prefill) {
   const root = document.querySelector('[data-faq]');
   if (!root) return;
@@ -173,24 +311,50 @@ function faq(prefill) {
   let topic = 'popular', current = 0;
   const inTopic = i => items[i].dataset.topics.split(' ').includes(topic);
   const filter = () => items.forEach((li, i) => { li.hidden = i === current || !inTopic(i); });
-  const show = (i, focus) => {
+  const swap = i => {
     current = i;
     qas.forEach((q, j) => { q.hidden = j !== i; });
     filter();
-    if (!focus) return;
-    qas[i].focus({ preventScroll: true });
-    const top = qas[i].getBoundingClientRect().top;
-    if (top < 0 || top > window.innerHeight * 0.6) {
-      window.scrollTo({ top: window.scrollY + top - 96, behavior: reduce ? 'auto' : 'smooth' });
-    }
   };
-  topics.forEach(b => b.addEventListener('click', () => {
+  // names are given only for the length of a transition, and one list is kept across them, so a
+  // transition cut short by the next click never leaves a name behind
+  let named = [], latest = null;
+  const name = (el, n) => { el.style.viewTransitionName = n; named.push(el); };
+  const unname = () => { named.forEach(el => { el.style.viewTransitionName = ''; }); named = []; };
+  const nameChips = () => items.forEach((li, i) => { if (!li.hidden) name(li, `faq-chip-${i}`); });
+  const morph = (update, chip) => {
+    if (reduce || !document.startViewTransition) return update();
+    unname();
+    nameChips();
+    if (chip) name(chip, 'faq-question');
+    const vt = document.startViewTransition(() => {
+      unname();
+      update();
+      nameChips();
+      if (chip) name(qas[current].querySelector('.bubble-q'), 'faq-question');
+    });
+    latest = vt;
+    vt.finished.finally(() => { if (latest === vt) unname(); });
+  };
+  const ask = (i, chip) => {
+    // the new question takes the place of the one on screen
+    const top = qas[current].getBoundingClientRect().top;
+    const inView = top >= 0 && top <= window.innerHeight * 0.6;
+    const update = () => {
+      swap(i);
+      qas[i].focus({ preventScroll: true });
+    };
+    if (inView) return morph(update, chip);
+    update();
+    window.scrollTo({ top: window.scrollY + top - 96, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  topics.forEach(b => b.addEventListener('click', () => morph(() => {
     topic = b.dataset.topic;
     topics.forEach(t => t.setAttribute('aria-pressed', String(t === b)));
-    if (!inTopic(current)) show(items.findIndex((_, i) => inTopic(i)));
+    if (!inTopic(current)) swap(items.findIndex((_, i) => inTopic(i)));
     else filter();
-  }));
-  $$('[data-ask]', root).forEach(b => b.addEventListener('click', () => show(+b.dataset.ask, true)));
+  })));
+  $$('[data-ask]', root).forEach(b => b.addEventListener('click', () => ask(+b.dataset.ask, b)));
 
   const form = root.querySelector('[data-ask-form]');
   form && form.addEventListener('submit', e => {
@@ -214,10 +378,13 @@ function contact() {
   const field = name => form.elements.namedItem(name);
   const setAbout = text => {
     chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.intent === text)));
-    about.hidden = !text;
-    aboutText.textContent = text;
+    about.classList.toggle('is-off', !text);
+    if (text) aboutText.textContent = text; // a clearing line keeps its words while it folds away
     aboutInput.value = text;
   };
+  // the About line stays in the page from now on and folds open and shut (Contact.astro)
+  about.classList.add('is-off');
+  about.hidden = false;
   chips.forEach(c => c.addEventListener('click', () => setAbout(c.getAttribute('aria-pressed') === 'true' ? '' : c.dataset.intent)));
   root.querySelector('[data-about-clear]').addEventListener('click', () => {
     setAbout('');
@@ -274,10 +441,16 @@ function contact() {
     done.textContent = `Thanks, ${val('name').split(' ')[0]}. Your email app should open with your message to info@masryef.com; press send there and an advisor will reply.`;
   });
 
-  // the FAQ's "Ask a Shariah advisor" hands its question to this form
-  return (topic, message) => {
+  // the FAQ's "Ask a Shariah advisor" hands its question to this form; the message box glows once
+  // the page has scrolled down to it
+  const message = field('message');
+  message.addEventListener('animationend', () => message.classList.remove('is-handed'));
+  return (topic, text) => {
     setAbout(topic);
-    field('message').value = message;
+    message.value = text;
+    message.classList.remove('is-handed');
+    void message.offsetWidth; // restart the glow for a second question
+    message.classList.add('is-handed');
     root.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     field('name').focus({ preventScroll: true });
   };
@@ -306,7 +479,9 @@ function footer() {
 }
 
 fitArtboards();
+endorse();
 skies();
+sunPath();
 countUp();
 awards();
 faq(contact());

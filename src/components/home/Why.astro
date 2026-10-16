@@ -1,6 +1,8 @@
 ---
 /* 05 · Why Masryef, "two ways to launch" (Figma 08.05). The usual way next to the same three rows
-   with Masryef; the Masryef panel is the hero at sunrise in miniature. */
+   with Masryef; the Masryef panel is the hero at sunrise in miniature. Pointing at a row on either
+   side brings its counterpart forward and lets the other rows step back, so each problem reads
+   with its answer. */
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
 
@@ -193,6 +195,20 @@ const facts = [
     border-radius: 24px;
     background: var(--orange);
     box-shadow: 0 0 0 6px var(--white);
+  }
+
+  @media (hover: hover) {
+    .way__row {
+      transition: opacity 0.25s ease;
+    }
+    .versus:has(.way__row:hover) .way__row {
+      opacity: 0.5;
+    }
+    .versus:has(.way__row:nth-child(1):hover) .way__row:nth-child(1),
+    .versus:has(.way__row:nth-child(2):hover) .way__row:nth-child(2),
+    .versus:has(.way__row:nth-child(3):hover) .way__row:nth-child(3) {
+      opacity: 1;
+    }
   }
 
   .facts {

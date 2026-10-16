@@ -48,6 +48,10 @@
   /* page grid: 1200px of content, 120px gutters at 1440 */
   --content-max: 1200px;
   --gutter: clamp(20px, 8.333vw, 120px);
+
+  /* motion: things arrive quickly and settle (out); the sun travels its path (in-out) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @media (max-width: 599px) {

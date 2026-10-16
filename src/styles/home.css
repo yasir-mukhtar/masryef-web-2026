@@ -125,6 +125,10 @@
 button.chip {
   cursor: pointer;
   text-align: left;
+  transition: transform 0.1s ease;
+}
+button.chip:active {
+  transform: translateY(1px);
 }
 
 /* text link with an underline and an arrow */
@@ -143,6 +147,17 @@ button.chip {
 }
 .text-link:hover svg {
   transform: translateX(3px);
+}
+
+/* FAQ (home.js): a picked question travels from its chip into the thread and the other chips
+   slide to their new places, as a view transition. The page itself only cross-fades. */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.25s;
 }
 
 /* decorative art layers */

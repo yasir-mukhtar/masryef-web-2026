@@ -39,7 +39,12 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, className];
     cursor: pointer;
     transition:
       background-color 0.15s ease,
-      border-color 0.15s ease;
+      border-color 0.15s ease,
+      transform 0.1s ease;
+  }
+  /* pressed: a hair down, so a click is felt before the page responds */
+  .btn:active {
+    transform: translateY(1px);
   }
   /* v2.1/Button L */
   .btn--l {

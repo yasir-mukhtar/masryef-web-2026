@@ -1,7 +1,8 @@
 ---
 /* 03 · Who we work with, "six skies" (Figma 08.03). Six panels, each the hero's sky at a different
    hour. On wide screens the open panel widens (a horizontal accordion); below 1200px the panels
-   stack. Opening a panel is handled in src/scripts/home.js; without JS the fintech panel is open. */
+   stack and fold open. Opening a panel is handled in src/scripts/home.js, which also keeps the
+   tapped heading still on screen while the stack folds; without JS the fintech panel is open. */
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
@@ -56,6 +57,9 @@ const panels: Panel[] = [
   },
 ];
 const OPEN = 1;
+// wide screens: one column per sky, the open one takes the room left by the others (CSS --open);
+// home.js rewrites this list when another sky opens, and the columns glide to their new widths
+const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open)' : 'var(--closed)')).join(' ');
 ---
 
 <section class="sec audience" id="who" aria-labelledby="who-title">
@@ -71,7 +75,7 @@ const OPEN = 1;
       </div>
     </div>
 
-    <ul class="skies" data-skies>
+    <ul class="skies" style={`--cols:${columns(OPEN)}`} data-skies>
       {
         panels.map((p, i) => (
           <li class:list={['sky', { 'is-open': i === OPEN }]} style={`--sky:${p.sky}`} data-sky-panel>
@@ -86,37 +90,39 @@ const OPEN = 1;
               </button>
             </h3>
             <div class="sky__body" id={`sky-${i + 1}`} hidden={i !== OPEN}>
-              <p class="sky__title h-statement">{p.name}</p>
-              <p class="sky__desc">{p.desc}</p>
-              {p.help.length > 0 && (
-                <>
-                  <p class="sky__sub t-micro">Where we help</p>
-                  <ul class="sky__chips">
-                    {p.help.map((h) => (
-                      <li class="chip chip--solid">{h}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              {p.verticals && (
-                <>
-                  <p class="sky__sub t-micro">Fintech verticals we advise</p>
-                  <ul class="sky__chips">
-                    {p.verticals.map((v) => (
-                      <li class="chip chip--glass">{v}</li>
-                    ))}
-                  </ul>
-                </>
-              )}
-              <div class="sky__cta">
-                <Button href="#contact" size="m">
-                  Talk to an advisor
-                </Button>
-                {i === OPEN && (
-                  <Button href="#how" size="m" variant="secondary">
-                    How endorsement works
-                  </Button>
+              <div class="sky__inner">
+                <p class="sky__title h-statement">{p.name}</p>
+                <p class="sky__desc">{p.desc}</p>
+                {p.help.length > 0 && (
+                  <>
+                    <p class="sky__sub t-micro">Where we help</p>
+                    <ul class="sky__chips">
+                      {p.help.map((h) => (
+                        <li class="chip chip--solid">{h}</li>
+                      ))}
+                    </ul>
+                  </>
                 )}
+                {p.verticals && (
+                  <>
+                    <p class="sky__sub t-micro">Fintech verticals we advise</p>
+                    <ul class="sky__chips">
+                      {p.verticals.map((v) => (
+                        <li class="chip chip--glass">{v}</li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <div class="sky__cta">
+                  <Button href="#contact" size="m">
+                    Talk to an advisor
+                  </Button>
+                  {i === OPEN && (
+                    <Button href="#how" size="m" variant="secondary">
+                      How endorsement works
+                    </Button>
+                  )}
+                </div>
               </div>
             </div>
           </li>
@@ -137,22 +143,28 @@ const OPEN = 1;
     color: var(--navy-900);
   }
 
+  /* wide screens: six columns, and the open sky takes the room the closed ones leave. home.js
+     swaps --cols and the columns glide to their new widths. Below 1440 the closed skies slim
+     down so the open one keeps the 520px its content needs. */
   .skies {
-    display: flex;
+    --closed: clamp(84px, (100% - 580px) / 5, 112px);
+    --open: calc(100% - 5 * (var(--closed) + 12px));
+    display: grid;
+    grid-template-columns: var(--cols);
     gap: 12px;
     height: 560px;
+    transition: grid-template-columns 0.75s var(--ease-out);
   }
   .sky {
     position: relative;
-    flex: 0 0 112px;
+    min-width: 0;
     overflow: hidden;
     border-radius: var(--radius-16);
     background: var(--sky);
     color: var(--white);
-    transition: flex-basis 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
-  }
-  .sky.is-open {
-    flex: 1 1 auto;
+    transition:
+      filter 0.3s ease,
+      background-size 0.5s var(--ease-out);
   }
   .sky__stars {
     left: 0;
@@ -185,6 +197,7 @@ const OPEN = 1;
     font-weight: 500;
     color: rgba(255, 255, 255, 0.78);
   }
+  /* the name and the plus come back once a closing sky has narrowed */
   .sky__name {
     position: absolute;
     left: 24px;
@@ -195,6 +208,9 @@ const OPEN = 1;
     line-height: 24px;
     font-weight: 500;
     white-space: nowrap;
+    transition:
+      opacity 0.3s ease 0.3s,
+      visibility 0s;
   }
   .sky__plus {
     position: absolute;
@@ -208,14 +224,21 @@ const OPEN = 1;
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 16px;
     background: rgba(7, 17, 42, 0.38);
-    transition: transform 0.2s ease;
+    transition:
+      transform 0.2s ease,
+      opacity 0.3s ease 0.3s,
+      visibility 0s;
   }
-  .sky:not(.is-open) .sky__head:hover .sky__plus,
   .sky:not(.is-open) .sky__head:focus-visible .sky__plus {
     transform: scale(1.12);
   }
-  .sky:not(.is-open):hover {
-    filter: brightness(1.12);
+  @media (hover: hover) {
+    .sky:not(.is-open) .sky__head:hover .sky__plus {
+      transform: scale(1.12);
+    }
+    .sky:not(.is-open):hover {
+      filter: brightness(1.12);
+    }
   }
 
   /* open: the head shrinks to its number, the body shows */
@@ -227,29 +250,26 @@ const OPEN = 1;
   }
   .sky.is-open .sky__name,
   .sky.is-open .sky__plus {
-    display: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      transform 0.2s ease,
+      opacity 0.12s ease,
+      visibility 0s linear 0.12s;
   }
   .sky__body {
     position: absolute;
     inset: 0;
-    display: flex;
-    flex-direction: column;
-    padding: 132px 40px 40px;
     min-width: 520px;
-    animation: sky-in 0.5s ease 0.15s both;
   }
   .sky__body[hidden] {
     display: none;
   }
-  @keyframes sky-in {
-    from {
-      opacity: 0;
-      transform: translateY(8px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
+  .sky__inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 132px 40px 40px;
   }
   .sky__desc {
     max-width: 440px;
@@ -283,21 +303,65 @@ const OPEN = 1;
     padding-top: var(--space-24);
   }
 
+  /* with JS (.is-live) every body stays rendered so it can fade and fold; a closed one is hidden
+     (and out of reach of keyboards and screen readers) once its exit has played */
+  @keyframes sky-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @keyframes sky-fade {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (min-width: 1200px) {
+    .is-live .sky__body {
+      visibility: hidden;
+      opacity: 0;
+      transition:
+        opacity 0.16s ease,
+        visibility 0s linear 0.16s;
+    }
+    .is-live .is-open .sky__body {
+      visibility: visible;
+      opacity: 1;
+      transition: none;
+    }
+    /* a newly opened sky: its content settles in, in reading order, as the column widens */
+    .is-live .is-entering .sky__inner > * {
+      animation: sky-in 0.7s var(--ease-out) 0.14s both;
+    }
+    .is-live .is-entering .sky__inner > :nth-child(2) {
+      animation-delay: 0.19s;
+    }
+    .is-live .is-entering .sky__inner > :nth-child(3) {
+      animation-delay: 0.24s;
+    }
+    .is-live .is-entering .sky__inner > :nth-child(n + 4) {
+      animation-delay: 0.28s;
+    }
+    .is-live .is-entering .sky__inner > :last-child {
+      animation-delay: 0.34s;
+    }
+  }
+
   /* below 1200px: a vertical accordion; each closed row shows the top of its sky */
   @media (max-width: 1199px) {
     .skies {
+      display: flex;
       flex-direction: column;
       height: auto;
+      transition: none;
     }
     .sky {
-      flex: none;
       background-size: 100% 560px;
       background-position: top;
       background-repeat: no-repeat;
       background-color: #0b1846;
     }
     .sky.is-open {
-      flex: none;
       background-size: 100% 100%;
     }
     .sky__stars {
@@ -316,6 +380,9 @@ const OPEN = 1;
       min-height: 72px;
       padding: 16px 20px;
     }
+    .sky.is-open .sky__head {
+      cursor: pointer;
+    }
     .sky__n,
     .sky__name,
     .sky__plus {
@@ -332,24 +399,62 @@ const OPEN = 1;
       flex: none;
       order: 4;
     }
-    .sky.is-open .sky__name {
-      display: block;
+    .sky__name,
+    .sky__plus,
+    .sky.is-open .sky__name,
+    .sky.is-open .sky__plus {
+      opacity: 1;
+      visibility: visible;
+      transition: transform 0.4s var(--ease-out);
     }
     .sky.is-open .sky__plus {
-      display: flex;
       transform: rotate(45deg);
     }
+    /* the body folds open: a one-row grid going from 0fr to 1fr, so it animates to its real height */
     .sky__body {
       position: relative;
       inset: auto;
+      display: grid;
+      grid-template-rows: 1fr;
       min-width: 0;
-      padding: 0 20px 24px;
+      padding: 0 20px;
+    }
+    .sky__inner {
+      min-height: 0;
+      height: auto;
+      overflow: hidden;
+      /* room for the buttons' focus ring inside the clip */
+      margin-inline: -4px;
+      padding: 0 4px;
     }
     .sky__title {
       display: none;
     }
     .sky__desc {
       margin-top: 0;
+    }
+    .sky__cta {
+      padding-bottom: var(--space-24);
+    }
+    .is-live .sky__body {
+      grid-template-rows: 0fr;
+      visibility: hidden;
+      transition:
+        grid-template-rows 0.5s var(--ease-out),
+        visibility 0s linear 0.5s;
+    }
+    .is-live .is-open .sky__body {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows 0.5s var(--ease-out);
+    }
+    .is-live .sky__inner {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .is-live .is-open .sky__inner {
+      opacity: 1;
+      transition: opacity 0.35s ease 0.1s;
     }
   }
 </style>

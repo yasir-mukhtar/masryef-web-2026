@@ -1,7 +1,9 @@
 ---
 /* 02 · Services, "deliverables bento" (Figma 08.02). Tile size follows importance and each tile
    shows what the client receives. The small artboards keep their designed size and are scaled
-   to fit narrow tiles by src/scripts/home.js ([data-fit]). */
+   to fit narrow tiles by src/scripts/home.js ([data-fit]). The first time the certificate comes
+   into view it is endorsed: both committee members sign, the seal is stamped, then the
+   "Endorsed" note appears (home.js, [data-endorse]). */
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
@@ -38,7 +40,7 @@ import Button from '../Button.astro';
         </div>
         <div class="stage stage--wide" data-fit-stage>
           <img class="art stage__art" src="/art/stage-wide.svg" alt="" width="420" height="536" />
-          <div class="artboard artboard--cert" data-fit="420">
+          <div class="artboard artboard--cert" data-fit="420" data-endorse>
             <div class="paper cert cert--back" aria-hidden="true"></div>
             <div class="paper cert" role="img" aria-label="Example of a Shariah pronouncement, endorsed and ready to launch">
               <div class="cert__top">
@@ -439,6 +441,52 @@ import Button from '../Button.astro';
     line-height: 16px;
     font-weight: 500;
     box-shadow: 0 8px 24px rgba(11, 24, 56, 0.22);
+  }
+
+  /* the endorsement, played once (.is-pending until it is reached, then .is-endorsed). The
+     signatures are wiped on left to right, leaving their signing lines in place. */
+  .is-pending .cert__sigs img {
+    clip-path: polygon(0 0, 0 0, 0 calc(100% - 5px), 100% calc(100% - 5px), 100% 100%, 0 100%);
+  }
+  .is-pending .cert__seal,
+  .is-pending .stamp {
+    opacity: 0;
+  }
+  .is-pending .stamp {
+    transform: translateY(10px);
+  }
+  .is-endorsed .cert__sigs img {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), 100% calc(100% - 5px), 100% 100%, 0 100%);
+    transition: clip-path 0.55s var(--ease-in-out);
+  }
+  .is-endorsed .cert__sigs span + span img {
+    transition-delay: 0.35s;
+  }
+  .is-endorsed .cert__seal {
+    opacity: 1;
+    animation: stamp 0.45s var(--ease-out) 0.95s both;
+  }
+  .is-endorsed .stamp {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.4s ease 1.35s,
+      transform 0.6s var(--ease-out) 1.35s;
+  }
+  /* pressed down onto the paper: in from above, a hair past flat, then settled */
+  @keyframes stamp {
+    0% {
+      opacity: 0;
+      transform: scale(1.5) rotate(-14deg);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(0.96) rotate(1deg);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
   }
 
   /* governance chart */
