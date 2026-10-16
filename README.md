@@ -8,11 +8,17 @@ A proposal for a new home page for [masryef.com](https://masryef.com/). The desi
 
 Full-page previews: [current site](design/previews/current-home-desktop.jpg) · [lo-fi wireframe](design/previews/lofi-home-desktop.jpg) · [hi-fi v1](design/previews/hifi-home-desktop.jpg) · [hi-fi v2](design/previews/hifi-v2-home-desktop.jpg)
 
+**New: the sunrise hero, four alternatives.** The sky moves through a whole day and the Earth turns (you can drag it). Open [`design/hero-sunrise/index.html`](design/hero-sunrise/index.html) in a browser to try them, or read [the notes](docs/06-hero-sunrise.md).
+
+![Alternative A, Horizon, through the day](design/previews/hero-a-horizon-day.jpg)
+
 ## What the client asked for
 
 The client likes [stripe.com](https://stripe.com), [jeton.com](https://www.jeton.com) and [itscraft.com](https://itscraft.com). We read that as: colorful, modern, bold, distinctive and mature.
 
 After the first hi-fi design, the feedback was: the direction is right, but the taste is sloppy; play it safe, start fresh and don't use broken white. Version 2 answers that with a measured visual-style benchmark and a refined page (pages 06 and 07).
+
+Next, the hero: keep the sunrise, but make it move. The sun rises from behind the Earth, the sky brightens and runs through a whole day, the Earth turns and can be dragged, and body text moves to a typeface like Stripe's Söhne. Four alternatives are on page 07 and in [`design/hero-sunrise/`](design/hero-sunrise).
 
 ## The Figma file, page by page
 
@@ -25,17 +31,18 @@ After the first hi-fi design, the feedback was: the direction is right, but the 
 | 04 Lo-fi wireframe | The 12 winning sections combined into one greyscale page with real content, with notes beside each section |
 | 05 Hi-fi design | Version 1: the desktop page (1440px) and its design-system board: concept, color variables, type scale and components |
 | 06 Visual style benchmark | Nine finance sites measured (type, colour, corners, spacing, how much of each page is white, dark or accent), what they share, six Mobbin references and the rules for v2 |
-| 07 Hi-fi v2 | Version 2: the same page rebuilt on those rules, with the v2 components beside it. Built from the **Masryef v2** variables and **v2/** text styles |
+| 07 Hi-fi v2 | Version 2: the same page rebuilt on those rules, with the v2 components beside it. Built from the **Masryef v2** variables and **v2/** text styles. To the right: **the sunrise hero, four alternatives**, eight moments of the day each, with a playable prototype, hero components and the new **v2.1/** body styles in Funnel Sans |
 
 ## This repository
 
 | Folder | Contents |
 |---|---|
-| [`docs/`](docs) | The research written out: [current IA](docs/01-current-ia.md), [new IA](docs/02-new-ia.md), [benchmark](docs/03-benchmark.md), [design decisions (v1)](docs/04-design-decisions.md), [visual style benchmark and v2](docs/05-visual-style-benchmark.md) |
+| [`docs/`](docs) | The research written out: [current IA](docs/01-current-ia.md), [new IA](docs/02-new-ia.md), [benchmark](docs/03-benchmark.md), [design decisions (v1)](docs/04-design-decisions.md), [visual style benchmark and v2](docs/05-visual-style-benchmark.md), [sunrise hero](docs/06-hero-sunrise.md) |
 | [`design/hifi/`](design/hifi) | Version 1: source of the hi-fi page (`page.src.html`), the built single-file page (`index.html`, open it in a browser), the v1 cover (`cover.html`), and the assets, fonts and map data they use |
 | [`design/hifi-v2/`](design/hifi-v2) | Version 2: page source, design tokens (`tokens.json`), the built page (`index.html`), the current Figma cover (`cover.html`), assets, fonts and map data |
 | [`design/style-benchmark/`](design/style-benchmark) | Data and styles for the visual style benchmark board (page 06) |
-| [`design/previews/`](design/previews) | Full-page images: the current site, the lo-fi wireframe, hi-fi v1 and hi-fi v2, plus both covers |
+| [`design/hero-sunrise/`](design/hero-sunrise) | The sunrise hero: four single-file prototypes (`alt-a-horizon.html` … `alt-d-live.html`), an overview page (`index.html`), the engine (`src/sunrise.js`), the land map and Funnel Sans |
+| [`design/previews/`](design/previews) | Full-page images: the current site, the lo-fi wireframe, hi-fi v1 and hi-fi v2, both covers, and the hero alternatives (key frame and a day of eight moments each) |
 | [`tools/`](tools) | Small scripts used to capture the live site, extract its copy, draw the dotted map, trace the logo, build the hi-fi pages and covers, measure reference sites and build the benchmark board |
 
 ## Rebuilding the hi-fi pages
@@ -51,6 +58,16 @@ node tools/render.js design/hifi-v2/index.html out/   # full-page screenshot (ne
 ```
 
 `index.html` is self-contained (fonts and images are embedded), so it can be posted straight to `html_to_figma`. See [design decisions](docs/04-design-decisions.md#notes-for-the-figma-import) for the two things the importer needs.
+
+The sunrise hero:
+
+```bash
+python3 tools/build_hero_sunrise.py .                              # engine + fonts + land map -> four prototypes
+node tools/render_hero.js shots design/hero-sunrise out/           # eight moments per alternative
+node tools/render_hero.js contrast design/hero-sunrise out/c.json  # text readability across a full day
+node tools/render_hero.js figma design/hero-sunrise out/ all       # still frames for Figma (sky as an image, everything else editable)
+node tools/record_hero.js design/hero-sunrise out/                 # motion videos (needs ffmpeg)
+```
 
 ## Before launch
 

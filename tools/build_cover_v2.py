@@ -56,7 +56,7 @@ pages = [
     ("04", "Lo-fi wireframe", "The winning sections combined into one page", False),
     ("05", "Hi-fi design · v1", "The first visual direction: night and sunrise", False),
     ("06", "Visual style benchmark", "Nine finance sites measured, and the rules behind v2", True),
-    ("07", "Hi-fi design · v2", "The refined page and its design system", True),
+    ("07", "Hi-fi design · v2", "The refined page, its design system and four sunrise hero alternatives", True),
 ]
 rows = "".join(
     f'<li><span class="n">{n}</span><div class="t"><b>{t}</b><span>{d}</span></div>{"<i>New</i>" if new else ""}</li>'
