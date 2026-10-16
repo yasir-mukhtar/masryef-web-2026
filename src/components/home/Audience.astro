@@ -8,18 +8,15 @@ import Button from '../Button.astro';
 
 type Panel = {
   name: string;
-  hour: 'rise' | 'sun' | 'set' | 'moon';
   sky: string;
   desc: string;
   help: string[];
   verticals?: string[];
   stars?: 'dawn' | 'night';
-  sun?: boolean;
 };
 const panels: Panel[] = [
   {
     name: 'Banks & Islamic financial institutions',
-    hour: 'rise',
     stars: 'dawn',
     sky: 'linear-gradient(180deg,#050F2E 0%,#0C1C4A 50%,#1F2656 88%,#6E4E66 95%,#D5A97A 100%)',
     desc: 'From Islamic windows to new digital banks, we structure your products, set up Shariah governance and review them after launch.',
@@ -27,8 +24,6 @@ const panels: Panel[] = [
   },
   {
     name: 'Fintech startups',
-    hour: 'sun',
-    sun: true,
     sky: 'linear-gradient(180deg,#0F3A92 0%,#1A55B8 45%,#2D68C6 80%,#6F9FDF 92%,#C9D9EE 100%)',
     desc: 'From the first idea to launch day, we help you structure Shariah-compliant products, get them endorsed and keep them compliant as you grow.',
     help: [],
@@ -36,28 +31,24 @@ const panels: Panel[] = [
   },
   {
     name: 'Fund & asset management companies',
-    hour: 'sun',
     sky: 'linear-gradient(180deg,#1557C6 0%,#1A62D1 55%,#2A6ED8 88%,#7DB2F0 96%,#DCEBFB 100%)',
     desc: 'Shariah screening and product structuring for Islamic funds and portfolios, with independent review to keep them compliant.',
     help: ['Compliance screening', 'Product structuring', 'Shariah review & audit'],
   },
   {
     name: 'Digital exchanges & regulated digital asset platforms',
-    hour: 'sun',
     sky: 'linear-gradient(180deg,#1B3F84 0%,#22488F 55%,#34548F 88%,#C2A88A 96%,#F4B566 100%)',
     desc: 'Shariah advice on the assets you list and the products you build, plus the governance to run them with confidence.',
     help: ['Shariah endorsement', 'Compliance screening', 'Governance framework'],
   },
   {
     name: 'Corporates entering Islamic finance',
-    hour: 'set',
     sky: 'linear-gradient(180deg,#0B1846 0%,#23295B 55%,#3F3670 88%,#B4768F 96%,#E89880 100%)',
     desc: 'Strategy, structuring and training for companies taking their first step into Islamic finance.',
     help: ['Business strategy', 'Product structuring', 'Training'],
   },
   {
     name: 'Digital platforms & technology providers',
-    hour: 'moon',
     stars: 'night',
     sky: 'linear-gradient(180deg,#03081A 0%,#060E26 50%,#0E1A40 85%,#1A2B64 100%)',
     desc: 'We build the Shariah rules into your systems and integrations, so the products your clients launch stay compliant.',
@@ -85,13 +76,9 @@ const OPEN = 1;
         panels.map((p, i) => (
           <li class:list={['sky', { 'is-open': i === OPEN }]} style={`--sky:${p.sky}`} data-sky-panel>
             {p.stars && <img class="art sky__stars" src={`/art/stars-${p.stars}.svg`} width="112" height="560" alt="" />}
-            {p.sun && <img class="art sky__sun" src="/art/sky-sun.svg" width="300" height="260" alt="" />}
             <h3 class="sky__heading">
               <button class="sky__head" type="button" aria-expanded={i === OPEN ? 'true' : 'false'} aria-controls={`sky-${i + 1}`}>
                 <span class="sky__n">0{i + 1}</span>
-                <span class="sky__time">
-                  <Icon name={p.hour} size={18} />
-                </span>
                 <span class="sky__name">{p.name}</span>
                 <span class="sky__plus">
                   <Icon name="plus" size={16} />
@@ -173,15 +160,6 @@ const OPEN = 1;
     width: 112px;
     height: 560px;
   }
-  .sky__sun {
-    right: 0;
-    top: 0;
-    opacity: 0;
-    transition: opacity 0.6s ease 0.2s;
-  }
-  .sky.is-open .sky__sun {
-    opacity: 1;
-  }
 
   /* closed: the whole panel is the button */
   .sky__heading {
@@ -205,12 +183,6 @@ const OPEN = 1;
     font-size: 14px;
     line-height: 20px;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.78);
-  }
-  .sky__time {
-    position: absolute;
-    right: 16px;
-    top: 20px;
     color: rgba(255, 255, 255, 0.78);
   }
   .sky__name {
@@ -253,7 +225,6 @@ const OPEN = 1;
     height: 60px;
     cursor: default;
   }
-  .sky.is-open .sky__time,
   .sky.is-open .sky__name,
   .sky.is-open .sky__plus {
     display: none;
@@ -346,7 +317,6 @@ const OPEN = 1;
       padding: 16px 20px;
     }
     .sky__n,
-    .sky__time,
     .sky__name,
     .sky__plus {
       position: static;
@@ -358,14 +328,10 @@ const OPEN = 1;
       font-size: 16px;
       line-height: 22px;
     }
-    .sky__time {
-      order: 3;
-    }
     .sky__plus {
       flex: none;
       order: 4;
     }
-    .sky.is-open .sky__time,
     .sky.is-open .sky__name {
       display: block;
     }
@@ -384,10 +350,6 @@ const OPEN = 1;
     }
     .sky__desc {
       margin-top: 0;
-    }
-    .sky__sun {
-      width: 220px;
-      height: auto;
     }
   }
 </style>

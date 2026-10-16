@@ -38,7 +38,6 @@ files = {
     "cta-sun": S.art_cta_sun(),
     "stars-dawn": S.art_stars(1, top=0, bottom=.55),
     "stars-night": S.art_stars(2, n=40, top=0, bottom=.85),
-    "sky-sun": S.art_sky_sun(),
     "path-earth": S.art_s04_sky(earth=True, path_on=False),
     "path-sun": S.art_s04_sky(earth=False, path_on=True),
     "why-glow": S.art_s05_glow(),
