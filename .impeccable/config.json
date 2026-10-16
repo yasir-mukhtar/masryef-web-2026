@@ -19,7 +19,7 @@
           "design/hifi-v2/page.src.html"
         ],
         "createdAt": "2026-10-15T13:42:17.900Z",
-        "reason": "Claude (designer): Inter is not the interface font here; it renders only the single Cyrillic word 'Русский' in the language switcher, because Mona Sans has no Cyrillic."
+        "reason": "Claude (designer): Inter is not the interface font here; it renders only the single Cyrillic word '\u0420\u0443\u0441\u0441\u043a\u0438\u0439' in the language switcher, because Mona Sans has no Cyrillic."
       },
       {
         "rule": "oversized-h1",
@@ -119,6 +119,25 @@
         ],
         "createdAt": "2026-10-16T01:33:56.825Z",
         "reason": "Claude (designer): the 15 Oct brief says 'Mona sans is only for headings', so Mona Sans is kept for headings by request; body text is Funnel Sans. Whether to replace Mona Sans is still an open question for the client (docs/06, section 6)."
+      },
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "createdAt": "2026-10-16T06:13:58.225Z",
+        "reason": "Claude (designer): Mona Sans stays the heading face of the locked hero and v2 ('Mona sans is only for headings', 15 Oct brief); body text is Funnel Sans. Whether to replace Mona Sans is still an open question for the client (docs/06, section 6).",
+        "files": [
+          "design/section-boards/kit.css",
+          "design/section-boards/board.css"
+        ]
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "design/section-boards/sections/s03.html"
+        ],
+        "createdAt": "2026-10-16T06:15:08.829Z",
+        "reason": "Measured on the render: panel labels sit above the bright horizon strip; worst real contrast 4.5:1 (midday panel), others 6.8 to 13.5:1. The detector compares text with each gradient's lightest stop, which no text overlaps."
       }
     ]
   }
