@@ -4,6 +4,20 @@
   --white: #ffffff;
   --navy-900: #0b1838;
   --navy-950: #07112a;
+  --navy-800: #142450;
+  --navy-line: #283450;
+  --planet: #08112e;
+  --ink-700: #3f4b66;
+  --ink-500: #5f6b85;
+  --line-200: #e4e8f0;
+  --line-300: #cbd3e1;
+  --line-400: #848fa9;
+  --mist-300: #b6c1d9;
+  --mist-500: #8c98b5;
+  --on-sky-1: #e6ecf7;
+  --on-sky-2: #d3dcec;
+  --blue: #709cd0;
+  --blue-ink: #2f5e9e;
   --orange: #f49830;
   --amber: #ffc46b;
 
@@ -16,9 +30,15 @@
   --space-32: 32px;
   --space-48: 48px;
   --space-64: 64px;
+  --space-96: 96px;
+  --space-128: 128px;
+  /* space above and below each home page section: 128px on desktop, 72px on phones */
+  --section-pad: clamp(72px, 40px + 6vw, 128px);
 
   /* radius */
   --radius-8: 8px;
+  --radius-12: 12px;
+  --radius-16: 16px;
   --radius-pill: 999px;
 
   /* type: Mona Sans for headings, Funnel Sans for everything else */

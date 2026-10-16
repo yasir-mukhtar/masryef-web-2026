@@ -1,0 +1,170 @@
+/* Shared pieces of the home page sections (Figma pages 08.01 to 08.10): section label, type
+   sizes, chips, text link and the two-column section head. Each section adds its own styles. */
+
+.sec {
+  position: relative;
+  padding-block: var(--section-pad);
+  background: var(--white);
+  color: var(--navy-900);
+  scroll-margin-top: 24px;
+}
+.sec--flush {
+  padding-top: 0;
+}
+.sec--dark {
+  color: var(--white);
+}
+
+/* section label: the sun marker climbs from sunrise to night down the page */
+.sec-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--ink-500);
+}
+.sec-label .sunmark {
+  flex: none;
+}
+.sec--dark .sec-label {
+  color: var(--mist-500);
+}
+
+/* type: v2/Heading, the 40px statement and v2.1 body sizes, scaled down on small screens */
+.h-heading {
+  font-family: var(--font-head);
+  font-size: clamp(34px, 26px + 2vw, 48px);
+  line-height: 1.167;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.h-statement {
+  font-family: var(--font-head);
+  font-size: clamp(30px, 24px + 1.4vw, 40px);
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.h-title-l {
+  font-family: var(--font-head);
+  font-size: clamp(20px, 18px + 0.3vw, 22px);
+  line-height: 1.36;
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+.h-title-s {
+  font-family: var(--font-head);
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 500;
+}
+.t-lede {
+  font-size: clamp(17px, 15px + 0.4vw, 20px);
+  line-height: 1.5;
+}
+.t-micro {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* head: heading on the left, intro on the right; stacked below 1024px */
+.sec-head {
+  display: grid;
+  grid-template-columns: minmax(0, 690fr) minmax(0, 486fr);
+  column-gap: var(--space-24);
+  align-items: end;
+  margin-bottom: var(--space-64);
+}
+.sec-head .sec-label {
+  margin-bottom: var(--space-16);
+}
+.sec-head__intro {
+  color: var(--ink-700);
+}
+.sec--dark .sec-head__intro {
+  color: var(--mist-300);
+}
+@media (max-width: 1023px) {
+  .sec-head {
+    grid-template-columns: 1fr;
+    row-gap: var(--space-24);
+    margin-bottom: var(--space-48);
+  }
+  .sec-head__intro {
+    max-width: 588px;
+  }
+}
+
+/* chips (v2 Chip) */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: 36px;
+  padding: 7px 15px;
+  border: 1px solid var(--line-300);
+  border-radius: var(--radius-pill);
+  background: var(--white);
+  color: var(--navy-900);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.chip--glass {
+  border-color: rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+button.chip {
+  cursor: pointer;
+  text-align: left;
+}
+
+/* text link with an underline and an arrow */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 1px;
+  border-bottom: 1px solid currentColor;
+  font-size: 16px;
+  line-height: 26px;
+  font-weight: 500;
+}
+.text-link svg {
+  transition: transform 0.2s ease;
+}
+.text-link:hover svg {
+  transform: translateX(3px);
+}
+
+/* decorative art layers */
+.art {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* in-page links glide; with reduced motion, nothing on the page moves on its own */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sec *,
+  #credentials *,
+  #how *,
+  footer * {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "path": {
+    "width": 1440,
+    "height": 1080,
+    "steps": [
+      {
+        "n": "01",
+        "title": "Idea validation & strategy",
+        "text": "Test the idea and shape the strategy.",
+        "get": "Feasibility view",
+        "x": 190,
+        "y": 762.1,
+        "side": "below"
+      },
+      {
+        "n": "02",
+        "title": "Shariah structuring",
+        "text": "Design the Shariah contract structure.",
+        "get": "Contract structure",
+        "x": 410,
+        "y": 522.1,
+        "side": "below"
+      },
+      {
+        "n": "03",
+        "title": "Operational model design",
+        "text": "Map how the product will run, day to day.",
+        "get": "Operating model",
+        "x": 630,
+        "y": 411.4,
+        "side": "below"
+      },
+      {
+        "n": "04",
+        "title": "Documentation",
+        "text": "Prepare the documents that make it real.",
+        "get": "Product documents",
+        "x": 850,
+        "y": 346.0,
+        "side": "below"
+      },
+      {
+        "n": "05",
+        "title": "System integration",
+        "text": "Build the Shariah rules into your systems.",
+        "get": "Rules in your system",
+        "x": 1070,
+        "y": 310.6,
+        "side": "above"
+      },
+      {
+        "n": "06",
+        "title": "Final Shariah endorsement",
+        "text": "Sign-off, ready for launch.",
+        "get": "Endorsement",
+        "x": 1280,
+        "y": 300.0,
+        "side": "sun"
+      }
+    ]
+  },
+  "map": {
+    "width": 588,
+    "height": 330,
+    "pins": {
+      "kl": [
+        59.74,
+        47.51
+      ],
+      "du": [
+        21.06,
+        21.86
+      ],
+      "pe": [
+        71.55,
+        88.31
+      ]
+    }
+  }
+}

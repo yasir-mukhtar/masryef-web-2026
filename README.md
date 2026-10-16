@@ -18,7 +18,9 @@ Full-page previews: [current site](design/previews/current-home-desktop.jpg) · 
 
 ## The website
 
-The new site is being built in this repository with [Astro](https://astro.build) and deployed to Cloudflare. So far it has the home page hero: **Hero v3.1 · B2 · Globe · iteration 2** from Figma (page 07, frames `B2 · Globe / 01 Sunrise` to `/ 08 Predawn`).
+The new site is being built in this repository with [Astro](https://astro.build) and deployed to Cloudflare. The home page is complete: the hero, **Hero v3.1 · B2 · Globe · iteration 2** from Figma (page 07, frames `B2 · Globe / 01 Sunrise` to `/ 08 Predawn`), followed by the ten sections of the page rhythm (Figma page 08.00, one section per page 08.01 to 08.10).
+
+The sections read as one day: the sun marker beside each section label climbs from sunrise under the hero to night in the footer, and the backgrounds follow it from navy to midday blue, dusk and night. The globe under the hero carries on beneath the credentials band, turning with the hero. Other interactions: the audience panels open one at a time, the FAQ is a chat where the questions are chips, its "Ask a Shariah advisor" box fills in the contact form, the contact section shows the time in each office, the impact numbers count up once, and "Back to sunrise" in the footer scrolls to the top and starts the day again. The contact form opens the visitor's email app until a form service is connected.
 
 The sky is drawn live, so the eight Figma frames are eight moments of one 60-second day. The globe turns on its own and can be dragged; the chip at the bottom left names the part of the day and pauses the animation. People who ask their device for reduced motion see a still sunrise. On screens narrower than 1024px the text sits above the globe, and the sky behind the text stays deep so it reads at every hour.
 
@@ -37,8 +39,12 @@ Add `?h=12` to the address to hold a moment of the day (any hour from 0 to 24), 
 | [`src/components/SiteNav.astro`](src/components/SiteNav.astro) | The navigation, with the language menu and a menu panel for small screens |
 | [`src/scripts/sunrise.js`](src/scripts/sunrise.js) | The sky and globe engine, ported from the prototype so it fits any screen size |
 | [`src/scripts/hero-globe.js`](src/scripts/hero-globe.js) | The B2 scene settings, where the globe sits at each screen size, the chip and the pins |
+| [`src/components/home/`](src/components/home) | The ten home page sections, from `Credentials.astro` to `SiteFooter.astro` |
+| [`src/scripts/home.js`](src/scripts/home.js) | The section interactions listed above |
+| [`src/styles/home.css`](src/styles/home.css) | What the sections share: section label, type sizes, chips, section head |
+| [`src/data/art.json`](src/data/art.json) | Positions for the process steps and the map labels, written with the artwork |
 | [`src/styles/tokens.css`](src/styles/tokens.css) | Colours, spacing and type from the Figma variables |
-| [`public/`](public) | Fonts, icons and images exported from Figma, and the land map |
+| [`public/`](public) | Fonts, icons and images exported from Figma, the land map, and the section artwork in `public/art/` |
 | [`wrangler.jsonc`](wrangler.jsonc) | Cloudflare settings: the built site is served as static files |
 
 Pages that are not built yet (About, Services, and so on) show a short "still being built" page.
@@ -113,6 +119,19 @@ node tools/render_sections.cjs out/sections/page.html out/sections/png          
 
 The Mobbin reference images are third-party, so they are not committed; `boards.json` lists each one with its Mobbin link.
 
+The site's section artwork (`public/art/*.svg`, the regulator logos, the award photos and `src/data/art.json`) comes from the same drawing code as the boards (`tools/sectionscenes.py`):
+
+```bash
+python3 -I tools/build_site_art.py
+```
+
 ## Before launch
 
 A few facts in the design come from today's FAQ or from images and should be confirmed by Masryef. They are listed in [the new IA](docs/02-new-ia.md#content-to-confirm-with-masryef).
+
+On the home page, also:
+
+- **Connect a form service.** The contact form and the FAQ's "Ask a Shariah advisor" box open the visitor's email app, addressed to info@masryef.com.
+- **Confirm the new copy.** The audience panels, process steps and "You get" labels, the comparison in Why Masryef and the award captions were written for the redesign.
+- **Check the register links.** Each regulator cell links to the regulator's home page; a link to Masryef's own entry would be better.
+- **Add the privacy and terms pages** linked from the footer.

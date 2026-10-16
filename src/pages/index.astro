@@ -1,6 +1,17 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroGlobe from '../components/HeroGlobe.astro';
+import Credentials from '../components/home/Credentials.astro';
+import Services from '../components/home/Services.astro';
+import Audience from '../components/home/Audience.astro';
+import Process from '../components/home/Process.astro';
+import Why from '../components/home/Why.astro';
+import Impact from '../components/home/Impact.astro';
+import Awards from '../components/home/Awards.astro';
+import Faq from '../components/home/Faq.astro';
+import Contact from '../components/home/Contact.astro';
+import SiteFooter from '../components/home/SiteFooter.astro';
+import '../styles/home.css';
 ---
 
 <BaseLayout
@@ -8,4 +19,18 @@ import HeroGlobe from '../components/HeroGlobe.astro';
   description="Tailored Shariah solutions for fintechs, banks and businesses, backed by a proven track record and industry recognition."
 >
   <HeroGlobe />
+  <Credentials />
+  <Services />
+  <Audience />
+  <Process />
+  <Why />
+  <Impact />
+  <Awards />
+  <Faq />
+  <Contact />
+  <Fragment slot="footer"><SiteFooter /></Fragment>
 </BaseLayout>
+
+<script>
+  import '../scripts/home.js';
+</script>

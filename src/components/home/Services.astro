@@ -1,0 +1,726 @@
+---
+/* 02 · Services, "deliverables bento" (Figma 08.02). Tile size follows importance and each tile
+   shows what the client receives. The small artboards keep their designed size and are scaled
+   to fit narrow tiles by src/scripts/home.js ([data-fit]). */
+import SunMark from '../SunMark.astro';
+import Icon from '../Icon.astro';
+import Button from '../Button.astro';
+---
+
+<section class="sec services" id="services" aria-labelledby="services-title">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-label"><SunMark t={0.16} />Services</p>
+        <h2 class="h-heading" id="services-title">Let’s build the right solution for you.</h2>
+      </div>
+      <p class="sec-head__intro">
+        We’re here to guide you with a customized approach tailored to your goals. Whether you’re launching a fintech
+        startup or enhancing your banking products, we’re with you every step of the way.
+      </p>
+    </div>
+
+    <div class="bento">
+      <article class="tile tile--wide">
+        <div class="tile__text">
+          <div class="tile__kicker">
+            <span class="tile__n">01</span>
+            <span class="flag"><b aria-hidden="true"></b>Flagship</span>
+          </div>
+          <h3 class="h-statement">Shariah Endorsement</h3>
+          <p class="tile__desc">Shariah advisory, certification and compliance screening, all the way to your final endorsement.</p>
+          <ul class="checks">
+            <li><Icon name="check-circle" size={20} color="#2F5E9E" />Shariah advisory and endorsement</li>
+            <li><Icon name="check-circle" size={20} color="#2F5E9E" />Certification &amp; compliance screening</li>
+            <li><Icon name="check-circle" size={20} color="#2F5E9E" />Final Shariah endorsement</li>
+          </ul>
+          <a class="text-link tile__link" href="#how">How endorsement works <Icon name="arrow" size={16} /></a>
+        </div>
+        <div class="stage stage--wide" data-fit-stage>
+          <img class="art stage__art" src="/art/stage-wide.svg" alt="" width="420" height="536" />
+          <div class="artboard artboard--cert" data-fit="420">
+            <div class="paper cert cert--back" aria-hidden="true"></div>
+            <div class="paper cert" role="img" aria-label="Example of a Shariah pronouncement, endorsed and ready to launch">
+              <div class="cert__top">
+                <img src="/icons/masryef-logo.svg" width="72" height="37" alt="" />
+                <span class="cert__ref">Ref. MA/SE/0426</span>
+              </div>
+              <p class="cert__kicker">Shariah endorsement</p>
+              <p class="cert__title">Shariah<br />pronouncement</p>
+              <p class="cert__for">Issued for<b>Your product</b></p>
+              <div class="cert__lines" aria-hidden="true"><i style="width:100%"></i><i style="width:92%"></i><i style="width:96%"></i><i style="width:64%"></i></div>
+              <img class="cert__seal" src="/art/seal.svg" width="76" height="76" alt="" />
+              <div class="cert__sigs">
+                <span><img src="/art/sig-1.svg" width="104" height="28" alt="" />Shariah Committee</span>
+                <span><img src="/art/sig-2.svg" width="104" height="28" alt="" />Shariah Committee</span>
+              </div>
+            </div>
+            <span class="stamp"><Icon name="check-circle" size={18} color="#FFC46B" />Endorsed, ready to launch</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="tile">
+        <div class="stage" data-fit-stage>
+          <img class="art stage__art" src="/art/stage-tall.svg" alt="" width="358" height="300" />
+          <div class="artboard" data-fit="358" style="height:300px" role="img" aria-label="Example Shariah governance framework chart">
+            <span class="t-micro stage__cap">Shariah governance framework</span>
+            <svg class="org" width="358" height="300" viewBox="0 0 358 300" aria-hidden="true"
+              ><path
+                d="M179 86V107M102 107H263M102 107V128M263 107V128M102 158V179M54 179H138M54 179V200M138 179V200M263 158V179M222 179H306M222 179V200M306 179V200"
+                fill="none"
+                stroke="#9AA8C2"
+                stroke-width="1.2"></path></svg
+            >
+            <span class="node node--dark" style="left:114px;top:56px;width:130px">Board of directors</span>
+            <span class="node node--key" style="left:28px;top:128px;width:148px">Shariah Committee</span>
+            <span class="node" style="left:196px;top:128px;width:134px">Management</span>
+            <span class="node" style="left:16px;top:200px;width:76px">Review</span>
+            <span class="node" style="left:100px;top:200px;width:76px">Compliance</span>
+            <span class="node" style="left:184px;top:200px;width:76px">Risk</span>
+            <span class="node" style="left:268px;top:200px;width:76px">Audit</span>
+          </div>
+        </div>
+        <div class="tile__text">
+          <h3 class="h-title-l">Islamic Finance Business &amp; Operational Strategy</h3>
+          <p class="tile__desc">Digital finance and fintech strategy, plus the governance framework to run it.</p>
+        </div>
+      </article>
+
+      <article class="tile">
+        <div class="stage" data-fit-stage>
+          <img class="art stage__art" src="/art/stage.svg" alt="" width="358" height="236" />
+          <div class="artboard" data-fit="358" role="img" aria-label="Example contract structure: Murabahah between a customer and a financier">
+            <span class="t-micro stage__cap">Contract structure</span>
+            <svg class="org" width="358" height="236" viewBox="0 0 358 236" aria-hidden="true"
+              ><path d="M98 90H124M232 90H258" stroke="#9AA8C2" stroke-width="1.2" fill="none"></path><path
+                d="M119 86l5 4-5 4M253 86l5 4-5 4"
+                stroke="#9AA8C2"
+                stroke-width="1.2"
+                fill="none"
+                stroke-linecap="round"
+                stroke-linejoin="round"></path></svg
+            >
+            <span class="party" style="left:18px"><Icon name="user" size={22} />Customer</span>
+            <span class="party" style="left:260px"><Icon name="bank" size={22} />Financier</span>
+            <span class="contract">Murabahah</span>
+            <span class="rule" style="left:18px;top:150px"><Icon name="check" size={14} color="#2F5E9E" /><b>Profit</b> fixed at signing</span>
+            <span class="rule" style="left:18px;top:184px"><Icon name="check" size={14} color="#2F5E9E" /><b>Late charges</b> go to charity</span>
+            <span class="rule rule--dark" style="left:196px;top:150px"><Icon name="check" size={14} color="#FFC46B" /><b>Rules</b> in your system</span>
+          </div>
+        </div>
+        <div class="tile__text">
+          <h3 class="h-title-l">Product &amp; System Development</h3>
+          <p class="tile__desc">Islamic finance products structured for scale and built into your systems.</p>
+        </div>
+      </article>
+
+      <article class="tile">
+        <div class="stage" data-fit-stage>
+          <img class="art stage__art" src="/art/stage.svg" alt="" width="358" height="236" />
+          <div class="artboard" data-fit="358" role="img" aria-label="Example Shariah review report, status compliant">
+            <div class="paper report">
+              <div class="report__head"><b>Shariah review</b><span class="pill"><Icon name="check" size={12} />Compliant</span></div>
+              <div class="report__row"><Icon name="doc" size={16} color="#5F6B85" />Contracts<span>Checked</span></div>
+              <div class="report__row"><Icon name="doc" size={16} color="#5F6B85" />Product features<span>Checked</span></div>
+              <div class="report__row"><Icon name="doc" size={16} color="#5F6B85" />Fund flows<span>Checked</span></div>
+              <div class="meter"><i></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="tile__text">
+          <h3 class="h-title-l">Shariah Review &amp; Audit</h3>
+          <p class="tile__desc">Independent Shariah review and audit to ensure ongoing compliance and risk mitigation.</p>
+        </div>
+      </article>
+
+      <article class="tile">
+        <div class="stage" data-fit-stage>
+          <img class="art stage__art" src="/art/stage.svg" alt="" width="358" height="236" />
+          <div class="artboard" data-fit="358" role="img" aria-label="Example training plan with two modules">
+            <div class="paper module" style="top:28px">
+              <span class="module__n">01</span>
+              <span><b>Shariah contracts in digital finance</b><span>In-house workshop</span><span class="dots5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></span>
+            </div>
+            <div class="paper module" style="top:118px">
+              <span class="module__n module__n--orange">02</span>
+              <span><b>Shariah governance for your board</b><span>Briefing session</span><span class="dots5"><i class="on"></i><i></i><i></i><i></i><i></i></span></span>
+            </div>
+          </div>
+        </div>
+        <div class="tile__text">
+          <h3 class="h-title-l">Training &amp; Capacity Building</h3>
+          <p class="tile__desc">Islamic finance training that builds Shariah know-how inside your team.</p>
+        </div>
+      </article>
+
+      <div class="cta">
+        <img class="cta__art" src="/art/cta-sun.svg" width="200" height="128" alt="" />
+        <div class="cta__copy">
+          <h3 class="h-title-l">Not sure where to start?</h3>
+          <p>Tell us what you’re building and we’ll point you to the right service.</p>
+        </div>
+        <div class="cta__btns">
+          <Button href="#contact" size="m">Let’s talk</Button>
+          <Button href="/our-services/" size="m" variant="ghost">All services</Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .bento {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-24);
+  }
+  .tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--line-200);
+    border-radius: var(--radius-16);
+    background: var(--white);
+    transition:
+      border-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .tile:hover {
+    border-color: var(--line-300);
+    box-shadow: 0 18px 40px rgba(11, 24, 56, 0.06);
+  }
+  .tile__text {
+    padding: var(--space-32);
+  }
+  .tile__text .h-title-l {
+    margin-bottom: 10px;
+  }
+  .tile__desc {
+    color: var(--ink-700);
+  }
+
+  /* the flagship: text beside its certificate */
+  .tile--wide {
+    grid-column: span 2;
+    display: grid;
+    grid-template-columns: minmax(300px, 360fr) minmax(0, 432fr);
+  }
+  .tile--wide .tile__text {
+    display: flex;
+    flex-direction: column;
+    padding: 40px 32px 40px 40px;
+  }
+  .tile__kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-24);
+  }
+  .tile__n {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--ink-500);
+  }
+  .flag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-8);
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid var(--line-300);
+    border-radius: var(--radius-pill);
+    font-size: 13px;
+    font-weight: 500;
+  }
+  .flag b {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--orange);
+  }
+  .tile--wide .tile__desc {
+    margin-top: var(--space-16);
+  }
+  .checks {
+    margin-top: 28px;
+  }
+  .checks li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line-200);
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 500;
+  }
+  .checks :global(svg) {
+    flex: none;
+  }
+  .tile__link {
+    align-self: flex-start;
+    margin-top: auto;
+    padding-top: var(--space-32);
+    border-bottom: 0;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+    font-size: 15px;
+  }
+
+  /* stages: a pale morning sky behind each artboard */
+  .stage {
+    position: relative;
+    overflow: hidden;
+    margin: 12px 12px 0;
+    border-radius: var(--radius-12);
+    background: linear-gradient(180deg, #e3edfb 0%, #f2f7fe 58%, #ffffff 100%);
+    height: 236px;
+  }
+  .stage--wide {
+    margin: 12px 12px 12px 0;
+    height: auto;
+    min-height: 536px;
+  }
+  .stage__art {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: auto;
+  }
+  .stage--wide .stage__art {
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+  }
+  .artboard {
+    position: absolute;
+    left: var(--fit-x, 0px);
+    top: 0;
+    width: 358px;
+    height: 236px;
+    transform-origin: 0 0;
+    transform: scale(var(--fit, 1));
+  }
+  .artboard--cert {
+    width: 420px;
+    height: 536px;
+  }
+  .tile:first-of-type + .tile .stage {
+    height: 300px;
+  }
+  .stage__cap {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    color: var(--ink-500);
+  }
+  .org {
+    position: absolute;
+    left: 0;
+    top: 0;
+  }
+  .paper {
+    position: absolute;
+    border: 1px solid var(--line-200);
+    border-radius: var(--radius-12);
+    background: var(--white);
+    box-shadow:
+      0 1px 2px rgba(11, 24, 56, 0.05),
+      0 16px 40px rgba(11, 24, 56, 0.1);
+  }
+
+  /* certificate */
+  .cert {
+    left: 60px;
+    top: 56px;
+    width: 300px;
+    height: 396px;
+    padding: 28px;
+    color: var(--navy-900);
+  }
+  .cert--back {
+    left: 86px;
+    top: 76px;
+    box-shadow: 0 1px 2px rgba(11, 24, 56, 0.04);
+  }
+  .cert__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .cert__ref {
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 500;
+    color: var(--ink-500);
+  }
+  .cert__kicker {
+    margin-top: 28px;
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #9a5a0c;
+  }
+  .cert__title {
+    margin-top: var(--space-8);
+    font-family: var(--font-head);
+    font-size: 24px;
+    line-height: 28px;
+    letter-spacing: -0.01em;
+  }
+  .cert__for {
+    margin-top: 14px;
+    font-size: 12px;
+    line-height: 18px;
+    color: var(--ink-700);
+  }
+  .cert__for b {
+    display: block;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--navy-900);
+  }
+  .cert__lines {
+    margin-top: 18px;
+  }
+  .cert__lines i {
+    display: block;
+    height: 6px;
+    margin-top: var(--space-8);
+    border-radius: 3px;
+    background: #e9edf4;
+  }
+  .cert__seal {
+    position: absolute;
+    right: 20px;
+    bottom: 88px;
+  }
+  .cert__sigs {
+    position: absolute;
+    left: 28px;
+    right: 28px;
+    bottom: 26px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .cert__sigs span {
+    width: 104px;
+    padding-top: 0;
+    font-size: 10px;
+    line-height: 12px;
+    color: var(--ink-500);
+  }
+  .cert__sigs img {
+    margin-bottom: 4px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--line-300);
+    box-sizing: content-box;
+  }
+  .stamp {
+    position: absolute;
+    left: 24px;
+    top: 436px;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    height: 36px;
+    padding: 0 14px 0 10px;
+    border-radius: var(--radius-pill);
+    background: var(--navy-900);
+    color: var(--white);
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(11, 24, 56, 0.22);
+  }
+
+  /* governance chart */
+  .node {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    border: 1px solid var(--line-200);
+    border-radius: var(--radius-8);
+    background: var(--white);
+    font-size: 12px;
+    line-height: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 1px 2px rgba(11, 24, 56, 0.05);
+  }
+  .node--key {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 3px rgba(244, 152, 48, 0.16);
+  }
+  .node--dark {
+    border-color: var(--navy-900);
+    background: var(--navy-900);
+    color: var(--white);
+  }
+
+  /* contract */
+  .party {
+    position: absolute;
+    top: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 80px;
+    height: 92px;
+    border: 1px solid var(--line-200);
+    border-radius: var(--radius-12);
+    background: var(--white);
+    font-size: 12px;
+    line-height: 14px;
+    font-weight: 500;
+  }
+  .contract {
+    position: absolute;
+    left: 126px;
+    top: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 106px;
+    height: 44px;
+    border-radius: var(--radius-pill);
+    background: var(--navy-900);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .rule {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--line-200);
+    border-radius: 6px;
+    background: var(--white);
+    font-size: 11px;
+    line-height: 14px;
+    color: var(--ink-700);
+    white-space: nowrap;
+  }
+  .rule b {
+    font-weight: 500;
+    color: var(--navy-900);
+  }
+  .rule--dark {
+    border-color: var(--navy-900);
+    background: var(--navy-900);
+    color: var(--mist-300);
+  }
+  .rule--dark b {
+    color: var(--white);
+  }
+
+  /* review report */
+  .report {
+    left: 28px;
+    top: 28px;
+    width: 302px;
+    padding: 20px;
+  }
+  .report__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .report__head b {
+    font-weight: 500;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 24px;
+    padding: 0 10px;
+    border-radius: var(--radius-pill);
+    background: #e8f1fc;
+    color: var(--blue-ink);
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .report__row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line-200);
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--ink-700);
+  }
+  .report__row:first-of-type {
+    margin-top: 12px;
+  }
+  .report__row span {
+    margin-left: auto;
+    font-weight: 500;
+    color: var(--navy-900);
+  }
+  .meter {
+    height: 6px;
+    margin-top: 12px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: #e9edf4;
+  }
+  .meter i {
+    display: block;
+    height: 6px;
+    background: linear-gradient(90deg, var(--blue), var(--orange));
+  }
+
+  /* training */
+  .module {
+    left: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 302px;
+    height: 76px;
+    padding: 14px 16px;
+  }
+  .module__n {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--navy-900);
+    color: var(--white);
+    font-family: var(--font-head);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .module__n--orange {
+    background: var(--orange);
+    color: var(--navy-900);
+  }
+  .module b {
+    display: block;
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 500;
+  }
+  .module b + span {
+    display: block;
+    font-size: 11px;
+    line-height: 16px;
+    color: var(--ink-500);
+  }
+  .dots5 {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+  }
+  .dots5 i {
+    width: 16px;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--line-200);
+  }
+  .dots5 i.on {
+    background: var(--orange);
+  }
+
+  /* closing strip */
+  .cta {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+    min-height: 128px;
+    padding-right: var(--space-32);
+    overflow: hidden;
+    border-radius: var(--radius-16);
+    background: var(--navy-900);
+    color: var(--white);
+  }
+  .cta__art {
+    flex: none;
+    align-self: stretch;
+    width: 200px;
+    height: auto;
+    object-fit: cover;
+    object-position: bottom;
+  }
+  .cta__copy {
+    flex: 1;
+  }
+  .cta__copy p {
+    margin-top: var(--space-4);
+    color: var(--mist-300);
+  }
+  .cta__btns {
+    display: flex;
+    gap: var(--space-12);
+  }
+
+  @media (max-width: 1199px) {
+    .tile--wide {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 1023px) {
+    .bento {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tile:first-of-type + .tile .stage {
+      height: 236px;
+    }
+    .cta {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 0 var(--space-24) var(--space-24);
+    }
+    .cta__art {
+      align-self: auto;
+      width: 100%;
+      height: 96px;
+      margin-bottom: -8px;
+    }
+    .cta__btns {
+      flex-wrap: wrap;
+    }
+  }
+  @media (max-width: 767px) {
+    .bento {
+      grid-template-columns: 1fr;
+    }
+    .tile--wide {
+      grid-column: auto;
+      grid-template-columns: 1fr;
+    }
+    .tile--wide .tile__text {
+      padding: var(--space-32) var(--space-24) var(--space-24);
+    }
+    .stage--wide {
+      margin: 0 12px 12px;
+      min-height: 0;
+      height: 536px;
+    }
+    .tile__text {
+      padding: var(--space-24);
+    }
+  }
+</style>

@@ -107,6 +107,10 @@ function init(root) {
   new ResizeObserver(() => { bar = null; }).observe(root);
   document.fonts && document.fonts.ready.then(() => { bar = null; });
   hero.ready.then(() => hero.renderAt(hero.state.hour));
+
+  // the home page sections below continue the globe and can restart the day (src/scripts/home.js)
+  window.masryefHero = hero;
+  document.dispatchEvent(new CustomEvent('masryef:hero', { detail: hero }));
 }
 
 const root = document.querySelector('[data-hero-globe]');

@@ -1,0 +1,393 @@
+---
+/* 03 · Who we work with, "six skies" (Figma 08.03). Six panels, each the hero's sky at a different
+   hour. On wide screens the open panel widens (a horizontal accordion); below 1200px the panels
+   stack. Opening a panel is handled in src/scripts/home.js; without JS the fintech panel is open. */
+import SunMark from '../SunMark.astro';
+import Icon from '../Icon.astro';
+import Button from '../Button.astro';
+
+type Panel = {
+  name: string;
+  hour: 'rise' | 'sun' | 'set' | 'moon';
+  sky: string;
+  desc: string;
+  help: string[];
+  verticals?: string[];
+  stars?: 'dawn' | 'night';
+  sun?: boolean;
+};
+const panels: Panel[] = [
+  {
+    name: 'Banks & Islamic financial institutions',
+    hour: 'rise',
+    stars: 'dawn',
+    sky: 'linear-gradient(180deg,#050F2E 0%,#0C1C4A 50%,#1F2656 88%,#6E4E66 95%,#D5A97A 100%)',
+    desc: 'From Islamic windows to new digital banks, we structure your products, set up Shariah governance and review them after launch.',
+    help: ['Shariah endorsement', 'Product structuring', 'Governance framework', 'Shariah review & audit'],
+  },
+  {
+    name: 'Fintech startups',
+    hour: 'sun',
+    sun: true,
+    sky: 'linear-gradient(180deg,#0F3A92 0%,#1A55B8 45%,#2D68C6 80%,#6F9FDF 92%,#C9D9EE 100%)',
+    desc: 'From the first idea to launch day, we help you structure Shariah-compliant products, get them endorsed and keep them compliant as you grow.',
+    help: [],
+    verticals: ['P2P financing', 'Equity crowdfunding', 'Robo-advisory', 'Micro-financing', 'Insurtech', 'Digital banks', 'E-wallets', 'Digital assets', 'BNPL', 'Payment gateways', 'Embedded finance'],
+  },
+  {
+    name: 'Fund & asset management companies',
+    hour: 'sun',
+    sky: 'linear-gradient(180deg,#1557C6 0%,#1A62D1 55%,#2A6ED8 88%,#7DB2F0 96%,#DCEBFB 100%)',
+    desc: 'Shariah screening and product structuring for Islamic funds and portfolios, with independent review to keep them compliant.',
+    help: ['Compliance screening', 'Product structuring', 'Shariah review & audit'],
+  },
+  {
+    name: 'Digital exchanges & regulated digital asset platforms',
+    hour: 'sun',
+    sky: 'linear-gradient(180deg,#1B3F84 0%,#22488F 55%,#34548F 88%,#C2A88A 96%,#F4B566 100%)',
+    desc: 'Shariah advice on the assets you list and the products you build, plus the governance to run them with confidence.',
+    help: ['Shariah endorsement', 'Compliance screening', 'Governance framework'],
+  },
+  {
+    name: 'Corporates entering Islamic finance',
+    hour: 'set',
+    sky: 'linear-gradient(180deg,#0B1846 0%,#23295B 55%,#3F3670 88%,#B4768F 96%,#E89880 100%)',
+    desc: 'Strategy, structuring and training for companies taking their first step into Islamic finance.',
+    help: ['Business strategy', 'Product structuring', 'Training'],
+  },
+  {
+    name: 'Digital platforms & technology providers',
+    hour: 'moon',
+    stars: 'night',
+    sky: 'linear-gradient(180deg,#03081A 0%,#060E26 50%,#0E1A40 85%,#1A2B64 100%)',
+    desc: 'We build the Shariah rules into your systems and integrations, so the products your clients launch stay compliant.',
+    help: ['System integration', 'Governance framework', 'Shariah review & audit'],
+  },
+];
+const OPEN = 1;
+---
+
+<section class="sec audience" id="who" aria-labelledby="who-title">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-label"><SunMark t={0.3} />Who we work with</p>
+        <h2 class="h-heading" id="who-title">From licensed banks<br />to fintech startups.</h2>
+      </div>
+      <div class="sec-head__intro audience__more">
+        <p>We advise across every corner of Islamic finance. Pick the one closest to you.</p>
+        <a class="text-link" href="#contact">Not sure where you fit? Talk to an advisor <Icon name="arrow" size={16} /></a>
+      </div>
+    </div>
+
+    <ul class="skies" data-skies>
+      {
+        panels.map((p, i) => (
+          <li class:list={['sky', { 'is-open': i === OPEN }]} style={`--sky:${p.sky}`} data-sky-panel>
+            {p.stars && <img class="art sky__stars" src={`/art/stars-${p.stars}.svg`} width="112" height="560" alt="" />}
+            {p.sun && <img class="art sky__sun" src="/art/sky-sun.svg" width="300" height="260" alt="" />}
+            <h3 class="sky__heading">
+              <button class="sky__head" type="button" aria-expanded={i === OPEN ? 'true' : 'false'} aria-controls={`sky-${i + 1}`}>
+                <span class="sky__n">0{i + 1}</span>
+                <span class="sky__time">
+                  <Icon name={p.hour} size={18} />
+                </span>
+                <span class="sky__name">{p.name}</span>
+                <span class="sky__plus">
+                  <Icon name="plus" size={16} />
+                </span>
+              </button>
+            </h3>
+            <div class="sky__body" id={`sky-${i + 1}`} hidden={i !== OPEN}>
+              <p class="sky__title h-statement">{p.name}</p>
+              <p class="sky__desc">{p.desc}</p>
+              {p.help.length > 0 && (
+                <>
+                  <p class="sky__sub t-micro">Where we help</p>
+                  <ul class="sky__chips">
+                    {p.help.map((h) => (
+                      <li class="chip chip--solid">{h}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              {p.verticals && (
+                <>
+                  <p class="sky__sub t-micro">Fintech verticals we advise</p>
+                  <ul class="sky__chips">
+                    {p.verticals.map((v) => (
+                      <li class="chip chip--glass">{v}</li>
+                    ))}
+                  </ul>
+                </>
+              )}
+              <div class="sky__cta">
+                <Button href="#contact" size="m">
+                  Talk to an advisor
+                </Button>
+                {i === OPEN && (
+                  <Button href="#how" size="m" variant="secondary">
+                    How endorsement works
+                  </Button>
+                )}
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .audience__more {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .audience__more .text-link {
+    color: var(--navy-900);
+  }
+
+  .skies {
+    display: flex;
+    gap: 12px;
+    height: 560px;
+  }
+  .sky {
+    position: relative;
+    flex: 0 0 112px;
+    overflow: hidden;
+    border-radius: var(--radius-16);
+    background: var(--sky);
+    color: var(--white);
+    transition: flex-basis 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .sky.is-open {
+    flex: 1 1 auto;
+  }
+  .sky__stars {
+    left: 0;
+    top: 0;
+    width: 112px;
+    height: 560px;
+  }
+  .sky__sun {
+    right: 0;
+    top: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease 0.2s;
+  }
+  .sky.is-open .sky__sun {
+    opacity: 1;
+  }
+
+  /* closed: the whole panel is the button */
+  .sky__heading {
+    font: inherit;
+  }
+  .sky__head {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+  .sky__n {
+    position: absolute;
+    left: 20px;
+    top: 20px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .sky__time {
+    position: absolute;
+    right: 16px;
+    top: 20px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+  .sky__name {
+    position: absolute;
+    left: 24px;
+    top: 68px;
+    writing-mode: vertical-rl;
+    font-family: var(--font-head);
+    font-size: 17px;
+    line-height: 24px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .sky__plus {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 16px;
+    background: rgba(7, 17, 42, 0.38);
+    transition: transform 0.2s ease;
+  }
+  .sky:not(.is-open) .sky__head:hover .sky__plus,
+  .sky:not(.is-open) .sky__head:focus-visible .sky__plus {
+    transform: scale(1.12);
+  }
+  .sky:not(.is-open):hover {
+    filter: brightness(1.12);
+  }
+
+  /* open: the head shrinks to its number, the body shows */
+  .sky.is-open .sky__head {
+    inset: 0 auto auto 0;
+    width: 80px;
+    height: 60px;
+    cursor: default;
+  }
+  .sky.is-open .sky__time,
+  .sky.is-open .sky__name,
+  .sky.is-open .sky__plus {
+    display: none;
+  }
+  .sky__body {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 132px 40px 40px;
+    min-width: 520px;
+    animation: sky-in 0.5s ease 0.15s both;
+  }
+  .sky__body[hidden] {
+    display: none;
+  }
+  @keyframes sky-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .sky__desc {
+    max-width: 440px;
+    margin-top: var(--space-16);
+    color: var(--on-sky-1);
+  }
+  .sky__sub {
+    margin-top: var(--space-32);
+    color: var(--on-sky-2);
+  }
+  .sky__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    max-width: 500px;
+    margin-top: 12px;
+  }
+  .sky__chips .chip {
+    min-height: 32px;
+    padding: 5px 13px;
+    font-size: 13px;
+  }
+  .chip--solid {
+    border-color: var(--white);
+  }
+  .sky__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: var(--space-24);
+  }
+
+  /* below 1200px: a vertical accordion; each closed row shows the top of its sky */
+  @media (max-width: 1199px) {
+    .skies {
+      flex-direction: column;
+      height: auto;
+    }
+    .sky {
+      flex: none;
+      background-size: 100% 560px;
+      background-position: top;
+      background-repeat: no-repeat;
+      background-color: #0b1846;
+    }
+    .sky.is-open {
+      flex: none;
+      background-size: 100% 100%;
+    }
+    .sky__stars {
+      width: 100%;
+      object-fit: cover;
+    }
+    .sky__head,
+    .sky.is-open .sky__head {
+      position: relative;
+      inset: auto;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      height: auto;
+      min-height: 72px;
+      padding: 16px 20px;
+    }
+    .sky__n,
+    .sky__time,
+    .sky__name,
+    .sky__plus {
+      position: static;
+    }
+    .sky__name {
+      flex: 1;
+      writing-mode: horizontal-tb;
+      white-space: normal;
+      font-size: 16px;
+      line-height: 22px;
+    }
+    .sky__time {
+      order: 3;
+    }
+    .sky__plus {
+      flex: none;
+      order: 4;
+    }
+    .sky.is-open .sky__time,
+    .sky.is-open .sky__name {
+      display: block;
+    }
+    .sky.is-open .sky__plus {
+      display: flex;
+      transform: rotate(45deg);
+    }
+    .sky__body {
+      position: relative;
+      inset: auto;
+      min-width: 0;
+      padding: 0 20px 24px;
+    }
+    .sky__title {
+      display: none;
+    }
+    .sky__desc {
+      margin-top: 0;
+    }
+    .sky__sun {
+      width: 220px;
+      height: auto;
+    }
+  }
+</style>

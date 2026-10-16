@@ -1,0 +1,270 @@
+---
+/* 04 · How we work, "the sun's path" (Figma 08.04). A midday-blue band: the six steps sit on the
+   arc the sun travels and the endorsement is the sun at the top. From 1200px the steps follow the
+   arc in the 1440 x 1080 design frame (positions from src/data/art.json); narrower screens get a
+   vertical path that ends in the sun. */
+import SunMark from '../SunMark.astro';
+import Icon from '../Icon.astro';
+import Button from '../Button.astro';
+import art from '../../data/art.json';
+
+const { steps } = art.path;
+const place = (s: (typeof steps)[number]) => {
+  if (s.side === 'below') return `left:${s.x - 14}px;top:${Math.round(s.y + 26)}px`;
+  if (s.side === 'above') return `left:${s.x - 14}px;top:${Math.round(s.y - 196)}px`;
+  return `left:${s.x - 212 + 26}px;top:${Math.round(s.y + 46)}px`;
+};
+---
+
+<section class="process sec--dark" id="how" aria-labelledby="how-title">
+  <img class="art process__earth" src="/art/path-earth.svg" width="1440" height="1080" alt="" loading="lazy" />
+  <div class="container process__head">
+    <p class="sec-label"><SunMark t={0.45} tone="sky" />How we work</p>
+    <h2 class="h-heading" id="how-title">From idea to endorsement.</h2>
+    <p class="process__lede">
+      Masryef supports both advisory and implementation: system development, process design, regulatory and Shariah
+      governance frameworks, and review and audit after launch.
+    </p>
+  </div>
+
+  <div class="process__stage">
+    <img class="art process__path" src="/art/path-sun.svg" width="1440" height="1080" alt="" loading="lazy" />
+    <ol class="steps">
+      {
+        steps.map((s) => (
+          <li class:list={['step', { 'step--sun': s.side === 'sun' }]} style={place(s)}>
+            <span class="step__dot" aria-hidden="true" />
+            <p class="step__n">{s.n}</p>
+            <h3 class="h-title-s">{s.title}</h3>
+            <p class="step__text">{s.text}</p>
+            <span class="step__get">
+              <i>You get</i>
+              {s.get}
+            </span>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="after">
+      <Icon name="loop" size={20} color="#FFC46B" />
+      <p><b>After launch</b> Independent Shariah review &amp; audit keeps your product compliant as it grows.</p>
+      <Button href="#contact" size="m">Talk to us</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    position: relative;
+    overflow: hidden;
+    height: 1080px;
+    background: linear-gradient(180deg, #1557c6 0%, #1a62d1 38%, #3c82e3 70%, #8dbdf3 100%);
+    color: var(--white);
+  }
+  .process__earth {
+    left: 50%;
+    bottom: 0;
+    width: max(1440px, 100%);
+    height: auto;
+    transform: translateX(-50%);
+  }
+  .process__head {
+    position: relative;
+    z-index: 1;
+    padding-top: var(--section-pad);
+  }
+  .process__head > * {
+    max-width: 588px;
+  }
+  .process .sec-label {
+    color: var(--on-sky-2);
+  }
+  .process__head .h-heading {
+    margin-top: var(--space-16);
+  }
+  .process__lede {
+    margin-top: var(--space-24);
+    color: var(--on-sky-1);
+  }
+
+  /* wide screens: the 1440 x 1080 frame, centred */
+  .process__stage {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 1440px;
+    height: 1080px;
+    transform: translateX(-50%);
+  }
+  .process__path {
+    left: 0;
+    top: 0;
+  }
+  .steps {
+    position: relative;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .step {
+    position: absolute;
+    width: 212px;
+  }
+  .step__dot {
+    display: none;
+  }
+  .step__n {
+    font-size: 13px;
+    line-height: 18px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--amber);
+  }
+  .step .h-title-s {
+    margin-top: var(--space-4);
+  }
+  .step__text {
+    margin-top: var(--space-4);
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--on-sky-1);
+  }
+  .step__get {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-pill);
+    background: rgba(7, 17, 42, 0.22);
+    font-size: 12px;
+    line-height: 14px;
+    font-weight: 500;
+  }
+  .step__get i {
+    font-style: normal;
+    color: var(--on-sky-2);
+  }
+  .step--sun {
+    text-align: right;
+  }
+  .step--sun .h-title-s {
+    font-size: 22px;
+    line-height: 30px;
+  }
+  .after {
+    position: absolute;
+    /* 120px in from the frame's edge, and never closer than 40px to the screen's edge */
+    right: max(120px, calc((1440px - 100vw) / 2 + 40px));
+    bottom: 72px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 56px;
+    padding: 8px 8px 8px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: var(--radius-pill);
+    background: rgba(7, 17, 42, 0.55);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 32px rgba(7, 17, 42, 0.25);
+  }
+  .after :global(svg) {
+    flex: none;
+  }
+  .after p {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .after b {
+    margin-right: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--amber);
+  }
+
+  /* below 1200px: a vertical path from 01 down to the sun */
+  @media (max-width: 1199px) {
+    .process {
+      height: auto;
+      padding-bottom: 180px;
+    }
+    .process__earth {
+      width: 1440px;
+    }
+    .process__stage {
+      position: relative;
+      left: auto;
+      width: 100%;
+      max-width: calc(var(--content-max) + 2 * var(--gutter));
+      height: auto;
+      margin: var(--space-48) auto 0;
+      padding-inline: var(--gutter);
+      transform: none;
+    }
+    .process__path {
+      display: none;
+    }
+    .steps {
+      max-width: 560px;
+      height: auto;
+      margin-left: 11px;
+      padding-left: 36px;
+      border-left: 2px solid transparent;
+      border-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), #ffc46b 85%, #f49830) 1;
+    }
+    .step,
+    .step--sun {
+      position: relative;
+      left: auto !important;
+      top: auto !important;
+      width: auto;
+      padding-bottom: var(--space-32);
+      text-align: left;
+    }
+    .step__dot {
+      display: block;
+      position: absolute;
+      left: -49px;
+      top: -1px;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--white);
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0 4px, #1a62d1 4.5px);
+    }
+    .step--sun .step__dot {
+      left: -54px;
+      top: -6px;
+      width: 34px;
+      height: 34px;
+      border-color: var(--amber);
+      background: #fff6e8;
+      box-shadow: 0 0 0 10px rgba(255, 196, 107, 0.25), 0 0 40px 12px rgba(244, 152, 48, 0.35);
+    }
+    .step--sun .h-title-s {
+      font-size: 18px;
+      line-height: 26px;
+    }
+    .after {
+      position: relative;
+      right: auto;
+      bottom: auto;
+      margin-top: var(--space-16);
+      border-radius: var(--radius-16);
+      flex-wrap: wrap;
+      padding: var(--space-16) var(--space-16) var(--space-16) var(--space-24);
+    }
+    .after p {
+      flex: 1 1 260px;
+    }
+  }
+  @media (max-width: 767px) {
+    .process {
+      padding-bottom: 140px;
+    }
+  }
+</style>

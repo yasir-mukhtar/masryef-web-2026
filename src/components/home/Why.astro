@@ -1,0 +1,242 @@
+---
+/* 05 · Why Masryef, "two ways to launch" (Figma 08.05). The usual way next to the same three rows
+   with Masryef; the Masryef panel is the hero at sunrise in miniature. */
+import SunMark from '../SunMark.astro';
+import Icon from '../Icon.astro';
+
+const rows = [
+  {
+    usualKey: 'Too late',
+    usual: 'Shariah review starts after the product is built, so problems surface just before launch.',
+    key: 'Digital-first',
+    text: 'Shariah is designed into the product from day one, from embedded fintech models to system integrations.',
+  },
+  {
+    usualKey: 'Fragmented',
+    usual: 'Strategy, structuring, endorsement and audit sit with different firms that don’t talk.',
+    key: 'Holistic approach',
+    text: 'One team from ideation to post-launch audit: advisory, strategy and endorsement in one place.',
+  },
+  {
+    usualKey: 'Static',
+    usual: 'Rigid structures that lag behind what users and markets now expect.',
+    key: 'Dynamic solutions',
+    text: 'Agile, market-aligned products that keep up with user demand and trends.',
+  },
+];
+const facts = [
+  { title: '50+ years', text: 'of combined senior experience across Islamic banking and investment in Malaysia, the GCC and wider Asia.' },
+  { title: '3 offices', text: 'A boutique firm based in Kuala Lumpur, with offices in Dubai and Perth.' },
+  { title: 'Diverse scholars', text: 'Inclusive collaboration with Shariah scholars from various backgrounds.' },
+];
+---
+
+<section class="sec why" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-label"><SunMark t={0.55} />Why Masryef</p>
+        <h2 class="h-heading" id="why-title">Islamic finance should be dynamic, smart, and built for the future.</h2>
+      </div>
+      <p class="sec-head__intro">
+        Every solution is tailored to your needs and challenges. Here is how that differs from the way Shariah compliance
+        usually gets done.
+      </p>
+    </div>
+
+    <div class="versus">
+      <div class="way way--usual">
+        <h3 class="way__head"><Icon name="doc" size={22} color="#848FA9" />The usual way</h3>
+        <ul>
+          {
+            rows.map((r) => (
+              <li class="way__row">
+                <Icon name="x" size={20} color="#848FA9" />
+                <div>
+                  <span class="way__k">{r.usualKey}</span>
+                  <p class="way__t">{r.usual}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <span class="versus__arrow" aria-hidden="true"><Icon name="arrow" size={20} color="#0B1838" /></span>
+      <div class="way way--masryef">
+        <img class="art way__glow" src="/art/why-glow.svg" width="588" height="560" alt="" loading="lazy" />
+        <h3 class="way__head">
+          <svg width="30" height="7" viewBox="0 0 30 7" aria-hidden="true"><path d="M1 6C8 0.5 22 0.5 29 6" fill="none" stroke="#F49830" stroke-width="2.4" stroke-linecap="round"></path></svg>
+          With Masryef
+        </h3>
+        <ul>
+          {
+            rows.map((r) => (
+              <li class="way__row">
+                <Icon name="check-circle" size={20} color="#F49830" />
+                <div>
+                  <span class="way__k">{r.key}</span>
+                  <p class="way__t">{r.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <ul class="facts">
+      {
+        facts.map((f) => (
+          <li>
+            <p class="h-statement">{f.title}</p>
+            <p class="facts__text">{f.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .versus {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-24);
+  }
+  .way {
+    position: relative;
+    overflow: hidden;
+    padding: 40px;
+    border-radius: var(--radius-16);
+  }
+  .way > ul {
+    position: relative;
+    margin-top: var(--space-32);
+  }
+  .way--usual {
+    border: 1px solid var(--line-200);
+  }
+  .way--masryef {
+    background: var(--navy-900);
+    color: var(--white);
+  }
+  .way__glow {
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: bottom;
+  }
+  .way__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    font-family: var(--font-head);
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 500;
+  }
+  .way--usual .way__head {
+    color: var(--ink-500);
+  }
+  .way__row {
+    display: flex;
+    gap: var(--space-16);
+    min-height: 112px;
+    padding: var(--space-24) 0;
+    border-top: 1px solid var(--line-200);
+  }
+  .way--masryef .way__row {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+  .way__row :global(svg) {
+    flex: none;
+    margin-top: 3px;
+  }
+  .way__k {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .way--usual .way__k {
+    color: var(--ink-500);
+  }
+  .way--masryef .way__k {
+    color: var(--orange);
+  }
+  .way__t {
+    font-size: 18px;
+    line-height: 27px;
+  }
+  .way--usual .way__t {
+    color: var(--ink-500);
+  }
+  .versus__arrow {
+    position: absolute;
+    left: 50%;
+    top: 32px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-left: -24px;
+    border-radius: 24px;
+    background: var(--orange);
+    box-shadow: 0 0 0 6px var(--white);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--space-24);
+    margin-top: var(--space-64);
+  }
+  .facts li {
+    padding-top: var(--space-24);
+    border-top: 1px solid var(--navy-900);
+  }
+  .facts__text {
+    margin-top: 12px;
+    color: var(--ink-700);
+  }
+
+  @media (max-width: 899px) {
+    .versus {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-24);
+    }
+    .versus__arrow {
+      position: relative;
+      left: auto;
+      top: auto;
+      justify-self: center;
+      margin: -36px 0;
+      transform: rotate(90deg);
+    }
+    .way {
+      padding: var(--space-32) var(--space-24);
+    }
+    .way__row {
+      min-height: 0;
+    }
+    .way__t {
+      font-size: 17px;
+      line-height: 26px;
+    }
+    .facts {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-32);
+      margin-top: var(--space-48);
+    }
+  }
+</style>

@@ -1,0 +1,352 @@
+---
+/* 08 · FAQ, "ask an advisor" (Figma 08.08). The open question is a navy chat bubble and the answer
+   comes back from a Masryef advisor; the other questions wait as chips. Picking a chip or a topic
+   is handled in src/scripts/home.js. Answers are today's FAQ copy (docs/01-current-ia.md). */
+import SunMark from '../SunMark.astro';
+import Icon from '../Icon.astro';
+
+type Topic = 'about' | 'regulation' | 'services' | 'fintech';
+const faqs: { q: string; a: string; topic: Topic; popular?: boolean }[] = [
+  { topic: 'about', q: 'What is Masryef?', a: 'Masryef Advisory is an Islamic finance advisory firm based in Kuala Lumpur, led by industry practitioners in banking and finance, and recognised as a leader in the Islamic fintech and digital space, specialising in Shariah advisory, product development and governance for financial institutions and fintech companies.' },
+  { topic: 'regulation', popular: true, q: 'Is Masryef registered with any regulators or industry bodies?', a: 'Yes. Masryef is a registered Shariah advisory company with the Securities Commission Malaysia and serves on the Shariah advisor panel of the Malaysia Digital Economy Corporation (MDEC). It is also an associate member of the FinTech Association of Malaysia.' },
+  { topic: 'regulation', popular: true, q: 'How do you ensure regulatory compliance in Malaysia?', a: 'Masryef operates under the oversight framework set by Bank Negara Malaysia’s Shariah Governance Framework (SGF). We maintain full compliance with BNM/RH Policy Documents and the Islamic Financial Services Act 2013. Our governance structure includes independent Shariah audit functions, documented fatwa reference procedures and quarterly compliance reporting to client institutions. Our advisory opinions reference authoritative Shariah standards from national and international bodies, so they hold up during regulatory reviews.' },
+  { topic: 'services', popular: true, q: 'Does Masryef only provide advisory, or also implementation?', a: 'Masryef supports both advisory and implementation, including system development, process design, regulatory framework and Shariah governance framework setup, as well as post-launch review and audit.' },
+  { topic: 'fintech', popular: true, q: 'Can Masryef help fintech startups?', a: 'Yes. Masryef is actively involved in P2P financing, equity crowdfunding, robo-advisory, digital banking, digital asset exchanges, funds and embedded finance.' },
+  { topic: 'services', popular: true, q: 'Does Masryef provide Shariah audit services?', a: 'Yes. Masryef conducts independent Shariah review and audit to ensure ongoing compliance and risk mitigation.' },
+  { topic: 'services', popular: true, q: 'Does Masryef work on global Islamic finance projects?', a: 'Yes. Masryef collaborates with international clients and Shariah scholars across multiple jurisdictions.' },
+  { topic: 'fintech', popular: true, q: 'Why is Shariah advisory important for fintech?', a: 'Shariah advisory gives you compliance with Islamic principles, trust from Muslim users, regulatory acceptance and a sustainable product structure.' },
+  { topic: 'services', q: 'What services does Masryef offer?', a: 'Masryef provides end-to-end Shariah solutions: Shariah advisory and endorsement, Shariah certification and compliance screening, Islamic finance product structuring, Shariah review and audit, governance framework development, digital finance and fintech strategy, training and capacity building, and system integration.' },
+  { topic: 'about', q: 'Who does Masryef work with?', a: 'Banks and Islamic financial institutions, fintech startups (P2P, ECF, robo-advisors, micro-financing, insurtech, digital banks, e-wallets, digital asset platforms, BNPL providers, payment gateways and more), fund and asset management companies, digital exchanges and regulated digital asset platforms, corporates entering Islamic finance, and digital platforms and technology providers.' },
+  { topic: 'services', q: 'What industries does Masryef specialise in?', a: 'Islamic finance, Islamic banking, Islamic fintech, takaful, digital financial services, governance and compliance systems, Shariah product structuring and documentation, regulatory advisory and policy development, and training and capacity building in Islamic finance.' },
+  { topic: 'about', q: 'Where is Masryef based?', a: 'Masryef is headquartered in Kuala Lumpur, Malaysia, with offices in Dubai and Perth.' },
+  { topic: 'services', q: 'How does Masryef support product development?', a: 'Masryef supports the full lifecycle: idea validation and strategy, Shariah structuring (contract design), operational model design, documentation, system integration and final Shariah endorsement.' },
+  { topic: 'about', q: 'What makes Masryef different from other Shariah advisors?', a: 'Masryef is led by principals with over 50 years of combined senior experience across Islamic banking and investment in Malaysia, the GCC and wider Asia, which gives us a practical, agile, business-driven perspective. Masryef has advised more than 100 clients, including many leading P2P, ECF, digital tokenisation, digital asset, fund and asset management, and BNPL platforms.' },
+  { topic: 'about', q: 'Has Masryef received any awards?', a: 'Yes. Masryef has received multiple Islamic finance and consultancy awards, including recognition from the IFN Awards and the Triple A Awards.' },
+  { topic: 'fintech', q: 'Can Masryef support digital transformation in Islamic finance?', a: 'Yes. Masryef specialises in digital-first Islamic finance, including embedded finance, fintech integration and scalable product design.' },
+  { topic: 'about', q: 'What is your track record with Malaysian financial institutions?', a: 'Masryef has advised over 40 Malaysian financial institutions, including commercial banks, takaful operators and investment management firms. We have supported the structuring and approval of more than RM 15 billion in Shariah-compliant transactions across sukuk issuances, Islamic fund launches and retail banking products, and our client retention rate exceeds 90%.' },
+];
+const topics: { key: string; label: string }[] = [
+  { key: 'popular', label: 'Popular' },
+  { key: 'about', label: 'About Masryef' },
+  { key: 'regulation', label: 'Regulation' },
+  { key: 'services', label: 'Services' },
+  { key: 'fintech', label: 'Fintech' },
+  { key: 'all', label: `All ${faqs.length}` },
+];
+const topicName: Record<Topic, string> = { about: 'About Masryef', regulation: 'Regulation', services: 'Services', fintech: 'Fintech' };
+---
+
+<section class="sec faq" id="faq" aria-labelledby="faq-title" data-faq>
+  <div class="container faq__grid">
+    <div class="faq__intro">
+      <p class="sec-label"><SunMark t={0.88} />FAQ</p>
+      <h2 class="h-heading faq__title" id="faq-title">Questions,<br />answered.</h2>
+      <p class="faq__lede">Straight answers from our advisors. Pick a topic, or ask your own.</p>
+      <div class="topics" role="group" aria-label="Question topics">
+        {
+          topics.map((t, i) => (
+            <button class="chip topic" type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-topic={t.key}>
+              {t.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="thread">
+      {
+        faqs.map((f, i) => (
+          <article class="qa" id={`faq-${i + 1}`} hidden={i !== 0} tabindex="-1" data-qa={i}>
+            <p class="bubble-q">{f.q}</p>
+            <div class="reply">
+              <span class="avatar" aria-hidden="true">
+                <svg width="26" height="8" viewBox="0 0 26 8"><path d="M1 7C7 1 19 1 25 7" fill="none" stroke="#F49830" stroke-width="2.6" stroke-linecap="round" /></svg>
+              </span>
+              <div>
+                <p class="reply__meta">
+                  <b>Masryef advisor</b> · {topicName[f.topic]}
+                </p>
+                <p class="bubble-a">{f.a}</p>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+      <div class="more">
+        <p class="more__label t-micro">People also ask</p>
+        <ul class="suggest">
+          {
+            faqs.map((f, i) => (
+              <li hidden={i === 0 || !f.popular} data-topics={`${f.topic} all${f.popular ? ' popular' : ''}`}>
+                <button class="chip ask-chip" type="button" data-ask={i}>
+                  {f.q}
+                  <Icon name="plus" size={16} />
+                </button>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <form class="ask" data-ask-form>
+      <div class="ask__who">
+        <span class="avatar" aria-hidden="true">
+          <svg width="26" height="8" viewBox="0 0 26 8"><path d="M1 7C7 1 19 1 25 7" fill="none" stroke="#F49830" stroke-width="2.6" stroke-linecap="round" /></svg>
+        </span>
+        <div>
+          <p class="ask__title">Ask a Shariah advisor</p>
+          <p class="ask__sub">Masryef Advisory, Kuala Lumpur</p>
+        </div>
+      </div>
+      <p class="ask__text">Can’t find your question? Send it here and an advisor will reply by email.</p>
+      <label class="ask__field">
+        <span class="sr-only">Your question</span>
+        <input type="text" name="question" placeholder="Type your question" autocomplete="off" required />
+        <button class="ask__send" type="submit" aria-label="Send your question">
+          <Icon name="arrow" size={18} color="#0B1838" stroke={2} />
+        </button>
+      </label>
+    </form>
+  </div>
+</section>
+
+<style>
+  .faq__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 384fr) minmax(0, 690fr);
+    grid-template-areas:
+      'intro thread'
+      'ask thread';
+    grid-template-rows: auto 1fr;
+    column-gap: clamp(48px, 9vw, 126px);
+  }
+  .faq__intro {
+    grid-area: intro;
+  }
+  .thread {
+    grid-area: thread;
+    padding-top: var(--space-40, 40px);
+    border-top: 1px solid var(--navy-900);
+  }
+  .ask {
+    grid-area: ask;
+    align-self: start;
+    margin-top: var(--space-48);
+  }
+  .faq__title {
+    margin-top: var(--space-16);
+  }
+  .faq__lede {
+    margin-top: 20px;
+    color: var(--ink-700);
+  }
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-top: var(--space-32);
+  }
+  .topic[aria-pressed='true'] {
+    border-color: var(--navy-900);
+    background: var(--navy-900);
+    color: var(--white);
+  }
+  .topic:hover {
+    border-color: var(--line-400);
+  }
+
+  /* the conversation */
+  .qa {
+    animation: qa-in 0.35s ease both;
+  }
+  @keyframes qa-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  /* the advisor's answer arrives a beat after the question */
+  .qa .reply {
+    animation: qa-in 0.35s 0.4s ease both;
+  }
+  .bubble-q {
+    width: fit-content;
+    max-width: min(440px, 90%);
+    margin-left: auto;
+    padding: 14px 20px;
+    border-radius: 20px 20px 6px 20px;
+    background: var(--navy-900);
+    color: var(--white);
+    font-family: var(--font-head);
+    font-size: 18px;
+    line-height: 26px;
+    font-weight: 500;
+  }
+  .reply {
+    display: flex;
+    gap: 14px;
+    margin-top: var(--space-24);
+  }
+  .avatar {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding-top: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 20px;
+    background: var(--navy-900);
+  }
+  .reply__meta {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-500);
+  }
+  .reply__meta b {
+    font-weight: 500;
+    color: var(--navy-900);
+  }
+  .bubble-a {
+    max-width: 560px;
+    margin-top: var(--space-8);
+    padding: 20px 24px;
+    border-radius: 6px 20px 20px 20px;
+    background: #f1f5fb;
+    color: var(--ink-700);
+  }
+  .more {
+    margin-top: var(--space-48);
+  }
+  .more__label {
+    color: var(--ink-500);
+  }
+  .suggest {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: var(--space-16);
+  }
+  .ask-chip {
+    min-height: 44px;
+    gap: 10px;
+    padding: 10px 18px 10px 20px;
+    font-size: 15px;
+    line-height: 22px;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+  .ask-chip:hover {
+    border-color: var(--navy-900);
+    background: #f6f8fc;
+  }
+  .ask-chip :global(svg) {
+    flex: none;
+  }
+
+  /* ask your own */
+  .ask {
+    position: relative;
+    padding: 28px;
+    border-radius: var(--radius-16);
+    background: var(--navy-900);
+    color: var(--white);
+  }
+  .ask__who {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ask__title {
+    font-family: var(--font-head);
+    font-size: 18px;
+    line-height: 24px;
+    font-weight: 500;
+  }
+  .ask__sub {
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--mist-500);
+  }
+  .ask__text {
+    margin-top: var(--space-16);
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--mist-300);
+  }
+  .ask__field {
+    display: flex;
+    align-items: center;
+    height: 52px;
+    margin-top: 20px;
+    padding: 0 6px 0 18px;
+    border: 1px solid var(--navy-line);
+    border-radius: var(--radius-pill);
+    background: var(--navy-800);
+  }
+  .ask__field:focus-within {
+    border-color: var(--mist-500);
+  }
+  .ask__field input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: none;
+    color: var(--white);
+    font: inherit;
+    font-size: 15px;
+    outline: none;
+  }
+  .ask__field input::placeholder {
+    color: var(--mist-500);
+  }
+  .ask__send {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 20px;
+    background: var(--orange);
+    cursor: pointer;
+  }
+
+  @media (max-width: 1023px) {
+    .faq__grid {
+      grid-template-columns: 1fr;
+      grid-template-areas:
+        'intro'
+        'thread'
+        'ask';
+    }
+    .thread {
+      margin-top: var(--space-32);
+      padding-top: var(--space-32);
+    }
+  }
+  @media (max-width: 599px) {
+    .bubble-q {
+      font-size: 17px;
+      line-height: 24px;
+    }
+    .bubble-a {
+      padding: 16px 18px;
+    }
+    .avatar {
+      width: 32px;
+      height: 32px;
+    }
+    .ask-chip {
+      font-size: 14px;
+    }
+  }
+</style>

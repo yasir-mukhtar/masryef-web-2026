@@ -12,7 +12,7 @@
    No dependencies. Usage:
      const hero = createSunrise(canvas, scene);
      hero.play(); hero.pause(); hero.toggle(); hero.renderAt(hour, lonDeg);
-     hero.on('phase' | 'play' | 'frame' | 'interact', fn); hero.project(lat, lon);
+     hero.on('phase' | 'play' | 'frame' | 'interact', fn); hero.project(lat, lon); hero.geometry();
 */
 
 /* ---------- colour: hex -> OKLab; keyframes are mixed in OKLab so blends stay clean ---------- */
@@ -229,6 +229,11 @@ function buildDots(mask, spacing, latMin, latMax) {
     so[i] = Math.sin(out[2 * i + 1]); co[i] = Math.cos(out[2 * i + 1]);
   }
   return { n, sl, cl, so, co };
+}
+
+// the land dots on their own, for a scene that continues the globe (the home page credentials band)
+export function landDots(src, spacing, latMin = MASK_LAT_BOTTOM, latMax = MASK_LAT_TOP) {
+  return loadMask(src).then(mask => buildDots(mask, spacing, latMin, latMax));
 }
 
 /* ---------- stars: fixed, seeded so every render matches ---------- */
@@ -641,6 +646,9 @@ export function createSunrise(canvas, scene) {
     pause() { state.playing = false; emit('play', false); },
     toggle() { state.playing ? api.pause() : api.play(); },
     size() { return { width: VW, height: VH }; },
+    geometry() { // the globe in the canvas (CSS px) and how it is turned, for scenes that continue it
+      return { cx: E.cx * s + ox, cy: E.cy * s + oy, r: E.r * s, scale: s, lon0: state.lon0, tilt: state.tilt };
+    },
     project(latDeg, lonDeg) { // where a place on the Earth sits in the canvas (CSS px); z > 0 when it faces us
       const lat = latDeg * D2R, d = lonDeg * D2R - state.lon0;
       const z1 = Math.cos(lat) * Math.cos(d), st = Math.sin(state.tilt), ct = Math.cos(state.tilt);

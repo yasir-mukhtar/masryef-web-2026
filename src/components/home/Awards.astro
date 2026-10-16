@@ -1,0 +1,286 @@
+---
+/* 07 · Awards, "hall of fame" (Figma 08.07). A dusk band with the awards as a roll of large
+   titles. Hovering a row lights it in gold and shows its photo (home.js keeps one row
+   active); below 1024px every row shows a small photo instead. */
+import SunMark from '../SunMark.astro';
+
+const awards = [
+  { years: ['2026'], title: 'Best Islamic Boutique Finance Consultancy', by: 'Islamic Finance Consulting Award · Triple A Awards', img: 1 },
+  { years: ['2025', '2024'], title: 'Best Islamic Finance Consultancy', by: 'Islamic Finance News Awards (IFN)', img: 2, tag: 'Back to back' },
+  { years: ['2025'], title: 'IFN Investor Best Consultancy', by: 'Islamic Funds Industry · IFN Awards', img: 3 },
+  { years: ['2024'], title: 'Best Musharakah Deal of the Year', by: 'Islamic Finance News Awards (IFN)', img: 5 },
+  { years: ['2024'], title: 'Best Islamic Financial Product Innovation', by: 'Global Islamic Fintech Awards', img: 6 },
+];
+---
+
+<section class="sec sec--dark awards" id="awards" aria-labelledby="awards-title">
+  <img class="art awards__glow" src="/art/awards-glow.svg" width="1440" height="1000" alt="" loading="lazy" />
+  <div class="container awards__grid">
+    <div>
+      <p class="sec-label"><SunMark t={0.8} tone="dark" />Awards</p>
+      <h2 class="h-heading awards__title" id="awards-title">Award-winning,<br />year after year.</h2>
+      <p class="awards__lede">
+        We won’t lie: countless hours, endless meetings and way too many cups of coffee went into these. And of course,
+        we’re here to help you win too.
+      </p>
+      <div class="count">
+        <img class="count__wreath" src="/art/laurel-big.svg" width="150" height="140" alt="" />
+        <span class="count__n" aria-hidden="true">6</span>
+        <p><span class="sr-only">6 </span>awards from three programmes, 2024 to 2026</p>
+      </div>
+    </div>
+    <ul class="roll" data-roll>
+      {
+        awards.map((a, i) => (
+          <li class:list={['row', { 'is-active': i === 0 }]} data-roll-row>
+            <div class="row__years">
+              {a.years.map((y) => (
+                <span class="yr">{y}</span>
+              ))}
+              {a.tag && <span class="row__tag">{a.tag}</span>}
+            </div>
+            <div class="row__main">
+              <h3 class="row__title">
+                <img class="row__laurel" src="/art/laurel.svg" width="32" height="30" alt="" />
+                {a.title}
+              </h3>
+              <p class="row__by">{a.by}</p>
+            </div>
+            <figure class="row__photo">
+              <img src={`/images/awards/award-${a.img}.jpg`} width="208" height="208" alt={`${a.title} award, ${a.years.join(' and ')}`} loading="lazy" />
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .awards {
+    overflow: hidden;
+    background: linear-gradient(180deg, #0a1744 0%, #0c1a47 55%, #0b1638 100%);
+  }
+  .awards__glow {
+    left: 50%;
+    top: 0;
+    width: max(1440px, 100%);
+    height: auto;
+    transform: translateX(-50%);
+  }
+  .awards__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 384fr) minmax(0, 792fr);
+    column-gap: var(--space-24);
+  }
+  .awards__title {
+    margin-top: var(--space-16);
+  }
+  .awards__lede {
+    margin-top: var(--space-24);
+    color: var(--mist-300);
+  }
+  .count {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    margin-top: 72px;
+    padding-left: 32px;
+  }
+  .count__wreath {
+    position: absolute;
+    left: 2px;
+    top: 50%;
+    width: 150px;
+    height: 140px;
+    margin-top: -72px;
+  }
+  .count__n {
+    position: relative;
+    width: 90px;
+    text-align: center;
+    font-family: var(--font-head);
+    font-size: 96px;
+    line-height: 96px;
+    letter-spacing: -0.035em;
+    color: var(--amber);
+  }
+  .count p {
+    width: 190px;
+    margin-left: 12px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--mist-300);
+  }
+
+  .roll {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    column-gap: var(--space-24);
+    align-items: center;
+    min-height: 142px;
+    padding: var(--space-24) var(--space-16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    outline: none;
+    cursor: default;
+    transition: background-color 0.3s ease;
+  }
+  .row::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    bottom: -1px;
+    width: 2px;
+    background: var(--amber);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .row__years {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-self: start;
+    padding-top: 4px;
+  }
+  .yr {
+    display: inline-flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 196, 107, 0.45);
+    border-radius: var(--radius-pill);
+    font-size: 12px;
+    line-height: 14px;
+    font-weight: 600;
+    color: var(--amber);
+  }
+  .row__tag {
+    display: inline-flex;
+    align-items: center;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: var(--orange);
+    color: var(--navy-900);
+    font-size: 11px;
+    line-height: 12px;
+    font-weight: 600;
+  }
+  .row__title {
+    position: relative;
+    max-width: 560px;
+    font-family: var(--font-head);
+    font-size: clamp(22px, 16px + 1vw, 28px);
+    line-height: 1.22;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    transition: color 0.3s ease;
+  }
+  .row__laurel {
+    position: absolute;
+    left: -40px;
+    top: 2px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .row__by {
+    margin-top: 6px;
+    font-size: 14px;
+    line-height: 20px;
+    color: var(--mist-500);
+  }
+  .row__photo {
+    position: absolute;
+    right: 64px;
+    top: -54px;
+    z-index: 2;
+    width: 208px;
+    height: 208px;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius-12);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.45),
+      0 0 0 1px rgba(255, 255, 255, 0.12);
+    opacity: 0;
+    transform: translateY(8px) rotate(-2deg);
+    transition:
+      opacity 0.3s ease,
+      transform 0.4s ease;
+    pointer-events: none;
+  }
+  .row.is-active {
+    background: linear-gradient(90deg, rgba(255, 196, 107, 0.14) 0%, rgba(255, 196, 107, 0) 85%);
+  }
+  .row.is-active::before,
+  .row.is-active .row__laurel,
+  .row.is-active .row__photo {
+    opacity: 1;
+  }
+  .row.is-active .row__photo {
+    transform: none;
+  }
+  .row.is-active .row__title {
+    color: var(--amber);
+  }
+  .row.is-active .row__title {
+    max-width: 330px;
+  }
+
+  @media (max-width: 1023px) {
+    .awards__grid {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-48);
+    }
+    .count {
+      margin-top: var(--space-48);
+    }
+  }
+  /* below 1024px every row shows its photo as a thumbnail instead of the floating card */
+  @media (max-width: 1023px) {
+    .row {
+      grid-template-columns: 64px minmax(0, 1fr);
+      row-gap: 12px;
+      padding: var(--space-24) 0;
+    }
+    .row__photo {
+      position: static;
+      grid-row: 1 / span 2;
+      grid-column: 1;
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-8);
+      opacity: 1;
+      transform: none;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+    }
+    .row__photo img {
+      width: 64px;
+      height: 64px;
+    }
+    .row__years {
+      grid-column: 2;
+      grid-row: 1;
+      padding-top: 0;
+    }
+    .row__main {
+      grid-column: 2;
+    }
+    .row__laurel {
+      display: none;
+    }
+    .row::before {
+      display: none;
+    }
+    .row.is-active .row__title {
+      max-width: none;
+    }
+  }
+</style>

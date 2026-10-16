@@ -1,0 +1,225 @@
+---
+/* 06 · Impact and reach, "numbers drawn in dots" (Figma 08.06). Each figure has its own picture
+   made of the hero globe's dots; numbers count up once when they scroll into view (home.js). */
+import SunMark from '../SunMark.astro';
+import art from '../../data/art.json';
+
+const pins = art.map.pins;
+const stats = [
+  { value: 100, suffix: '+', label: 'clients advised', art: 'dots-100', w: 156, h: 128 },
+  { value: 200, suffix: '+', label: 'products structured', art: 'dots-200', w: 168, h: 128 },
+  { value: 90, suffix: '%+', label: 'client retention', art: 'ring-90', w: 140, h: 132 },
+  { value: 40, suffix: '+', label: 'Malaysian financial institutions', art: 'cluster-40', w: 140, h: 132 },
+];
+---
+
+<section class="sec sec--flush impact" id="impact" aria-labelledby="impact-title">
+  <div class="container">
+    <div class="sec-head">
+      <div>
+        <p class="sec-label"><SunMark t={0.65} />Impact and reach</p>
+        <h2 class="h-heading" id="impact-title">Proven across<br />10+ countries.</h2>
+      </div>
+      <p class="sec-head__intro">
+        From Kuala Lumpur, Dubai and Perth, we advise banks, funds and fintechs across Malaysia, the GCC and wider Asia.
+      </p>
+    </div>
+
+    <div class="grid">
+      <div class="tile tile--map">
+        <p class="num" data-count="10" data-suffix="+">10+</p>
+        <p class="cap">countries advised, from offices in Kuala Lumpur, Dubai and Perth.</p>
+        <div class="map">
+          <img src="/art/impact-map.svg" width="588" height="330" alt="" loading="lazy" />
+          <span class="maplabel maplabel--kl" style={`left:${pins.kl[0]}%;top:${pins.kl[1]}%`}>Kuala Lumpur <i>HQ</i></span>
+          <span class="maplabel maplabel--sm" style={`left:${pins.du[0]}%;top:${pins.du[1]}%`}>Dubai</span>
+          <span class="maplabel maplabel--sm" style={`left:${pins.pe[0]}%;top:${pins.pe[1]}%`}>Perth</span>
+        </div>
+      </div>
+      {
+        stats.map((s) => (
+          <div class="tile">
+            <p class="num" data-count={s.value} data-suffix={s.suffix}>
+              {s.value}
+              {s.suffix}
+            </p>
+            <p class="cap">{s.label}</p>
+            <img class="art tile__art" src={`/art/${s.art}.svg`} width={s.w} height={s.h} alt="" loading="lazy" />
+          </div>
+        ))
+      }
+      <div class="tile tile--wide">
+        <p class="num num--xl"><span>RM </span><span data-count="15" data-suffix="bn+">15bn+</span></p>
+        <p class="cap">in Shariah-compliant transactions.</p>
+        <img class="art tile__burst" src="/art/sunburst.svg" width="700" height="240" alt="" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 588fr) minmax(0, 282fr) minmax(0, 282fr);
+    grid-template-rows: 248px 248px auto;
+    gap: var(--space-24);
+  }
+  .tile {
+    position: relative;
+    overflow: hidden;
+    padding: 28px;
+    border: 1px solid var(--line-200);
+    border-radius: var(--radius-16);
+    background: var(--white);
+  }
+  .num {
+    font-family: var(--font-head);
+    font-size: clamp(44px, 32px + 2.4vw, 64px);
+    line-height: 1;
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+  .cap {
+    position: relative;
+    max-width: 150px;
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--ink-700);
+  }
+  .tile__art {
+    right: 0;
+    bottom: 0;
+  }
+
+  .tile--map {
+    grid-row: span 2;
+    padding: 36px;
+    border-color: var(--navy-900);
+    background: var(--navy-900);
+    color: var(--white);
+  }
+  .tile--map .cap {
+    max-width: 300px;
+    color: var(--mist-300);
+  }
+  .map {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+  }
+  .map img {
+    width: 100%;
+    height: auto;
+  }
+  .maplabel {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    margin: -15px 0 0 22px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-pill);
+    background: rgba(7, 17, 42, 0.86);
+    font-size: 13px;
+    line-height: 16px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .maplabel--sm {
+    margin-left: 18px;
+  }
+  .maplabel i {
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: var(--amber);
+    color: var(--navy-900);
+    font-size: 10px;
+    line-height: 12px;
+    font-style: normal;
+    font-weight: 600;
+  }
+
+  .tile--wide {
+    grid-column: 1 / -1;
+    min-height: 240px;
+    padding: 40px;
+    background: linear-gradient(90deg, #ffffff 0%, #ffffff 40%, #fff6ea 100%);
+  }
+  .num--xl {
+    position: relative;
+    font-size: clamp(56px, 30px + 6vw, 112px);
+  }
+  .tile--wide .cap {
+    max-width: 360px;
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .tile__burst {
+    right: 0;
+    bottom: 0;
+    width: min(700px, 70%);
+    height: auto;
+  }
+
+  @media (max-width: 1023px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto;
+    }
+    .tile {
+      min-height: 220px;
+    }
+    .tile--map {
+      grid-column: 1 / -1;
+      grid-row: auto;
+      min-height: 0;
+      padding-bottom: 0;
+    }
+    .map {
+      position: relative;
+      margin: var(--space-24) -36px 0;
+    }
+  }
+  @media (max-width: 599px) {
+    .grid {
+      gap: 12px;
+    }
+    .tile {
+      min-height: 200px;
+      padding: 20px;
+    }
+    .tile--map {
+      padding: 24px 24px 0;
+    }
+    .map {
+      margin: var(--space-16) -24px 0;
+    }
+    .maplabel {
+      height: 26px;
+      font-size: 12px;
+      margin: -13px 0 0 14px;
+    }
+    .maplabel--kl {
+      margin-left: -18px;
+      transform: translateX(-100%);
+    }
+    .cap {
+      font-size: 14px;
+      line-height: 20px;
+    }
+    .tile__art {
+      width: 50%;
+      height: auto;
+    }
+    .tile--wide {
+      padding: 24px 24px 120px;
+    }
+    .tile__burst {
+      width: 100%;
+    }
+  }
+</style>

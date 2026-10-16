@@ -1,0 +1,442 @@
+---
+/* 09 · Contact, "dusk" (Figma 08.09). The sun has set behind the Earth; the curve of the planet
+   carries on into the footer. Picking what you're working on fills the "About" line of the form,
+   and the office clocks show the time in each city (both in src/scripts/home.js). The form opens
+   the visitor's email app until a form service is connected. */
+import SunMark from '../SunMark.astro';
+import Icon from '../Icon.astro';
+import Button from '../Button.astro';
+
+const intents = [
+  'Launching a fintech',
+  'Islamic window or product',
+  'Shariah review or audit',
+  'Training for my team',
+  'Something else',
+];
+// the office clocks show a sunrise, sun, sunset or moon for the hour in each city
+const phases = ['rise', 'sun', 'set', 'moon'] as const;
+const offices = [
+  { city: 'Kuala Lumpur', zone: 'Asia/Kuala_Lumpur', tel: '+603 2697 2692', href: 'tel:+60326972692', hq: true },
+  { city: 'Dubai', zone: 'Asia/Dubai', tel: '(04) 235 9909', href: 'tel:+97142359909' },
+  { city: 'Perth', zone: 'Australia/Perth', tel: '+61 414 009 804', href: 'tel:+61414009804' },
+];
+---
+
+<section class="sec sec--dark contact" id="contact" aria-labelledby="contact-title" data-contact>
+  <img class="art contact__sky" src="/art/contact-sky.svg" width="1440" height="1040" alt="" loading="lazy" />
+  <div class="container contact__grid">
+    <div class="contact__intro">
+      <p class="sec-label"><SunMark t={0.96} tone="dark" />Get in touch</p>
+      <h2 class="h-heading contact__title" id="contact-title">Turn your vision into a Shariah-compliant success story.</h2>
+      <p class="t-lede contact__lede">We’d love to hear from you. Tell us what you’re working on and we’ll take it from there.</p>
+
+      <div class="intent">
+        <p class="intent__q" id="intent-q">What are you working on?</p>
+        <div class="intent__chips" role="group" aria-labelledby="intent-q">
+          {
+            intents.map((t) => (
+              <button class="chip chip--glass intent__chip" type="button" aria-pressed="false" data-intent={t}>
+                <Icon name="check" size={16} color="#0B1838" stroke={2} />
+                {t}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <ul class="offices">
+        {
+          offices.map((o) => (
+            <li class="office" data-clock={o.zone}>
+              <p class="office__city">
+                {o.city}
+                <span class="office__icon" aria-hidden="true">
+                  {phases.map((ph) => (
+                    <span data-ph={ph}>
+                      <Icon name={ph} size={18} color="#FFC46B" />
+                    </span>
+                  ))}
+                </span>
+              </p>
+              <p class="office__time">
+                <span class="sr-only">Local time: </span>
+                <span data-clock-time />
+              </p>
+              <a class="office__tel" href={o.href}>
+                {o.hq && 'HQ · '}
+                {o.tel}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <form class="form" action="mailto:info@masryef.com" method="post" enctype="text/plain" data-contact-form novalidate>
+      <h3 class="h-title-l form__title">Send us a message</h3>
+      <div class="about" data-about hidden>
+        <span>About</span>
+        <b data-about-text></b>
+        <input type="hidden" name="about" value="" data-about-input />
+        <button class="about__clear" type="button" aria-label="Clear the topic" data-about-clear>
+          <Icon name="close" size={16} color="#5F6B85" />
+        </button>
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label for="c-name">Name <span aria-hidden="true">*</span></label>
+          <input id="c-name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="c-email">Email <span aria-hidden="true">*</span></label>
+          <input id="c-email" name="email" type="email" autocomplete="email" required />
+        </div>
+      </div>
+      <div class="field">
+        <label for="c-company">Company</label>
+        <input id="c-company" name="company" type="text" autocomplete="organization" />
+      </div>
+      <div class="field">
+        <label for="c-message">Message <span aria-hidden="true">*</span></label>
+        <textarea id="c-message" name="message" rows="4" required data-contact-message></textarea>
+      </div>
+      <p class="form__error" role="alert" data-form-error></p>
+      <Button type="submit" class="form__send">Send message</Button>
+      <p class="form__done" role="status" data-form-done></p>
+      <small class="form__foot">
+        <span>An advisor replies by email.</span>
+        <a href="mailto:info@masryef.com">info@masryef.com</a>
+      </small>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact {
+    overflow: hidden;
+    /* the colours of the 1040px design frame, pinned to the bottom so taller (stacked) layouts
+       keep the dusk at the horizon and simply add night sky on top */
+    background: linear-gradient(
+      180deg,
+      #081338 0,
+      #081338 calc(100% - 1040px),
+      #0a1744 calc(100% - 645px),
+      #1d2559 calc(100% - 312px),
+      #3a3170 100%
+    );
+    padding-bottom: max(296px, calc(13.9vw + 96px));
+  }
+  .contact__sky {
+    left: 50%;
+    bottom: 0;
+    width: max(1440px, 100%);
+    height: auto;
+    transform: translateX(-50%);
+  }
+  .contact__grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 588fr) minmax(0, 486fr);
+    column-gap: clamp(48px, 9vw, 126px);
+    align-items: start;
+  }
+  .contact__title {
+    margin-top: var(--space-16);
+  }
+  .contact__lede {
+    margin-top: var(--space-24);
+    color: var(--mist-300);
+  }
+
+  .intent {
+    margin-top: 40px;
+  }
+  .intent__q {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--mist-500);
+  }
+  .intent__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .intent__chip {
+    min-height: 40px;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+  .intent__chip :global(svg) {
+    display: none;
+  }
+  .intent__chip:hover {
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  .intent__chip[aria-pressed='true'] {
+    border-color: var(--orange);
+    background: var(--orange);
+    color: var(--navy-900);
+  }
+  .intent__chip[aria-pressed='true'] :global(svg) {
+    display: block;
+  }
+
+  .offices {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 180px));
+    gap: var(--space-24);
+    margin-top: 56px;
+  }
+  .office {
+    padding: 18px 18px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-12);
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .office__city {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .office__icon {
+    display: flex;
+    width: 18px;
+    height: 18px;
+  }
+  .office__icon > span {
+    display: none;
+  }
+  .office[data-ph='rise'] [data-ph='rise'],
+  .office[data-ph='sun'] [data-ph='sun'],
+  .office[data-ph='set'] [data-ph='set'],
+  .office[data-ph='moon'] [data-ph='moon'] {
+    display: flex;
+  }
+  .office__time {
+    min-height: 36px;
+    margin-top: 10px;
+    font-family: var(--font-head);
+    font-size: 32px;
+    line-height: 36px;
+    letter-spacing: -0.02em;
+  }
+  .office__time :global(small) {
+    margin-left: 4px;
+    font-size: 16px;
+    letter-spacing: 0;
+    color: var(--mist-300);
+  }
+  .office__tel {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--mist-500);
+  }
+  .office__tel:hover {
+    color: var(--white);
+  }
+
+  .form {
+    position: relative;
+    padding: 32px;
+    border-radius: var(--radius-16);
+    background: var(--white);
+    color: var(--navy-900);
+    box-shadow: 0 30px 80px rgba(4, 9, 28, 0.45);
+  }
+  .form__title {
+    margin-bottom: 20px;
+  }
+  .about {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: var(--space-24);
+    padding: 6px 6px 6px 12px;
+    border: 1px solid #fbd9ae;
+    border-radius: 10px;
+    background: #fff4e6;
+    font-size: 14px;
+    line-height: 20px;
+    animation: about-in 0.3s ease;
+  }
+  .about[hidden] {
+    display: none;
+  }
+  .about span {
+    color: var(--ink-500);
+  }
+  .about b {
+    font-weight: 500;
+  }
+  .about__clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    margin-left: auto;
+    border: 0;
+    border-radius: var(--radius-8);
+    background: transparent;
+    cursor: pointer;
+  }
+  .about__clear:hover {
+    background: rgba(11, 24, 56, 0.06);
+  }
+  @keyframes about-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  .row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+  }
+  .field {
+    margin-bottom: 20px;
+  }
+  .field label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .field label span {
+    color: var(--ink-500);
+  }
+  .field input,
+  .field textarea {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    border: 1px solid var(--line-400);
+    border-radius: var(--radius-8);
+    background: var(--white);
+    color: var(--navy-900);
+    font: inherit;
+    font-size: 16px;
+    transition: border-color 0.15s ease;
+  }
+  .field textarea {
+    height: 112px;
+    padding: 12px 14px;
+    line-height: 24px;
+    resize: vertical;
+  }
+  .field input:hover,
+  .field textarea:hover {
+    border-color: var(--ink-500);
+  }
+  .field input:focus,
+  .field textarea:focus {
+    border-color: var(--navy-900);
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+  }
+  .field [aria-invalid='true'] {
+    border-color: #c4361c;
+  }
+  .form__error:empty,
+  .form__done:empty {
+    display: none;
+  }
+  .form__error {
+    margin: -4px 0 16px;
+    font-size: 14px;
+    line-height: 20px;
+    color: #b02e16;
+  }
+  .form__done {
+    margin-top: 14px;
+    padding: 10px 12px;
+    border-radius: var(--radius-8);
+    background: #eef6ee;
+    font-size: 14px;
+    line-height: 20px;
+    color: #1f5a2a;
+  }
+  .form :global(.form__send) {
+    width: 100%;
+  }
+  .form__foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 18px;
+    color: var(--ink-500);
+  }
+  .form__foot a {
+    color: var(--navy-900);
+    font-weight: 500;
+  }
+
+  @media (max-width: 1023px) {
+    .contact__grid {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-48);
+    }
+    .contact__intro {
+      max-width: 640px;
+    }
+    .form {
+      max-width: 640px;
+    }
+  }
+  @media (max-width: 599px) {
+    .offices {
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 40px;
+    }
+    .office {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      column-gap: 12px;
+      padding: 12px 16px;
+    }
+    .office__time {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      margin: 0;
+      font-size: 26px;
+      line-height: 30px;
+      min-height: 30px;
+      text-align: right;
+    }
+    .office__city {
+      justify-content: flex-start;
+    }
+    .office__tel {
+      margin-top: 2px;
+    }
+    .form {
+      padding: var(--space-24) 20px;
+    }
+    .row2 {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .form__foot {
+      flex-direction: column;
+      gap: 4px;
+    }
+  }
+</style>
