@@ -1,0 +1,473 @@
+{
+  "intro": "Ten sections after the hero, each benchmarked on Mobbin and redesigned with its own layout. The page reads as one day: the hero opens at sunrise and the footer closes at night.",
+  "sections": [
+    {
+      "id": "s01",
+      "name": "Credentials",
+      "page": "08.01 Credentials",
+      "job": "Prove that Masryef is registered and recognised, straight after the hero.",
+      "today": "Three grey logos and two lines of text in one white row. It reads as a footnote, and nothing says what each registration means or how to check it.",
+      "device": "Horizon rail",
+      "summary": "A slim navy band that continues the hero's sky. Each credential gets its own column with the logo, Masryef's role and a link to check the public register. The hovered column lifts and its link turns orange.",
+      "refs": [
+        {"site": "Linear", "file": "s01/linear-a9b9de76.jpg", "id": "a9b9de76-cd1f-45c8-8a09-a65013b57589",
+         "pattern": "Dark strip of compliance seals, each in its own column split by hairlines, with a label and a one-line meaning.",
+         "take": "One column per credential, and a plain sentence under each seal."},
+        {"site": "Legora", "file": "s01/legora-dd5cc0ce.jpg", "id": "dd5cc0ce-63a0-4215-b25b-4828e6e385d6",
+         "pattern": "A one-line statement above four bordered columns, with the seal sitting at the foot of each column.",
+         "take": "A short claim that frames the logos before you read them."},
+        {"site": "Miro", "file": "s01/miro-49ef29d7.jpg", "id": "49ef29d7-9efd-4672-9784-cef76f57ebe1",
+         "pattern": "Light row of certification logos, each with a bold name and a muted caption.",
+         "take": "No logo stands alone: name and role sit under every mark."},
+        {"site": "Ramp", "file": "s01/ramp-6bbefa9c.jpg", "id": "6bbefa9c-f123-45bb-8ea5-b679064c8e4c",
+         "pattern": "A rating and a row of customer logos share one slim strip.",
+         "take": "Keep the band short so the hero still owns the first screen."},
+        {"site": "Notion", "file": "s01/notion-ba133358.jpg", "id": "ba133358-47d3-471d-95ae-42fbf615a10c",
+         "pattern": "Navy band of white logos under a single line of proof.",
+         "take": "The band can carry the hero's dark colour down one more step."},
+        {"site": "Dovetail", "file": "s01/dovetail-3ee471e1.jpg", "id": "3ee471e1-fbad-429e-953e-57a309b5ebfd",
+         "pattern": "Each certification gets a large tile with a title and a short paragraph.",
+         "take": "Room for what the registration means, shown on hover instead of a tile."}
+      ],
+      "good": [
+        ["Every seal has a meaning under it.", "Linear, Miro and Dovetail put a role or one sentence under each logo, so the logo never has to explain itself."],
+        ["Columns, not a loose row.", "Linear and Legora split the logos with hairlines, which gives each credential equal weight and a fixed place."],
+        ["A claim before the logos.", "Legora opens with one sentence, so the logos read as evidence for it."],
+        ["Short and dark.", "Notion and Ramp keep the strip low and in one colour, so it sits under the hero instead of competing with it."]
+      ],
+      "recipe": [
+        ["Navy band that continues the hero", "Notion, Ramp"],
+        ["One column per credential, split by hairlines", "Linear, Legora"],
+        ["Role line under every logo", "Miro, Dovetail"],
+        ["Opening claim on the left", "Legora"],
+        ["Hover: column lifts, 'Check the register' link turns orange", "New"]
+      ],
+      "copy": [
+        "New claim: \"A registered Shariah adviser with three Malaysian regulators.\"",
+        "\"Check the register\" links need the exact register pages from Masryef."
+      ],
+      "hero": "The band uses the hero's night navy, and a thin orange glint on its top edge sits under the point where the sun rises in the hero."
+    },
+    {
+      "id": "s02",
+      "name": "Services",
+      "page": "08.02 Services",
+      "job": "Show the five services and make the flagship, Shariah Endorsement, the obvious first stop.",
+      "today": "Six cards of the same size with an icon, a title and bullets. The flagship looks like the others, and nothing shows what a client receives.",
+      "device": "Deliverables bento",
+      "summary": "A bento grid where tile size follows importance and each tile shows the thing you get: an endorsement certificate, a governance chart, a contract structure, a review report and a training plan. A navy strip closes the grid for visitors who don't know where to start.",
+      "refs": [
+        {"site": "Mercury", "file": "s02/mercury-f50e8194.jpg", "id": "f50e8194-be8b-4932-95ec-f9fa18d7be72",
+         "pattern": "Bento tiles where each shows a small real artefact: a portfolio split, a balance bar, a signed SAFE.",
+         "take": "Show the deliverable in each tile instead of an icon."},
+        {"site": "Stripe", "file": "s02/stripe-68111fb0.jpg", "id": "68111fb0-8a8b-4558-8076-0ab17e17f44a",
+         "pattern": "Products drawn as outlined modules, with two of them lit and joined by a line.",
+         "take": "Services read as parts of one system that connect."},
+        {"site": "Retool", "file": "s02/retool-0daad8f7.jpg", "id": "0daad8f7-cdde-4ef2-a454-2a26d2bbe0a5",
+         "pattern": "Tiles of different widths and tints, text and picture swapping sides.",
+         "take": "Tile size and position set the order, not a badge."},
+        {"site": "Origin", "file": "s02/origin-03bfcd15.jpg", "id": "03bfcd15-d27c-4a56-bc79-f4eecb51561b",
+         "pattern": "UI cards floating on soft atmospheric backgrounds.",
+         "take": "Artefacts sit on a pale sky so the tiles share the hero's light."},
+        {"site": "Superhuman", "file": "s02/superhuman-a35451f7.jpg", "id": "a35451f7-dc25-4ac8-a1f8-9867c48b4573",
+         "pattern": "One product in focus at a time, with a big title and a list of outcomes.",
+         "take": "The flagship gets the largest tile and its own checklist."},
+        {"site": "Monarch", "file": "s02/monarch-484401ea.jpg", "id": "484401ea-fc2f-400e-9069-107ed3dcf00d",
+         "pattern": "Four features around one central device; the active feature is white, the rest are faded.",
+         "take": "One clear focus inside a grid of equals."}
+      ],
+      "good": [
+        ["The picture is the product.", "Mercury and Origin fill each tile with a piece of real interface, so you see the outcome before you read."],
+        ["Size carries the ranking.", "Retool and Superhuman give the main product the most room. No badge is needed to find it."],
+        ["Parts of one system.", "Stripe draws products as modules and joins two with a line, so the set reads as a whole."],
+        ["A soft ground under the artefacts.", "Origin and Mercury place white cards on a tinted surface, which gives depth without shadows everywhere."]
+      ],
+      "recipe": [
+        ["Flagship tile at two-thirds width with a certificate", "Superhuman, Mercury"],
+        ["Each tile shows its deliverable", "Mercury, Origin"],
+        ["Tiles of three sizes", "Retool"],
+        ["Morning-sky stage behind every artefact", "Origin"],
+        ["Navy strip for 'Not sure where to start?'", "Monarch (one focus), v2 CTA card"]
+      ],
+      "copy": [
+        "Artefact text (certificate, chart labels, contract rules, module names) is illustrative and needs Masryef's review.",
+        "The contract example uses Murabahah. Masryef may prefer a different structure."
+      ],
+      "hero": "Every artefact sits on a pale morning sky with a faint horizon arc. The section label's sun marker has moved a little higher than in the hero."
+    },
+    {
+      "id": "s03",
+      "name": "Who we work with",
+      "page": "08.03 Who we work with",
+      "job": "Let each type of client find themselves in one glance and see how Masryef helps them.",
+      "today": "A list of six segment names with chips below. Every row looks the same and nothing changes when you pick one.",
+      "device": "Six skies",
+      "summary": "Six tall panels in a row, one per client type. Each closed panel is a slice of the hero's sky at a different hour, from dawn to night. The open panel widens to show what Masryef does for that client, with the fintech verticals inside the fintech panel.",
+      "refs": [
+        {"site": "Square", "file": "s03/square-fbd8d166.jpg", "id": "fbd8d166-72c5-4f4b-8838-b690309c6aee",
+         "pattern": "One industry panel open with a photo and a big stat; the others are narrow slices beside it.",
+         "take": "A horizontal accordion: one wide panel, the rest as slices."},
+        {"site": "Slash", "file": "s03/slash-be15de50.jpg", "id": "be15de50-350a-4226-b2ce-0d02cbef1b4a",
+         "pattern": "Audience cards on black, each with a piece of interface that fits that audience.",
+         "take": "Each segment gets content of its own, not a shared template."},
+        {"site": "Ploy", "file": "s03/ploy-2c493008.jpg", "id": "2c493008-c3a6-42fc-b5a9-ed736484cb85",
+         "pattern": "Stacked audience rows in huge type; the open one turns blue and lists benefits with two buttons.",
+         "take": "The open state lists what you get and gives a next step."},
+        {"site": "MindMarket", "file": "s03/mindmarket-97ddd86e.jpg", "id": "97ddd86e-d36f-426a-81b3-d1d138dc8bdc",
+         "pattern": "A two-column list of industries; hovering one shows a floating photo.",
+         "take": "A small surprise on hover rewards exploring."},
+        {"site": "Amplemarket", "file": "s03/amplemarket-85de217d.jpg", "id": "85de217d-baba-4edb-8805-3d2a76f2244b",
+         "pattern": "Persona tabs with illustrations; the selected persona shows outcomes below.",
+         "take": "Outcomes are written for the selected audience."},
+        {"site": "Stripe", "file": "s03/stripe-9b182785.jpg", "id": "9b182785-372c-44ac-bac9-e9e60cd6afee",
+         "pattern": "Segment cards with a coloured top edge, a short pitch and logos of companies in that segment.",
+         "take": "A coloured edge per segment, and proof inside the card."}
+      ],
+      "good": [
+        ["One open, the rest waiting.", "Square and Ploy show one segment in full and keep the others visible as slices or rows, so the whole set stays in view."],
+        ["Each audience gets its own content.", "Slash and Amplemarket change the picture and the outcomes per audience instead of repeating one card."],
+        ["Colour tells segments apart.", "Stripe gives each card its own coloured edge; Square uses a different photo per slice."],
+        ["Hover is worth doing.", "MindMarket's floating photo makes moving the pointer across the list pay off."]
+      ],
+      "recipe": [
+        ["Horizontal accordion of six panels", "Square"],
+        ["Open panel lists services for that client and a next step", "Ploy, Amplemarket"],
+        ["Each panel has its own sky colour", "Stripe (colour per segment), hero day cycle"],
+        ["Fintech verticals live inside the fintech panel", "Slash"],
+        ["Closed panels brighten on hover", "MindMarket"]
+      ],
+      "copy": [
+        "New panel copy for each segment, written from the existing service list. Needs Masryef's review.",
+        "Fintech verticals are unchanged from v2."
+      ],
+      "hero": "The six panels are the hero's sky at six hours: dawn, morning, midday, golden hour, sunset and night."
+    },
+    {
+      "id": "s04",
+      "name": "How we work",
+      "page": "08.04 How we work",
+      "job": "Show the path from an idea to Shariah endorsement, and that Masryef stays after launch.",
+      "today": "Six steps in a straight row under a thin gradient line. It reads as a table, and the endorsement at the end looks like any other step.",
+      "device": "The sun's path",
+      "summary": "A midday-blue band where the six steps sit on the arc the sun travels. Each step climbs higher, and the final endorsement is the sun at the top. The Earth's edge from the hero closes the band, and a pill below the sun says the review and audit continue after launch.",
+      "refs": [
+        {"site": "Titan Intake", "file": "s04/titan-2333b02c.jpg", "id": "2333b02c-d802-4b4e-bfd3-324b5fc8f267",
+         "pattern": "Steps placed around a big half-circle, with the current step lit and connected sources fanning in.",
+         "take": "A curved path as the process line."},
+        {"site": "Ada", "file": "s04/ada-c3f213ff.jpg", "id": "c3f213ff-4bbb-46a0-894e-4ec753c3346b",
+         "pattern": "A dial with tick marks; one step in focus in the middle with a 1/4 counter.",
+         "take": "The arc reads like a gauge: you see how far along you are."},
+        {"site": "Zaro", "file": "s04/zaro-8c5f87b3.jpg", "id": "8c5f87b3-8ee0-4662-857f-ab40416365c1",
+         "pattern": "Four steps on a thin track; the last is marked in orange, with a closing promise underneath.",
+         "take": "The final step gets the accent colour, and a closing line follows."},
+        {"site": "Sunday", "file": "s04/sunday-f7bd53bd.jpg", "id": "f7bd53bd-6829-4eab-ac9e-75d2fc86b3f4",
+         "pattern": "A circular cycle diagram next to an accordion of the steps.",
+         "take": "The work loops: after launch, review starts again."},
+        {"site": "Dovetail", "file": "s04/dovetail-987c2b93.jpg", "id": "987c2b93-5574-49b7-b9d0-f2b1e2058e9a",
+         "pattern": "Inputs flow down lines into one generated document.",
+         "take": "Every step feeds one result: the endorsement."},
+        {"site": "Circle", "file": "s04/circle-591dfb9b.jpg", "id": "591dfb9b-10ed-43e5-bbf6-bd91f83332bf",
+         "pattern": "Week-by-week chevrons with milestones above and below the line.",
+         "take": "Alternate labels above and below so a dense path stays readable."}
+      ],
+      "good": [
+        ["A path, not a row.", "Titan Intake and Ada bend the steps along a curve, so progress has a direction you can see."],
+        ["The end is different.", "Zaro marks the last step in its accent colour and Dovetail ends in one document, so the goal stands out."],
+        ["The process can loop.", "Sunday draws a cycle, which fits work that continues after launch."],
+        ["Labels have room.", "Circle alternates labels above and below the line so nothing collides."]
+      ],
+      "recipe": [
+        ["Steps on a rising arc", "Titan Intake, Ada"],
+        ["Endorsement as the sun at the top, in orange", "Zaro, Dovetail"],
+        ["'You get' tag under each step", "Dovetail"],
+        ["After-launch loop pill", "Sunday, Zaro"],
+        ["Midday sky band with the Earth's edge", "Hero (midday)"]
+      ],
+      "copy": [
+        "New \"You get\" tags per step (for example \"Contract structure\"). Needs Masryef's review.",
+        "Step titles and descriptions are unchanged from v2."
+      ],
+      "hero": "This is the hero's midday: the same blue sky and the same dotted Earth's edge, with the sun at its highest over the endorsement."
+    },
+    {
+      "id": "s05",
+      "name": "Why Masryef",
+      "page": "08.05 Why Masryef",
+      "job": "Explain what makes Masryef different, in terms a fintech founder or a bank team recognises.",
+      "today": "Three pillars with a line above each, then three facts in a box. The claims are abstract and the layout repeats the services section.",
+      "device": "Two ways to launch",
+      "summary": "A side-by-side comparison. On the left, the usual way Shariah compliance gets done, in muted grey. On the right, the same three rows with Masryef, on navy with a sunrise glow. The three pillars become the three rows, and the facts become one line of big statements underneath.",
+      "refs": [
+        {"site": "Zaro", "file": "s05/zaro-c0ae2a9c.jpg", "id": "c0ae2a9c-2077-43e1-8054-390c0a670de7",
+         "pattern": "Before and With Zaro panels side by side; the same three rows on each, muted on the left and bright on the right.",
+         "take": "Mirrored rows so each claim has its opposite."},
+        {"site": "V7", "file": "s05/v7-17e4b22d.jpg", "id": "17e4b22d-7c8d-45ff-a87c-47b61b089da6",
+         "pattern": "A dark 'before' panel next to an orange glowing 'with V7' panel.",
+         "take": "The Masryef side carries the brand glow."},
+        {"site": "Ploy", "file": "s05/ploy-9138eef2.jpg", "id": "9138eef2-4217-4b65-bdac-b9f7909c6d40",
+         "pattern": "A bold reframe headline, then a two-column table with an arrow between the column headers.",
+         "take": "An arrow between the two headers."},
+        {"site": "MindMarket", "file": "s05/mindmarket-753bc368.jpg", "id": "753bc368-0401-48d4-b4e5-2efece65adca",
+         "pattern": "'Traditional approach' and 'MindMarket approach' as two lists split by hairlines.",
+         "take": "Plain, short lines a client would say out loud."},
+        {"site": "Intercom", "file": "s05/intercom-10a77b79.jpg", "id": "10a77b79-0e26-4f3e-a34a-d5a1a4ae3588",
+         "pattern": "The old way and the new way, each as a diagram on navy.",
+         "take": "Each side can carry its own small picture."},
+        {"site": "Cake Equity", "file": "s05/cake-3d116059.jpg", "id": "3d116059-6b9d-418e-aa5d-6938c52efe82",
+         "pattern": "Old school on white, new school on a purple panel with a playful illustration.",
+         "take": "Contrast through fill: white versus colour."}
+      ],
+      "good": [
+        ["Every claim has its opposite.", "Zaro and MindMarket mirror the rows, so each benefit is read against the problem it solves."],
+        ["The good side looks better.", "V7 and Cake put the product side on colour and leave the old way plain."],
+        ["One arrow joins the sides.", "Ploy's arrow between the headers turns the table into a before and after."],
+        ["Short lines.", "MindMarket's rows are a few words each, which keeps the comparison fast."]
+      ],
+      "recipe": [
+        ["Two panels with mirrored rows", "Zaro, MindMarket"],
+        ["Masryef side on navy with an orange sunrise glow", "V7, Cake Equity"],
+        ["Arrow between the panel headers", "Ploy"],
+        ["Pillar names as small orange labels on each row", "New"],
+        ["Facts as three big statements under the panels", "v2 facts"]
+      ],
+      "copy": [
+        "The usual-way lines are new and need Masryef's review.",
+        "The three pillars keep their names; their sentences are shortened."
+      ],
+      "hero": "The Masryef panel is the hero at sunrise in miniature: navy above, an orange glow rising from its bottom edge."
+    },
+    {
+      "id": "s06",
+      "name": "Impact and reach",
+      "page": "08.06 Impact and reach",
+      "job": "Back the promise with numbers and show the reach beyond Malaysia.",
+      "today": "Six numbers in a grid beside a dotted map. Clear, but every number looks the same and the map sits apart from the figures.",
+      "device": "Numbers drawn in dots",
+      "summary": "A bento of number tiles where each figure has its own small picture made of dots, in the same dots as the hero's globe. The map tile is navy with arcs from Kuala Lumpur, and the widest tile ends in a sunrise of dots behind RM 15bn+.",
+      "refs": [
+        {"site": "Stripe", "file": "s06/stripe-globe-f841fbdf.jpg", "id": "f841fbdf-2290-402a-a019-2993b0c5f070",
+         "pattern": "Four stats with thin left rules, set over a dotted globe with flight arcs on navy.",
+         "take": "Dots and arcs on navy for the reach tile."},
+        {"site": "Stripe", "file": "s06/stripe-uptime-c8cd8f03.jpg", "id": "c8cd8f03-72c9-4f3a-80aa-697bd8de5e16",
+         "pattern": "One huge number at a time with a gradient fill, over a glowing wave.",
+         "take": "Let one figure be very large."},
+        {"site": "Stripe", "file": "s06/stripe-sunburst-8dce9566.jpg", "id": "8dce9566-a3a9-4dae-a7ba-1e9109c0ffb5",
+         "pattern": "A row of stats above a sunburst of rays glowing orange at its centre.",
+         "take": "A sunburst under the biggest figure."},
+        {"site": "Aave", "file": "s06/aave-02770c29.jpg", "id": "02770c29-a1ea-4602-894f-9a59a779f0ea",
+         "pattern": "Each stat card has its own chart built from circles.",
+         "take": "A dot picture per number."},
+        {"site": "Zipline", "file": "s06/zipline-36469115.jpg", "id": "36469115-cc4f-4511-bfe2-5ba65b31f0ec",
+         "pattern": "Stats beside a world map whose pins say where and since when.",
+         "take": "Map pins carry labels, not just dots."},
+        {"site": "Robot.com", "file": "s06/robot-f85060f2.jpg", "id": "f85060f2-e490-4793-b11f-86d41a6a2cd0",
+         "pattern": "A bento of stat tiles in three sizes, with one dark tile of dot art.",
+         "take": "Tiles of different sizes so the numbers don't line up like a table."}
+      ],
+      "good": [
+        ["Each number gets a picture.", "Aave draws a small circle chart for every stat, so the eye remembers them apart."],
+        ["Sizes vary.", "Robot.com and Stripe's uptime slide make one figure much bigger than the rest."],
+        ["The map lives with the numbers.", "Stripe and Zipline set the figures on or beside the map, so reach and results read together."],
+        ["Light from one point.", "Stripe's sunburst glows from a single centre, the same idea as a sunrise."]
+      ],
+      "recipe": [
+        ["Bento of number tiles in three sizes", "Robot.com"],
+        ["Dot picture for each number", "Aave"],
+        ["Navy map tile with arcs from Kuala Lumpur and labelled pins", "Stripe, Zipline"],
+        ["Sunrise of dots behind RM 15bn+", "Stripe sunburst"],
+        ["Very large figure in the wide tile", "Stripe uptime"]
+      ],
+      "copy": [
+        "All figures are unchanged from v2 and still need Masryef's confirmation.",
+        "The dot pictures are decorative and do not plot real data."
+      ],
+      "hero": "Every picture is made of the hero globe's dots, and the RM 15bn+ tile ends in a sunrise drawn in those dots."
+    },
+    {
+      "id": "s07",
+      "name": "Awards",
+      "page": "08.07 Awards",
+      "job": "Show that peers and the industry recognise Masryef, year after year.",
+      "today": "Six square award photos in a row on navy. The photos are hard to read at that size and the repeat win is not called out.",
+      "device": "Hall of fame",
+      "summary": "A dusk-coloured band with the awards as an editorial list in large type. Each row has year chips, the award and the programme. The repeat win shows both years on one row. Hovering a row lights it in gold and brings up the award photo.",
+      "refs": [
+        {"site": "Analogue Agency", "file": "s07/analogue-2381db37.jpg", "id": "2381db37-742c-429b-bd5f-c2dda4ed146e",
+         "pattern": "Award titles stacked in very large type, each with a small tag for the programme.",
+         "take": "The award name is the headline, set big."},
+        {"site": "Craft", "file": "s07/craft-f708431b.jpg", "id": "f708431b-4051-472b-9494-a2d98b738a5c",
+         "pattern": "Each award drawn as a small glossy object with its name below.",
+         "take": "A crafted mark per award instead of a photo of a plaque."},
+        {"site": "Mews", "file": "s07/mews-f7142163.jpg", "id": "f7142163-10b9-4240-965f-838853100c8b",
+         "pattern": "One award per column with the years won as chips underneath.",
+         "take": "Repeat wins grouped as year chips."},
+        {"site": "MasterClass", "file": "s07/masterclass-c31516eb.jpg", "id": "c31516eb-61ef-43b3-bf8c-ae275a5fe19c",
+         "pattern": "Dark tiles with the award artwork behind the title.",
+         "take": "Award photos appear dimmed, behind or beside the type."},
+        {"site": "Duolingo", "file": "s07/duolingo-cd66a938.jpg", "id": "cd66a938-5252-462c-baaf-eea6c34d872e",
+         "pattern": "Laurel wreaths frame each award line.",
+         "take": "A laurel as the award marker."},
+        {"site": "Cloudflare", "file": "s07/cloudflare-bbddf389.jpg", "id": "bbddf389-6b94-4db1-ba29-c0a25fcbe357",
+         "pattern": "Award cards in a ruled grid: issuer, title, 'View award'.",
+         "take": "The issuer always sits next to the title."}
+      ],
+      "good": [
+        ["The name is the hero of the row.", "Analogue Agency sets each award in large type, so the list reads like a roll of honour."],
+        ["Repeats are grouped.", "Mews shows the years as chips on one award, which turns a repeat into a stronger line."],
+        ["One mark, used everywhere.", "Duolingo's laurels and Craft's objects give every award the same symbol."],
+        ["Images stay secondary.", "MasterClass dims the artwork so the title stays readable."]
+      ],
+      "recipe": [
+        ["Editorial list with large titles", "Analogue Agency"],
+        ["Year chips, repeat win on one row", "Mews"],
+        ["Programme next to each title", "Cloudflare"],
+        ["Gold laurel on the active row", "Duolingo, Craft"],
+        ["Award photo appears on hover", "MasterClass, MindMarket (s03)"]
+      ],
+      "copy": [
+        "New summary line: \"6 awards from 3 programmes, 2024 to 2026.\"",
+        "\"Best Islamic Finance Consultancy\" 2024 and 2025 merge into one row marked \"Back to back\"."
+      ],
+      "hero": "This is the hero's dusk: deep navy with a violet glow, and gold for the winners."
+    },
+    {
+      "id": "s08",
+      "name": "FAQ",
+      "page": "08.08 FAQ",
+      "job": "Answer the common questions and hand anything else to an advisor.",
+      "today": "A standard accordion beside a heading. It works, but it looks like every other FAQ and the advisor offer is a small button.",
+      "device": "Ask an advisor",
+      "summary": "The FAQ as a conversation. The open question is a navy chat bubble and the answer comes back from a Masryef advisor. The other questions wait as suggestion chips. On the left, topic filters and a card where you can type your own question.",
+      "refs": [
+        {"site": "Navigate", "file": "s08/navigate-383b268d.jpg", "id": "383b268d-e001-4ea7-8e52-d861849c4680",
+         "pattern": "Questions as dark pill bubbles and answers as reply bubbles, under a huge headline.",
+         "take": "Question and answer as a chat exchange."},
+        {"site": "Public", "file": "s08/public-50a65fe2.jpg", "id": "50a65fe2-028b-419a-9432-c0abd201d424",
+         "pattern": "An answer followed by a card offering licensed specialists, shown as chat bubbles.",
+         "take": "A human advisor is part of the answer, not a separate page."},
+        {"site": "YLLW", "file": "s08/yllw-5a01248f.jpg", "id": "5a01248f-1cb0-4b98-af99-5722b7c05f27",
+         "pattern": "Questions grouped under bold topic names in a left column.",
+         "take": "Topics to narrow the list."},
+        {"site": "Complex Law", "file": "s08/complexlaw-27e09683.jpg", "id": "27e09683-461a-432b-8fbb-1d6e59da22db",
+         "pattern": "A topic index with search on the left and a call-to-action card under it.",
+         "take": "The contact card sits under the topic list."},
+        {"site": "1Password", "file": "s08/onepassword-3816b61f.jpg", "id": "3816b61f-ae9c-427f-8079-605f874b7a6f",
+         "pattern": "Questions in two columns inside a rounded navy panel.",
+         "take": "Navy for the advisor card, matching the brand."},
+        {"site": "Klarna", "file": "s08/klarna-47cd2bd7.jpg", "id": "47cd2bd7-004b-4789-8f21-4269e3dfc29a",
+         "pattern": "Topic headers with icons and a one-line summary of what is inside.",
+         "take": "Topics described in a few words."}
+      ],
+      "good": [
+        ["It feels like asking someone.", "Navigate and Public turn questions into bubbles, which suits a firm whose product is advice."],
+        ["A person is one step away.", "Public offers a specialist right after the answer."],
+        ["Topics shorten the list.", "YLLW, Complex Law and Klarna group questions so you can skip to yours."],
+        ["The contact card is close to the list.", "Complex Law places it under the index, where people look when they give up searching."]
+      ],
+      "recipe": [
+        ["Open question and answer as chat bubbles", "Navigate"],
+        ["Advisor avatar and name on the answer", "Public"],
+        ["Topic chips on the left", "YLLW, Klarna"],
+        ["'Ask a Shariah advisor' card with a question field", "Complex Law, 1Password"],
+        ["Other questions as suggestion chips", "Navigate"]
+      ],
+      "copy": [
+        "New: \"Ask a Shariah advisor\" card. It needs a real inbox behind it.",
+        "Topic names are proposed: About Masryef, Regulation, Services, Fintech."
+      ],
+      "hero": "The advisor's avatar is the logo's orange arc, the same arc as the sunrise on the hero's globe."
+    },
+    {
+      "id": "s09",
+      "name": "Contact",
+      "page": "08.09 Contact",
+      "job": "Make starting a conversation easy, and show that Masryef is in three time zones.",
+      "today": "A heading, a list of phone numbers and a white form. It is clear but flat, and the three offices are just labels.",
+      "device": "Sunset desk",
+      "summary": "A sunset sky with the Earth's edge glowing at the bottom, as in the hero at 5:45 pm. You pick what you're working on, and the choice carries into the form. Three office cards show the local time in Kuala Lumpur, Dubai and Perth.",
+      "refs": [
+        {"site": "Air", "file": "s09/air-31bbdad9.jpg", "id": "31bbdad9-c589-4c1a-9170-cbd0e6a85e7c",
+         "pattern": "A white form card floating on a sky with clouds.",
+         "take": "The form floats on the brand's sky."},
+        {"site": "Seasats", "file": "s09/seasats-008b60bc.jpg", "id": "008b60bc-fba0-4d85-8dbf-105466ef0cc3",
+         "pattern": "A large headline over a soft gradient horizon.",
+         "take": "A horizon glow behind the final ask."},
+        {"site": "Instrument", "file": "s09/instrument-ed75584c.jpg", "id": "ed75584c-e262-4a42-8477-056273e59bb9",
+         "pattern": "Office names with their current local time beside them.",
+         "take": "Local time on every office."},
+        {"site": "Craft Agency", "file": "s09/craftagency-b9f10246.jpg", "id": "b9f10246-c8f9-47a1-9b5b-777dd981534e",
+         "pattern": "City names set huge; the active one shows a small address card.",
+         "take": "Offices as places, not a contact list."},
+        {"site": "United Carriers", "file": "s09/unitedcarriers-7e65a424.jpg", "id": "7e65a424-f68b-4e4d-81b4-fa938436dc52",
+         "pattern": "Pick a reason for the enquiry first, then fill the form; offices listed on the side.",
+         "take": "A reason picker before the form."},
+        {"site": "Mercury", "file": "s09/mercury-59e8e4c6.jpg", "id": "59e8e4c6-9993-4177-839a-dfbf34464dd9",
+         "pattern": "Four 'who are you' cards, each with its own button.",
+         "take": "Short intent labels in the visitor's words."}
+      ],
+      "good": [
+        ["The form sits in a scene.", "Air and Seasats put the final ask on a sky or horizon, so the end of the page feels like a destination."],
+        ["Start with a choice, not a blank field.", "United Carriers and Mercury ask what you need first, which makes the first step easy."],
+        ["Offices feel real.", "Instrument shows local time and Craft Agency sets cities large, so an office is a place you could call now."],
+        ["One form, few fields.", "Air keeps the card short, with one button."]
+      ],
+      "recipe": [
+        ["Sunset sky with the Earth's glowing edge", "Air, Seasats, hero (sunset)"],
+        ["Intent chips that prefill the form", "United Carriers, Mercury"],
+        ["Office cards with local time", "Instrument, Craft Agency"],
+        ["White form card floating over the horizon", "Air"]
+      ],
+      "copy": [
+        "New intent chips: Launching a fintech, Islamic window or product, Shariah review or audit, Training for my team, Something else.",
+        "Local times are a live clock in the build; 5:45 pm matches the hero's sunset moment."
+      ],
+      "hero": "This is the hero's sunset: the same coral, pink and lavender rim on the Earth's edge."
+    },
+    {
+      "id": "s10",
+      "name": "Footer",
+      "page": "08.10 Footer",
+      "job": "Close the page, give the company details and offer one last way in.",
+      "today": "A standard dark footer with columns. It works, but it does not close the story the hero starts.",
+      "device": "Night side",
+      "summary": "The page ends on the night side of the Earth. The dotted land from the hero glows faintly, with city lights over Kuala Lumpur and Dubai. A closing line repeats the hero's promise, next to a 'Back to sunrise' button that returns to the top.",
+      "refs": [
+        {"site": "Legend", "file": "s10/legend-010b6e4d.jpg", "id": "010b6e4d-1e73-4698-9e32-e4396c7d9357",
+         "pattern": "The logo glows like a moon over a night landscape under the footer links.",
+         "take": "End the page at night, with the brand mark as the light source."},
+        {"site": "Duna", "file": "s10/duna-f9a40fbf.jpg", "id": "f9a40fbf-6a5c-4bf1-ba33-0b914ba9d5bb",
+         "pattern": "Footer links laid over a calm illustrated landscape.",
+         "take": "Links sit on a scene instead of a flat fill."},
+        {"site": "General Intelligence Company", "file": "s10/gic-0222c241.jpg", "id": "0222c241-b0da-45eb-a95e-7ba703270a5d",
+         "pattern": "A full-width city scene at dusk closes the page, with only a copyright line on it.",
+         "take": "The last image is a place at a time of day."},
+        {"site": "Cosmos", "file": "s10/cosmos-277145c1.jpg", "id": "277145c1-b152-4185-ba3a-5568988cc33a",
+         "pattern": "The brand name set huge across the bottom.",
+         "take": "A bold closing line, kept to heading size here."},
+        {"site": "Resend", "file": "s10/resend-9301c687.jpg", "id": "9301c687-40d0-4d8d-bbb8-b1325bac2679",
+         "pattern": "A small live status pill beside the address.",
+         "take": "One small live detail in the footer."},
+        {"site": "FLORA", "file": "s10/flora-2ba8e617.jpg", "id": "2ba8e617-64ad-485c-8795-08de17c5c042",
+         "pattern": "One closing sentence with two actions above the links.",
+         "take": "A last sentence and two buttons before the columns."}
+      ],
+      "good": [
+        ["The page ends in a place.", "Legend, Duna and General Intelligence Company close on a scene, so the footer feels like an ending."],
+        ["One last sentence.", "FLORA and Cosmos give the footer a line of its own above the links."],
+        ["Something is alive.", "Resend's status pill is a small detail that rewards reading the footer."],
+        ["Links stay quiet.", "All six keep the columns small and grey so the scene and the closing line lead."]
+      ],
+      "recipe": [
+        ["Night side of the dotted Earth with city lights", "Legend, Duna, hero (night)"],
+        ["Closing line that repeats the hero's promise", "FLORA, Cosmos"],
+        ["'Back to sunrise' button", "Resend (live detail)"],
+        ["Quiet link columns over the scene", "Duna"]
+      ],
+      "copy": [
+        "New button: \"Back to sunrise\" scrolls to the top.",
+        "Company details are unchanged from v2."
+      ],
+      "hero": "The hero opens on the globe at sunrise; the footer shows the same globe at night."
+    }
+  ]
+}

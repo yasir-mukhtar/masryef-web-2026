@@ -6,9 +6,11 @@ A proposal for a new home page for [masryef.com](https://masryef.com/). The desi
 
 ![Cover of the Figma file](design/previews/cover-v2.jpg)
 
-Full-page previews: [current site](design/previews/current-home-desktop.jpg) · [lo-fi wireframe](design/previews/lofi-home-desktop.jpg) · [hi-fi v1](design/previews/hifi-home-desktop.jpg) · [hi-fi v2](design/previews/hifi-v2-home-desktop.jpg)
+Full-page previews: [current site](design/previews/current-home-desktop.jpg) · [lo-fi wireframe](design/previews/lofi-home-desktop.jpg) · [hi-fi v1](design/previews/hifi-home-desktop.jpg) · [hi-fi v2](design/previews/hifi-v2-home-desktop.jpg) · [sections v3](design/previews/sections-v3-home-desktop.jpg)
 
-**Latest: B2, an iteration on the globe hero** (no sun disc, a brighter noon): [`design/hero-sunrise/alt-b2-globe.html`](design/hero-sunrise/alt-b2-globe.html) · [notes](docs/06-hero-sunrise.md#7-iteration-b2--globe).
+**Latest: the section benchmark.** Every section after the locked hero, benchmarked on Mobbin (60 references) and redesigned with a layout of its own, on Figma pages 08.00 to 08.10: [notes](docs/07-section-benchmark.md) · [full page preview](design/previews/sections-v3-home-desktop.jpg).
+
+**Before that: B2, an iteration on the globe hero** (no sun disc, a brighter noon): [`design/hero-sunrise/alt-b2-globe.html`](design/hero-sunrise/alt-b2-globe.html) · [notes](docs/06-hero-sunrise.md#7-iteration-b2--globe).
 
 **The sunrise hero, four alternatives.** The sky moves through a whole day and the Earth turns (you can drag it). Open [`design/hero-sunrise/index.html`](design/hero-sunrise/index.html) in a browser to try them, or read [the notes](docs/06-hero-sunrise.md).
 
@@ -61,15 +63,18 @@ Next, the hero: keep the sunrise, but make it move. The sun rises from behind th
 | 05 Hi-fi design | Version 1: the desktop page (1440px) and its design-system board: concept, color variables, type scale and components |
 | 06 Visual style benchmark | Nine finance sites measured (type, colour, corners, spacing, how much of each page is white, dark or accent), what they share, six Mobbin references and the rules for v2 |
 | 07 Hi-fi v2 | Version 2: the same page rebuilt on those rules, with the v2 components beside it. Built from the **Masryef v2** variables and **v2/** text styles. To the right: **the sunrise hero, four alternatives**, eight moments of the day each, with a playable prototype, hero components and the new **v2.1/** body styles in Funnel Sans. Below them, the section **Hero v3.1 · B2 · Globe · iteration 2** |
+| 08.00 Page rhythm (all sections) | The whole proposed page, the locked hero (cloned from page 07) then the ten new sections, next to the rules that keep it one brand: one day from sunrise to night, the logo's arc, the globe's dots, the v2 tokens |
+| 08.01 to 08.10 | One page per section after the hero: today's section, six Mobbin references, what makes them good, which part of the proposal comes from which reference, and the proposed section at 1440px |
 
 ## This repository
 
 | Folder | Contents |
 |---|---|
-| [`docs/`](docs) | The research written out: [current IA](docs/01-current-ia.md), [new IA](docs/02-new-ia.md), [benchmark](docs/03-benchmark.md), [design decisions (v1)](docs/04-design-decisions.md), [visual style benchmark and v2](docs/05-visual-style-benchmark.md), [sunrise hero](docs/06-hero-sunrise.md) |
+| [`docs/`](docs) | The research written out: [current IA](docs/01-current-ia.md), [new IA](docs/02-new-ia.md), [benchmark](docs/03-benchmark.md), [design decisions (v1)](docs/04-design-decisions.md), [visual style benchmark and v2](docs/05-visual-style-benchmark.md), [sunrise hero](docs/06-hero-sunrise.md), [section benchmark](docs/07-section-benchmark.md) |
 | [`design/hifi/`](design/hifi) | Version 1: source of the hi-fi page (`page.src.html`), the built single-file page (`index.html`, open it in a browser), the v1 cover (`cover.html`), and the assets, fonts and map data they use |
 | [`design/hifi-v2/`](design/hifi-v2) | Version 2: page source, design tokens (`tokens.json`), the built page (`index.html`), the current Figma cover (`cover.html`), assets, fonts and map data |
 | [`design/style-benchmark/`](design/style-benchmark) | Data and styles for the visual style benchmark board (page 06) |
+| [`design/section-boards/`](design/section-boards) | The section benchmark (pages 08.00 to 08.10): references and synthesis (`boards.json`), the ten proposed sections (`sections/`), their styles (`kit.css`) and the benchmark sheet styles (`board.css`) |
 | [`design/hero-sunrise/`](design/hero-sunrise) | The sunrise hero: single-file prototypes (`alt-a-horizon.html` … `alt-d-live.html`, plus `alt-b2-globe.html`), an overview page (`index.html`), the engine (`src/sunrise.js`), the land map and Funnel Sans |
 | [`design/previews/`](design/previews) | Full-page images: the current site, the lo-fi wireframe, hi-fi v1 and hi-fi v2, both covers, and the hero alternatives (key frame and a day of eight moments each) |
 | [`src/`](src), [`public/`](public) | The website (see [The website](#the-website)) |
@@ -98,6 +103,15 @@ node tools/render_hero.js contrast design/hero-sunrise out/c.json  # text readab
 node tools/render_hero.js figma design/hero-sunrise out/ all       # still frames for Figma (sky as an image, everything else editable)
 node tools/record_hero.js design/hero-sunrise out/                 # motion videos (needs ffmpeg)
 ```
+
+The section benchmark (pages 08.00 to 08.10):
+
+```bash
+python3 -I tools/build_section_boards.py <refs> <before> <hero.png> out/sections   # boards, stacked page, docs/07
+node tools/render_sections.cjs out/sections/page.html out/sections/png             # one PNG per section
+```
+
+The Mobbin reference images are third-party, so they are not committed; `boards.json` lists each one with its Mobbin link.
 
 ## Before launch
 
