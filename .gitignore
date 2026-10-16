@@ -11,3 +11,8 @@ out/
 # design checker: local cache and personal overrides
 .impeccable/*.cache.json
 .impeccable/config.local.json
+
+# website build
+dist/
+.astro/
+.wrangler/

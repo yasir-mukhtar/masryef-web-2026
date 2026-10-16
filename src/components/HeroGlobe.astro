@@ -1,0 +1,304 @@
+---
+/* Hero v3.1 · B2 · Globe · iteration 2 (Figma 77:1170, key frame 78:1170 "01 Sunrise").
+   The sky is drawn live on a canvas (src/scripts/sunrise.js) and runs through a whole day in 60
+   seconds; the eight Figma frames are moments of that loop. Drag the globe to turn it. */
+import Button from './Button.astro';
+import PhaseChip from './PhaseChip.astro';
+
+const pins = [
+  { city: 'Kuala Lumpur', lat: 3.14, lon: 101.69, hq: true },
+  { city: 'Dubai', lat: 25.2, lon: 55.27 },
+  { city: 'Perth', lat: -31.95, lon: 115.86 },
+];
+---
+
+<section class="hero" aria-labelledby="hero-title" data-hero-globe data-mask="/images/land-mask.png" data-icons="/icons/">
+  <div class="hero__sky">
+    <canvas class="hero__canvas" aria-hidden="true" data-sky></canvas>
+    <noscript>
+      <img
+        src="/images/hero-sky-sunrise.jpg"
+        width="1440"
+        height="860"
+        alt=""
+        style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:right bottom"
+      />
+    </noscript>
+  </div>
+
+  <div class="hero__pins" aria-hidden="true">
+    {
+      pins.map((p) => (
+        <span class:list={['pin', { 'pin--hq': p.hq }]} data-pin data-lat={p.lat} data-lon={p.lon}>
+          <b />
+          <em>
+            {p.city}
+            {p.hq && <i>HQ</i>}
+          </em>
+        </span>
+      ))
+    }
+  </div>
+
+  <div class="container hero__inner" data-inner>
+    <div class="hero__copy" data-copy>
+      <p class="hero__label"><span aria-hidden="true"></span>Your trusted partner in Shariah solutions</p>
+      <h1 class="hero__title" id="hero-title">Your journey in Islamic finance begins here.</h1>
+      <p class="hero__lede">
+        Tailored Shariah solutions for fintechs, banks and businesses, backed by a proven track record and industry
+        recognition.
+      </p>
+      <div class="hero__ctas">
+        <Button href="/contact-us/">Let’s talk</Button>
+        <Button href="/our-services/" variant="ghost">Explore services</Button>
+      </div>
+      <p class="hero__proof">Trusted by <strong>100+ clients</strong> across <strong>10+ countries</strong></p>
+    </div>
+
+    <div class="hero__stage" aria-hidden="true"></div>
+
+    <div class="hero__controls" data-controls>
+      <PhaseChip />
+      <p class="hero__hint" data-hint>
+        <img src="/icons/drag.svg" width="16" height="16" alt="" />
+        Drag the globe
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero-globe.js';
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    height: 860px;
+    overflow: hidden;
+    background: var(--navy-950);
+    color: var(--white);
+    container-type: inline-size;
+  }
+
+  /* the live sky: canvas layers fill the hero; the engine adds the soft layers and grain beside it */
+  .hero__sky {
+    position: absolute;
+    inset: 0;
+  }
+  .hero__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* city pins, moved by the script to follow the turning globe */
+  .hero__pins {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+  .pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    will-change: transform;
+  }
+  .pin b {
+    display: block;
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 0 3px rgba(244, 152, 48, 0.22);
+  }
+  .pin--hq b {
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    box-shadow:
+      0 0 0 4px rgba(244, 152, 48, 0.25),
+      0 0 0 9px rgba(244, 152, 48, 0.1);
+  }
+  /* near the right edge the label sits on the dot's left */
+  .pin:global(.is-flipped) {
+    flex-direction: row-reverse;
+  }
+  .pin:global(.is-flipped) b {
+    margin: -4px -4px 0 0;
+  }
+  .pin--hq:global(.is-flipped) b {
+    margin: -5px -5px 0 0;
+  }
+  /* v2.1/Small on a small dark pill, readable over the dotted land */
+  .pin em {
+    margin-top: -4px;
+    padding: 2px var(--space-8);
+    border-radius: var(--radius-pill);
+    background: rgba(7, 17, 42, 0.62);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    font-style: normal;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  /* v2.1/Caption */
+  .pin em i {
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: var(--radius-pill);
+    background: var(--amber);
+    color: var(--navy-900);
+    font-style: normal;
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 400;
+  }
+
+  /* copy and controls sit over the sky; only they take the pointer, so the globe can be dragged */
+  .hero__inner {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    pointer-events: none;
+  }
+  .hero__copy,
+  .hero__controls {
+    pointer-events: auto;
+  }
+  .hero__copy {
+    max-width: 640px;
+    padding-top: 200px;
+  }
+
+  /* v2.1/Small */
+  .hero__label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .hero__label span {
+    flex: none;
+    width: 20px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--orange);
+  }
+  /* v2/Display */
+  .hero__title {
+    margin-top: var(--space-16);
+    font-family: var(--font-head);
+    font-size: clamp(44px, 28px + 3.4vw, 72px);
+    line-height: 1.0556;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  /* v2.1/Lede */
+  .hero__lede {
+    max-width: 588px;
+    margin-top: var(--space-24);
+    font-size: clamp(17px, 15px + 0.4vw, 20px);
+    line-height: 1.5;
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-12);
+    margin-top: var(--space-48);
+  }
+  /* v2.1/Body */
+  .hero__proof {
+    margin-top: var(--space-32);
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .hero__proof strong {
+    font-weight: 500;
+  }
+
+  /* bottom left: the time chip, then the drag hint */
+  .hero__controls {
+    position: absolute;
+    left: var(--gutter);
+    bottom: 40px;
+    display: none;
+    align-items: center;
+    gap: var(--space-16);
+  }
+  :global(.hero.is-live) .hero__controls {
+    display: flex;
+  }
+  /* v2.1/Small Regular */
+  .hero__hint {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    font-size: 14px;
+    line-height: 20px;
+    transition: opacity 0.6s ease;
+  }
+  .hero__hint:global(.is-done) {
+    opacity: 0;
+  }
+
+  .hero__stage {
+    display: none;
+  }
+
+  /* below 1024px the copy stacks above the globe, which rises from the bottom of the hero.
+     The stage keeps room for it: the script sizes the globe to min(78% of the width, 380px). */
+  @media (max-width: 1023px) {
+    .hero {
+      height: auto;
+    }
+    .hero__inner {
+      display: flex;
+      flex-direction: column;
+      padding-top: 72px;
+    }
+    .hero__copy {
+      padding-top: var(--space-64);
+    }
+    .hero__stage {
+      display: block;
+      flex: none;
+      height: calc(min(78cqw, 380px) * 1.07 + 112px);
+    }
+    .hero__controls {
+      bottom: var(--space-24);
+    }
+  }
+  @media (max-width: 599px) {
+    .hero__copy {
+      padding-top: var(--space-32);
+    }
+    .hero__title {
+      text-wrap: pretty;
+    }
+    .hero__ctas {
+      margin-top: var(--space-32);
+    }
+    .hero__proof {
+      margin-top: var(--space-24);
+      font-size: 15px;
+      line-height: 24px;
+    }
+  }
+</style>

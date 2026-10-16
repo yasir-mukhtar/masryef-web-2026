@@ -1,0 +1,278 @@
+---
+/* Hero / Nav (Figma 71:133), "on sky" version: white text over the moving sky. Below 1024px the
+   links and languages move into a menu panel. */
+import Button from './Button.astro';
+
+const links = [
+  { label: 'About', href: '/about-us/' },
+  { label: 'Services', href: '/our-services/' },
+  { label: 'Insights', href: '/insights/' },
+  { label: 'Contact', href: '/contact-us/' },
+];
+// the languages today's site offers (docs/01-current-ia.md)
+const languages = [
+  { label: 'English', short: 'EN', lang: 'en', href: '/', current: true },
+  { label: 'العربية', short: 'AR', lang: 'ar', href: '/ar/home-arabic/' },
+  { label: 'O‘zbek', short: 'UZ', lang: 'uz', href: '/uz/home-uzbek/' },
+  { label: 'Русский', short: 'RU', lang: 'ru', href: '/ru/home-russian/' },
+];
+---
+
+<header class="site-header" data-site-header>
+  <nav class="container nav" aria-label="Main">
+    <a class="nav__home" href="/" aria-label="Masryef home">
+      <img src="/icons/masryef-logo.svg" width="104" height="54" alt="Masryef" />
+    </a>
+
+    <ul class="nav__links">
+      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+    </ul>
+
+    <div class="nav__actions">
+      <div class="lang" data-lang>
+        <button class="lang__toggle" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Language: English">
+          <img src="/icons/globe.svg" width="16" height="16" alt="" />
+          <span>EN</span>
+          <img class="lang__chevron" src="/icons/chevron.svg" width="12" height="12" alt="" />
+        </button>
+        <ul class="lang__menu" id="lang-menu" hidden>
+          {
+            languages.map((l) => (
+              <li>
+                <a href={l.href} lang={l.lang} hreflang={l.lang} aria-current={l.current ? 'true' : undefined}>
+                  {l.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <Button href="/contact-us/" size="m">Let’s talk</Button>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu-toggle>
+        <img class="nav__menu-open" src="/icons/menu.svg" width="20" height="20" alt="" />
+        <img class="nav__menu-close" src="/icons/close.svg" width="20" height="20" alt="" />
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-panel" id="nav-panel" hidden>
+    <div class="container">
+      <ul class="nav-panel__links">
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <ul class="nav-panel__langs" aria-label="Language">
+        {
+          languages.map((l) => (
+            <li>
+              <a href={l.href} lang={l.lang} hreflang={l.lang} aria-current={l.current ? 'true' : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('[data-site-header]');
+  if (header) {
+    // a disclosure: a button that shows and hides its panel; Escape or a click elsewhere closes it
+    const disclosure = (button: HTMLButtonElement, panel: HTMLElement, root: Element) => {
+      const set = (open: boolean) => {
+        button.setAttribute('aria-expanded', String(open));
+        panel.hidden = !open;
+        root.classList.toggle('is-open', open);
+      };
+      button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !panel.hidden) {
+          set(false);
+          button.focus();
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (!panel.hidden && !root.contains(e.target as Node)) set(false);
+      });
+      return set;
+    };
+    const lang = header.querySelector<HTMLElement>('[data-lang]')!;
+    disclosure(lang.querySelector('button')!, lang.querySelector('ul')!, lang);
+    const closeMenu = disclosure(
+      header.querySelector<HTMLButtonElement>('[data-menu-toggle]')!,
+      header.querySelector<HTMLElement>('#nav-panel')!,
+      header,
+    );
+    // the panel is only for narrow screens: close it if the window grows past the breakpoint
+    matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && closeMenu(false));
+  }
+</script>
+
+<style>
+  .site-header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 10;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    height: 88px;
+  }
+  .nav__home {
+    flex: none;
+  }
+  .nav__home img {
+    width: 104px;
+    height: 54px;
+  }
+
+  /* v2.1/Body */
+  .nav__links {
+    display: flex;
+    gap: var(--space-32);
+    margin-left: var(--space-64);
+    font-size: 16px;
+    line-height: 26px;
+  }
+  .nav__links a:hover,
+  .nav-panel a:hover {
+    color: var(--amber);
+  }
+
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-24);
+    margin-left: auto;
+  }
+
+  /* language: v2.1/Small */
+  .lang {
+    position: relative;
+  }
+  .lang__toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+    padding: 0;
+    border: 0;
+    background: none;
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .lang__chevron {
+    transition: transform 0.15s ease;
+  }
+  .lang.is-open .lang__chevron {
+    transform: rotate(180deg);
+  }
+  .lang__menu {
+    position: absolute;
+    right: -12px;
+    top: calc(100% + 12px);
+    min-width: 168px;
+    padding: var(--space-8);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(7, 17, 42, 0.92);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px rgba(4, 10, 28, 0.4);
+  }
+  .lang__menu a {
+    display: block;
+    padding: var(--space-8) var(--space-12);
+    border-radius: var(--radius-8);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .lang__menu a:hover {
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .lang__menu a[aria-current] {
+    font-weight: 500;
+    color: var(--amber);
+  }
+
+  .nav__menu {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+  .nav__menu-close {
+    display: none;
+  }
+  .site-header.is-open .nav__menu-open {
+    display: none;
+  }
+  .site-header.is-open .nav__menu-close {
+    display: block;
+  }
+
+  .nav-panel {
+    height: calc(100vh - 72px);
+    height: calc(100dvh - 72px);
+    overflow-y: auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(7, 17, 42, 0.96);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  .nav-panel .container {
+    padding-block: var(--space-16) var(--space-24);
+  }
+  .nav-panel__links a {
+    display: block;
+    padding: var(--space-12) 0;
+    font-size: 20px;
+    line-height: 30px;
+  }
+  .nav-panel__langs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8) var(--space-24);
+    margin-top: var(--space-16);
+    padding-top: var(--space-16);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .nav-panel__langs a[aria-current] {
+    font-weight: 500;
+    color: var(--amber);
+  }
+
+  @media (max-width: 1023px) {
+    .nav {
+      height: 72px;
+    }
+    .nav__links,
+    .lang {
+      display: none;
+    }
+    .nav__actions {
+      gap: var(--space-12);
+    }
+    .nav__menu {
+      display: flex;
+    }
+  }
+  @media (max-width: 599px) {
+    .nav__home img {
+      width: 88px;
+      height: 46px;
+    }
+  }
+</style>

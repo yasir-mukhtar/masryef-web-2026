@@ -1,0 +1,37 @@
+/* Design tokens from the Figma file (variables "Masryef v2", text styles v2/ and v2.1/). */
+:root {
+  /* colour */
+  --white: #ffffff;
+  --navy-900: #0b1838;
+  --navy-950: #07112a;
+  --orange: #f49830;
+  --amber: #ffc46b;
+
+  /* spacing */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  /* radius */
+  --radius-8: 8px;
+  --radius-pill: 999px;
+
+  /* type: Mona Sans for headings, Funnel Sans for everything else */
+  --font-head: 'Mona Sans', system-ui, sans-serif;
+  --font-body: 'Funnel Sans', system-ui, sans-serif;
+
+  /* page grid: 1200px of content, 120px gutters at 1440 */
+  --content-max: 1200px;
+  --gutter: clamp(20px, 8.333vw, 120px);
+}
+
+@media (max-width: 599px) {
+  :root {
+    --gutter: 20px;
+  }
+}

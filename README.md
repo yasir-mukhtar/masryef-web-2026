@@ -14,6 +14,33 @@ Full-page previews: [current site](design/previews/current-home-desktop.jpg) · 
 
 ![Alternative A, Horizon, through the day](design/previews/hero-a-horizon-day.jpg)
 
+## The website
+
+The new site is being built in this repository with [Astro](https://astro.build) and deployed to Cloudflare. So far it has the home page hero: **Hero v3.1 · B2 · Globe · iteration 2** from Figma (page 07, frames `B2 · Globe / 01 Sunrise` to `/ 08 Predawn`).
+
+The sky is drawn live, so the eight Figma frames are eight moments of one 60-second day. The globe turns on its own and can be dragged; the chip at the bottom left names the part of the day and pauses the animation. People who ask their device for reduced motion see a still sunrise. On screens narrower than 1024px the text sits above the globe, and the sky behind the text stays deep so it reads at every hour.
+
+```bash
+npm install
+npm run dev       # local site at http://localhost:4321
+npm run build     # static site in dist/
+npm run deploy    # build and publish to Cloudflare (needs a Cloudflare login or API token)
+```
+
+Add `?h=12` to the address to hold a moment of the day (any hour from 0 to 24), for reviews and screenshots.
+
+| Path | What it holds |
+|---|---|
+| [`src/components/HeroGlobe.astro`](src/components/HeroGlobe.astro) | The hero section: sky, city pins, copy, time chip |
+| [`src/components/SiteNav.astro`](src/components/SiteNav.astro) | The navigation, with the language menu and a menu panel for small screens |
+| [`src/scripts/sunrise.js`](src/scripts/sunrise.js) | The sky and globe engine, ported from the prototype so it fits any screen size |
+| [`src/scripts/hero-globe.js`](src/scripts/hero-globe.js) | The B2 scene settings, where the globe sits at each screen size, the chip and the pins |
+| [`src/styles/tokens.css`](src/styles/tokens.css) | Colours, spacing and type from the Figma variables |
+| [`public/`](public) | Fonts, icons and images exported from Figma, and the land map |
+| [`wrangler.jsonc`](wrangler.jsonc) | Cloudflare settings: the built site is served as static files |
+
+Pages that are not built yet (About, Services, and so on) show a short "still being built" page.
+
 ## What the client asked for
 
 The client likes [stripe.com](https://stripe.com), [jeton.com](https://www.jeton.com) and [itscraft.com](https://itscraft.com). We read that as: colorful, modern, bold, distinctive and mature.
@@ -45,6 +72,7 @@ Next, the hero: keep the sunrise, but make it move. The sun rises from behind th
 | [`design/style-benchmark/`](design/style-benchmark) | Data and styles for the visual style benchmark board (page 06) |
 | [`design/hero-sunrise/`](design/hero-sunrise) | The sunrise hero: single-file prototypes (`alt-a-horizon.html` … `alt-d-live.html`, plus `alt-b2-globe.html`), an overview page (`index.html`), the engine (`src/sunrise.js`), the land map and Funnel Sans |
 | [`design/previews/`](design/previews) | Full-page images: the current site, the lo-fi wireframe, hi-fi v1 and hi-fi v2, both covers, and the hero alternatives (key frame and a day of eight moments each) |
+| [`src/`](src), [`public/`](public) | The website (see [The website](#the-website)) |
 | [`tools/`](tools) | Small scripts used to capture the live site, extract its copy, draw the dotted map, trace the logo, build the hi-fi pages and covers, measure reference sites and build the benchmark board |
 
 ## Rebuilding the hi-fi pages

@@ -1,0 +1,56 @@
+---
+/* Button v2.1 (Figma 71:56). Primary = orange; Ghost = on dark or sky. Sizes: L (48px), M (40px). */
+interface Props {
+  href: string;
+  variant?: 'primary' | 'ghost';
+  size?: 'l' | 'm';
+  class?: string;
+}
+const { href, variant = 'primary', size = 'l', class: className } = Astro.props;
+---
+
+<a class:list={['btn', `btn--${variant}`, `btn--${size}`, className]} href={href}><slot /></a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-8);
+    font-family: var(--font-body);
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  /* v2.1/Button L */
+  .btn--l {
+    height: 48px;
+    padding: 0 var(--space-24);
+    font-size: 16px;
+    line-height: 16px;
+  }
+  /* v2.1/Button M */
+  .btn--m {
+    height: 40px;
+    padding: 0 var(--space-16);
+    font-size: 14px;
+    line-height: 14px;
+  }
+  .btn--primary {
+    background: var(--orange);
+    color: var(--navy-900);
+  }
+  .btn--primary:hover {
+    background: #f6a648;
+  }
+  .btn--ghost {
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: var(--white);
+  }
+  .btn--ghost:hover {
+    border-color: var(--white);
+    background: rgba(255, 255, 255, 0.06);
+  }
+</style>
