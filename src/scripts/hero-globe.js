@@ -22,16 +22,9 @@ const SCENE = {
   },
 };
 
-// Phase chip icons (Figma: Hero / Phase chip): sunrise arrow for predawn and sunrise, sun for
-// morning to golden hour, sunset arrow for sunset and dusk, moon for night.
-const iconFor = name => name === 'Night' ? 'moon'
-  : (name === 'Predawn' || name === 'Sunrise') ? 'rise'
-  : (name === 'Sunset' || name === 'Dusk') ? 'set' : 'sun';
-
 function init(root) {
   const canvas = root.querySelector('[data-sky]');
   const inner = root.querySelector('[data-inner]'), copy = root.querySelector('[data-copy]');
-  const controls = root.querySelector('[data-controls]');
 
   // Where the globe sits. Wide screens follow the Figma frame: the globe's centre 210px in from
   // the content's right edge and just above the bottom, at full size from 1440px. Narrower screens
@@ -58,54 +51,25 @@ function init(root) {
   if (num('lon') !== null) scene.earth = { ...scene.earth, lon0: num('lon') };
 
   const hero = createSunrise(canvas, scene);
-  root.classList.add('is-live');
 
-  /* the time chip: phase name and icon, and the pause control (WCAG 2.2.2) */
-  const chip = root.querySelector('[data-chip]');
-  const name = chip.querySelector('[data-chip-name]'), icon = chip.querySelector('[data-chip-icon]');
-  const btn = chip.querySelector('[data-chip-toggle]'), btnIcon = btn.querySelector('img');
-  const hint = root.querySelector('[data-hint]');
-  const iconUrl = n => `${root.dataset.icons}${n}.svg`;
-  const setPhase = p => {
-    if (name.textContent === p) return;
-    name.textContent = p;
-    icon.src = iconUrl(iconFor(p));
-  };
-  const setPlay = on => {
-    btnIcon.src = iconUrl(on ? 'pause' : 'play');
-    btn.setAttribute('aria-label', on ? 'Pause the sky animation' : 'Play the sky animation');
-  };
-  hero.on('phase', p => setPhase(p.name));
-  hero.on('play', setPlay);
-  hero.on('interact', () => hint && hint.classList.add('is-done'));
-  btn.addEventListener('click', () => hero.toggle());
-  setPhase(hero.phaseOf(hero.state.hour));
-  setPlay(hero.state.playing);
-
-  /* city pins follow the globe as it turns. Hidden on the far side, below the hero's edge and
-     behind the time chip; the label moves to the dot's left when it would run off the screen. */
+  /* city pins follow the globe as it turns. Hidden on the far side and below the hero's edge;
+     the label moves to the dot's left when it would run off the screen. */
   const pins = [...root.querySelectorAll('[data-pin]')].map(el => ({ el, lat: +el.dataset.lat, lon: +el.dataset.lon, w: 0 }));
-  let bar = null;
-  const measurePins = () => {
-    for (const p of pins) p.w = p.el.offsetWidth;
-    const h = root.getBoundingClientRect(), c = controls.getBoundingClientRect();
-    bar = { x0: c.left - h.left - 12, x1: c.right - h.left + 12, y0: c.top - h.top - 16 };
-  };
+  let measured = false;
   hero.on('frame', () => {
     const { width, height } = hero.size();
-    if (!bar) measurePins();
+    if (!measured) { for (const p of pins) p.w = p.el.offsetWidth; measured = true; }
     for (const p of pins) {
       const q = hero.project(p.lat, p.lon);
       const flip = q.x + p.w > width - 8;
       const x = flip ? q.x - p.w : q.x;
-      const underBar = q.y > bar.y0 && x + p.w > bar.x0 && x < bar.x1;
       p.el.classList.toggle('is-flipped', flip);
       p.el.style.transform = `translate(${x.toFixed(1)}px, ${q.y.toFixed(1)}px)`;
-      p.el.style.opacity = q.z > 0.12 && q.y < height - 14 && !underBar ? Math.min(1, (q.z - 0.12) * 6) : 0;
+      p.el.style.opacity = q.z > 0.12 && q.y < height - 14 ? Math.min(1, (q.z - 0.12) * 6) : 0;
     }
   });
-  new ResizeObserver(() => { bar = null; }).observe(root);
-  document.fonts && document.fonts.ready.then(() => { bar = null; });
+  new ResizeObserver(() => { measured = false; }).observe(root);
+  document.fonts && document.fonts.ready.then(() => { measured = false; });
   hero.ready.then(() => hero.renderAt(hero.state.hour));
 
   // the home page sections below continue the globe and can restart the day (src/scripts/home.js)

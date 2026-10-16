@@ -3,7 +3,6 @@
    The sky is drawn live on a canvas (src/scripts/sunrise.js) and runs through a whole day in 60
    seconds; the eight Figma frames are moments of that loop. Drag the globe to turn it. */
 import Button from './Button.astro';
-import PhaseChip from './PhaseChip.astro';
 
 const pins = [
   { city: 'Kuala Lumpur', lat: 3.14, lon: 101.69, hq: true },
@@ -12,7 +11,7 @@ const pins = [
 ];
 ---
 
-<section class="hero" aria-labelledby="hero-title" data-hero-globe data-mask="/images/land-mask.png" data-icons="/icons/">
+<section class="hero" aria-labelledby="hero-title" data-hero-globe data-mask="/images/land-mask.png">
   <div class="hero__sky">
     <canvas class="hero__canvas" aria-hidden="true" data-sky></canvas>
     <noscript>
@@ -56,14 +55,6 @@ const pins = [
     </div>
 
     <div class="hero__stage" aria-hidden="true"></div>
-
-    <div class="hero__controls" data-controls>
-      <PhaseChip />
-      <p class="hero__hint" data-hint>
-        <img src="/icons/drag.svg" width="16" height="16" alt="" />
-        Drag the globe
-      </p>
-    </div>
   </div>
 </section>
 
@@ -168,15 +159,14 @@ const pins = [
     font-weight: 400;
   }
 
-  /* copy and controls sit over the sky; only they take the pointer, so the globe can be dragged */
+  /* the copy sits over the sky; only it takes the pointer, so the globe can be dragged */
   .hero__inner {
     position: relative;
     z-index: 2;
     height: 100%;
     pointer-events: none;
   }
-  .hero__copy,
-  .hero__controls {
+  .hero__copy {
     pointer-events: auto;
   }
   .hero__copy {
@@ -233,31 +223,6 @@ const pins = [
     font-weight: 500;
   }
 
-  /* bottom left: the time chip, then the drag hint */
-  .hero__controls {
-    position: absolute;
-    left: var(--gutter);
-    bottom: 40px;
-    display: none;
-    align-items: center;
-    gap: var(--space-16);
-  }
-  :global(.hero.is-live) .hero__controls {
-    display: flex;
-  }
-  /* v2.1/Small Regular */
-  .hero__hint {
-    display: flex;
-    align-items: center;
-    gap: var(--space-8);
-    font-size: 14px;
-    line-height: 20px;
-    transition: opacity 0.6s ease;
-  }
-  .hero__hint:global(.is-done) {
-    opacity: 0;
-  }
-
   .hero__stage {
     display: none;
   }
@@ -280,9 +245,6 @@ const pins = [
       display: block;
       flex: none;
       height: calc(min(78cqw, 380px) * 1.07 + 112px);
-    }
-    .hero__controls {
-      bottom: var(--space-24);
     }
   }
   @media (max-width: 599px) {

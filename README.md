@@ -22,7 +22,7 @@ The new site is being built in this repository with [Astro](https://astro.build)
 
 The sections read as one day: the sun marker beside each section label climbs from sunrise under the hero to night in the footer, and the backgrounds follow it from navy to midday blue, dusk and night. The globe under the hero carries on beneath the credentials band, turning with the hero. Other interactions: the audience panels open one at a time, the FAQ is a chat where the questions are chips, its "Ask a Shariah advisor" box fills in the contact form, the contact section shows the time in each office, the impact numbers count up once, and "Back to sunrise" in the footer scrolls to the top and starts the day again. The contact form opens the visitor's email app until a form service is connected.
 
-The sky is drawn live, so the eight Figma frames are eight moments of one 60-second day. The globe turns on its own and can be dragged; the chip at the bottom left names the part of the day and pauses the animation. People who ask their device for reduced motion see a still sunrise. On screens narrower than 1024px the text sits above the globe, and the sky behind the text stays deep so it reads at every hour.
+The sky is drawn live, so the eight Figma frames are eight moments of one 60-second day. The globe turns on its own and can be dragged. People who ask their device for reduced motion see a still sunrise. On screens narrower than 1024px the text sits above the globe, and the sky behind the text stays deep so it reads at every hour.
 
 ```bash
 npm install
@@ -35,10 +35,10 @@ Add `?h=12` to the address to hold a moment of the day (any hour from 0 to 24), 
 
 | Path | What it holds |
 |---|---|
-| [`src/components/HeroGlobe.astro`](src/components/HeroGlobe.astro) | The hero section: sky, city pins, copy, time chip |
+| [`src/components/HeroGlobe.astro`](src/components/HeroGlobe.astro) | The hero section: sky, city pins and copy |
 | [`src/components/SiteNav.astro`](src/components/SiteNav.astro) | The navigation, with the language menu and a menu panel for small screens |
 | [`src/scripts/sunrise.js`](src/scripts/sunrise.js) | The sky and globe engine, ported from the prototype so it fits any screen size |
-| [`src/scripts/hero-globe.js`](src/scripts/hero-globe.js) | The B2 scene settings, where the globe sits at each screen size, the chip and the pins |
+| [`src/scripts/hero-globe.js`](src/scripts/hero-globe.js) | The B2 scene settings, where the globe sits at each screen size, and the pins |
 | [`src/components/home/`](src/components/home) | The ten home page sections, from `Credentials.astro` to `SiteFooter.astro` |
 | [`src/scripts/home.js`](src/scripts/home.js) | The section interactions listed above |
 | [`src/styles/home.css`](src/styles/home.css) | What the sections share: section label, type sizes, chips, section head |
