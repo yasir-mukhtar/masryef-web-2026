@@ -21,6 +21,10 @@ colors:
   tangerine: "#f47b20"
   flame: "#e8501c"
   rust: "#b3410e"
+  sun-light: "#ffd27f"
+  sun-mid: "#f9a23b"
+  field-1: "#fff4de"
+  field-6: "#982f08"
 typography:
   display:
     fontFamily: "Inter Tight, system-ui, sans-serif"
@@ -75,7 +79,38 @@ typography:
     fontWeight: 500
     lineHeight: "20px"
     letterSpacing: "-0.005em"
+  body-small:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: "15px"
+    fontWeight: 400
+    lineHeight: "22px"
+  caption:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+    lineHeight: "18px"
+  micro:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: "12px"
+    fontWeight: 600
+    lineHeight: "16px"
+    letterSpacing: "0.08em"
+  artboard:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: "11px"
+    fontWeight: 500
+    lineHeight: "14px"
+  artboard-tiny:
+    fontFamily: "Inter Tight, system-ui, sans-serif"
+    fontSize: "10px"
+    fontWeight: 400
+    lineHeight: "12px"
 rounded:
+  hair: "2px"
+  r3: "3px"
+  r4: "4px"
+  r6: "6px"
+  ui8: "8px"
   r8: "10px"
   r12: "14px"
   r16: "20px"
@@ -225,6 +260,8 @@ A light ink-and-sun palette: one navy ink, warm neutrals for lines, and a single
 - **Lede** (400, 17px to 20px, 1.5, -0.01em): the hero intro and section intros.
 - **Body** (400, 16px, 26px): all running text. Intros and descriptions sit in Slate Ink; the rest in Ink Navy.
 - **Label** (500, 14px, 20px): chips, form labels, the language switch, small UI text.
+- **Body Small** (400, 15px, 22px), **Caption** (500, 13px, 18px) and **Micro** (600, 12px, 16px, uppercase, +0.08em): secondary lines, card meta, the small capitals above lists.
+- **Artboard** (11px and 10px): only inside the miniature documents in Services (the certificate, the chart, the review report), which are drawn at a reduced scale.
 
 ### Named Rules
 **The One Family Rule.** Inter Tight is the only face. Hierarchy comes from size and tracking, not from a second family or from bold: headings are 500, never 700.
@@ -258,7 +295,7 @@ Surfaces are flat at rest: a white card is defined by a warm hairline, not a sha
 
 ## Shapes
 
-The form language is the logo's arc. Corners are rounder than in the main proposal to agree with it: 10px for small rows, 14px for inputs and inner panels, 20px for menus and medium panels, 28px for cards and orange fields, and full pills for every button, chip, tag and pin.
+The form language is the logo's arc. Corners are rounder than in the main proposal to agree with it: 10px for small rows, 14px for inputs and inner panels, 20px for menus and medium panels, 28px for cards and orange fields, and full pills for every button, chip, tag and pin. Inside the miniature documents and on thin bars, finer corners (2px to 8px) keep the small scale believable.
 
 ### Ornaments
 Ornaments are decorative shapes cut from the arc. There are nine kinds: **disc**, **half disc** (a rising sun), **quarter disc**, **ring**, **thick arc** (the logo's own stroke, about a ninth of the shape's width, round caps), **concentric arcs** (a half disc in bands, fading upward), **dot field** (the globe's dots, 16px grid, soft round edge), **pill** and **striped disc**. Each is painted with one of the palette's gradients: sun, flame, gold, peach, tangerine, white, ink, or a 1.5px orange line.

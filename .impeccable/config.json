@@ -159,6 +159,24 @@
         ],
         "createdAt": "2026-10-17T01:22:10.000Z",
         "reason": "Claude (designer), skin B: the brief asks for a playful, animated page. The one overshoot curve (--ease-spring, 0.34 1.56 0.64 1) is used only for shapes popping in and small presses; reading content still arrives on ease-out, and reduced motion removes it."
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#000",
+        "files": [
+          "src/components/HeroGlobe.astro",
+          "src/components/Ornament.astro",
+          "src/components/home/Impact.astro",
+          "src/components/home/Process.astro",
+          "src/components/home/Audience.astro",
+          "src/components/home/Contact.astro",
+          "src/components/home/Awards.astro",
+          "src/components/home/Services.astro",
+          "src/components/home/Why.astro",
+          "src/components/home/Faq.astro"
+        ],
+        "createdAt": "2026-10-17T01:41:28.000Z",
+        "reason": "Claude (designer), skin B: #000 here is mask paint (CSS mask-image stops say where a layer shows), never a colour anyone sees."
       }
     ]
   }
