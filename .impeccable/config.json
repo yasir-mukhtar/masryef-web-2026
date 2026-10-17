@@ -19,7 +19,7 @@
           "design/hifi-v2/page.src.html"
         ],
         "createdAt": "2026-10-15T13:42:17.900Z",
-        "reason": "Claude (designer): Inter is not the interface font here; it renders only the single Cyrillic word '\u0420\u0443\u0441\u0441\u043a\u0438\u0439' in the language switcher, because Mona Sans has no Cyrillic."
+        "reason": "Claude (designer): Inter is not the interface font here; it renders only the single Cyrillic word 'Русский' in the language switcher, because Mona Sans has no Cyrillic."
       },
       {
         "rule": "oversized-h1",
@@ -138,6 +138,27 @@
         ],
         "createdAt": "2026-10-16T06:15:08.829Z",
         "reason": "Measured on the render: panel labels sit above the bright horizon strip; worst real contrast 4.5:1 (midday panel), others 6.8 to 13.5:1. The detector compares text with each gradient's lightest stop, which no text overlaps."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "src/styles/global.css"
+        ],
+        "createdAt": "2026-10-17T01:22:10.000Z",
+        "reason": "Claude (designer), skin B: the brief asks for type close to Sequel Sans (Jeton's face, a paid font). Of 16 free faces measured against Sequel Sans Display, Inter Tight scored 0.55 glyph overlap at the same width; the next best was 0.29. It is the only one that answers the brief."
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "*",
+        "files": [
+          "src/styles/tokens.css",
+          "src/components/HeroGlobe.astro",
+          "src/components/home/Awards.astro",
+          "src/components/home/Faq.astro"
+        ],
+        "createdAt": "2026-10-17T01:22:10.000Z",
+        "reason": "Claude (designer), skin B: the brief asks for a playful, animated page. The one overshoot curve (--ease-spring, 0.34 1.56 0.64 1) is used only for shapes popping in and small presses; reading content still arrives on ease-out, and reduced motion removes it."
       }
     ]
   }
