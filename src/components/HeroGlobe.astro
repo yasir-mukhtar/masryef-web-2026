@@ -518,10 +518,9 @@ const words = 'Your journey in Islamic finance begins here.'.split(' ');
       --w: 56px !important;
       --h: 56px !important;
     }
+    /* stacked, the dots would sit on the turning globe and spin against it: leave them out */
     .hero__orns :global(.o-dots) {
-      left: 4%;
-      top: auto;
-      bottom: 8%;
+      display: none;
     }
     .hero__orns :global(.o-arc) {
       display: none;
