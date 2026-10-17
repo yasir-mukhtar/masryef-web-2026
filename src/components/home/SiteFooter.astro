@@ -152,11 +152,12 @@ const year = new Date().getFullYear();
       var(--line-300) 100%
     );
   }
+  /* the sky runs out to the page's edges, past the content's gutters */
   .close__sky {
     position: absolute;
     z-index: -1;
-    left: 0;
-    right: 0;
+    left: calc(-1 * var(--gutter));
+    right: calc(-1 * var(--gutter));
     bottom: 0;
     height: 380px;
     overflow: hidden;
@@ -341,6 +342,16 @@ const year = new Date().getFullYear();
     }
     .legal {
       flex-direction: column;
+    }
+  }
+  /* phones: the contact section's planet is enough of a horizon, so the closing line follows the
+     form closely */
+  @media (max-width: 599px) {
+    .foot__earth {
+      display: none;
+    }
+    .foot__inner {
+      padding-top: var(--space-24);
     }
   }
 </style>

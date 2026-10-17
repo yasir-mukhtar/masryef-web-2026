@@ -11,7 +11,7 @@ const SCENE = {
     spacing: 1.1, dot: 1.7, seaSpacing: 2.6, seaDot: 1.05, latBand: [-60, 80], tiltRange: 24, grabPad: 8,
   },
   palette: {
-    haze: 'rgba(255, 201, 153, 0.5)',
+    haze: 'rgba(246, 132, 44, 0.42)',
     body: [[0, '#FFFFFF'], [0.45, '#FFF8F1'], [0.8, '#FFEBDA'], [1, '#FFDDC2']],
     sea: '#EFA770', seaA: 0.36,
     land: '#EE6A1A', landA: 0.92,
