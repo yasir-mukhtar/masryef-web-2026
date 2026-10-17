@@ -71,8 +71,9 @@ Pages that are not built yet (About, Services, and so on) show a short "still be
 To put skin B online at b-masryef.luncur.in, once, in the Cloudflare dashboard:
 
 1. Go to **Workers & Pages**, then **Create**, then **Import a repository**, and pick this repository.
-2. Name the Worker `masryef-web-2026-b`. Set the production branch to this one (`claude/amazing-brahmagupta-lulbvb`), the build command to `npm run build` and the deploy command to `npx wrangler deploy --env b`.
-3. Save and deploy. Every push to this branch then publishes it again. If `b-masryef.luncur.in` does not appear under the Worker's **Settings**, then **Domains & Routes**, add it there as a **Custom domain**.
+2. Set **Project name** to `masryef-web-2026-b`, **Build command** to `npm run build` and **Deploy command** to `npx wrangler deploy --env b`. Under **Advanced settings**, leave **Path** as `/` (the project sits at the top of the repository). Deploy.
+3. The create screen has no branch choice, so that first build uses the repository's default branch on GitHub. That branch (`claude/bold-planck-y90lae`) holds only the early design files, so the build stops with "Could not read package.json"; nothing is published. Open the new Worker, go to **Settings**, then **Build**, then **Branch control**, and set **Production branch** to `claude/amazing-brahmagupta-lulbvb`.
+4. The next push to this branch builds and publishes skin B. If `b-masryef.luncur.in` does not appear under the Worker's **Settings**, then **Domains & Routes**, add it there as a **Custom domain**.
 
 Or, from a computer signed in to Cloudflare: `npm run deploy` on this branch (it runs `wrangler deploy --env b`). Never run a plain `wrangler deploy` from this branch: without `--env b` it would publish skin B over the main proposal.
 
