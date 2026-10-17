@@ -1,5 +1,7 @@
 # Masryef.com home page redesign (2026)
 
+> **This branch is skin B, "Orbit"**: an alternative look for the same home page, for the client to compare with the main proposal at [masryef.luncur.in](https://masryef.luncur.in). Same sections, same words, same interactions; a light page where orange lives in soft moving fields and in shapes cut from the logo's arc, with type in Inter Tight (the free face closest to Sequel Sans). It is published as its own Cloudflare Worker, `masryef-web-2026-b`, at **b-masryef.luncur.in**, so it never replaces the main proposal. See [Skin B](#skin-b-orbit) below.
+
 A proposal for a new home page for [masryef.com](https://masryef.com/). The design work lives in Figma. This repository keeps the written research and the source of the high-fidelity page, so the work can be reviewed, changed and rebuilt.
 
 **Figma file:** https://www.figma.com/design/2kL8SAhMsU5vAjs8qwzu49/Masryef
@@ -18,7 +20,7 @@ Full-page previews: [current site](design/previews/current-home-desktop.jpg) · 
 
 ## The website
 
-The new site is being built in this repository with [Astro](https://astro.build) and deployed to Cloudflare. The home page is complete: the hero, **Hero v3.1 · B2 · Globe · iteration 2** from Figma (page 07, frames `B2 · Globe / 01 Sunrise` to `/ 08 Predawn`), followed by the ten sections of the page rhythm (Figma page 08.00, one section per page 08.01 to 08.10).
+The new site is being built in this repository with [Astro](https://astro.build) and deployed to Cloudflare. This section describes the main proposal; on this branch the same page wears skin B (see [Skin B](#skin-b-orbit)), so where the two differ (the sky, the colours, the fonts) skin B wins. The home page is complete: the hero, **Hero v3.1 · B2 · Globe · iteration 2** from Figma (page 07, frames `B2 · Globe / 01 Sunrise` to `/ 08 Predawn`), followed by the ten sections of the page rhythm (Figma page 08.00, one section per page 08.01 to 08.10).
 
 The sections read as one day: the sun marker beside each section label climbs from sunrise under the hero to night in the footer, and the backgrounds follow it from navy to midday blue, dusk and night. The globe under the hero carries on beneath the credentials band, turning with the hero. Other interactions: the audience panels open one at a time, the FAQ is a chat where the questions are chips, its "Ask a Shariah advisor" box fills in the contact form, the contact section shows the time in each office, the impact numbers count up once, and "Back to sunrise" in the footer scrolls to the top and starts the day again. The contact form opens the visitor's email app until a form service is connected.
 
@@ -33,23 +35,46 @@ npm run build     # static site in dist/
 npm run deploy    # build and publish to Cloudflare (needs a Cloudflare login or API token)
 ```
 
-Add `?h=12` to the address to hold a moment of the day (any hour from 0 to 24), for reviews and screenshots.
+On the main proposal, add `?h=12` to the address to hold a moment of the day. On skin B, add `?still` to hold the globe.
 
 | Path | What it holds |
 |---|---|
-| [`src/components/HeroGlobe.astro`](src/components/HeroGlobe.astro) | The hero section: sky, city pins and copy |
+| [`src/components/HeroGlobe.astro`](src/components/HeroGlobe.astro) | The hero section: the orange field, the sun, the floating shapes, city pins and copy |
 | [`src/components/SiteNav.astro`](src/components/SiteNav.astro) | The navigation, with the language menu and a menu panel for small screens |
-| [`src/scripts/sunrise.js`](src/scripts/sunrise.js) | The sky and globe engine, ported from the prototype so it fits any screen size |
-| [`src/scripts/hero-globe.js`](src/scripts/hero-globe.js) | The B2 scene settings, where the globe sits at each screen size, and the pins |
+| [`src/scripts/globe.js`](src/scripts/globe.js) | Skin B's light globe engine: dots, orbits, flight paths, dragging (it replaces the main proposal's `sunrise.js`) |
+| [`src/scripts/hero-globe.js`](src/scripts/hero-globe.js) | The hero's scene settings, where the globe sits at each screen size, the pins, the sun's rise and the pointer drift |
+| [`src/components/Ornament.astro`](src/components/Ornament.astro), [`src/scripts/motion.js`](src/scripts/motion.js) | Skin B's shapes and the motion every section shares |
 | [`src/components/home/`](src/components/home) | The ten home page sections, from `Credentials.astro` to `SiteFooter.astro` |
 | [`src/scripts/home.js`](src/scripts/home.js) | The section interactions listed above |
 | [`src/styles/home.css`](src/styles/home.css) | What the sections share: section label, type sizes, chips, section head |
 | [`src/data/art.json`](src/data/art.json) | Positions for the process steps and the map labels, written with the artwork |
-| [`src/styles/tokens.css`](src/styles/tokens.css) | Colours, spacing and type from the Figma variables |
+| [`src/styles/tokens.css`](src/styles/tokens.css) | Colours, spacing and type (skin B's light palette and Inter Tight) |
 | [`public/`](public) | Fonts, icons and images exported from Figma, the land map, and the section artwork in `public/art/` |
-| [`wrangler.jsonc`](wrangler.jsonc) | Cloudflare settings: the built site is served as static files |
+| [`wrangler.jsonc`](wrangler.jsonc) | Cloudflare settings: the built site is served as static files, by skin B's own Worker |
 
 Pages that are not built yet (About, Services, and so on) show a short "still being built" page.
+
+## Skin B, "Orbit"
+
+**Brief:** keep the structure of masryef.luncur.in, but make it light; use orange in decorative backgrounds and ornaments; playful and animated, with thoughtful animation and ornament placement; modern abstract; typography close to Sequel Sans. References: [stripe.com](https://stripe.com) and [jeton.com](https://www.jeton.com).
+
+**What changed from the main proposal**
+
+- **Light page.** Pure white ground (no broken white), navy ink for all text. No dark sections.
+- **Orange as fields and ornaments.** Soft orange gradients drift behind the hero and fill a few panels; ornaments are shapes cut from the logo's arc: discs, half discs, quarter discs, rings, thick arcs, concentric arcs, plus the globe's dots. They are built by one component, [`src/components/Ornament.astro`](src/components/Ornament.astro).
+- **Type.** Jeton sets everything in Sequel Sans Display, a paid font. We measured 16 free fonts against it letter by letter; Inter Tight was by far the closest (about twice as similar as the next one, with the same width). It is self-hosted from `public/fonts/` under the SIL Open Font License.
+- **Hero.** The globe stays, with the three offices pinned, but it is light: orange dots for land, a faint dot grid for the sea, two orbits with satellites, and dotted flight paths from Kuala Lumpur to Dubai and Perth. An orange sun rises from behind it when the page opens. Floating shapes lean towards the pointer. The globe can still be dragged.
+- **Motion.** One grammar for the whole page ([`src/scripts/motion.js`](src/scripts/motion.js) and [`src/styles/home.css`](src/styles/home.css)): as a section arrives its shapes pop in with a small spring, its arcs draw themselves and its heading rises from behind a line, the way the sun does. Shapes float on slow loops and drift a little with the scroll. Each section keeps its own moment from the main proposal (the certificate being endorsed, the path being drawn, the numbers counting up, the award photo following the pointer, the FAQ question travelling). People who ask for reduced motion see everything still, in its final state.
+
+**Publishing it.** `wrangler.jsonc` on this branch names a separate Worker, `masryef-web-2026-b`, with the custom domain `b-masryef.luncur.in`. To put it online once, in the Cloudflare dashboard:
+
+1. Go to **Workers & Pages**, then **Create**, then **Import a repository**, and pick this repository.
+2. Name the Worker `masryef-web-2026-b`. Set the branch to this one (`claude/amazing-brahmagupta-lulbvb`), the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
+3. Save and deploy. Every push to this branch then publishes it again. If `b-masryef.luncur.in` does not appear under the Worker's **Settings**, then **Domains & Routes**, add it there as a **Custom domain**.
+
+Or, from a computer signed in to Cloudflare: `npm run deploy` on this branch. Either way the main proposal's Worker (`masryef-web-2026`, masryef.luncur.in) is not touched.
+
+Add `?still` to the address to hold the globe still, for screenshots.
 
 ## What the client asked for
 

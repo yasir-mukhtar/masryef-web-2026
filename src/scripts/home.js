@@ -1,7 +1,6 @@
-import { landDots } from './sunrise.js';
+import { landDots } from './globe.js';
 
-/* Home page sections (Figma pages 08.01 to 08.10): the small interactions that make each one
-   more than a picture. Every part checks for its own markup, so the file is safe to load anywhere.
+/* Home page sections, skin B: the small interactions that make each one more than a picture. Every part checks for its own markup, so the file is safe to load anywhere.
    Without JavaScript the page still reads in full: the first panel, question and award are open,
    the numbers show their final values and the contact form falls back to a mailto: action. */
 
@@ -29,7 +28,8 @@ function armOnce(el, play, { target = el, ...io } = {}) {
   obs.observe(target);
 }
 
-/* 01 · Credentials: the hero's globe carries on under the band, turning with it */
+/* 01 · Credentials: the hero's globe carries on under the band, turning with it, and fades into
+   the white page */
 function credentialsGlobe(hero) {
   const canvas = document.querySelector('[data-cred-globe]');
   const root = document.querySelector('[data-hero-globe]');
@@ -55,22 +55,22 @@ function credentialsGlobe(hero) {
     ctx.clearRect(0, 0, W, H);
     if (cy + R < 0) return;
 
-    // the night side of the planet, with a faint rim (the same paint as the Figma band)
-    const body = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
-    body.addColorStop(0, '#12234F');
-    body.addColorStop(0.86, '#0A1636');
-    body.addColorStop(1, '#0A1636');
+    // the lower half of the light planet: peach body, a hairline rim
+    const body = ctx.createRadialGradient(cx, cy - R, 0, cx, cy - R, R * 1.9);
+    body.addColorStop(0, '#FFF3E8');
+    body.addColorStop(0.6, '#FFE6D2');
+    body.addColorStop(1, '#FFDCC0');
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, Math.PI * 2);
     ctx.fillStyle = body;
     ctx.fill();
-    ctx.strokeStyle = 'rgba(44, 74, 138, 0.55)';
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(232, 80, 28, 0.22)';
+    ctx.lineWidth = 1.2;
     ctx.stroke();
 
     if (dots) {
       const sl0 = Math.sin(g.lon0), cl0 = Math.cos(g.lon0), st = Math.sin(g.tilt), ct = Math.cos(g.tilt);
-      const size = 1.4 * g.scale;
+      const size = 1.5 * g.scale;
       const near = new Path2D(), far = new Path2D();
       for (let i = 0; i < dots.n; i++) {
         const sinD = dots.so[i] * cl0 - dots.co[i] * sl0;
@@ -83,19 +83,21 @@ function credentialsGlobe(hero) {
         const x = cx + R * dots.cl[i] * sinD;
         if (x < -4 || x > W + 4) continue;
         const w = size * 2 * (0.55 + 0.45 * z), h = Math.max(0.7, size * 2 * Math.max(0.35, z));
-        (z > 0.55 ? near : far).rect(x - w / 2, y - h / 2, w, h);
+        const path = z > 0.55 ? near : far;
+        path.moveTo(x + w / 2, y);
+        path.ellipse(x, y, w / 2, h / 2, 0, 0, Math.PI * 2);
       }
-      ctx.fillStyle = 'rgba(79, 111, 176, 0.5)';
+      ctx.fillStyle = 'rgba(238, 106, 26, 0.38)';
       ctx.fill(far);
-      ctx.fillStyle = 'rgba(111, 143, 208, 0.62)';
+      ctx.fillStyle = 'rgba(238, 106, 26, 0.6)';
       ctx.fill(near);
     }
 
-    // fade into the band's navy towards the bottom
+    // fade into the white page towards the bottom
     const fade = ctx.createLinearGradient(0, 0, 0, H);
-    fade.addColorStop(0, 'rgba(7, 17, 42, 0)');
-    fade.addColorStop(0.55, 'rgba(7, 17, 42, 0.35)');
-    fade.addColorStop(1, 'rgba(7, 17, 42, 0.85)');
+    fade.addColorStop(0, 'rgba(255, 255, 255, 0)');
+    fade.addColorStop(0.5, 'rgba(255, 255, 255, 0.55)');
+    fade.addColorStop(1, 'rgba(255, 255, 255, 0.95)');
     ctx.fillStyle = fade;
     ctx.fillRect(0, 0, W, H);
   };
@@ -106,7 +108,7 @@ function credentialsGlobe(hero) {
   }
   new ResizeObserver(() => { size(); queue(); }).observe(canvas);
   hero.on('frame', queue);
-  landDots(root.dataset.mask, hero.scene.earth.spacing || 1.05).then(d => { dots = d; queue(); });
+  landDots(root.dataset.mask, hero.scene.earth.spacing || 1.1).then(d => { dots = d; queue(); });
   size();
   queue();
 }
@@ -456,7 +458,8 @@ function contact() {
   };
 }
 
-/* 10 · Footer: a greeting for the hour in Kuala Lumpur, and "Back to sunrise" */
+/* 10 · Footer: a greeting for the hour in Kuala Lumpur, and "Back to sunrise", which scrolls to the
+   top and lets the hero's sun rise again */
 function footer() {
   const greet = document.querySelector('[data-greeting]');
   if (greet) {
@@ -468,8 +471,7 @@ function footer() {
     if (!hero) return; // the link still goes to the top of the page
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    hero.renderAt(reduce ? hero.scene.stillHour || 6.15 : hero.scene.startHour ?? 5.4);
-    if (!reduce) hero.play();
+    if (hero.rise) setTimeout(hero.rise, reduce ? 0 : 450);
     const title = document.getElementById('hero-title');
     if (title) {
       title.setAttribute('tabindex', '-1');

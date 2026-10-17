@@ -1,6 +1,6 @@
 ---
-/* Hero / Nav (Figma 71:133), "on sky" version: white text over the moving sky. Below 1024px the
-   links and languages move into a menu panel. */
+/* Navigation, skin B: ink on the white hero. Below 1024px the links and languages move into a
+   menu panel. */
 import Button from './Button.astro';
 
 const links = [
@@ -136,10 +136,35 @@ const languages = [
     margin-left: var(--space-64);
     font-size: 16px;
     line-height: 26px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
-  .nav__links a:hover,
+  .nav__links a {
+    position: relative;
+  }
+  /* a small arc rises under the link, the logo's arc in miniature */
+  .nav__links a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    width: 16px;
+    height: 8px;
+    border: 2px solid var(--tangerine);
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    transform: translate(-50%, 6px) scale(0.4);
+    opacity: 0;
+    transition:
+      transform 0.35s var(--ease-spring),
+      opacity 0.2s ease;
+  }
+  .nav__links a:hover::after {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+  }
   .nav-panel a:hover {
-    color: var(--amber);
+    color: var(--rust);
   }
 
   .nav__actions {
@@ -180,12 +205,10 @@ const languages = [
     animation: menu-in 0.18s var(--ease-out);
     min-width: 168px;
     padding: var(--space-8);
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(7, 17, 42, 0.92);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 12px 32px rgba(4, 10, 28, 0.4);
+    border-radius: var(--radius-16);
+    border: 1px solid var(--line-200);
+    background: var(--white);
+    box-shadow: 0 14px 36px rgba(120, 60, 10, 0.12);
   }
   .lang__menu a {
     display: block;
@@ -195,11 +218,11 @@ const languages = [
     line-height: 20px;
   }
   .lang__menu a:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--peach-50);
   }
   .lang__menu a[aria-current] {
     font-weight: 500;
-    color: var(--amber);
+    color: var(--rust);
   }
 
   .nav__menu {
@@ -230,10 +253,8 @@ const languages = [
     height: calc(100vh - 72px);
     height: calc(100dvh - 72px);
     overflow-y: auto;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(7, 17, 42, 0.96);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line-200);
+    background: var(--white);
   }
   .nav-panel .container {
     padding-block: var(--space-16) var(--space-24);
@@ -241,8 +262,10 @@ const languages = [
   .nav-panel__links a {
     display: block;
     padding: var(--space-12) 0;
-    font-size: 20px;
-    line-height: 30px;
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 500;
+    letter-spacing: -0.03em;
   }
   .nav-panel__links li {
     animation: link-in 0.4s var(--ease-out) both;
@@ -286,13 +309,13 @@ const languages = [
     gap: var(--space-8) var(--space-24);
     margin-top: var(--space-16);
     padding-top: var(--space-16);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid var(--line-200);
     font-size: 14px;
     line-height: 20px;
   }
   .nav-panel__langs a[aria-current] {
     font-weight: 500;
-    color: var(--amber);
+    color: var(--rust);
   }
 
   @media (max-width: 1023px) {
