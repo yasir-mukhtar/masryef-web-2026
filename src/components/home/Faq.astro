@@ -427,6 +427,15 @@ const topicName: Record<Topic, string> = { about: 'About Masryef', regulation: '
     }
   }
   @media (max-width: 599px) {
+    .ask :global(.ask__ring) {
+      --w: 110px !important;
+      --h: 110px !important;
+      right: -48px;
+      top: -40px;
+    }
+    .ask :global(.ask__dot) {
+      display: none;
+    }
     .bubble-q {
       font-size: 17px;
       line-height: 24px;

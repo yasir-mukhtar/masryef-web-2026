@@ -144,8 +144,9 @@ const stats = [
     right: 0;
     top: 0;
   }
+  /* the caption stops short of the quarter sun in the corner */
   .tile--map .cap {
-    max-width: 300px;
+    max-width: min(300px, calc(100% - 150px));
     color: var(--ink-700);
   }
   .map {
@@ -289,6 +290,9 @@ const stats = [
     .tile--map :global(.orn-map-sun) {
       --w: 110px !important;
       --h: 110px !important;
+    }
+    .tile--map .cap {
+      max-width: calc(100% - 96px);
     }
     .map {
       margin: var(--space-16) -24px 0;

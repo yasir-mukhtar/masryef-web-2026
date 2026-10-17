@@ -67,7 +67,7 @@ const facts = [
       </div>
       <span class="versus__arrow" aria-hidden="true"><Icon name="arrow" size={20} color="#FFC46B" /></span>
       <div class="way way--masryef">
-        <Ornament kind="half" paint="gold" size={300} float="none" i={1} class="orn-why-sun" />
+        <Ornament kind="half" paint="gold" size={240} float="none" i={1} class="orn-why-sun" />
         <Ornament kind="ring" paint="white" size={92} float="spin" dur={30} i={2} class="orn-why-ring" />
         <h3 class="way__head">
           <svg width="30" height="7" viewBox="0 0 30 7" aria-hidden="true"><path d="M1 6C8 0.5 22 0.5 29 6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path></svg>
@@ -140,9 +140,10 @@ const facts = [
     color: var(--navy-900);
   }
   /* ornaments are placed through :global(), since a scoped class does not reach a child component */
+  /* a sun setting into the corner, below the last line of text */
   .way--masryef :global(.orn-why-sun) {
-    right: -64px;
-    bottom: 0;
+    right: -100px;
+    bottom: -48px;
     opacity: 0.85;
   }
   .way--masryef :global(.orn-why-ring) {
