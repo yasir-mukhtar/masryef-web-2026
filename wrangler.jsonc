@@ -1,14 +1,23 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  // Skin B "Orbit": its own Worker, so deploying this branch never touches the main proposal
-  // (Worker "masryef-web-2026" on masryef.luncur.in). Static assets only: no Worker code runs,
-  // Cloudflare serves the built site from dist/.
-  "name": "masryef-web-2026-b",
+  // Static assets only: no Worker code runs, Cloudflare serves the built site from dist/.
+  // The top level stays the main proposal's Worker so its Git builds can preview this branch.
+  "name": "masryef-web-2026",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
   },
-  "routes": [{ "pattern": "b-masryef.luncur.in", "custom_domain": true }],
-  "workers_dev": true
+  "env": {
+    // Skin B "Orbit" is published as its own Worker, masryef-web-2026-b, on b-masryef.luncur.in:
+    // `npm run deploy` (wrangler deploy --env b). It never touches masryef.luncur.in.
+    "b": {
+      "assets": {
+        "directory": "./dist",
+        "not_found_handling": "404-page"
+      },
+      "routes": [{ "pattern": "b-masryef.luncur.in", "custom_domain": true }],
+      "workers_dev": true
+    }
+  }
 }

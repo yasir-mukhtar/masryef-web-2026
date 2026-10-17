@@ -1,6 +1,6 @@
 # Masryef.com home page redesign (2026)
 
-> **This branch is skin B, "Orbit"**: an alternative look for the same home page, for the client to compare with the main proposal at [masryef.luncur.in](https://masryef.luncur.in). Same sections, same words, same interactions; a light page where orange lives in soft moving fields and in shapes cut from the logo's arc, with type in Inter Tight (the free face closest to Sequel Sans). It is published as its own Cloudflare Worker, `masryef-web-2026-b`, at **b-masryef.luncur.in**, so it never replaces the main proposal. See [Skin B](#skin-b-orbit) below.
+> **This branch is skin B, "Orbit"**: an alternative look for the same home page, for the client to compare with the main proposal at [masryef.luncur.in](https://masryef.luncur.in). Same sections, same words, same interactions; a light page where orange lives in soft moving fields and in shapes cut from the logo's arc, with type in Inter Tight (the free face closest to Sequel Sans). It is published as its own Cloudflare Worker, `masryef-web-2026-b`, at **b-masryef.luncur.in** (`npm run deploy` here runs `wrangler deploy --env b`), so it never replaces the main proposal. See [Skin B](#skin-b-orbit) below.
 
 A proposal for a new home page for [masryef.com](https://masryef.com/). The design work lives in Figma. This repository keeps the written research and the source of the high-fidelity page, so the work can be reviewed, changed and rebuilt.
 
@@ -32,7 +32,7 @@ The sky is drawn live, so the eight Figma frames are eight moments of one 60-sec
 npm install
 npm run dev       # local site at http://localhost:4321
 npm run build     # static site in dist/
-npm run deploy    # build and publish to Cloudflare (needs a Cloudflare login or API token)
+npm run deploy    # build and publish skin B to its own Worker (needs a Cloudflare login or API token)
 ```
 
 On the main proposal, add `?h=12` to the address to hold a moment of the day. On skin B, add `?still` to hold the globe.
@@ -50,7 +50,7 @@ On the main proposal, add `?h=12` to the address to hold a moment of the day. On
 | [`src/data/art.json`](src/data/art.json) | Positions for the process steps and the map labels, written with the artwork |
 | [`src/styles/tokens.css`](src/styles/tokens.css) | Colours, spacing and type (skin B's light palette and Inter Tight) |
 | [`public/`](public) | Fonts, icons and images exported from Figma, the land map, and the section artwork in `public/art/` |
-| [`wrangler.jsonc`](wrangler.jsonc) | Cloudflare settings: the built site is served as static files, by skin B's own Worker |
+| [`wrangler.jsonc`](wrangler.jsonc) | Cloudflare settings: the built site is served as static files; environment `b` is skin B's own Worker |
 
 Pages that are not built yet (About, Services, and so on) show a short "still being built" page.
 
@@ -66,13 +66,15 @@ Pages that are not built yet (About, Services, and so on) show a short "still be
 - **Hero.** The globe stays, with the three offices pinned, but it is light: orange dots for land, a faint dot grid for the sea, two orbits with satellites, and dotted flight paths from Kuala Lumpur to Dubai and Perth. An orange sun rises from behind it when the page opens. Floating shapes lean towards the pointer. The globe can still be dragged.
 - **Motion.** One grammar for the whole page ([`src/scripts/motion.js`](src/scripts/motion.js) and [`src/styles/home.css`](src/styles/home.css)): as a section arrives its shapes pop in with a small spring, its arcs draw themselves and its heading rises from behind a line, the way the sun does. Shapes float on slow loops and drift a little with the scroll. Each section keeps its own moment from the main proposal (the certificate being endorsed, the path being drawn, the numbers counting up, the award photo following the pointer, the FAQ question travelling). People who ask for reduced motion see everything still, in its final state.
 
-**Publishing it.** `wrangler.jsonc` on this branch names a separate Worker, `masryef-web-2026-b`, with the custom domain `b-masryef.luncur.in`. To put it online once, in the Cloudflare dashboard:
+**Publishing it.** Skin B has its own Cloudflare Worker, `masryef-web-2026-b`, with the custom domain `b-masryef.luncur.in`. In `wrangler.jsonc` it is the environment `b`; the top level stays the main proposal's Worker, exactly as on `main`, so the main project's Git builds can still make a preview of this branch (their link appears on the pull request) without ever publishing it to masryef.luncur.in.
+
+To put skin B online at b-masryef.luncur.in, once, in the Cloudflare dashboard:
 
 1. Go to **Workers & Pages**, then **Create**, then **Import a repository**, and pick this repository.
-2. Name the Worker `masryef-web-2026-b`. Set the branch to this one (`claude/amazing-brahmagupta-lulbvb`), the build command to `npm run build` and the deploy command to `npx wrangler deploy`.
+2. Name the Worker `masryef-web-2026-b`. Set the production branch to this one (`claude/amazing-brahmagupta-lulbvb`), the build command to `npm run build` and the deploy command to `npx wrangler deploy --env b`.
 3. Save and deploy. Every push to this branch then publishes it again. If `b-masryef.luncur.in` does not appear under the Worker's **Settings**, then **Domains & Routes**, add it there as a **Custom domain**.
 
-Or, from a computer signed in to Cloudflare: `npm run deploy` on this branch. Either way the main proposal's Worker (`masryef-web-2026`, masryef.luncur.in) is not touched.
+Or, from a computer signed in to Cloudflare: `npm run deploy` on this branch (it runs `wrangler deploy --env b`). Never run a plain `wrangler deploy` from this branch: without `--env b` it would publish skin B over the main proposal.
 
 Add `?still` to the address to hold the globe still, for screenshots.
 
