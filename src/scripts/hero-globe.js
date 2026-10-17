@@ -145,9 +145,8 @@ function init(root) {
   });
   globe.rise = rise;
 
-  // the home page sections below continue the globe and can replay the sunrise (src/scripts/home.js)
+  // "Back to sunrise" in the footer replays the sunrise (src/scripts/home.js)
   window.masryefHero = globe;
-  document.dispatchEvent(new CustomEvent('masryef:hero', { detail: globe }));
 }
 
 const root = document.querySelector('[data-hero-globe]');

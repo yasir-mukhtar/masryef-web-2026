@@ -30,7 +30,7 @@ const offices = [
 <section class="sec sec--field contact" id="contact" aria-labelledby="contact-title" data-contact data-motion>
   <div class="contact__glow" aria-hidden="true"><i></i><i></i><i></i></div>
   <img class="art contact__sky" src="/art/contact-sky.svg" width="1440" height="1040" alt="" loading="lazy" />
-  <Ornament kind="ring" paint="white" size={120} float="bob" dur={12} depth={0.08} class="contact__ring" i={0} />
+  <Ornament kind="ring" paint="white" size={120} float="bob" dur={12} class="contact__ring" i={0} />
   <Ornament kind="dots" paint="white" size={150} float="none" depth={-0.06} class="contact__dots" i={1} />
   <div class="container contact__grid">
     <div class="contact__intro">
@@ -193,13 +193,14 @@ const offices = [
     height: auto;
     transform: translateX(-50%);
   }
+  /* the ring bleeds half off the right edge; the dots sit inside the left margin */
   .contact :global(.contact__ring) {
-    right: -44px;
-    top: 72px;
+    right: -60px;
+    top: 168px;
     opacity: 0.9;
   }
   .contact :global(.contact__dots) {
-    left: calc(50% - 700px);
+    left: max(24px, calc(50% - 680px));
     bottom: 240px;
     opacity: 0.8;
   }
@@ -549,13 +550,19 @@ const offices = [
       max-width: 640px;
     }
     .contact :global(.contact__ring) {
-      right: -40px;
-      top: 60px;
+      right: -60px;
+      top: 96px;
     }
   }
   @media (max-width: 599px) {
+    .contact {
+      padding-bottom: 150px;
+    }
+    .contact__sky {
+      transform: translate(-50%, 130px);
+    }
     .contact :global(.contact__ring) {
-      right: -64px;
+      right: -60px;
       top: 40px;
     }
     .contact :global(.contact__dots) {

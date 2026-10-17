@@ -17,7 +17,7 @@ const awards = [
 
 <section class="sec awards" id="awards" aria-labelledby="awards-title" data-motion>
   <div class="awards__panel">
-  <Ornament class="awards__rings" kind="rings" paint="gold" size={1180} float="sway" dur={24} depth={0.08} />
+  <Ornament class="awards__rings" kind="rings" paint="gold" size={760} float="sway" dur={24} depth={0.06} />
   <Ornament class="awards__dot" kind="disc" paint="sun" size={56} float="bob" dur={8} delay={2} i={2} />
   <div class="container awards__grid">
     <div>
@@ -76,10 +76,11 @@ const awards = [
     background: linear-gradient(170deg, #fffaf5 0%, #fff1e4 45%, #ffe4c9 100%);
   }
   /* one wide ring of gold arcs, rising behind the roll from the panel's foot */
+  /* the rings rise in the empty lower left of the panel, under the count, clear of the rows */
   .awards :global(.awards__rings) {
     z-index: -1;
-    right: -300px;
-    bottom: 0;
+    left: -300px;
+    bottom: -24px;
     opacity: 0.55;
   }
   .awards :global(.awards__dot) {
@@ -302,8 +303,7 @@ const awards = [
       margin-top: var(--space-48);
     }
     .awards :global(.awards__rings) {
-      right: -540px;
-      bottom: -40px;
+      display: none;
     }
     .awards :global(.awards__dot) {
       top: 40px;

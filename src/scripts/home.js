@@ -1,17 +1,10 @@
-import { landDots } from './globe.js';
-
-/* Home page sections, skin B: the small interactions that make each one more than a picture. Every part checks for its own markup, so the file is safe to load anywhere.
-   Without JavaScript the page still reads in full: the first panel, question and award are open,
-   the numbers show their final values and the contact form falls back to a mailto: action. */
+/* Home page sections, skin B: the small interactions that make each one more than a picture.
+   Every part checks for its own markup, so the file is safe to load anywhere. Without JavaScript
+   the page still reads in full: the first panel, question and award are open, the numbers show
+   their final values and the contact form falls back to a mailto: action. */
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-// the hero globe (src/scripts/hero-globe.js) may start before or after this file
-function withHero(fn) {
-  if (window.masryefHero) fn(window.masryefHero);
-  else document.addEventListener('masryef:hero', e => fn(e.detail), { once: true });
-}
 
 /* A moment that plays once, the first time something comes into view. It is only armed (.is-pending,
    which may hold parts back) when the element starts below the fold, so nothing is ever hidden
@@ -26,91 +19,6 @@ function armOnce(el, play, { target = el, ...io } = {}) {
     play();
   }, io);
   obs.observe(target);
-}
-
-/* 01 · Credentials: the hero's globe carries on under the band, turning with it, and fades into
-   the white page */
-function credentialsGlobe(hero) {
-  const canvas = document.querySelector('[data-cred-globe]');
-  const root = document.querySelector('[data-hero-globe]');
-  const sky = root && root.querySelector('[data-sky]');
-  if (!canvas || !sky) return;
-  const ctx = canvas.getContext('2d');
-  let dots = null, W = 0, H = 0, dpr = 1, visible = true, queued = 0;
-
-  const size = () => {
-    const r = canvas.getBoundingClientRect();
-    W = r.width; H = r.height;
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.max(1, Math.round(W * dpr));
-    canvas.height = Math.max(1, Math.round(H * dpr));
-  };
-  const draw = () => {
-    queued = 0;
-    if (!W || !H) return;
-    const g = hero.geometry();
-    const a = canvas.getBoundingClientRect(), b = sky.getBoundingClientRect();
-    const cx = g.cx + b.left - a.left, cy = g.cy + b.top - a.top, R = g.r;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    if (cy + R < 0) return;
-
-    // the lower half of the light planet: peach body, a hairline rim
-    const body = ctx.createRadialGradient(cx, cy - R, 0, cx, cy - R, R * 1.9);
-    body.addColorStop(0, '#FFF3E8');
-    body.addColorStop(0.6, '#FFE6D2');
-    body.addColorStop(1, '#FFDCC0');
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.fillStyle = body;
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(232, 80, 28, 0.22)';
-    ctx.lineWidth = 1.2;
-    ctx.stroke();
-
-    if (dots) {
-      const sl0 = Math.sin(g.lon0), cl0 = Math.cos(g.lon0), st = Math.sin(g.tilt), ct = Math.cos(g.tilt);
-      const size = 1.5 * g.scale;
-      const near = new Path2D(), far = new Path2D();
-      for (let i = 0; i < dots.n; i++) {
-        const sinD = dots.so[i] * cl0 - dots.co[i] * sl0;
-        const cosD = dots.co[i] * cl0 + dots.so[i] * sl0;
-        const z1 = dots.cl[i] * cosD;
-        const z = dots.sl[i] * st + z1 * ct;
-        if (z <= 0.02) continue;
-        const y = cy - R * (dots.sl[i] * ct - z1 * st);
-        if (y < -4 || y > H + 4) continue;
-        const x = cx + R * dots.cl[i] * sinD;
-        if (x < -4 || x > W + 4) continue;
-        const w = size * 2 * (0.55 + 0.45 * z), h = Math.max(0.7, size * 2 * Math.max(0.35, z));
-        const path = z > 0.55 ? near : far;
-        path.moveTo(x + w / 2, y);
-        path.ellipse(x, y, w / 2, h / 2, 0, 0, Math.PI * 2);
-      }
-      ctx.fillStyle = 'rgba(238, 106, 26, 0.38)';
-      ctx.fill(far);
-      ctx.fillStyle = 'rgba(238, 106, 26, 0.6)';
-      ctx.fill(near);
-    }
-
-    // fade into the white page towards the bottom
-    const fade = ctx.createLinearGradient(0, 0, 0, H);
-    fade.addColorStop(0, 'rgba(255, 255, 255, 0)');
-    fade.addColorStop(0.5, 'rgba(255, 255, 255, 0.55)');
-    fade.addColorStop(1, 'rgba(255, 255, 255, 0.95)');
-    ctx.fillStyle = fade;
-    ctx.fillRect(0, 0, W, H);
-  };
-  const queue = () => { if (visible && !queued) queued = requestAnimationFrame(draw); };
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; queue(); }).observe(canvas);
-  }
-  new ResizeObserver(() => { size(); queue(); }).observe(canvas);
-  hero.on('frame', queue);
-  landDots(root.dataset.mask, hero.scene.earth.spacing || 1.1).then(d => { dots = d; queue(); });
-  size();
-  queue();
 }
 
 /* 02 · Services: the small artboards keep their designed size and scale down in narrow tiles */
@@ -488,4 +396,3 @@ countUp();
 awards();
 faq(contact());
 footer();
-withHero(credentialsGlobe);

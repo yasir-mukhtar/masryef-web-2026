@@ -77,11 +77,6 @@ function buildDots(mask, spacing, latMin, latMax, land = true) {
   return { n, sl, cl, so, co };
 }
 
-// the land dots on their own, for a scene that continues the globe (the home page credentials band)
-export function landDots(src, spacing, latMin = MASK_LAT_BOTTOM, latMax = MASK_LAT_TOP) {
-  return loadMask(src).then((mask) => buildDots(mask, spacing, latMin, latMax));
-}
-
 /* a point on the unit sphere, turned so lon0 faces the viewer and tilted by tilt:
    returns [x, y, z] with y up and z towards the viewer */
 function turn(lat, lon, lon0, tilt) {
