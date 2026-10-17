@@ -1,10 +1,12 @@
 ---
-/* 05 · Why Masryef, "two ways to launch" (Figma 08.05). The usual way next to the same three rows
-   with Masryef; the Masryef panel is the hero at sunrise in miniature. Pointing at a row on either
-   side brings its counterpart forward and lets the other rows step back, so each problem reads
-   with its answer. */
+/* 05 · Why Masryef, "two ways to launch" (Figma 08.05), skin B. The usual way next to the same
+   three rows with Masryef; the Masryef panel is an orange field with a sun rising in its corner.
+   Pointing at a row on either side brings its counterpart forward and lets the other rows step
+   back, so each problem reads with its answer. Each fact below sits on its own small horizon,
+   and its arc rises as the section arrives; the figures count up (home.js, [data-count]). */
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
+import Ornament from '../Ornament.astro';
 
 const rows = [
   {
@@ -27,18 +29,18 @@ const rows = [
   },
 ];
 const facts = [
-  { title: '50+ years', text: 'of combined senior experience across Islamic banking and investment in Malaysia, the GCC and wider Asia.' },
-  { title: '3 offices', text: 'A boutique firm based in Kuala Lumpur, with offices in Dubai and Perth.' },
+  { title: '50+ years', count: 50, suffix: '+', rest: ' years', text: 'of combined senior experience across Islamic banking and investment in Malaysia, the GCC and wider Asia.' },
+  { title: '3 offices', count: 3, suffix: '', rest: ' offices', text: 'A boutique firm based in Kuala Lumpur, with offices in Dubai and Perth.' },
   { title: 'Diverse scholars', text: 'Inclusive collaboration with Shariah scholars from various backgrounds.' },
 ];
 ---
 
-<section class="sec why" id="why" aria-labelledby="why-title">
+<section class="sec why" id="why" aria-labelledby="why-title" data-motion>
   <div class="container">
     <div class="sec-head">
       <div>
         <p class="sec-label"><SunMark t={0.55} />Why Masryef</p>
-        <h2 class="h-heading" id="why-title">Islamic finance should be dynamic, smart, and built for the future.</h2>
+        <h2 class="h-heading" id="why-title" data-rise>Islamic finance should be dynamic, smart, and built for the future.</h2>
       </div>
       <p class="sec-head__intro">
         Every solution is tailored to your needs and challenges. Here is how that differs from the way Shariah compliance
@@ -48,12 +50,12 @@ const facts = [
 
     <div class="versus">
       <div class="way way--usual">
-        <h3 class="way__head"><Icon name="doc" size={22} color="#848FA9" />The usual way</h3>
+        <h3 class="way__head"><Icon name="doc" size={22} color="#A99C90" />The usual way</h3>
         <ul>
           {
             rows.map((r) => (
               <li class="way__row">
-                <Icon name="x" size={20} color="#848FA9" />
+                <Icon name="x" size={20} color="#A99C90" />
                 <div>
                   <span class="way__k">{r.usualKey}</span>
                   <p class="way__t">{r.usual}</p>
@@ -63,18 +65,19 @@ const facts = [
           }
         </ul>
       </div>
-      <span class="versus__arrow" aria-hidden="true"><Icon name="arrow" size={20} color="#0B1838" /></span>
+      <span class="versus__arrow" aria-hidden="true"><Icon name="arrow" size={20} color="#FFC46B" /></span>
       <div class="way way--masryef">
-        <img class="art way__glow" src="/art/why-glow.svg" width="588" height="560" alt="" loading="lazy" />
+        <Ornament kind="half" paint="gold" size={300} float="none" i={1} class="orn-why-sun" />
+        <Ornament kind="ring" paint="white" size={92} float="spin" dur={30} i={2} class="orn-why-ring" />
         <h3 class="way__head">
-          <svg width="30" height="7" viewBox="0 0 30 7" aria-hidden="true"><path d="M1 6C8 0.5 22 0.5 29 6" fill="none" stroke="#F49830" stroke-width="2.4" stroke-linecap="round"></path></svg>
+          <svg width="30" height="7" viewBox="0 0 30 7" aria-hidden="true"><path d="M1 6C8 0.5 22 0.5 29 6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path></svg>
           With Masryef
         </h3>
         <ul>
           {
             rows.map((r) => (
               <li class="way__row">
-                <Icon name="check-circle" size={20} color="#F49830" />
+                <Icon name="check-circle" size={20} color="#0B1838" />
                 <div>
                   <span class="way__k">{r.key}</span>
                   <p class="way__t">{r.text}</p>
@@ -90,7 +93,19 @@ const facts = [
       {
         facts.map((f) => (
           <li>
-            <p class="h-statement">{f.title}</p>
+            <p class="h-statement">
+              {f.count ? (
+                <>
+                  <span data-count={f.count} data-suffix={f.suffix}>
+                    {f.count}
+                    {f.suffix}
+                  </span>
+                  {f.rest}
+                </>
+              ) : (
+                f.title
+              )}
+            </p>
             <p class="facts__text">{f.text}</p>
           </li>
         ))
@@ -110,7 +125,7 @@ const facts = [
     position: relative;
     overflow: hidden;
     padding: 40px;
-    border-radius: var(--radius-16);
+    border-radius: var(--radius-24);
   }
   .way > ul {
     position: relative;
@@ -119,17 +134,21 @@ const facts = [
   .way--usual {
     border: 1px solid var(--line-200);
   }
+  /* the Masryef side: an orange field, ink type */
   .way--masryef {
-    background: var(--navy-900);
-    color: var(--white);
+    background: linear-gradient(158deg, #ffd27f 0%, #f9a23b 46%, #f47b20 100%);
+    color: var(--navy-900);
   }
-  .way__glow {
-    left: 0;
+  /* ornaments are placed through :global(), since a scoped class does not reach a child component */
+  .way--masryef :global(.orn-why-sun) {
+    right: -64px;
     bottom: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: bottom;
+    opacity: 0.85;
+  }
+  .way--masryef :global(.orn-why-ring) {
+    right: 34px;
+    top: 30px;
+    opacity: 0.75;
   }
   .way__head {
     position: relative;
@@ -138,9 +157,10 @@ const facts = [
     gap: 12px;
     min-height: 40px;
     font-family: var(--font-head);
-    font-size: 22px;
+    font-size: 24px;
     line-height: 30px;
     font-weight: 500;
+    letter-spacing: -0.02em;
   }
   .way--usual .way__head {
     color: var(--ink-500);
@@ -153,7 +173,7 @@ const facts = [
     border-top: 1px solid var(--line-200);
   }
   .way--masryef .way__row {
-    border-top-color: rgba(255, 255, 255, 0.14);
+    border-top-color: rgba(11, 24, 56, 0.16);
   }
   .way__row :global(svg) {
     flex: none;
@@ -172,14 +192,18 @@ const facts = [
     color: var(--ink-500);
   }
   .way--masryef .way__k {
-    color: var(--orange);
+    color: var(--navy-900);
   }
   .way__t {
     font-size: 18px;
     line-height: 27px;
+    letter-spacing: -0.01em;
   }
   .way--usual .way__t {
     color: var(--ink-500);
+  }
+  .way--masryef .way__t {
+    position: relative;
   }
   .versus__arrow {
     position: absolute;
@@ -189,12 +213,15 @@ const facts = [
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
-    margin-left: -24px;
-    border-radius: 24px;
-    background: var(--orange);
+    width: 52px;
+    height: 52px;
+    margin-left: -26px;
+    border-radius: 50%;
+    background: var(--navy-900);
     box-shadow: 0 0 0 6px var(--white);
+  }
+  .versus__arrow :global(svg) {
+    transition: transform 0.4s var(--ease-spring);
   }
 
   @media (hover: hover) {
@@ -202,28 +229,69 @@ const facts = [
       transition: opacity 0.25s ease;
     }
     .versus:has(.way__row:hover) .way__row {
-      opacity: 0.5;
+      opacity: 0.45;
     }
     .versus:has(.way__row:nth-child(1):hover) .way__row:nth-child(1),
     .versus:has(.way__row:nth-child(2):hover) .way__row:nth-child(2),
     .versus:has(.way__row:nth-child(3):hover) .way__row:nth-child(3) {
       opacity: 1;
     }
+    /* pointing at a row nudges the arrow towards the answer */
+    .versus:has(.way__row:hover) .versus__arrow :global(svg) {
+      transform: translateX(4px);
+    }
   }
 
+  /* facts: each sits on its own horizon, with a small sun arc standing on the line */
   .facts {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: var(--space-24);
-    margin-top: var(--space-64);
+    margin-top: 88px;
   }
   .facts li {
+    position: relative;
     padding-top: var(--space-24);
-    border-top: 1px solid var(--navy-900);
+    border-top: 1.5px solid var(--navy-900);
+  }
+  .facts li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -21px;
+    width: 40px;
+    height: 20px;
+    border: 4px solid var(--tangerine);
+    border-bottom: 0;
+    border-radius: 20px 20px 0 0;
+    transform-origin: 50% 100%;
+  }
+  .facts li:nth-child(2)::before {
+    border-color: var(--orange);
+  }
+  .facts li:nth-child(3)::before {
+    border-color: var(--flame);
   }
   .facts__text {
     margin-top: 12px;
     color: var(--ink-700);
+  }
+  /* the arcs rise from their horizon one after another when the section arrives */
+  .why:global(.is-pending) .facts li::before {
+    transform: translateY(20px) scaleY(0);
+    opacity: 0;
+  }
+  .why:global(.is-in) .facts li::before {
+    transition:
+      transform 0.9s var(--ease-spring),
+      opacity 0.2s ease;
+    transition-delay: 0.5s;
+  }
+  .why:global(.is-in) .facts li:nth-child(2)::before {
+    transition-delay: 0.62s;
+  }
+  .why:global(.is-in) .facts li:nth-child(3)::before {
+    transition-delay: 0.74s;
   }
 
   @media (max-width: 899px) {
@@ -236,7 +304,7 @@ const facts = [
       left: auto;
       top: auto;
       justify-self: center;
-      margin: -36px 0;
+      margin: -38px 0;
       transform: rotate(90deg);
     }
     .way {
@@ -249,10 +317,13 @@ const facts = [
       font-size: 17px;
       line-height: 26px;
     }
+    .way--masryef :global(.orn-why-sun) {
+      right: -90px;
+    }
     .facts {
       grid-template-columns: 1fr;
-      row-gap: var(--space-32);
-      margin-top: var(--space-48);
+      row-gap: 56px;
+      margin-top: 80px;
     }
   }
 </style>
