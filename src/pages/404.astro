@@ -1,10 +1,18 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
+import Ornament from '../components/Ornament.astro';
 ---
 
 <BaseLayout title="Coming soon — Masryef" description="This page is part of the new Masryef website and is still being built.">
   <section class="soon">
+    <div class="soon__art" aria-hidden="true">
+      <Ornament kind="rings" paint="peach" size={900} float="none" class="soon__rings" />
+      <Ornament kind="half" paint="sun" size={520} float="none" class="soon__sun" />
+      <Ornament kind="ring" paint="line" size={150} float="bob" dur={10} class="soon__ring" />
+      <Ornament kind="dots" paint="tangerine" size={170} float="none" class="soon__dots" />
+      <Ornament kind="disc" paint="flame" size={40} float="bob" dur={7} delay={2} class="soon__dot" />
+    </div>
     <div class="container">
       <p class="soon__label"><span aria-hidden="true"></span>New website in progress</p>
       <h1 class="soon__title">This page is still being built.</h1>
@@ -19,9 +27,50 @@ import Button from '../components/Button.astro';
 
 <style>
   .soon {
+    position: relative;
+    overflow: hidden;
     min-height: 100vh;
+    min-height: 100dvh;
     padding: 200px 0 120px;
-    background: var(--navy-950);
+    background: var(--white);
+    color: var(--navy-900);
+  }
+  .soon .container {
+    position: relative;
+  }
+  /* a sun set on the bottom right edge, its rings, and a few shapes in orbit */
+  .soon__art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .soon__art :global(.soon__rings) {
+    right: -230px;
+    bottom: 0;
+    opacity: 0.9;
+  }
+  .soon__art :global(.soon__sun) {
+    right: -40px;
+    bottom: 0;
+    animation: rise 1.6s var(--ease-out) 0.1s both;
+  }
+  .soon__art :global(.soon__ring) {
+    right: 470px;
+    top: 210px;
+  }
+  .soon__art :global(.soon__dots) {
+    right: 90px;
+    top: 140px;
+    opacity: 0.55;
+  }
+  .soon__art :global(.soon__dot) {
+    right: 560px;
+    bottom: 300px;
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(100%);
+    }
   }
   .soon__label {
     display: flex;
@@ -30,32 +79,74 @@ import Button from '../components/Button.astro';
     font-size: 14px;
     line-height: 20px;
     font-weight: 500;
+    color: var(--ink-500);
   }
   .soon__label span {
     width: 20px;
-    height: 2px;
-    border-radius: 1px;
-    background: var(--orange);
+    height: 10px;
+    border: 2px solid var(--tangerine);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
   }
   .soon__title {
     max-width: 640px;
     margin-top: var(--space-16);
     font-family: var(--font-head);
-    font-size: clamp(40px, 28px + 2.6vw, 56px);
-    line-height: 1.07;
-    font-weight: 400;
-    letter-spacing: -0.02em;
+    font-size: clamp(44px, 28px + 3.4vw, 76px);
+    line-height: 1.02;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
   }
   .soon__lede {
-    max-width: 588px;
+    max-width: 520px;
     margin-top: var(--space-24);
     font-size: 18px;
     line-height: 28px;
+    color: var(--ink-700);
   }
   .soon__ctas {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-12);
     margin-top: var(--space-32);
+  }
+  @media (max-width: 1023px) {
+    .soon__art :global(.soon__rings) {
+      right: -420px;
+    }
+    .soon__art :global(.soon__sun) {
+      right: -200px;
+    }
+    .soon__art :global(.soon__ring) {
+      right: 200px;
+      top: auto;
+      bottom: 300px;
+    }
+    .soon__art :global(.soon__dot) {
+      right: 330px;
+      bottom: 200px;
+    }
+    .soon__art :global(.soon__dots) {
+      display: none;
+    }
+  }
+  @media (max-width: 599px) {
+    .soon {
+      padding-top: 140px;
+      padding-bottom: 300px;
+    }
+    .soon__art :global(.soon__sun) {
+      right: -150px;
+      bottom: -40px;
+    }
+    .soon__art :global(.soon__ring) {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .soon__art :global(.soon__sun) {
+      animation: none;
+    }
   }
 </style>

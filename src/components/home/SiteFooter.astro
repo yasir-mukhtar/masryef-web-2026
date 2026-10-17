@@ -1,10 +1,12 @@
 ---
-/* 10 · Footer, "night" (Figma 08.10). Night on the planet: the curve from the contact section
-   carries on with the lights of Kuala Lumpur. The greeting follows the time in Kuala Lumpur and
-   "Back to sunrise" takes the visitor up to the hero and starts the day again (src/scripts/home.js). */
+/* 10 · Footer, skin B. The white planet from the contact section carries on, its dots fading out,
+   with the three offices lit orange. When the footer arrives the sun rises once behind the closing
+   line, the bookend to the hero's sunrise. The greeting follows the time in Kuala Lumpur and "Back
+   to sunrise" takes the visitor up to the hero and starts the day again (src/scripts/home.js). */
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
+import Ornament from '../Ornament.astro';
 
 const company = [
   { label: 'About', href: '/about-us/' },
@@ -28,13 +30,17 @@ const languages = [
 const year = new Date().getFullYear();
 ---
 
-<footer class="foot" aria-labelledby="foot-title">
+<footer class="foot" aria-labelledby="foot-title" data-motion>
   <img class="art foot__earth" src="/art/footer-earth.svg" width="1440" height="660" alt="" loading="lazy" />
   <div class="container foot__inner">
     <div class="close">
+      <div class="close__sky" aria-hidden="true">
+        <Ornament kind="rings" paint="gold" size={640} float="none" class="close__rings" />
+        <span class="close__sun"></span>
+      </div>
       <div>
-        <p class="sec-label foot__greet"><SunMark t={2} tone="dark" /><span><span data-greeting>Good night</span> from Kuala Lumpur</span></p>
-        <h2 class="h-heading close__title" id="foot-title">Your journey in Islamic finance begins here.</h2>
+        <p class="sec-label foot__greet"><SunMark t={2} /><span><span data-greeting>Good night</span> from Kuala Lumpur</span></p>
+        <h2 class="h-heading close__title" id="foot-title" data-rise>Your journey in Islamic finance begins here.</h2>
       </div>
       <div class="close__btns">
         <Button href="#contact">Let’s talk</Button>
@@ -101,8 +107,8 @@ const year = new Date().getFullYear();
   .foot {
     position: relative;
     overflow: hidden;
-    background: var(--planet);
-    color: var(--white);
+    background: var(--white);
+    color: var(--navy-900);
   }
   .foot__earth {
     left: 50%;
@@ -117,15 +123,76 @@ const year = new Date().getFullYear();
     padding-bottom: var(--space-32);
   }
   .foot .sec-label {
-    color: var(--mist-500);
+    color: var(--ink-500);
   }
+
+  /* the closing line, with a horizon under it that the sun rises from */
   .close {
+    position: relative;
+    isolation: isolate;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--space-32);
     padding-bottom: 56px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .close::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      var(--line-300) 0%,
+      var(--line-300) 38%,
+      var(--tangerine) 62%,
+      var(--line-300) 86%,
+      var(--line-300) 100%
+    );
+  }
+  .close__sky {
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 380px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .close__sun {
+    position: absolute;
+    left: calc(62% - 170px);
+    bottom: -170px;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: var(--grad-sun);
+    box-shadow: 0 0 0 26px rgba(255, 196, 107, 0.18), 0 0 120px 40px rgba(255, 178, 74, 0.35);
+  }
+  .close__sky :global(.close__rings) {
+    left: calc(62% - 320px);
+    bottom: 0;
+    opacity: 0.55;
+  }
+  /* the sun rises once, then the rings open around it */
+  .foot.is-pending .close__sun {
+    transform: translateY(105%);
+  }
+  .foot.is-in .close__sun {
+    transition: transform 1.9s var(--ease-out) 0.15s;
+  }
+  .foot.is-pending :global(.close__rings .orn__pop) {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  .foot.is-in :global(.close__rings .orn__pop) {
+    transform-origin: 50% 100%;
+    transition:
+      transform 1.6s var(--ease-out) 0.9s,
+      opacity 0.9s ease 0.9s;
   }
   .close__title {
     max-width: 620px;
@@ -135,6 +202,15 @@ const year = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
+  }
+  .close__btns :global(.btn--ghost) {
+    background: rgba(255, 255, 255, 0.72);
+  }
+  .close__btns :global(.btn--ghost svg) {
+    transition: transform 0.35s var(--ease-spring);
+  }
+  .close__btns :global(.btn--ghost:hover svg) {
+    transform: translateY(-3px);
   }
 
   .cols {
@@ -148,22 +224,34 @@ const year = new Date().getFullYear();
     font-size: 14px;
     line-height: 20px;
     font-weight: 500;
-    color: var(--mist-500);
+    color: var(--ink-500);
   }
   .cols li,
   .cols p {
     font-size: 15px;
     line-height: 24px;
-    color: var(--mist-300);
+    color: var(--ink-700);
   }
   .cols li + li {
     margin-top: 8px;
   }
-  .cols a:hover {
-    color: var(--white);
+  .cols a,
+  .legal a {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1.5px;
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+  .cols a:hover,
+  .legal a:hover {
+    color: var(--rust);
+    text-decoration-color: var(--tangerine);
   }
   .strong {
-    color: var(--white);
+    color: var(--navy-900);
     font-weight: 500;
   }
   .brand img {
@@ -192,21 +280,18 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     gap: 12px var(--space-24);
     padding-top: 20px;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid var(--line-200);
     font-size: 13px;
     line-height: 18px;
-    color: var(--mist-500);
+    color: var(--ink-500);
   }
   .legal__row {
     display: flex;
     flex-wrap: wrap;
     gap: 8px var(--space-24);
   }
-  .legal a:hover {
-    color: var(--white);
-  }
   .legal [aria-current] {
-    color: var(--white);
+    color: var(--navy-900);
     font-weight: 500;
   }
 
@@ -223,6 +308,20 @@ const year = new Date().getFullYear();
     .close {
       flex-direction: column;
       align-items: flex-start;
+    }
+    .close__sun {
+      left: auto;
+      right: -60px;
+      width: 260px;
+      height: 260px;
+      bottom: -130px;
+    }
+    .close__sky :global(.close__rings) {
+      left: auto;
+      right: -250px;
+    }
+    .close::after {
+      background: linear-gradient(90deg, var(--line-300) 0%, var(--line-300) 50%, var(--tangerine) 85%, var(--line-300) 100%);
     }
   }
   @media (max-width: 767px) {
