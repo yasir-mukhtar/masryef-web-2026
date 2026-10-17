@@ -163,6 +163,32 @@ const languages = [
     transform: translate(-50%, 0) scale(1);
     opacity: 1;
   }
+  /* polish rules: the mark under a link is the logo's own arc, a lens with pointed ends, and it
+     rises without overshoot */
+  :global([data-rules='polish']) .nav__links a::after {
+    bottom: -10px;
+    width: 20px;
+    height: 7px;
+    border: 0;
+    border-radius: 0;
+    background: var(--logo);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    transform: translate(-50%, 4px) scaleX(0.3);
+    transition:
+      transform var(--t-state) var(--ease-arrive),
+      opacity var(--t-hover) ease;
+  }
+  :global([data-rules='polish']) .nav-panel__links a {
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  :global([data-rules='polish']) .nav__links a:hover::after,
+  :global([data-rules='polish']) .nav__links a:focus-visible::after {
+    transform: translate(-50%, 0) scaleX(1);
+    opacity: 1;
+  }
   .nav-panel a:hover {
     color: var(--rust);
   }

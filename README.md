@@ -10,7 +10,9 @@ A proposal for a new home page for [masryef.com](https://masryef.com/). The desi
 
 Full-page previews: [current site](design/previews/current-home-desktop.jpg) · [lo-fi wireframe](design/previews/lofi-home-desktop.jpg) · [hi-fi v1](design/previews/hifi-home-desktop.jpg) · [hi-fi v2](design/previews/hifi-v2-home-desktop.jpg) · [sections v3](design/previews/sections-v3-home-desktop.jpg)
 
-**Latest: the section benchmark.** Every section after the locked hero, benchmarked on Mobbin (60 references) and redesigned with a layout of its own, on Figma pages 08.00 to 08.10: [notes](docs/07-section-benchmark.md) · [full page preview](design/previews/sections-v3-home-desktop.jpg).
+**Latest: the skin B polish.** Skin B's structure and content stay; its looks, motion and interaction are being finished section by section. Every section was benchmarked again (6 Mobbin references each, plus the live Stripe and Jeton pages), one page of rules was fixed before anything was built, and the hero is the first section rebuilt on them. Rebuilt sections are shown at `/polish/` (kept out of search) until the client approves them; the home page does not change until then. [Benchmark notes](docs/08-polish-benchmark.md) · [the rules](docs/09-polish-rules.md) · rules in code: [`src/styles/polish.css`](src/styles/polish.css) · hero: [`src/components/polish/Hero.astro`](src/components/polish/Hero.astro), [`src/scripts/polish/hero.js`](src/scripts/polish/hero.js).
+
+**Before that: the section benchmark.** Every section after the locked hero, benchmarked on Mobbin (60 references) and redesigned with a layout of its own, on Figma pages 08.00 to 08.10: [notes](docs/07-section-benchmark.md) · [full page preview](design/previews/sections-v3-home-desktop.jpg).
 
 **Before that: B2, an iteration on the globe hero** (no sun disc, a brighter noon): [`design/hero-sunrise/alt-b2-globe.html`](design/hero-sunrise/alt-b2-globe.html) · [notes](docs/06-hero-sunrise.md#7-iteration-b2--globe).
 
@@ -106,11 +108,22 @@ Next, the hero: keep the sunrise, but make it move. The sun rises from behind th
 
 | Folder | Contents |
 |---|---|
-| [`docs/`](docs) | The research written out: [current IA](docs/01-current-ia.md), [new IA](docs/02-new-ia.md), [benchmark](docs/03-benchmark.md), [design decisions (v1)](docs/04-design-decisions.md), [visual style benchmark and v2](docs/05-visual-style-benchmark.md), [sunrise hero](docs/06-hero-sunrise.md), [section benchmark](docs/07-section-benchmark.md) |
+| [`docs/`](docs) | The research written out: [current IA](docs/01-current-ia.md), [new IA](docs/02-new-ia.md), [benchmark](docs/03-benchmark.md), [design decisions (v1)](docs/04-design-decisions.md), [visual style benchmark and v2](docs/05-visual-style-benchmark.md), [sunrise hero](docs/06-hero-sunrise.md), [section benchmark](docs/07-section-benchmark.md), [polish benchmark](docs/08-polish-benchmark.md), [polish rules](docs/09-polish-rules.md) |
 | [`design/hifi/`](design/hifi) | Version 1: source of the hi-fi page (`page.src.html`), the built single-file page (`index.html`, open it in a browser), the v1 cover (`cover.html`), and the assets, fonts and map data they use |
 | [`design/hifi-v2/`](design/hifi-v2) | Version 2: page source, design tokens (`tokens.json`), the built page (`index.html`), the current Figma cover (`cover.html`), assets, fonts and map data |
 | [`design/style-benchmark/`](design/style-benchmark) | Data and styles for the visual style benchmark board (page 06) |
-| [`design/section-boards/`](design/section-boards) | The section benchmark (pages 08.00 to 08.10): references and synthesis (`boards.json`), the ten proposed sections (`sections/`), their styles (`kit.css`) and the benchmark sheet styles (`board.css`) |
+| [`design/polish/`](design/polish) | The polish benchmark: every reference with its Mobbin link and notes, and the Stripe and Jeton notes per section (`benchmark.json`) |
+| [`design/section-boards/`](design/section-boards) | The polish review page (references, notes, rules and the rebuilt sections) and docs/08:
+
+```bash
+npm run build
+python3 -I tools/bundle_page.py dist/polish/index.html <work>/review/hero.html   # the rebuilt section as one file
+python3 -I tools/build_polish_review.py <work> <out>                            # review.html + images, and docs/08
+```
+
+`<work>` holds the captures the script lists at its top (Mobbin images, Stripe and Jeton screens, today's sections, the rebuilt section); they are not committed.
+
+The section benchmark (pages 08.00 to 08.10): references and synthesis (`boards.json`), the ten proposed sections (`sections/`), their styles (`kit.css`) and the benchmark sheet styles (`board.css`) |
 | [`design/hero-sunrise/`](design/hero-sunrise) | The sunrise hero: single-file prototypes (`alt-a-horizon.html` … `alt-d-live.html`, plus `alt-b2-globe.html`), an overview page (`index.html`), the engine (`src/sunrise.js`), the land map and Funnel Sans |
 | [`design/previews/`](design/previews) | Full-page images: the current site, the lo-fi wireframe, hi-fi v1 and hi-fi v2, both covers, and the hero alternatives (key frame and a day of eight moments each) |
 | [`src/`](src), [`public/`](public) | The website (see [The website](#the-website)) |

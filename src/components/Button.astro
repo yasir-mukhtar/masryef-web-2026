@@ -104,6 +104,28 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, className];
     border-color: var(--navy-900);
     background: var(--white);
   }
+  /* polish rules (src/styles/polish.css): 44px medium buttons, quick presses, no overshoot */
+  :global([data-rules='polish']) .btn {
+    transition:
+      color var(--t-hover) ease,
+      border-color var(--t-hover) ease,
+      background-color var(--t-hover) ease,
+      transform var(--t-press) var(--ease-arrive);
+  }
+  :global([data-rules='polish']) .btn:active {
+    transform: scale(0.98);
+  }
+  :global([data-rules='polish']) .btn--m {
+    height: 44px;
+    padding: 0 20px;
+  }
+  :global([data-rules='polish']) .btn--primary::before {
+    background: var(--sunrise);
+    transition: transform var(--t-state) var(--ease-arrive);
+  }
+  :global([data-rules='polish']) .btn--ghost {
+    border-color: var(--ink);
+  }
   @media (prefers-reduced-motion: reduce) {
     .btn,
     .btn--primary::before {

@@ -246,11 +246,13 @@ export function createGlobe(canvas, scene) {
       if (!seen(p)) continue;
       const x = E.cx + p[0] * E.r,
         y = E.cy - p[1] * E.r;
-      const glow = ctx.createRadialGradient(x, y, 0, x, y, 14 / s);
-      glow.addColorStop(0, 'rgba(255, 196, 107, 0.75)');
-      glow.addColorStop(1, 'rgba(255, 196, 107, 0)');
-      ctx.fillStyle = glow;
-      ctx.fillRect(x - 14 / s, y - 14 / s, 28 / s, 28 / s);
+      if (pal.planeGlow !== false) {
+        const glow = ctx.createRadialGradient(x, y, 0, x, y, 14 / s);
+        glow.addColorStop(0, 'rgba(255, 196, 107, 0.75)');
+        glow.addColorStop(1, 'rgba(255, 196, 107, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(x - 14 / s, y - 14 / s, 28 / s, 28 / s);
+      }
       ctx.beginPath();
       ctx.arc(x, y, 3.4 / s, 0, Math.PI * 2);
       ctx.fillStyle = pal.flight;
@@ -317,14 +319,16 @@ export function createGlobe(canvas, scene) {
     ctx.clearRect(view.x0, view.y0, view.w, view.h);
     const { cx, cy, r: R } = E;
 
-    // a warm haze round the planet
-    const haze = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.42);
-    haze.addColorStop(0, pal.haze);
-    haze.addColorStop(1, 'rgba(255, 223, 196, 0)');
-    ctx.fillStyle = haze;
-    ctx.beginPath();
-    ctx.arc(cx, cy, R * 1.42, 0, Math.PI * 2);
-    ctx.fill();
+    // a warm haze round the planet (a scene without pal.haze keeps a crisp edge)
+    if (pal.haze) {
+      const haze = ctx.createRadialGradient(cx, cy, R * 0.98, cx, cy, R * 1.42);
+      haze.addColorStop(0, pal.haze);
+      haze.addColorStop(1, 'rgba(255, 223, 196, 0)');
+      ctx.fillStyle = haze;
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.42, 0, Math.PI * 2);
+      ctx.fill();
+    }
 
     drawOrbits(false);
 
@@ -424,6 +428,12 @@ export function createGlobe(canvas, scene) {
         if (Math.abs(state.vel - state.spin) < 1e-4) state.vel = null;
       }
       state.lon0 -= (state.vel !== null ? state.vel : state.spin) * dt;
+      // an optional slow sway back and forth (E.sway: { amp: degrees, period: seconds }), so the
+      // places a scene pins stay in view instead of turning away
+      if (E.sway) {
+        const w = (2 * Math.PI) / E.sway.period;
+        state.lon0 += E.sway.amp * D2R * (Math.sin(w * state.t) - Math.sin(w * (state.t - dt)));
+      }
       if (E.tiltRange) state.tilt += (E.tilt * D2R - state.tilt) * (1 - Math.exp(-dt / 2.5));
     }
   }
