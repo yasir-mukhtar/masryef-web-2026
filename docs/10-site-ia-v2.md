@@ -2,13 +2,31 @@
 
 This page studies Masryef's content brief for the full website (“Website Masryef, V.2.0”, 31 October 2026), finds what is missing, and proposes the information architecture for every page. The visual direction stays the one already chosen: **skin B, “Orbit”**, the light version ([b-masryef.luncur.in](https://b-masryef.luncur.in)). It has a white page with navy text, orange in soft fields and in shapes cut from the logo’s arc, a light dotted globe with an orange sun rising behind it, and Inter Tight type. Wherever this page says “skin B”, it means that design.
 
-Sources used: the brief (PDF), today’s masryef.com (Home, About Us, Our Services, Insights, Contact Us, read on 1 November 2026), skin B, and the two GCC firms the brief names as “the big guys”: [Shariyah Review Bureau](https://shariyah.net/) and [Dar Al Sharia](https://daralsharia.ae/).
+Sources used: the brief (PDF), the Masryef Academy programme deck (“Islamic Finance Education Programme for Uzbekistan”, 2026), today’s masryef.com (Home, About Us, Our Services, Insights, Contact Us, read on 1 November 2026), skin B, and the two GCC firms the brief names as “the big guys”: [Shariyah Review Bureau](https://shariyah.net/) and [Dar Al Sharia](https://daralsharia.ae/).
 
 How to read the labels:
 
 - **From brief**: content Masryef gave us.
 - **From site**: content that already exists on masryef.com or in skin B.
 - **Proposed**: our educated guess, written so the page can be built now. Masryef confirms or replaces it in the content round (the brief says detailed content will be revised all at once after the skeleton is built).
+
+---
+
+## 0. Decisions so far (1 November 2026)
+
+Answers from the designer after the first draft of this plan. The sections below already follow them.
+
+| Topic | Decision | Where it shows |
+|---|---|---|
+| The plan | Approved as the base. Changes are expected once the site is in use | Whole page |
+| “Beyond” video narration | The transcript will come later. Until then, Our approach uses the proposed four “beyond”s | 4.1, 6.2 |
+| Academy programme | Received (the Academy deck). The Academy pages are now built from it | 4.5, 6.5 |
+| Fast-Track | Noted. The details have to come from Masryef. The page is planned with the proposed mechanism, and every specific is a placeholder | 4.4, 6.3 |
+| Team | Placeholders for now: role, country and a monogram, no invented bios | 4.2, 6.2 |
+| Addresses | Use the three addresses on today’s masryef.com (Kuala Lumpur, Dubai, Perth). The other countries show their representative only | 4.2, 6.7 |
+| Languages | English, Arabic, Uzbek and Russian, all reached from one language switcher on every page. Today’s WordPress site can only offer separate home pages per language; the new site translates page by page | 4.7, 5.3, 10, 11 |
+| Light blue | Comes back as the accent colour | 3, 5.3 |
+| Academy name | **Masryef Academy** | Everywhere |
 
 ---
 
@@ -19,7 +37,7 @@ How to read the labels:
 3. **The strongest content is the list of firsts.** No other firm in the brief’s comparison leads with it. It should open the Expertise page (as asked) and also sit high on the home page, with client logos.
 4. **Masryef has three different audiences, so the site has three doors:** (a) companies that need Shariah advice, (b) companies that need a quick certificate (Fast-Track), (c) people and teams who want training (Academy). The new “Let’s talk” form already splits visitors this way; the navigation and the pages should too.
 5. **Answer to the brief’s question on “Who we serve”:** yes, expand it, but not on the About page. Give it its own section with one page per sector. A bank, a BNPL startup, an Ar-Rahnu operator and a fund manager each need to see their own world, their own firsts and their own regulator.
-6. **Biggest gaps:** the company video narration (“Beyond: going beyond the expected role”) and the Academy programme are behind links we can’t open; team bios and photos; addresses for the new countries; the details and price of Fast-Track; permission to name clients next to each first. Section 8 is the full checklist to send to Masryef.
+6. **Gaps still open:** the company video narration (“Beyond: going beyond the expected role”, coming later); the details and price of Fast-Track (from Masryef); team bios and photos (placeholders until then); permission to name clients next to each first. Section 9 is the full checklist to send to Masryef.
 
 ---
 
@@ -33,10 +51,10 @@ How to read the labels:
 | About › Leadership & Global Office | 3 principals/directors, 3 Shariah officers, 5 country directors; highlight the countries; a Shariah Advisory Board later | Photos for new people come separately |
 | About › Our Approach | Possibly the “Beyond the expected role” narration from the company video | Video on SharePoint, not readable by us |
 | Expertise | Open with the firsts; present the services; add Fast-Track (Islamic financing and Ar-Rahnu, product development to certificate in 3 days) | |
-| Masryef Academy | What it is (video for context only, not to embed); programme (Canva link); photos TBA | Brief says: no video on the website |
+| Masryef Academy | What it is (video for context only, not to embed); programme (Canva link); photos TBA | Brief says: no video on the website. The programme deck has since arrived (see 4.5) |
 | Who we serve | Similar to the home section; decide whether to expand it | |
 | Insight & Impact | Blog, news, event publications | |
-| Critical content | “Pioneer in the field”: 9 firsts in a list, 8 in an image with client logos | The two lists differ (see 4.3) |
+| Critical content | “Pioneer in the field”: 9 firsts in a list, 7 in an image with client logos (one card carries two logos) | The two lists differ (see 4.3) |
 | Style | Orange dominant, light-blue accent, the Masryef crescent as main element; “Business savvy, Shariah ready” | |
 | CTA | “Let’s talk about what you’re building.” Three choices; if Shariah advisory, ask the product type | Product types: financing, factoring, Ar-Rahnu, investment, fund, digital asset, P2P/crowdfunding, etc. |
 | Competitors | Shariyah Review Bureau, Dar Al Sharia | Dar Al Sharia sells through brochures more than its website |
@@ -53,7 +71,7 @@ Reading between the lines, the brief wants the website to do five jobs that toda
 4. **Grow a second business line.** The Academy (led by its own director) is a separate audience, separate content and a separate inquiry path.
 5. **Qualify leads.** The new CTA asks what the visitor needs and what product they build, so the right person replies. The site becomes a sales tool, not a brochure.
 
-**Style.** Skin B already answers most of the brief’s style notes. Orange is the dominant colour, and its shapes are cut from the logo’s arc, which is the Masryef crescent. One gap: the brief asks for **light blue as an accent**, and skin B has none (text is navy, decoration is orange). The logo’s wordmark blue (`#709CD0`) could come back in small places, such as tags, the country pins or the Academy’s colour. That is a design-phase decision.
+**Style.** Skin B already answers most of the brief’s style notes. Orange is the dominant colour, and its shapes are cut from the logo’s arc, which is the Masryef crescent. One gap: the brief asks for **light blue as an accent**, and skin B has none (text is navy, decoration is orange). **Decided: light blue comes back.** The source is the logo’s wordmark blue (`#709CD0`), which the Academy deck already uses for the Masryef Academy wordmark. Proposed roles: the Academy’s own colour, the country pins and flight paths on the globe, tags and chips, and quiet highlights. Orange stays dominant. The exact shades and contrast checks belong to the design phase.
 
 And one thing the brief says by not saying it: **Shariah credibility rests on people.** In this industry a buyer asks “who signs my certificate?”. The Shariah officers, and later the Advisory Board, need real profiles, not just names.
 
@@ -65,7 +83,7 @@ And one thing the brief says by not saying it: **Shariah credibility rests on pe
 
 | Gap | Our guess (proposed) | Confirm with Masryef |
 |---|---|---|
-| The “concise definition” isn’t written | “Masryef is a global Shariah advisory firm that is native to both business and Shariah. From Kuala Lumpur and offices across the GCC, Asia and Australia, we help banks, fintechs and funds design, certify and run Shariah-compliant products, many of them the first of their kind.” | Wording; founding year (the company number 201901030636 suggests 2019) |
+| The “concise definition” isn’t written | “Masryef is a global, agile Shariah advisory firm, native to both business and Shariah. Founded in Kuala Lumpur in 2018, with a hub in Dubai and representatives across Asia and Australia, we help banks, fintechs and funds in 13 countries design, certify and run Shariah-compliant products, many of them the first of their kind.” | Wording. The founding year (2018), the Dubai hub and “13 countries served” come from the Academy deck. The Malaysian company number (201901030636) dates from 2019, so check which date Masryef counts from |
 | Meaning of the name | Keep it, in one line: *Masryef* comes from the Arabic **مصرف** (*masraf*, bank) and **مشرف** (*mushrif*, supervisor). It explains the brand and the crescent. Drop the five values as asked | Keep or drop |
 | The “Beyond” narration is in a video we can’t open | Build “Our approach” as **four “beyond”s**: beyond compliance (we think about the business case, not only the ruling) · beyond sign-off (we help build the product and the system) · beyond launch (review, audit and ongoing support) · beyond borders (one team across Malaysia, the GCC, Asia and Australia). This also absorbs today’s three pillars (digital-first, holistic, dynamic) and skin B’s “usual way vs Masryef” | Send the transcript of the video narration |
 | “Business savvy, Shariah ready” has no home | Use it as the site-wide line: eyebrow on the home hero, footer sign-off, and the structure of “Our approach” (business half, Shariah half) | — |
@@ -74,11 +92,11 @@ And one thing the brief says by not saying it: **Shariah credibility rests on pe
 
 | Gap | Our guess | Confirm |
 |---|---|---|
-| No bios, titles or credentials | Every profile gets: photo, full name, role, country, 2–3 line bio, qualifications, LinkedIn. Shariah officers also get their areas of expertise | Bios and qualifications for all |
+| No bios, titles or credentials | **Decided: placeholders for now.** Each card shows the name as given, role, country and a monogram; the bio area stays empty and is marked for content. The final profile gets: photo, full name, role, country, 2–3 line bio, qualifications, LinkedIn. Shariah officers also get their areas of expertise. (The Academy deck already has full bios for four trainers; see 4.5) | Bios and qualifications for all |
 | Names in the brief are short or inconsistent | Use full names from today’s site where we have them: **Khairil Anuar** Mohd Noor (Principal), **Hilmi Hithir** (Principal), **Muttmaein Zairul** (Shariah Officer), **Edham** Reza Shah **Abdul Rahman** (Australia), **Hamrey Mohamad** (Singapore), **Nurul Meirama** Irsyan (Indonesia) | Spelling of every name |
 | “Abdulla, Country Director, UAE” links to the LinkedIn of *Mohamed H. Aljaberi*, and Uzbekistan’s director is also “Abdulla” | Treat them as two people; leave both names marked “to confirm” | Full names of both, and which LinkedIn belongs to whom |
-| Photos missing for new people | Same crop and light for all (the old site mixes styles). Until real photos arrive, a neutral monogram card | Photos |
-| Offices vs. country directors | Today there are 3 offices (Kuala Lumpur HQ, Dubai, Perth) and the brief adds 5 countries. We show **6 countries**: Malaysia (HQ), UAE, Australia, Singapore, Indonesia, Uzbekistan. Each country card shows its director; it shows an address and phone only where there is an office | Addresses and phone numbers for Singapore, Indonesia, Uzbekistan, or confirm they are “representation” only |
+| Photos missing for new people | Same crop and light for all (the old site mixes styles). Until real photos arrive, the monogram card | Photos |
+| Offices vs. country directors | **Decided: use the addresses on today’s masryef.com.** The Academy deck names the roles: Kuala Lumpur is the HQ, Dubai the hub, and Australia, Singapore, Indonesia and Uzbekistan are representatives. So we show **6 countries**. Malaysia (HQ, 17-7 Plaza 138, Jalan Ampang, Kuala Lumpur, +603 2697 2692). UAE (hub, Garhoud Community, Office 302, Dubai, (04) 235 9909). Australia (representative, 202/37 Barrack St, Perth, +61 414 009 804). Singapore, Indonesia and Uzbekistan (representative; director only, no address). The Dubai entity, Masryef Advisors LLC-FZ, can sit in the footer next to the Malaysian company | Whether to show the Dubai licence number; phone numbers for the representative countries, if any. No personal mobile numbers on the site |
 | Shariah Advisory Board doesn’t exist yet | Design the section now, but hide it until there are at least 3 members. No “coming soon” box: an empty promise reads badly | Names and timing |
 | Staff stories from today’s About page aren’t in the brief | Move them to Academy (the intern story) and a small Careers page (staff stories). They show a culture that trains people, which supports the Academy | Keep, update or drop |
 
@@ -98,9 +116,9 @@ The brief has two lists that don’t match. Merged, there are **11 firsts**:
 | 8 | First regulated Shariah-compliant P2P crowdfunding platform | Not named | World |
 | 9 | First Shariah-compliant Initial Exchange Offering (IEO) platform | Not named | Malaysia |
 | 10 | First asset-based P2P financing platform | Not named | Malaysia |
-| 11 | First Islamic digital bank | Not named | Malaysia |
+| 11 | First Islamic digital bank | Not named. Possibly AEON Bank, whose Shariah Committee includes Khairil Anuar (from the Academy deck); to confirm | Malaysia |
 
-What each first needs to become a proper proof item: **client name (with permission), year, country, what Masryef did** (structuring, endorsement, system, audit), and one line of outcome. With that, each first can open into a short case study (section 6.4). Claims of “world’s first” should be worded the same way everywhere and be ones Masryef can stand behind; regulators and competitors read these pages too.
+What each first needs to become a proper proof item: **client name (with permission), year, country, what Masryef did** (structuring, endorsement, system, audit), and one line of outcome. With that, each first can open into a short case study (section 6.3). Claims of “world’s first” should be worded the same way everywhere and be ones Masryef can stand behind; regulators and competitors read these pages too.
 
 ### 4.4 Services and Fast-Track
 
@@ -110,13 +128,33 @@ What each first needs to become a proper proof item: **client name (with permiss
 | Fast-Track has a promise (3 days) but no rules | **Proposed mechanism:** it works because Masryef starts from structures it has already approved for common Islamic financing (for example *murabahah* or *tawarruq*) and Ar-Rahnu (*qard* with safekeeping fee). Day 0: you send a complete pack. Day 1: review. Day 2: questions and fixes. Day 3: certificate. If the product is new or complex, it moves to a standard engagement | Eligible products, what “complete pack” means, when the clock starts, price or “from” price, what the certificate covers, renewal |
 | Who buys Fast-Track | Islamic financing providers (money lenders, credit companies, cooperatives) and Ar-Rahnu (Islamic pawn) operators, often smaller firms that need to move fast | Target buyer and countries |
 
+**Status:** noted by the designer, who cannot answer the specifics; they have to come from Masryef. The Fast-Track page is planned on the proposed mechanism above, and every specific on it (eligible products, the pack, the 3 days, price) is marked as a placeholder until Masryef answers.
+
 ### 4.5 Academy
 
-| Gap | Our guess | Confirm |
-|---|---|---|
-| Programme is in a Canva file we can’t open; video is context only | Page structure that works with any programme list: what it is, who it’s for, programmes (cards), formats, trainers, stories, upcoming dates, enquire | Programme list with title, audience, length, format, outcomes, fees, dates |
-| Name: “Masryef Academy” or “Masryef Talent Academy”? | The brief uses both. Pick one name and use it everywhere. We use **Masryef Talent Academy** in titles and “the Academy” in running text | Final name; does it have its own logo? |
-| Audience | Three groups: **company teams** (in-house training, today’s “Other services”), **professionals** (short courses, certificates), **young talent** (graduate and intern programme; the old intern story fits here) | Which groups are real today |
+**Decided:** the name is **Masryef Academy**. The programme deck (“Islamic Finance Education Programme for Uzbekistan”, 2026) fills most of the gaps. What it says:
+
+- **What it is:** “the dedicated training and talent development arm of Masryef, bridging industry expertise with practical learning to equip Islamic finance professionals with the knowledge, skills, and real-world insights needed to excel in an evolving industry.” Line: **“Developing future-ready Islamic finance talent.”** It has its own wordmark: Masryef in light blue under the orange arc, with “Academy” beneath.
+- **Who it serves:** universities (students, lecturers, PhD candidates), and institutions such as banks, regulators and their senior management. The deck is written for a university partnership in Uzbekistan, but the programmes are general.
+- **Four programme families:**
+
+| Programme | For | Format | What’s in it |
+|---|---|---|---|
+| **1. Islamic Finance Micro-Credential** | Bachelor’s and MBA students; also people with no Islamic finance background | Short intensive (about 3 days, or as agreed), face to face, hybrid or online. Assessed (60% class activity, 40% final exam). Masryef Academy certificate of completion | Three certificates of 7 modules each: **Applied Islamic Finance** (banking products, legal and documentation, financial system, capital market, funds and treasury, fintech, alternatives to banking) · **Islamic Finance Innovation, Investments & Fintech** (P2P, equity crowdfunding, EWA and merchant financing, revenue-based financing, BNPL, takatech, investment schemes) · **Digital Solutions & Fintech** (fintech overview, disruptive innovation, AI and machine learning, crypto-assets and blockchain, IEO and STO cases, digital banking, governance for fintech) |
+| **2. Islamic Finance Masterclass Series** | Lecturers, PhD students, academic staff, senior management | Expert-led sessions of 2.5–3 hours, with optional extended sessions, on site | Four masterclasses: **Dual Banking & Regulatory Framework** · **Islamic Treasury** (money markets, liquidity, FX) · **Islamic Banking** (business model, structuring, deposits and consumer financing) · **Takaful** (governance, regulation, operations) |
+| **3. Elective Islamic Finance Course** (“Islamic Finance 101”) | Undergraduates in finance, accounting, economics, business or law | 18-week course (3–4 months), online or hybrid, run with a partner university | Islamic economics, Shariah contracts, banking, money and capital markets, sukuk, takaful, zakat, waqf, risk, governance and fintech |
+| **4. University & industry engagement** | Universities and institutions abroad | Study visits to Malaysia (about 6 days) or Masryef experts travelling to the client country | Knowledge-sharing sessions, visits to banks and universities, a strategy workshop, certificates at the end |
+
+- **Trainers:** four facilitators with full bios in the deck: Khairil Anuar (banking), Izzam Khazar (Shariah, formerly Bank Negara Malaysia), Suhaidin Md Shaukat (Islamic treasury) and Mohamad Khairul Daim (Shariah, legal and governance). The Academy is led by its director, Maliana (Noor Maliana Mansor).
+
+**Not for the website:** the deck’s service-fee, cost and profit pages, and the personal mobile number on its last page. The partner institutions it names (Putra Business School, Agrobank, AEON Bank, UPM) are proposed or visited, not confirmed partners, so the site does not show their logos until Masryef confirms.
+
+| Still open | Confirm |
+|---|---|
+| Public fees and dates | Whether the site shows fees, or only “enquire”; upcoming intakes |
+| Partners | Which universities and institutions can be named |
+| Trainers on the site | Consent to show the four facilitators’ photos and bios |
+| Photos | Real photos from past sessions |
 
 ### 4.6 Insights, news, events
 
@@ -132,8 +170,8 @@ What each first needs to become a proper proof item: **client name (with permiss
 | Gap | Our recommendation |
 |---|---|
 | **Contact page** | Keep it. The brief’s CTA needs a home, and visitors look for addresses |
-| **Languages** | Today’s site has Arabic, Uzbek and Russian. Launch in English; add Arabic next (GCC buyers, right-to-left layout needed); then Uzbek and Russian. Bahasa Indonesia is worth considering for the Indonesia office. Decision needed: don’t remove the old language pages without redirects |
-| **Client logos and testimonials** | The firsts image already gives 8 client logos. With permission they become a logo row on the home page. One or two client quotes would be the strongest trust signal the site could add |
+| **Languages** | **Decided:** English, Arabic, Uzbek and Russian, all reached from one language switcher on every page. Today’s WordPress site can only offer a separate home page per language; the new site is built for translation from day one, so every page can exist in every language. Arabic reads right to left and needs an Arabic typeface. When a page is not translated yet, the switcher still works: it opens the English page and says so in the chosen language. Bahasa Indonesia can be added later the same way |
+| **Client logos and testimonials** | The firsts image already gives client logos for 7 of the firsts. With permission they become a logo row on the home page. One or two client quotes would be the strongest trust signal the site could add |
 | **Awards and registrations** | Not in the brief but already on the site. Keep both; they move to About and stay as a band on the home page |
 | **FAQ** | Keep a short FAQ page (the 17 current answers, cleaned). Sector and service pages each show the 3–4 questions that belong to them |
 | **Company profile download** | GCC buyers share PDFs internally (Dar Al Sharia relies on brochures). Offer a downloadable company profile on About and Contact |
@@ -178,7 +216,10 @@ Home                                   /
 │   └── Corporates & technology providers        /who-we-serve/corporates
 │
 ├── Academy                            /academy
-│   └── Programme pages                /academy/[programme]
+│   ├── Micro-Credential               /academy/micro-credential
+│   ├── Masterclass Series             /academy/masterclass
+│   ├── Elective course                /academy/elective-course
+│   └── University & industry engagement  /academy/engagement
 │
 ├── Insights                           /insights
 │   ├── Articles                       /insights/[article]   (old article URLs kept)
@@ -189,19 +230,23 @@ Home                                   /
 ├── Contact                            /contact
 │
 └── Utility: FAQ /faq · Privacy /privacy-policy · Terms /terms-of-use
-             Verify a certificate /verify (phase 2) · 404 · language versions /ar /uz /ru
+             Verify a certificate /verify (phase 2) · 404
+
+Every page above also exists under /ar, /uz and /ru (for example /ar/about), reached from the language switcher.
 ```
 
-About 25 pages at launch, most of them built from 4 templates (service, sector, programme, article).
+About 28 pages in English at launch, most of them built from 4 templates (service, sector, programme, article), plus their translations.
 
 ### 5.3 Navigation
 
-**Header (desktop):** Logo · About · Expertise ▾ · Who we serve ▾ · Academy · Insights · language · **Let’s talk** (button)
+**Header (desktop):** Logo · About · Expertise ▾ · Who we serve ▾ · Academy · Insights · language switcher (EN · العربية · O‘zbek · Русский, by name, not flag) · **Let’s talk** (button)
 
 - **Expertise menu:** the five services, Fast-Track with a “3 days” tag, and a link to “Our firsts”.
 - **Who we serve menu:** the six sectors, each with a one-line “for you if…”.
 - **Contact** is reached through the “Let’s talk” button, not a separate link; the footer lists it.
 - **Mobile:** the same items in a full-screen menu; “Let’s talk” stays pinned at the bottom of the screen.
+- **Language switcher:** it keeps the visitor on the same page in the new language. In Arabic the whole layout mirrors.
+- **Accent:** light blue marks the Academy (its menu item, pages and cards), so the second business line is recognisable at a glance.
 
 **Footer:** Company (About, Our people, Careers, Contact) · Expertise (5 services + Fast-Track) · Who we serve (6 sectors) · Academy · Insights · FAQ · the 6 countries, each with director or office · registrations · LinkedIn · language · legal · “Business savvy, Shariah ready.”
 
@@ -217,15 +262,15 @@ Skin B stays: its look, its shapes and its motion. Its sections are re-ordered a
 
 | # | Section | Visitor question | Content | Source |
 |---|---|---|---|---|
-| 1 | Hero (light globe, orange sun rising) | Who are you? | Eyebrow: **Business savvy, Shariah ready.** H1 (keep or test): “Your journey in Islamic finance begins here.” Sub-line: the new definition. Buttons: Let’s talk · Explore expertise. Proof line: 100+ clients in 10+ countries | Brief, site |
+| 1 | Hero (light globe, orange sun rising) | Who are you? | Eyebrow: **Business savvy, Shariah ready.** H1 (keep or test): “Your journey in Islamic finance begins here.” Sub-line: the new definition. Buttons: Let’s talk · Explore expertise. Proof line: 100+ clients in 13 countries (number to confirm, see 9) | Brief, site |
 | 2 | Registrations | Are you legitimate? | SC Malaysia, Labuan FSA, SKM, MDEC panel, FinTech Association | Site |
 | 3 | **Pioneer in the field** (new) | Have you done this before? | “We’ve advised on 11 first-of-their-kind products.” 6 strongest firsts with client logos; link to all firsts | Brief |
 | 4 | Expertise | What do you do? | The 5 services as cards (skin B’s illustrated cards) and **Fast-Track** as a highlighted card: “Certified in 3 days” | Brief, site |
 | 5 | Who we serve | Is this for me? | Skin B’s sector panels, now 6 sectors, each linking to its page | Site, brief |
 | 6 | How we work | What would working with you look like? | The 6 steps, idea to endorsement, plus review after launch | Site |
 | 7 | **Our approach: Beyond** (replaces “Why Masryef”) | Why you? | The four “beyond”s, short; link to About | Brief (proposed text) |
-| 8 | **Global presence** (replaces “Impact and reach”) | Are you really global? | The dotted globe pins all 6 countries, with dotted flight paths from Kuala Lumpur (today it pins 3 and draws paths to Dubai and Perth only), and each country director; the numbers (100+ clients, 200+ products, 10+ countries, RM 15bn+, 90%+ retention) | Brief, site |
-| 9 | **Academy** (new) | Do you train people? | One line on the Academy, 3 programme cards, link | Brief |
+| 8 | **Global presence** (replaces “Impact and reach”) | Are you really global? | The dotted globe pins all 6 countries (Kuala Lumpur HQ, Dubai hub, and the four representative countries), with dotted flight paths from Kuala Lumpur in light blue (today it pins 3 and draws paths to Dubai and Perth only), and each country’s director; the numbers (100+ clients, 200+ deals and projects, 13 countries, RM 15bn+, 90%+ retention) | Brief, site, Academy deck |
+| 9 | **Masryef Academy** (new) | Do you train people? | “Developing future-ready Islamic finance talent.” The 4 programme families as cards, in the Academy’s light blue; link | Academy deck |
 | 10 | Awards | Who else says you’re good? | The 6 awards | Site |
 | 11 | Latest insights | Do you know the field? | 3 newest posts (mix of article, news, event) | Site |
 | 12 | Let’s talk | How do I start? | The smart inquiry form (section 7) and the 6 countries with local time | Brief, site |
@@ -238,10 +283,10 @@ Skin B’s FAQ section moves to its own page; the home page keeps a one-line lin
 | # | Section | Content | Source |
 |---|---|---|---|
 | 1 | Page hero | H1: “Business savvy, Shariah ready.” The definition (4.1) | Brief, proposed |
-| 2 | Our story | Founded in Kuala Lumpur (2019?), the meaning of the name (مصرف + مشرف) and the crescent, a short timeline: founded → first SC registration → first “first” → Dubai → Perth → new countries → awards | Site, proposed |
+| 2 | Our story | Founded in Kuala Lumpur in 2018 (to confirm), the meaning of the name (مصرف + مشرف) and the crescent, a short timeline: founded → first SC registration → first “first” → Dubai → Perth → new countries → awards | Site, proposed |
 | 3 | Our approach: Beyond | The four “beyond”s, each with one proof (a first, a service, a number, a country). Written from the video narration when we get it | Brief, proposed |
-| 4 | Leadership | The 3 principals and directors as large cards; link to all people | Brief |
-| 5 | Global presence | The dotted globe with the 6 countries pinned. Click a country: director, office address (if any), local time, phone | Brief |
+| 4 | Leadership | The 3 principals and directors as large cards (placeholders until bios and photos arrive); link to all people | Brief |
+| 5 | Global presence | The dotted globe with the 6 countries pinned. Click a country: its role (HQ, hub or representative), director, address and phone where today’s site lists one, local time | Brief, site, Academy deck |
 | 6 | Shariah governance | The Shariah officers (and later the Advisory Board): who reviews and signs, and how independence is kept | Brief, proposed |
 | 7 | Registrations and awards | Regulators and memberships; the 6 awards | Site |
 | 8 | Company profile | Download the PDF | Proposed |
@@ -302,20 +347,31 @@ The hub shows the 6 sectors as large tiles (“Pick the one closest to you”). 
 
 **Sector page template:** “Built for [sector]” hero · the challenges this sector faces with Shariah · the services that fit, in order · the firsts in this sector, with logos · the regulators we work with in this sector · latest insights tagged with this sector · FAQs · Let’s talk (form opens with this product type chosen).
 
-### 6.5 Academy `/academy`
+### 6.5 Masryef Academy `/academy`
 
-| # | Section | Content |
-|---|---|---|
-| 1 | Hero | “Masryef Talent Academy”: one line on why (Islamic finance needs more people who understand both business and Shariah) |
-| 2 | Who it’s for | Company teams · Professionals · Young talent |
-| 3 | Programmes | Cards: title, audience, length, format (in person, online, in-house), what you’ll be able to do afterwards. From the Canva programme |
-| 4 | How we teach | Taught by practitioners who do the advisory work; real cases from the firsts |
-| 5 | Upcoming dates | Next sessions (hidden when there are none) |
-| 6 | Stories | Past participants and interns (today’s intern story moves here); photos when they arrive |
-| 7 | Led by | Director of the Academy (Maliana) and the trainers |
-| 8 | Enquire | Inquiry form on the Academy path: in-house training for my team · join a programme · internship |
+The Academy keeps the site’s structure but wears the light blue accent, with the Masryef Academy wordmark, so it reads as its own line of business.
 
-**Programme page template** (`/academy/[programme]`): overview · who it’s for · modules · format, length, dates, fee · trainers · certificate · register interest.
+| # | Section | Content | Source |
+|---|---|---|---|
+| 1 | Hero | **Masryef Academy.** “Developing future-ready Islamic finance talent.” One line: the training and talent arm of Masryef, taught by the practitioners who do the advisory work | Academy deck |
+| 2 | Who it’s for | Universities (students, lecturers, PhD candidates) · Institutions and their teams (banks, regulators, senior management) · Individuals starting in Islamic finance | Academy deck |
+| 3 | Programmes | The 4 programme families as cards: who, how long, format, what you get. Each links to its page | Academy deck |
+| 4 | How we teach | Practitioner-led: real cases (many from Masryef’s own firsts), lectures, discussion; face to face, hybrid or online; in Malaysia or in your country | Academy deck |
+| 5 | Trainers | Facilitator cards (placeholders until Masryef confirms which trainers to show) | Academy deck |
+| 6 | Study visits | The Malaysia study visit as a sample week: knowledge-sharing sessions, bank and university visits, a strategy workshop | Academy deck |
+| 7 | Upcoming dates | Next intakes or sessions (hidden when there are none) | To come |
+| 8 | Stories | Past participants and interns (today’s intern story moves here); photos when they arrive | Site |
+| 9 | Led by | The Academy’s director, Maliana | Brief |
+| 10 | Enquire | The inquiry form on the Academy path (section 7) | Brief |
+
+**Programme page template** (`/academy/[programme]`): overview · who it’s for · what you’ll be able to do (learning outcomes) · modules or topics · format, length, delivery and assessment · trainers · certificate · enquire (fees on request until Masryef decides).
+
+| Page | Built from |
+|---|---|
+| `/academy/micro-credential` | The three certificates and their 7 modules each |
+| `/academy/masterclass` | The four masterclasses, each with its topics, expected outcomes and facilitator |
+| `/academy/elective-course` | “Islamic Finance 101”: objectives, who should enrol, the 18-week structure, assessment |
+| `/academy/engagement` | University and industry engagement: study visits to Malaysia, experts visiting your country, sample schedules |
 
 ### 6.6 Insights `/insights`
 
@@ -334,13 +390,13 @@ The hub shows the 6 sectors as large tiles (“Pick the one closest to you”). 
 ### 6.7 Contact `/contact`
 
 1. “Let’s talk about what you’re building.” The smart inquiry form (section 7), full width.
-2. The 6 countries: director, address and phone where there is an office, local time (skin B already shows local time).
-3. Email, LinkedIn, company number.
+2. The 6 countries: role (HQ, hub or representative), director, address and phone for Kuala Lumpur, Dubai and Perth (from today’s site), local time (skin B already shows local time).
+3. Email, LinkedIn, company numbers (Masryef Advisory Sdn Bhd; Masryef Advisors LLC-FZ if Masryef wants it shown).
 4. Download company profile.
 
 ### 6.8 FAQ `/faq`
 
-The 17 current questions, cleaned and grouped: About Masryef · Regulation · Services · Fintech · Fast-Track (new) · Academy (new). Each service and sector page pulls its own 3–4 questions from this list, so there is one source.
+The 17 current questions, cleaned and grouped: About Masryef · Regulation · Services · Fintech · Fast-Track (new) · Masryef Academy (new). Each service and sector page pulls its own 3–4 questions from this list, so there is one source.
 
 ---
 
@@ -351,7 +407,7 @@ One form, used everywhere. It opens on the right path when it comes from a servi
 **Step 1: What brings you here?**
 - I need Shariah advisory or product support
 - I want a Fast-Track certificate (new)
-- I’m interested in training or the Talent Academy
+- I’m interested in training or Masryef Academy
 - I have another inquiry (media, partnership, careers)
 
 **Step 2, by path:**
@@ -360,7 +416,7 @@ One form, used everywhere. It opens on the right path when it comes from a servi
 |---|---|
 | Advisory | Product type: financing · factoring · Ar-Rahnu · investment or fund · digital asset · P2P or crowdfunding · BNPL or EWA · banking or takaful · other (from brief) · Stage: idea · building · live (proposed) · Market(s): Malaysia, GCC, Indonesia, Singapore, Australia, Central Asia, other (proposed) |
 | Fast-Track | Product: Islamic financing or Ar-Rahnu · Is your document pack ready? · Target launch date |
-| Academy | For my team (in-house) · For myself · Internship · Team size (if in-house) |
+| Academy | I am: a university · an institution or company · an individual · Interested in: Micro-Credential · Masterclass · Elective course · Study visit or expert visit · Internship · Group size (if not individual) |
 | Other | Topic, free text |
 
 **Step 3: About you.** Name · work email · company · country · message (optional).
@@ -373,14 +429,15 @@ One form, used everywhere. It opens on the right path when it comes from a servi
 
 | Today | v2.0 |
 |---|---|
-| 5 pages, little detail; services hidden in accordions | About 25 pages, one per service, sector, programme and first |
-| “Boutique firm in KL” | Global firm in 6 countries, shown on the light globe the hero already uses |
+| 5 pages, little detail; services hidden in accordions | About 28 pages, one per service, sector, programme and first |
+| “Boutique firm in KL” | Global firm in 6 countries serving clients in 13, shown on the light globe the hero already uses |
 | Claims (“digital-first”, “dynamic”) | Proof: 11 firsts with client logos and case studies |
 | One generic contact form, 4 different CTAs | One smart “Let’s talk” form that routes by need, product and market |
-| Training as a paragraph | A Talent Academy with its own programmes and path |
+| Training as a paragraph | Masryef Academy, with 4 programme families, its own pages, its own colour and its own path |
 | No way in by sector | A page for each kind of client |
 | Advice only | A productised offer (Fast-Track, 3 days) |
 | Blog of 4 posts | Insights with news, events, topics and (later) a glossary |
+| Separate home pages per language | Every page in 4 languages from one switcher, Arabic right to left |
 | Names on photo cards | People profiles; Shariah officers and a future Advisory Board |
 
 Two ideas for phase 2, both taken from what the large GCC firms do and done better:
@@ -392,21 +449,24 @@ Two ideas for phase 2, both taken from what the large GCC firms do and done bett
 
 ## 9. Content checklist for Masryef
 
-In order of importance for building the skeleton:
+In order of importance for building the skeleton. Status as of 1 November 2026.
 
-1. **Video narration transcript** (“Beyond: going beyond the expected role”), so we can write Our approach.
-2. **Firsts:** confirm the merged list of 11; for each, client name and permission to show it, year, country, Masryef’s role, one-line outcome. Clean logo files.
-3. **Fast-Track:** eligible products, what the client must send, when the 3 days start, what the certificate covers, price (or whether to show one).
-4. **Academy:** the final name, the programme list (from the Canva file), formats, dates, fees, trainers, photos.
-5. **People:** full names (especially the two Abdullas and the UAE LinkedIn), roles, bios, qualifications, LinkedIn, photos in one style.
-6. **Countries:** which of the 6 have an office (address, phone) and which have a director only.
-7. **Definition and founding year:** approve or rewrite the proposed text.
-8. **Numbers:** confirm 100+ clients, 200+ products, 10+ countries, RM 15bn+, 90%+ retention, 40+ Malaysian institutions (today they come from the FAQ).
-9. **Languages:** keep Arabic, Uzbek and Russian? Add Bahasa Indonesia?
-10. **Testimonials:** one or two client quotes.
-11. **Company profile PDF.**
-12. **Legal:** privacy policy, terms of use, Shariah disclaimer.
-13. **Reply time** promise for the form.
+| # | Item | Status |
+|---|---|---|
+| 1 | **Video narration transcript** (“Beyond: going beyond the expected role”), so we can write Our approach | Coming later |
+| 2 | **Firsts:** confirm the merged list of 11; for each, client name and permission to show it, year, country, Masryef’s role, one-line outcome. Clean logo files | Open |
+| 3 | **Fast-Track:** eligible products, what the client must send, when the 3 days start, what the certificate covers, price (or whether to show one) | Open, with Masryef |
+| 4 | **Academy:** programme list, formats, trainers | Received (Academy deck) |
+| 5 | **Academy:** whether to show fees, upcoming dates, which partners can be named, consent to show trainers, photos | Open |
+| 6 | **People:** full names (especially the two Abdullas and the UAE LinkedIn), roles, bios, qualifications, LinkedIn, photos in one style | Placeholders until then |
+| 7 | **Countries and addresses** | Decided: today’s three addresses; the other countries show their representative only |
+| 8 | **Definition and founding year** (2018 in the Academy deck, 2019 in the company number) | Open |
+| 9 | **Numbers:** the site says 10+ countries and 200+ products; the Academy deck says 13 countries and 200+ deals and projects. Also RM 15bn+, 90%+ retention, 40+ Malaysian institutions (from today’s FAQ) | Open: pick one set |
+| 10 | **Languages** | Decided: English, Arabic, Uzbek, Russian through one switcher. Translations still needed |
+| 11 | **Testimonials:** one or two client quotes | Open |
+| 12 | **Company profile PDF** | Open |
+| 13 | **Legal:** privacy policy, terms of use, Shariah disclaimer | Open |
+| 14 | **Reply time** promise for the form | Open |
 
 ---
 
@@ -414,9 +474,9 @@ In order of importance for building the skeleton:
 
 | Phase | Pages |
 |---|---|
-| **1. Launch** | Home · About · Our people · Expertise hub · 5 service pages · Fast-Track · Our firsts (list, case studies where content exists) · Who we serve hub · 6 sector pages · Academy · Insights (articles, news) · Contact · FAQ · legal · English |
-| **2. Next** | Programme pages · Events · Careers · Glossary · Arabic · case study for every first · Shariah Advisory Board |
-| **3. Later** | Verify a certificate · Uzbek, Russian (and Bahasa Indonesia) · gated reports |
+| **1. Launch** | Home · About · Our people · Expertise hub · 5 service pages · Fast-Track · Our firsts (list, case studies where content exists) · Who we serve hub · 6 sector pages · Masryef Academy and its 4 programme pages · Insights (articles, news) · Contact · FAQ · legal · the language switcher with English, and every translation that is ready |
+| **2. Next** | Events · Careers · Glossary · the remaining Arabic, Uzbek and Russian translations · case study for every first · Shariah Advisory Board |
+| **3. Later** | Verify a certificate · Bahasa Indonesia · gated reports |
 
 ## 11. Old URLs to new
 
@@ -430,4 +490,4 @@ So existing search rankings and shared links keep working:
 | `/contact-us/` | `/contact` |
 | `/?page_id=135`, `/?page_id=1295` | `/contact`, `/expertise` |
 | Article URLs (e.g. `/shariah-advisory-for-fintech-malaysia/`) | Keep as they are, or redirect one to one |
-| `/ar/…`, `/uz/…`, `/ru/…` | The matching language page, or the English page until it exists |
+| `/ar/home-arabic/`, `/uz/home-uzbek/`, `/ru/home-russian/` and their other pages (e.g. `/ar/about-us-ar/`) | The same page in that language (`/ar`, `/uz/about`, …), or the English page until the translation exists |
