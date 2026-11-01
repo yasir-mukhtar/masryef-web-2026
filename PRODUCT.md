@@ -18,7 +18,7 @@ Three groups, each with its own way in:
 
 ## Product Purpose
 
-Masryef is a global, agile Shariah advisory firm: headquartered in Kuala Lumpur, with a hub in Dubai and representatives in Australia, Singapore, Indonesia and Uzbekistan, serving clients in 13 countries. The website has to make a buyer believe Masryef is legitimate (registered with three Malaysian regulators), a pioneer (a list of first-of-their-kind products), global (six countries, one team), and easy to start with (one "Let's talk" form that routes each visitor to the right team). It also has to present Masryef Academy, the firm's training and talent arm, as a second line of business.
+Masryef is a global, agile Shariah advisory firm: headquartered in Kuala Lumpur, with a hub in Dubai and representatives in Australia, Singapore, Indonesia and Uzbekistan, serving clients in 13 countries. The website has to make a buyer believe Masryef is legitimate (registered with three Malaysian regulators), a pioneer (a list of first-of-their-kind products), global (six countries: the Kuala Lumpur HQ plus five country directors, one team), and easy to start with (one "Let's talk" form that routes each visitor to the right team). It also has to present Masryef Academy, the firm's training and talent arm, as a second line of business.
 
 ## Positioning
 
@@ -30,7 +30,7 @@ The site is built in this repository (Astro, static, served by Cloudflare). The 
 
 ## Capabilities and Constraints
 
-- About 28 pages in English at launch: Home, About, Our people, Expertise (5 services, Fast-Track, the firsts), Who we serve (6 sectors), Masryef Academy (4 programmes), Insights, Contact, FAQ, legal.
+- About 28 pages in English at launch: Home, About, Our people, Expertise (4 advisory services, Fast-Track, the firsts; Training leads to the Academy), Who we serve (6 sectors), Masryef Academy (4 programmes), Insights, Contact, FAQ, legal.
 - Four languages: English, Arabic, Uzbek and Russian, all reached from one language switcher that keeps the visitor on the same page. Arabic reads right to left.
 - One inquiry form everywhere, with paths for advisory, Fast-Track, Academy and other inquiries; it records the product type and market.
 - The contact form opens the visitor's email app until a form service is connected.
@@ -50,7 +50,7 @@ The site is built in this repository (Astro, static, served by Cloudflare). The 
 ## Evidence on Hand
 
 - Registrations: Securities Commission Malaysia, Labuan FSA, Suruhanjaya Koperasi Malaysia; MDEC Shariah adviser panel; FinTech Association of Malaysia.
-- A list of 11 first-of-their-kind products, 7 of them shown with client logos (Paywatch, Lyte, Choco Up, Split, Azimuth Global Partners, Crevistone International and an art-tokenisation platform). Client names need Masryef's permission before they are shown.
+- A list of 11 first-of-their-kind products (our count: 9 in the brief's list plus 2 only in its image; the brief adds "and more"), 7 of them shown with client logos (Paywatch, Lyte, Choco Up, Split, Azimuth Global Partners, Crevistone International and an art-tokenisation platform). Client names need Masryef's permission before they are shown.
 - Numbers, still to be reconciled: 100+ clients, 200+ products or deals and projects, 10+ or 13 countries, RM 15bn+ in Shariah-compliant transactions, 90%+ retention, 40+ Malaysian financial institutions.
 - Six awards, 2024 to 2026 (IFN Awards, IFN Investor Awards, Triple A, Global Islamic Fintech Awards).
 - Masryef Academy's programme deck: four programme families with modules, formats and four trainers.
