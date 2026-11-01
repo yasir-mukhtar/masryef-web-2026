@@ -220,10 +220,14 @@ import Arcs from '../polish/Arcs.astro';
 
   /* the gloss shows only where each word and its meaning fit on one line, which is from 1440px (the
      content column is at its full 1200px there). Narrower, it would wrap and run past the content
-     edge, so it gives way and the note under the two words explains them. */
+     edge, so it gives way and the note under the two words explains them. The two words keep to
+     the left of their wider column, so the note starts under them as it does at 1440px. */
   @media (max-width: 1439px) {
     .name {
       grid-template-columns: max-content minmax(0, 1fr);
+    }
+    .name__ar {
+      justify-self: left;
     }
     .name__gloss {
       display: none;
@@ -232,13 +236,15 @@ import Arcs from '../polish/Arcs.astro';
       grid-column: 2;
     }
   }
+  /* 88px keeps the two words inside the content edge down to 1024px, where the column beside the
+     headline is narrowest */
   @media (max-width: 1279px) {
     .ahero :global(.ahero__sun) {
       right: -220px;
       width: 600px;
     }
     .name__ar {
-      font-size: 96px;
+      font-size: 88px;
     }
   }
   /* below 1024px the headline stacks above the two words, each with its gloss beside it */
