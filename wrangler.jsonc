@@ -8,6 +8,11 @@
     "directory": "./dist",
     "not_found_handling": "404-page"
   },
+  // Build the site before any Wrangler upload. Cloudflare's builds for pull requests run only
+  // `npx wrangler preview`, with no build step of their own, so without this dist/ would not exist.
+  "build": { "command": "npm run build" },
+  // `wrangler preview` needs this block; it can stay empty.
+  "previews": {},
   "env": {
     // Skin B "Orbit" is published as its own Worker, masryef-web-2026-b, on b-masryef.luncur.in:
     // `npm run deploy` (wrangler deploy --env b). It never touches masryef.luncur.in.
