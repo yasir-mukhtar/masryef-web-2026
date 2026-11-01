@@ -1,25 +1,32 @@
 ---
-/* Our story: the record since 2018 as a sentence, not a stat strip, then a short timeline of what
-   can be dated from the sources (the Academy deck's founding year, the company number's year, the
-   award years). The line draws from 2018 to today once, and each year lights as it is reached
-   (motion.js arms it; the text never waits). Founding year and figures are still to be confirmed
-   by Masryef (docs/10, section 9). */
+/* Our story: the record since 2018 as a sentence, not a stat strip, then the growth the plan names
+   (docs/10, section 6.2): founded, registered with the Securities Commission, the first of the
+   firsts, Dubai, Perth, and the countries and Academy of today. Only the founding year can be dated
+   from the sources (the Academy deck says 2018; the company number dates from 2019), so the other
+   years are marked to confirm rather than guessed. The awards live in Registered, not here. The line
+   draws from the founding to today once and each step lights as it is reached (motion.js arms it;
+   the text never waits).
+
+   Sources: the figures are the Academy deck's ("200+ deals and projects", "100+ clients and
+   partners"); "more than ten countries" agrees with both the deck (13) and today's site (10+), which
+   Masryef still has to reconcile (docs/10, section 9). The lede is today's FAQ, question 7, and the
+   deck ("over five decades of combined experience", "agile, business-driven advisory solutions"). */
 const steps = [
-  { year: '2018', text: 'Founded in Kuala Lumpur.' },
-  { year: '2019', text: 'Incorporated as Masryef Advisory Sdn Bhd.' },
-  { year: '2024', text: 'First industry awards, from IFN and the Global Islamic Fintech Awards.' },
-  { year: '2026', text: 'Six awards in three years, the latest from Triple A.' },
-  {
-    year: 'Today',
-    text: 'Headquarters in Kuala Lumpur, a hub in Dubai and representatives in four more countries. And Masryef Academy, our training arm.',
-  },
+  { year: '2018', text: 'Founded in Kuala Lumpur, and incorporated as Masryef Advisory Sdn Bhd in 2019.' },
+  { text: 'Registered as a Shariah adviser with the Securities Commission Malaysia.' },
+  { text: 'The first of many first-of-their-kind products.' },
+  { text: 'A hub in Dubai.' },
+  { text: 'A representative in Perth, Australia.' },
+  { year: 'Today', text: 'Representatives in Singapore, Indonesia and Uzbekistan, and Masryef Academy.' },
 ];
 ---
 
 <section class="asec story" id="story" aria-labelledby="story-title">
   <div class="container">
     <div class="ahead ahead--split">
-      <h2 class="t-heading" id="story-title">Since 2018: 200+ deals and projects for 100+ clients and partners in 13 countries.</h2>
+      <h2 class="t-heading" id="story-title">
+        Since 2018: 200+ deals and projects for 100+ clients and partners in more than ten countries.
+      </h2>
       <p class="t-lede">
         Masryef was founded in Kuala Lumpur by industry veterans with more than five decades of combined experience in
         Islamic banking and investment. We give agile, business-driven advice that strengthens governance, drives
@@ -34,7 +41,7 @@ const steps = [
         steps.map((s, i) => (
           <li class:list={['tl__step', { 'tl__step--now': s.year === 'Today' }]} style={`--i: ${i}`}>
             <span class="tl__mark" aria-hidden="true" />
-            <span class="tl__year">{s.year}</span>
+            {s.year ? <span class="tl__year">{s.year}</span> : <span class="tl__year tl__year--todo">Year to confirm</span>}
             <p class="tl__text">{s.text}</p>
           </li>
         ))
@@ -91,6 +98,13 @@ const steps = [
   }
   .tl__step--now .tl__year {
     color: var(--rust);
+  }
+  /* a year Masryef still has to give: the quietest ink, on the same line as the years */
+  .tl__year--todo {
+    color: var(--mist);
+    font-size: var(--fs-small);
+    letter-spacing: 0;
+    line-height: 30px;
   }
   .tl__text {
     margin-top: var(--sp-8);

@@ -4,7 +4,10 @@
    The globe rises from the section's bottom line at the right, cut by it, and can be dragged.
    Without JavaScript the six countries read as a plain list with every detail. Addresses and phone
    numbers are the three on today's masryef.com (decision of 1 November); the other countries show
-   their representative only. */
+   their representative only. Roles from the Academy deck (HQ, hub, representatives); directors from
+   the brief (page 1), with the two given only as "Abdulla" marked to confirm. On narrow screens the
+   globe sits between the lede and the countries, which become a row of chips, so the globe that
+   turns is the one in view. */
 interface Place {
   id: string;
   country: string;
@@ -16,7 +19,8 @@ interface Place {
   tz: string;
   /** the time zone's city, said when the representative's own city is not known */
   tzCity?: string;
-  lead: { title: string; names: string };
+  /** confirm: the name is only what the brief gives (docs/10, section 4.2) */
+  lead: { title: string; names: string; confirm?: boolean };
   address?: string;
   tel?: { text: string; href: string };
 }
@@ -41,7 +45,7 @@ const places: Place[] = [
     lat: 25.2,
     lon: 55.27,
     tz: 'Asia/Dubai',
-    lead: { title: 'Country director', names: 'Abdulla' },
+    lead: { title: 'Country director', names: 'Abdulla', confirm: true },
     address: 'Garhoud Community, Office 302, Dubai',
     tel: { text: '+971 4 235 9909', href: 'tel:+97142359909' },
   },
@@ -86,12 +90,20 @@ const places: Place[] = [
     lat: 41.3,
     lon: 69.24,
     tz: 'Asia/Tashkent',
-    lead: { title: 'Country director', names: 'Abdulla' },
+    lead: { title: 'Country director', names: 'Abdulla', confirm: true },
   },
 ];
 ---
 
 <section class="presence" id="presence" aria-labelledby="presence-title" data-presence data-mask="/images/land-mask.png">
+  <div class="container presence__inner">
+    <div class="presence__copy">
+      <h2 class="t-heading" id="presence-title">One team in six countries.</h2>
+      <p class="presence__lede t-lede">
+        Kuala Lumpur is our headquarters and Dubai our hub. Country directors look after the UAE, Australia,
+        Singapore, Indonesia and Uzbekistan. Choose a country to see who is there.
+      </p>
+
   <div class="presence__stage" aria-hidden="true">
     <canvas class="presence__globe" data-globe></canvas>
     <div class="presence__pins">
@@ -113,14 +125,6 @@ const places: Place[] = [
       }
     </div>
   </div>
-
-  <div class="container presence__inner">
-    <div class="presence__copy">
-      <h2 class="t-heading" id="presence-title">One team in six countries.</h2>
-      <p class="presence__lede t-lede">
-        Kuala Lumpur is our headquarters and Dubai our hub. Country directors look after the UAE, Australia,
-        Singapore, Indonesia and Uzbekistan. Choose a country to see who is there.
-      </p>
 
       <div class="places" data-places>
         <div class="tabs" role="tablist" aria-label="Countries" aria-orientation="vertical" hidden data-tabs>
@@ -154,7 +158,10 @@ const places: Place[] = [
                 <dl class="place__facts">
                   <div class="place__wide">
                     <dt>{p.lead.title}</dt>
-                    <dd>{p.lead.names}</dd>
+                    <dd>
+                      {p.lead.names}
+                      {p.lead.confirm && <span class="place__todo">full name to confirm</span>}
+                    </dd>
                   </div>
                   {p.address && (
                     <div class="place__wide">
@@ -194,8 +201,9 @@ const places: Place[] = [
     color: var(--ink);
     border-top: 1px solid var(--hairline);
   }
+  /* the copy and the stage share a column on narrow screens; on wide screens the stage is placed
+     against the section itself, so these two stay unpositioned */
   .presence__inner {
-    position: relative;
     padding-top: var(--section-y);
     padding-bottom: var(--section-y);
     pointer-events: none;
@@ -203,6 +211,9 @@ const places: Place[] = [
   .presence__copy {
     max-width: 480px;
     pointer-events: auto;
+  }
+  .presence__copy > :not(.presence__stage) {
+    position: relative;
   }
   .presence__lede {
     margin-top: var(--head-gap);
@@ -407,6 +418,11 @@ const places: Place[] = [
     font-size: var(--fs-body);
     line-height: 26px;
   }
+  .place__todo {
+    margin-left: var(--sp-8);
+    color: var(--mist);
+    font-size: var(--fs-small);
+  }
   .place__facts a {
     font-weight: 500;
     text-decoration: underline;
@@ -425,21 +441,59 @@ const places: Place[] = [
     font-variant-numeric: tabular-nums;
   }
 
-  /* below 1024px the globe has its own stage under the copy */
+  /* below 1024px the globe has its own stage between the lede and the countries, cut by a horizon
+     line, and the countries become a row of chips right under it */
   @media (max-width: 1023px) {
-    .presence {
-      display: flex;
-      flex-direction: column-reverse;
+    .presence__copy {
+      max-width: none;
+    }
+    .presence__lede {
+      max-width: 588px;
     }
     .presence__stage {
       position: relative;
-      width: 100%;
-      height: clamp(340px, 80vw, 520px);
+      width: auto;
+      height: clamp(320px, 74vw, 500px);
+      margin: var(--sp-32) calc(-1 * var(--gutter)) 0;
+      border-bottom: 1px solid var(--hairline);
     }
-    .presence__inner {
-      padding-bottom: 0;
+    .places {
+      margin-top: var(--sp-24);
     }
-    .presence__copy {
+    .tabs {
+      display: flex;
+      gap: var(--sp-8);
+      margin: 0 calc(-1 * var(--gutter));
+      padding: 0 var(--gutter) var(--sp-4);
+      border-top: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+    .tab {
+      flex: none;
+      padding: var(--sp-8) var(--sp-16);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-pill);
+    }
+    .tab::before,
+    .tab__role {
+      display: none;
+    }
+    .tab__country {
+      font-size: var(--fs-small);
+      line-height: 20px;
+    }
+    .tab[aria-selected='true'] {
+      border-color: var(--ink);
+      background: var(--sand);
+    }
+    .tab:focus-visible {
+      outline-offset: 2px;
+    }
+    .panels {
       max-width: 588px;
     }
   }

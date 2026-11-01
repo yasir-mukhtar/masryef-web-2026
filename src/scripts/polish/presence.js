@@ -80,6 +80,14 @@ export function presence(still) {
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
       if (on && focus) t.focus();
+      // in the row of chips, keep the chosen one in view (sideways only: the page itself never moves)
+      const row = t.parentElement;
+      if (on && row.scrollWidth > row.clientWidth) {
+        const r = row.getBoundingClientRect(),
+          c = t.getBoundingClientRect();
+        if (c.left < r.left) row.scrollLeft += c.left - r.left - 16;
+        else if (c.right > r.right) row.scrollLeft += c.right - r.right + 16;
+      }
     });
     panels.forEach((p) => (p.hidden = p.dataset.panel !== current.id));
     pins.forEach((p) => p.el.classList.toggle('is-current', p === current));
@@ -89,7 +97,13 @@ export function presence(still) {
     turnTo(view(current), instant || still);
   };
   if (tabs.length) {
-    root.querySelector('[data-tabs]').hidden = false;
+    const tablist = root.querySelector('[data-tabs]');
+    tablist.hidden = false;
+    // a vertical list beside the globe on wide screens, a row of chips under it on narrow ones
+    const wide = matchMedia('(min-width: 1024px)');
+    const orient = () => tablist.setAttribute('aria-orientation', wide.matches ? 'vertical' : 'horizontal');
+    wide.addEventListener('change', orient);
+    orient();
     panels.forEach((p) => {
       p.setAttribute('role', 'tabpanel');
       p.setAttribute('aria-labelledby', `tab-${p.dataset.panel}`);

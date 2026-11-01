@@ -3,8 +3,7 @@
    line from the company video; its narration is still to come (decision of 1 November), so the four
    beyonds are the proposed ones from docs/10, section 4.1. The logo's arc steps outwards from the
    field's top-right corner in four arcs cut by its edges, one per beyond, each lighter and further
-   out, and they draw one after another when the field arrives. Each beyond carries the arc it belongs to as its
-   marker. Type on the field is ink. */
+   out, and they draw one after another when the field arrives. Type on the field is ink. */
 import Arcs from '../polish/Arcs.astro';
 import Icon from '../Icon.astro';
 
@@ -26,7 +25,7 @@ const beyonds = [
   },
   {
     title: 'Beyond borders',
-    text: 'One team across Malaysia, the GCC, Asia and Australia, for clients in 13 countries.',
+    text: 'One team across Malaysia, the GCC, Asia and Australia, for clients in more than ten countries.',
     link: { label: 'Where we are', href: '#presence' },
   },
 ];
@@ -59,9 +58,8 @@ const steps = ['#FFFFFF', 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.5)
         </p>
         <ol class="beyonds">
           {
-            beyonds.map((b, i) => (
-              <li class="beyond" style={`--mark: ${steps[i]}`}>
-                <span class="beyond__mark" aria-hidden="true" />
+            beyonds.map((b) => (
+              <li class="beyond">
                 <h3 class="beyond__title">{b.title}</h3>
                 <p class="beyond__text">{b.text}</p>
                 <a class="beyond__link" href={b.link.href}>
@@ -110,20 +108,10 @@ const steps = ['#FFFFFF', 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.5)
     gap: var(--sp-48) var(--sp-48);
     margin-top: var(--head-to-content);
   }
+  /* each beyond on its own hairline, ink on the field */
   .beyond {
-    position: relative;
     padding-top: var(--sp-24);
-  }
-  /* each beyond's marker is its own arc, in the same white step as the arc on the field */
-  .beyond__mark {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 16px;
-    height: 6px;
-    background: var(--mark);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    border-top: 1px solid rgba(11, 24, 56, 0.2);
   }
   .beyond__title {
     font-size: var(--fs-title);

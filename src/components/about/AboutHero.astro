@@ -218,14 +218,13 @@ import Arcs from '../polish/Arcs.astro';
     transition: opacity var(--t-enter) var(--ease-arrive) 720ms;
   }
 
+  /* below 1280px the gloss gives way (its column would run past the content edge) and the note
+     explains the two words */
   @media (max-width: 1279px) {
     .ahero :global(.ahero__sun) {
       right: -220px;
       width: 600px;
     }
-  }
-  /* below 1200px the gloss gives way and the note explains the two words */
-  @media (max-width: 1199px) {
     .name {
       grid-template-columns: max-content minmax(0, 1fr);
     }
