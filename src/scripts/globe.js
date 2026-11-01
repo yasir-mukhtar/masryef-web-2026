@@ -10,7 +10,7 @@
    No dependencies. Usage:
      const globe = createGlobe(canvas, scene);
      globe.play(); globe.pause(); globe.on('frame' | 'interact', fn);
-     globe.project(lat, lon); globe.geometry(); globe.size();
+     globe.project(lat, lon); globe.geometry(); globe.size(); globe.setFlights([...]);
 */
 
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -210,10 +210,12 @@ export function createGlobe(canvas, scene) {
     const q = turn(lat, lon, state.lon0, state.tilt);
     return [q[0] * r, q[1] * r, q[2] * r];
   }
-  const flights = (scene.flights || []).map((f) => {
+  const prepFlight = (f) => {
     const vec = ([lat, lon]) => [Math.cos(lat * D2R) * Math.sin(lon * D2R), Math.sin(lat * D2R), Math.cos(lat * D2R) * Math.cos(lon * D2R)];
     return { ...f, a: vec(f.from), b: vec(f.to) };
-  });
+  };
+  // a scene can swap its flights later (api.setFlights), e.g. to show only the routes it is about
+  let flights = (scene.flights || []).map(prepFlight);
   // a lifted point is visible when it faces us or stands clear of the globe's disc
   const seen = (p) => p[2] > 0 || Math.hypot(p[0], p[1]) > 1.002;
   function drawFlights() {
@@ -514,6 +516,10 @@ export function createGlobe(canvas, scene) {
       return { x: (E.cx + E.r * q[0]) * s + ox, y: (E.cy - E.r * q[1]) * s + oy, z: q[2] };
     },
     redraw: () => draw(),
+    setFlights(list) {
+      flights = (list || []).map(prepFlight);
+      draw();
+    },
     ready: null,
   };
 

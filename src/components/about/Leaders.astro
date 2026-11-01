@@ -1,0 +1,57 @@
+---
+/* Leadership: the three people the brief names first, as placeholders until photos and bios
+   arrive (decision of 1 November). Names as given; LinkedIn links from the brief and today's site. */
+import PersonCard from './PersonCard.astro';
+import Icon from '../Icon.astro';
+
+const leaders = [
+  { name: 'Khairil Anuar', role: 'Principal', linkedin: 'https://www.linkedin.com/in/khairil-anuar-mohd-noor-77040313/' },
+  { name: 'Hilmi Hithir', role: 'Principal', linkedin: 'https://www.linkedin.com/in/hilmi-hithir-19960219/' },
+  {
+    name: 'Noor Maliana Mansor',
+    role: 'Director, Masryef Academy',
+    linkedin: 'https://www.linkedin.com/in/noor-maliana-mansor-860a71147/',
+  },
+];
+---
+
+<section class="asec leaders" id="leaders" aria-labelledby="leaders-title">
+  <div class="container">
+    <div class="ahead ahead--split">
+      <h2 class="t-heading" id="leaders-title">Led by practitioners.</h2>
+      <p class="t-lede">
+        Our principals bring more than five decades of combined senior experience in Islamic banking and investment,
+        across Malaysia, the GCC and wider Asia.
+      </p>
+    </div>
+    <div class="leaders__grid">
+      {leaders.map((l) => <PersonCard {...l} />)}
+    </div>
+    <p class="leaders__more">
+      <a class="alink" href="/about/people/">Meet all our people <Icon name="arrow" size={18} /></a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .leaders__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--card-gap);
+  }
+  .leaders__more {
+    margin-top: var(--sp-48);
+  }
+  @media (max-width: 899px) {
+    .leaders__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--sp-48);
+    }
+  }
+  @media (max-width: 599px) {
+    .leaders__grid {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-24);
+    }
+  }
+</style>

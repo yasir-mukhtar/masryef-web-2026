@@ -1,0 +1,128 @@
+---
+/* Shariah governance: who checks the Shariah. This is the page's Shariah half, so it carries the
+   light blue: sky markers and the Shariah officers' monograms on the sky tint. The three practices
+   and the framework come from today's FAQ (questions 11 and 12), Masryef's own words; nothing here
+   is invented. The Shariah Advisory Board joins this section once it has at least three members
+   (docs/10, section 4.2); until then it is left out rather than promised. */
+import PersonCard from './PersonCard.astro';
+
+const checks = [
+  { title: 'Independent Shariah audit', text: 'An independent Shariah audit function checks our work.' },
+  { title: 'Documented references', text: 'Our opinions are documented against the fatwas and standards they rely on.' },
+  { title: 'Regular reporting', text: 'Clients receive quarterly compliance reports from us.' },
+];
+const officers = [
+  { name: 'Muttmaein Zairul', role: 'Shariah Officer', linkedin: 'https://www.linkedin.com/in/muttmaeinzairul/' },
+  { name: 'Nurul Awfa', role: 'Shariah Officer', linkedin: 'https://www.linkedin.com/in/nurulawfahabibi/' },
+  { name: 'Munira Abu Bakar', role: 'Shariah Officer', linkedin: 'https://www.linkedin.com/in/munira-abu-bakar-37540122a/' },
+];
+---
+
+<section class="asec asec--rule gov" id="shariah" aria-labelledby="gov-title">
+  <div class="container gov__grid">
+    <div class="gov__copy">
+      <h2 class="t-heading" id="gov-title">Who checks the Shariah.</h2>
+      <p class="gov__lede t-lede">
+        We work under Bank Negara Malaysia’s Shariah Governance Framework, and our opinions cite recognised national
+        and international Shariah standards, so they hold up in a regulator’s review.
+      </p>
+      <ul class="checks">
+        {
+          checks.map((c) => (
+            <li class="check">
+              <span class="check__mark" aria-hidden="true" />
+              <h3 class="check__title">{c.title}</h3>
+              <p class="check__text">{c.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="gov__people">
+      <h3 class="gov__people-title" id="gov-people-title">Our Shariah officers</h3>
+      <div class="gov__list">
+        {officers.map((o) => <PersonCard {...o} side="shariah" layout="row" />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gov__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: var(--sp-96);
+    align-items: start;
+  }
+  .gov__lede {
+    margin-top: var(--head-gap);
+    max-width: 560px;
+  }
+  .checks {
+    display: grid;
+    gap: var(--sp-24);
+    margin-top: var(--sp-48);
+  }
+  .check {
+    position: relative;
+    padding-left: var(--sp-32);
+  }
+  /* the Shariah side's marker: the logo's arc in sky */
+  .check__mark {
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 16px;
+    height: 6px;
+    background: var(--sky);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  .check__title {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+  }
+  .check__text {
+    color: var(--slate);
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+
+  .gov__people {
+    padding: var(--card-pad);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-24);
+  }
+  .gov__people-title {
+    margin-bottom: var(--sp-24);
+    color: var(--sky-ink);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .gov__list {
+    display: grid;
+    gap: var(--sp-24);
+  }
+  .gov__list > :global(* + *) {
+    padding-top: var(--sp-24);
+    border-top: 1px solid var(--hairline);
+  }
+
+  @media (max-width: 1023px) {
+    .gov__grid {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-48);
+    }
+    .gov__people {
+      max-width: 588px;
+    }
+  }
+  @media (max-width: 599px) {
+    .gov__people {
+      padding: var(--sp-24);
+    }
+  }
+</style>

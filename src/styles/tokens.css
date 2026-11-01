@@ -54,8 +54,9 @@
   --radius-pill: 999px;
 
   /* type: one family, display cuts set tight */
-  --font-head: 'Inter Tight', system-ui, sans-serif;
-  --font-body: 'Inter Tight', system-ui, sans-serif;
+  --font-head: 'Inter Tight', 'Readex Pro', system-ui, sans-serif;
+  --font-body: 'Inter Tight', 'Readex Pro', system-ui, sans-serif;
+  --font-arabic: 'Readex Pro', 'Inter Tight', system-ui, sans-serif;
 
   /* page grid: 1200px of content, 120px gutters at 1440 */
   --content-max: 1200px;

@@ -1,0 +1,176 @@
+---
+/* A person, as a placeholder until Masryef sends photos and bios (decision of 1 November): the name
+   as given, the role and a monogram. The monogram is set like the logo, the arc over the letters:
+   an orange arc for the business side, a sky arc on a sky tint for the Shariah side. When a photo
+   arrives it takes the monogram's place in the same frame. No bio is invented. */
+interface Props {
+  name: string;
+  role: string;
+  linkedin?: string;
+  side?: 'business' | 'shariah';
+  /** card: a large frame above the name; row: a small frame beside it */
+  layout?: 'card' | 'row';
+}
+const { name, role, linkedin, side = 'business', layout = 'card' } = Astro.props;
+const initials = name
+  .split(/\s+/)
+  .filter((w) => /^[A-Z]/.test(w))
+  .slice(0, 2)
+  .map((w) => w[0])
+  .join('');
+---
+
+<article class:list={['person', `person--${side}`, `person--${layout}`]}>
+  <div class="person__frame" aria-hidden="true">
+    <span class="person__mono">
+      <svg class="person__arc" viewBox="0 0 20 7" width="64" height="22"
+        ><path d="M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z"></path></svg
+      >
+      {initials}
+    </span>
+  </div>
+  <h3 class="person__name">{name}</h3>
+  <p class="person__role">{role}</p>
+  {
+    linkedin && (
+      <a class="person__link" href={linkedin} target="_blank" rel="noopener">
+        LinkedIn<span class="sr-only"> profile of {name}</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
+          ><path d="M8 16L16 8M9 8h7v7"></path></svg
+        >
+      </a>
+    )
+  }
+</article>
+
+<style>
+  .person {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .person__frame {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 5 / 4;
+    border-radius: var(--r-24);
+    background: var(--sand);
+  }
+  .person--shariah .person__frame {
+    background: var(--sky-tint);
+  }
+  /* the monogram: the logo's lockup, the arc over the letters */
+  .person__mono {
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-8);
+    font-size: var(--fs-figure);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+  .person__arc {
+    display: block;
+    fill: var(--logo);
+  }
+  .person--shariah .person__arc {
+    fill: var(--sky);
+  }
+  .person__name {
+    margin-top: var(--sp-24);
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .person__role {
+    margin-top: var(--sp-4);
+    color: var(--slate);
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+  .person__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    margin-top: var(--sp-12);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition:
+      color var(--t-hover) ease,
+      text-decoration-color var(--t-hover) ease;
+  }
+  .person__link:hover {
+    color: var(--rust);
+    text-decoration-color: var(--tangerine);
+  }
+  .person--shariah .person__link:hover {
+    color: var(--sky-ink);
+    text-decoration-color: var(--sky);
+  }
+
+  /* row: an 88px frame beside the name, for lists (and every card on a phone) */
+  .person--row {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: var(--sp-24);
+    align-items: start;
+  }
+  .person--row .person__frame {
+    grid-row: 1 / 4;
+    aspect-ratio: 1;
+    border-radius: var(--r-12);
+  }
+  .person--row .person__mono {
+    gap: 4px;
+    font-size: var(--fs-title-l);
+    letter-spacing: -0.01em;
+  }
+  .person--row .person__arc {
+    width: 26px;
+    height: 9px;
+  }
+  .person--row .person__name {
+    margin-top: var(--sp-4);
+  }
+  .person--row .person__link {
+    margin-top: var(--sp-8);
+  }
+  @media (max-width: 599px) {
+    .person--card {
+      display: grid;
+      grid-template-columns: 88px minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: var(--sp-24);
+      align-items: start;
+    }
+    .person--card .person__frame {
+      grid-row: 1 / 4;
+      aspect-ratio: 1;
+      border-radius: var(--r-12);
+    }
+    .person--card .person__mono {
+      gap: 4px;
+      font-size: var(--fs-title-l);
+      letter-spacing: -0.01em;
+    }
+    .person--card .person__arc {
+      width: 26px;
+      height: 9px;
+    }
+    .person--card .person__name {
+      margin-top: var(--sp-4);
+    }
+    .person--card .person__link {
+      margin-top: var(--sp-8);
+    }
+  }
+</style>

@@ -1,0 +1,77 @@
+---
+/* An arc group on the polish rules (docs/09): the logo's arc lying on the edge of the circle it
+   belongs to, repeated outwards in lighter steps, optionally with the circle itself painted as a
+   sun. Drawn in its final state at build time, so it shows without JavaScript; with draw, the
+   arcs grow from their middles when the section arrives (src/scripts/polish/arcs.js). The parent
+   places and crops it: every group touches an edge and is cut by it. */
+import { arcGroup } from '../../scripts/polish/lens.js';
+
+interface Arc {
+  /** gap before the arc and its thickness at the middle, in units of the circle's radius */
+  gap: number;
+  t: number;
+  /** half the arc's span, in degrees */
+  span: number;
+  /** 'sunrise' or any CSS colour */
+  paint: string;
+}
+interface Props {
+  /** the drawing's box, in CSS px at its design size */
+  w: number;
+  h: number;
+  circle: { cx: number; cy: number; r: number };
+  /** where the arcs' middles lie: degrees clockwise from the top of the circle */
+  light?: number;
+  arcs: Arc[];
+  /** paint the circle itself ('sunrise' or a colour), or leave it out */
+  fill?: string | null;
+  draw?: boolean;
+  class?: string;
+}
+const { w, h, circle, light = 0, arcs, fill = null, draw = false, class: className } = Astro.props;
+const id = `arcs-${Math.random().toString(36).slice(2, 8)}`;
+const paths = arcGroup(circle, arcs, light);
+const SUNRISE = [
+  ['0', '#FFC46B'],
+  ['0.5', '#F49830'],
+  ['1', '#F47B20'],
+];
+const paintOf = (p: string, i: number) => (p === 'sunrise' ? `url(#${id}-arc${i})` : p);
+const spec = JSON.stringify({ circle, light, arcs: arcs.map(({ gap, t, span }) => ({ gap, t, span })) });
+---
+
+<svg
+  class:list={['arcs', className]}
+  viewBox={`0 0 ${w} ${h}`}
+  width={w}
+  height={h}
+  fill="none"
+  aria-hidden="true"
+  focusable="false"
+  data-arcs={draw ? spec : undefined}
+>
+  <defs>
+    {
+      paths.map((p, i) =>
+        arcs[i].paint === 'sunrise' ? (
+          <linearGradient id={`${id}-arc${i}`} gradientUnits="userSpaceOnUse" x1={p.ax.toFixed(1)} x2={p.bx.toFixed(1)} y1="0" y2="0">
+            {SUNRISE.map(([o, c]) => <stop offset={o} stop-color={c} />)}
+          </linearGradient>
+        ) : null,
+      )
+    }
+    {
+      fill === 'sunrise' && (
+        <linearGradient id={`${id}-sun`} x1="0" y1="0.4" x2="1" y2="0.6">
+          {SUNRISE.map(([o, c]) => <stop offset={o} stop-color={c} />)}
+        </linearGradient>
+      )
+    }
+  </defs>
+  {fill && <circle cx={circle.cx} cy={circle.cy} r={circle.r} fill={fill === 'sunrise' ? `url(#${id}-sun)` : fill} />}
+  {
+    paths
+      .map((p, i) => <path d={p.d} fill={paintOf(arcs[i].paint, i)} data-arc={i} />)
+      .reverse()
+  }
+</svg>

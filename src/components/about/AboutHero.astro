@@ -1,0 +1,298 @@
+---
+/* About hero on the polish rules. One typographic composition across the width, not a picture
+   beside copy: each half of the line "Business savvy, Shariah ready." sits on the same baseline as
+   the Arabic word it comes from. Masryef's name joins مصرف (masraf, bank) and مشرف (mushrif,
+   principal), two words one letter apart; the letter that differs is coloured, rust for the
+   business word and sky ink for the Shariah word. The logo's arc rises from the hero's bottom line
+   at the right, on the sun it belongs to. The opening (src/scripts/polish/about.js): the headline
+   rises line by line, then the two letters settle in. */
+import Button from '../Button.astro';
+import Arcs from '../polish/Arcs.astro';
+---
+
+<script is:inline>
+  // hold the opening until the script plays it (never with ?still or reduced motion); if the
+  // script never runs, show everything after 3s
+  (function () {
+    if (/[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js-motion');
+    setTimeout(function () {
+      var h = document.querySelector('[data-about-hero]');
+      if (h) h.classList.add('is-open');
+    }, 3000);
+  })();
+</script>
+
+<section class="ahero" aria-labelledby="about-title" data-about-hero>
+  <Arcs
+    class="ahero__sun"
+    w={1000}
+    h={300}
+    circle={{ cx: 560, cy: 690, r: 520 }}
+    arcs={[
+      { gap: 0.035, t: 0.15, span: 46, paint: 'sunrise' },
+      { gap: 0.05, t: 0.036, span: 38, paint: '#FFC999' },
+      { gap: 0.04, t: 0.02, span: 30, paint: '#FFE3C8' },
+    ]}
+    fill="#FFF6EE"
+  />
+
+  <div class="container ahero__inner">
+    <div class="name">
+      <h1 class="name__h1 t-display" id="about-title">
+        <span class="name__line"><span>Business savvy,</span></span>
+        <span class="name__line"><span>Shariah ready.</span></span>
+      </h1>
+      <div class="name__ar" lang="ar" dir="rtl" aria-hidden="true">
+        <span class="ar">م<b class="ar__b">ص</b>رف</span>
+        <span class="ar">م<b class="ar__s">ش</b>رف</span>
+      </div>
+      <div class="name__gloss" aria-hidden="true">
+        <span><b>maṣraf</b> bank</span>
+        <span><b>mushrif</b> principal</span>
+      </div>
+      <p class="name__note">
+        Our name joins two Arabic words that are one letter apart: <bdi lang="ar">مصرف</bdi> (maṣraf), bank,
+        and{' '}<bdi lang="ar">مشرف</bdi> (mushrif), principal. Business and Shariah, in one name.
+      </p>
+    </div>
+
+    <div class="ahero__foot">
+      <p class="ahero__lede t-lede">
+        A global, agile Shariah advisory firm, native to both business and Shariah. We help banks, fintechs and funds
+        design, certify and run Shariah-compliant products, many of them the first of their kind.
+      </p>
+      <div class="ahero__ctas">
+        <Button href="/#contact">Let’s talk</Button>
+        <Button href="#leaders" variant="ghost">Meet our people</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ahero {
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    color: var(--ink);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .ahero__inner {
+    position: relative;
+    padding-top: calc(88px + var(--sp-64));
+    padding-bottom: var(--section-y);
+  }
+
+  /* the name: three columns, two shared rows, so each half of the headline shares a baseline with
+     its Arabic word and gloss (subgrid) */
+  .name {
+    display: grid;
+    grid-template-columns: max-content max-content minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: var(--sp-48);
+    align-items: baseline;
+  }
+  .name__h1,
+  .name__ar,
+  .name__gloss {
+    display: grid;
+    grid-row: 1 / 3;
+    grid-template-rows: subgrid;
+    align-items: baseline;
+  }
+  .name__h1 {
+    grid-column: 1;
+  }
+  .name__line {
+    display: block;
+  }
+  .name__ar {
+    grid-column: 2;
+    font-family: var(--font-arabic);
+    font-size: 120px;
+    line-height: 1.1;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .ar {
+    display: block;
+  }
+  .ar b {
+    font-weight: inherit;
+  }
+  .ar__b {
+    color: var(--rust);
+  }
+  .ar__s {
+    color: var(--sky-ink);
+  }
+  .name__gloss {
+    grid-column: 3;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--slate);
+  }
+  .name__gloss b {
+    font-weight: 500;
+    color: var(--ink);
+    margin-right: var(--sp-8);
+  }
+  .name__note {
+    grid-column: 2 / 4;
+    grid-row: 3;
+    max-width: 440px;
+    margin-top: var(--sp-24);
+    color: var(--slate);
+    font-size: var(--fs-small);
+    line-height: 20px;
+  }
+  .name__note bdi {
+    font-family: var(--font-arabic);
+  }
+
+  .ahero__foot {
+    max-width: 560px;
+    margin-top: var(--sp-48);
+  }
+  .ahero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-12);
+    margin-top: var(--lede-to-actions);
+  }
+
+  /* the sun at the bottom right, cut by the hero's bottom line and the page edge. Its size and
+     offset change with the width so its arcs always stay at least 48px clear of the copy. */
+  .ahero :global(.ahero__sun) {
+    position: absolute;
+    right: -120px;
+    bottom: 0;
+    width: 760px;
+    height: auto;
+    pointer-events: none;
+  }
+
+  /* the opening: everything shows without the script; with it (html.js-motion) each headline line
+     rises from behind its own edge, then the two letters settle in and the rest follows */
+  .name__line {
+    overflow: clip;
+    overflow-clip-margin: 0.14em;
+  }
+  .name__line > span {
+    display: inline-block;
+  }
+  :global(.js-motion) .ahero:not(:global(.is-open)) .name__line > span {
+    transform: translateY(108%);
+  }
+  :global(.js-motion) .ahero:global(.is-open) .name__line > span {
+    transition: transform var(--t-enter) var(--ease-arrive);
+  }
+  :global(.js-motion) .ahero:global(.is-open) .name__line + .name__line > span {
+    transition-delay: 90ms;
+  }
+  :global(.js-motion) .ahero:not(:global(.is-open)) :is(.name__ar, .name__gloss, .name__note, .ahero__foot) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  :global(.js-motion) .ahero:global(.is-open) :is(.name__ar, .name__gloss, .name__note, .ahero__foot) {
+    transition:
+      opacity var(--t-enter) var(--ease-arrive),
+      transform var(--t-enter) var(--ease-arrive);
+  }
+  :global(.js-motion) .ahero:global(.is-open) .name__ar {
+    transition-delay: 220ms;
+  }
+  :global(.js-motion) .ahero:global(.is-open) .name__gloss {
+    transition-delay: 300ms;
+  }
+  :global(.js-motion) .ahero:global(.is-open) :is(.name__note, .ahero__foot) {
+    transition-delay: 380ms;
+  }
+  /* the two letters that differ settle in last, a beat after their words */
+  :global(.js-motion) .ahero:not(:global(.is-open)) .ar b {
+    opacity: 0;
+  }
+  :global(.js-motion) .ahero:global(.is-open) .ar b {
+    transition: opacity var(--t-enter) var(--ease-arrive) 720ms;
+  }
+
+  @media (max-width: 1279px) {
+    .ahero :global(.ahero__sun) {
+      right: -220px;
+      width: 600px;
+    }
+  }
+  /* below 1200px the gloss gives way and the note explains the two words */
+  @media (max-width: 1199px) {
+    .name {
+      grid-template-columns: max-content minmax(0, 1fr);
+    }
+    .name__ar {
+      font-size: 96px;
+    }
+    .name__gloss {
+      display: none;
+    }
+    .name__note {
+      grid-column: 2;
+    }
+  }
+  /* below 1024px the headline stacks above the two words, each with its gloss beside it */
+  @media (max-width: 1023px) {
+    .name {
+      grid-template-columns: max-content minmax(0, 1fr);
+      grid-template-rows: auto auto auto auto;
+      column-gap: var(--sp-24);
+    }
+    .name__h1 {
+      display: block;
+      grid-column: 1 / 3;
+      grid-row: 1;
+      margin-bottom: var(--sp-24);
+    }
+    .name__ar {
+      grid-column: 1;
+      grid-row: 2 / 4;
+      font-size: 72px;
+    }
+    .name__gloss {
+      display: grid;
+      grid-column: 2;
+      grid-row: 2 / 4;
+      font-size: var(--fs-body);
+      line-height: 26px;
+    }
+    .name__gloss span {
+      display: flex;
+      flex-direction: column;
+    }
+    .name__note {
+      grid-column: 1 / 3;
+      grid-row: 4;
+      margin-top: var(--sp-16);
+    }
+    /* the sun gets its own room under the buttons */
+    .ahero__inner {
+      padding-bottom: 216px;
+    }
+    .ahero :global(.ahero__sun) {
+      right: -140px;
+      width: 560px;
+    }
+  }
+  @media (max-width: 767px) {
+    .ahero__inner {
+      padding-top: calc(72px + var(--sp-48));
+      padding-bottom: 176px;
+    }
+    .name__ar {
+      font-size: 60px;
+    }
+    .ahero :global(.ahero__sun) {
+      right: -100px;
+      width: 420px;
+    }
+  }
+</style>

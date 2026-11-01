@@ -1,0 +1,104 @@
+---
+/* The close, the page's second orange field: the brief's own call to action, the one primary
+   button, and the company profile for visitors who need to take Masryef to a committee. There is
+   no profile PDF yet, so the button asks for it by email (docs/10, section 9, item 12). The sun
+   rises from the field's bottom line at the right with the logo's arc on its edge: the bookend to
+   the hero's sun. */
+import Button from '../Button.astro';
+import Arcs from '../polish/Arcs.astro';
+---
+
+<section class="asec asec--field close" aria-labelledby="close-title">
+  <div class="container">
+    <div class="close__field">
+      <Arcs
+        class="close__sun"
+        w={640}
+        h={360}
+        circle={{ cx: 360, cy: 560, r: 300 }}
+        arcs={[
+          { gap: 0.04, t: 0.16, span: 46, paint: 'sunrise' },
+          { gap: 0.055, t: 0.04, span: 38, paint: '#FFC999' },
+          { gap: 0.045, t: 0.024, span: 30, paint: '#FFFFFF' },
+        ]}
+        fill="sunrise"
+        draw
+      />
+      <div class="close__copy">
+        <h2 class="t-heading" id="close-title">Let’s talk about what you’re building.</h2>
+        <p class="close__lede t-lede">
+          Tell us a little about your needs and we’ll connect you with the right team, in Kuala Lumpur, Dubai or
+          wherever you are.
+        </p>
+        <div class="close__ctas">
+          <Button href="/#contact">Let’s talk</Button>
+          <Button href="mailto:info@masryef.com?subject=Company%20profile%20request" variant="ghost">
+            Request our company profile
+          </Button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .close__field {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-24);
+    background: var(--peach);
+  }
+  .close__field :global(.close__sun) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 640px;
+    height: auto;
+    pointer-events: none;
+  }
+  .close__copy {
+    position: relative;
+    max-width: 640px;
+    padding: var(--sp-96) var(--sp-64);
+  }
+  .close__lede {
+    margin-top: var(--head-gap);
+    color: var(--ink);
+  }
+  .close__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-12);
+    margin-top: var(--lede-to-actions);
+  }
+  .close__ctas :global(.btn--ghost) {
+    background: rgba(255, 255, 255, 0.6);
+  }
+  @media (max-width: 1199px) {
+    .close__field :global(.close__sun) {
+      width: 520px;
+      right: -80px;
+    }
+  }
+  @media (max-width: 1023px) {
+    .close__copy {
+      padding: var(--sp-64) var(--sp-48) 280px;
+    }
+    .close__field :global(.close__sun) {
+      width: 480px;
+      right: -60px;
+    }
+  }
+  @media (max-width: 767px) {
+    .close__field {
+      margin-inline: calc(-1 * var(--gutter) + 8px);
+    }
+    .close__copy {
+      padding: var(--sp-48) var(--sp-24) 220px;
+    }
+    .close__field :global(.close__sun) {
+      width: 380px;
+      right: -70px;
+    }
+  }
+</style>

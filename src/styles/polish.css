@@ -15,6 +15,12 @@
   --logo: #f49830; /* the logo's arc */
   --tangerine: #f47b20;
   --rust: #b3410e; /* the only orange for words, 5.7:1 on white */
+  /* light blue, the logo wordmark's blue, marks the Shariah half the way orange marks the business
+     half: sky for shapes and markers, sky-ink when blue has to be read (5.5:1 on white), sky-tint
+     behind Shariah artefacts the way sand sits behind the rest */
+  --sky: #709cd0;
+  --sky-ink: #3d6aa3;
+  --sky-tint: #eef4fb;
   /* the one gradient, only inside a crisp shape or field */
   --sunrise: linear-gradient(100deg, #ffc46b 0%, #f49830 50%, #f47b20 100%);
 

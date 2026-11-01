@@ -1,0 +1,153 @@
+---
+/* Our story: the record since 2018 as a sentence, not a stat strip, then a short timeline of what
+   can be dated from the sources (the Academy deck's founding year, the company number's year, the
+   award years). The line draws from 2018 to today once, and each year lights as it is reached
+   (motion.js arms it; the text never waits). Founding year and figures are still to be confirmed
+   by Masryef (docs/10, section 9). */
+const steps = [
+  { year: '2018', text: 'Founded in Kuala Lumpur.' },
+  { year: '2019', text: 'Incorporated as Masryef Advisory Sdn Bhd.' },
+  { year: '2024', text: 'First industry awards, from IFN and the Global Islamic Fintech Awards.' },
+  { year: '2026', text: 'Six awards in three years, the latest from Triple A.' },
+  {
+    year: 'Today',
+    text: 'Headquarters in Kuala Lumpur, a hub in Dubai and representatives in four more countries. And Masryef Academy, our training arm.',
+  },
+];
+---
+
+<section class="asec story" id="story" aria-labelledby="story-title">
+  <div class="container">
+    <div class="ahead ahead--split">
+      <h2 class="t-heading" id="story-title">Since 2018: 200+ deals and projects for 100+ clients and partners in 13 countries.</h2>
+      <p class="t-lede">
+        Masryef was founded in Kuala Lumpur by industry veterans with more than five decades of combined experience in
+        Islamic banking and investment. We give agile, business-driven advice that strengthens governance, drives
+        innovation and creates lasting value.
+      </p>
+    </div>
+
+    <div class="tl" data-motion style={`--n: ${steps.length}`}>
+      <span class="tl__line" aria-hidden="true"></span>
+      <ol class="tl__list">
+      {
+        steps.map((s, i) => (
+          <li class:list={['tl__step', { 'tl__step--now': s.year === 'Today' }]} style={`--i: ${i}`}>
+            <span class="tl__mark" aria-hidden="true" />
+            <span class="tl__year">{s.year}</span>
+            <p class="tl__text">{s.text}</p>
+          </li>
+        ))
+      }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tl {
+    position: relative;
+    padding-top: 40px;
+  }
+  .tl__list {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: var(--sp-24);
+  }
+  /* the line runs through the markers, from the first year to today */
+  .tl__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 7px;
+    height: 1px;
+    background: var(--hairline-strong);
+    transform-origin: left center;
+  }
+  .tl__step {
+    position: relative;
+  }
+  /* each year's marker is the logo's arc, sitting on the line */
+  .tl__mark {
+    position: absolute;
+    left: 0;
+    top: -40px;
+    width: 20px;
+    height: 7px;
+    background: var(--logo);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  .tl__step--now .tl__mark {
+    background: var(--sunrise);
+  }
+  .tl__year {
+    display: block;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl__step--now .tl__year {
+    color: var(--rust);
+  }
+  .tl__text {
+    margin-top: var(--sp-8);
+    max-width: 30ch;
+    color: var(--slate);
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+
+  /* the moment: the line draws from 2018 to today and each marker lights as the line reaches it */
+  .tl:global(.is-pending) .tl__line {
+    transform: scaleX(0);
+  }
+  .tl:global(.is-in) .tl__line {
+    transition: transform var(--t-draw) var(--ease-draw);
+  }
+  .tl:global(.is-pending) .tl__mark {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  .tl:global(.is-in) .tl__mark {
+    transition:
+      opacity var(--t-state) ease,
+      transform var(--t-state) var(--ease-arrive);
+    transition-delay: calc(var(--i) * var(--t-draw) / var(--n));
+  }
+
+  @media (max-width: 1023px) {
+    .tl {
+      padding-top: 0;
+      padding-left: 40px;
+    }
+    .tl__list {
+      grid-template-columns: 1fr;
+      gap: var(--sp-32);
+    }
+    .tl__line {
+      left: 7px;
+      right: auto;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      height: auto;
+      transform-origin: center top;
+    }
+    .tl:global(.is-pending) .tl__line {
+      transform: scaleY(0);
+    }
+    .tl__mark {
+      left: -43px;
+      top: 9px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tl__line,
+    .tl__mark {
+      transition: none !important;
+    }
+  }
+</style>
