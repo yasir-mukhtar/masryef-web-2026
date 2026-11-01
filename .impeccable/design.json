@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-10-17T00:00:00Z",
+  "generatedAt": "2026-11-01T00:00:00Z",
   "title": "Design System: Masryef Advisory, skin B \"Orbit\"",
   "extensions": {
     "colorMeta": {
@@ -307,6 +307,57 @@
           "#fff8f2"
         ],
         "oklch": "oklch(52.8% 0.158 40.1)"
+      },
+      "sky": {
+        "role": "tertiary",
+        "displayName": "Sky",
+        "canonical": "#709cd0",
+        "tonalRamp": [
+          "#000b21",
+          "#00244f",
+          "#194371",
+          "#396394",
+          "#5a85b8",
+          "#7ca8dd",
+          "#9fcdff",
+          "#d5f1ff"
+        ],
+        "oklch": "oklch(68.2% 0.091 253.2)",
+        "purpose": "Shapes and markers on the Shariah side. Polish layer only."
+      },
+      "sky-ink": {
+        "role": "tertiary",
+        "displayName": "Sky Ink",
+        "canonical": "#3d6aa3",
+        "tonalRamp": [
+          "#000924",
+          "#002255",
+          "#154277",
+          "#36629b",
+          "#5684bf",
+          "#78a8e5",
+          "#9bccff",
+          "#d3f1ff"
+        ],
+        "oklch": "oklch(51.9% 0.104 255.1)",
+        "purpose": "The only blue for words (5.5:1 on white). Polish layer only."
+      },
+      "sky-tint": {
+        "role": "tertiary",
+        "displayName": "Sky Tint",
+        "canonical": "#eef4fb",
+        "tonalRamp": [
+          "#090b0e",
+          "#21262b",
+          "#3e4248",
+          "#5d6268",
+          "#7e8389",
+          "#a0a6ac",
+          "#c4cad0",
+          "#ebeff3"
+        ],
+        "oklch": "oklch(96.5% 0.011 252.1)",
+        "purpose": "Behind Shariah artefacts, the way Sand sits behind the rest. Polish layer only."
       }
     },
     "typographyMeta": {
@@ -345,6 +396,10 @@
       "label": {
         "displayName": "Label",
         "purpose": "Chips, form labels, language switch, small UI text."
+      },
+      "arabic": {
+        "displayName": "Arabic",
+        "purpose": "Readex Pro, Arabic script only (Inter Tight has no Arabic). Self-hosted, variable 160 to 700, Arabic unicode range; second in the head and body stacks so Arabic falls to it. Never sets English."
       }
     },
     "gradients": [
@@ -526,6 +581,30 @@
       ],
       "source": "src/components/Ornament.astro",
       "placement": "Corners, panel edges, behind artefacts, cropped by a panel edge; two to four per section; never behind body text; white shapes on mid-orange fields at 75 to 85% opacity; aria-hidden and pointer-events none."
+    },
+    "polishLayer": {
+      "source": "docs/09-polish-rules.md",
+      "code": "src/styles/polish.css",
+      "since": "b23e42a",
+      "optIn": "<BaseLayout rules=\"polish\">",
+      "pages": [
+        "/polish/",
+        "/about/"
+      ],
+      "precedence": "On polish pages, docs/09 wins wherever it differs from the base skin.",
+      "summary": [
+        "Nine type sizes, figure to micro, nothing in between; weights 400 and 500.",
+        "The 8px spacing scale and docs/09's named distances only.",
+        "Three radii: 12px (inputs, small images, menus), 24px (cards, fields, large images), pills (buttons, chips, tags, pins).",
+        "At most two full orange fields per page, never in neighbouring sections; the sunrise is the only gradient.",
+        "One shape, the logo's arc: anchored, 48px clear of text (32px on phones), one arc group per section, flat.",
+        "One motion moment per section, on the arrive and draw curves; nothing overshoots."
+      ],
+      "radii": {
+        "polish-12": "12px",
+        "polish-24": "24px",
+        "pill": "999px"
+      }
     }
   },
   "components": [
@@ -608,11 +687,27 @@
       "description": "Shapes cut from the logo's arc (thick arc, half disc, ring, dot field) floating on long loops; decorative, never behind body text.",
       "html": "<div class=\"ds-orns\" aria-hidden=\"true\"><svg class=\"ds-orn-arc\" width=\"96\" height=\"48\" viewBox=\"0 0 96 48\" fill=\"none\"><defs><linearGradient id=\"dsfl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#FF9A45\"/><stop offset=\".5\" stop-color=\"#F47B20\"/><stop offset=\"1\" stop-color=\"#E8501C\"/></linearGradient></defs><path d=\"M5.5 48A42.5 42.5 0 0 1 90.5 48\" stroke=\"url(#dsfl)\" stroke-width=\"11\" stroke-linecap=\"round\"/></svg><span class=\"ds-orn-half\"></span><span class=\"ds-orn-ring\"></span><span class=\"ds-orn-dots\"></span></div>",
       "css": ".ds-orns{display:flex;align-items:flex-end;gap:28px;padding:24px}.ds-orn-arc{animation:ds-sway 10s ease-in-out infinite}.ds-orn-half{display:block;width:120px;height:60px;border-radius:60px 60px 0 0;background:linear-gradient(150deg,#FFD27F,#F9A23B 50%,#F47B20);animation:ds-bob 9s ease-in-out infinite}.ds-orn-ring{display:block;width:72px;height:72px;border-radius:50%;border:1.5px solid #F47B20;animation:ds-bob 11s ease-in-out -3s infinite}.ds-orn-dots{display:block;width:110px;height:110px;background:radial-gradient(circle,#F47B20 0 2px,transparent 2.5px) 0 0/16px 16px;-webkit-mask:radial-gradient(circle,#000 45%,transparent 72%);mask:radial-gradient(circle,#000 45%,transparent 72%)}@keyframes ds-bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-8px) rotate(4deg)}}@keyframes ds-sway{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}@media (prefers-reduced-motion:reduce){.ds-orns *{animation:none}}"
+    },
+    {
+      "name": "Arc Group (polish)",
+      "kind": "custom",
+      "refersTo": "arcs",
+      "description": "The logo's arc as a lens on the edge of its circle, repeated outwards in lighter steps; sunrise for business, sky for Shariah; cut by an edge; may draw once on scroll.",
+      "html": "<div class=\"ds-arcs\"><svg viewBox=\"0 0 240 160\" width=\"240\" height=\"160\" aria-hidden=\"true\"><defs><linearGradient id=\"ds-sunrise\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\"0\"><stop offset=\"0\" stop-color=\"#FFC46B\"/><stop offset=\"0.5\" stop-color=\"#F49830\"/><stop offset=\"1\" stop-color=\"#F47B20\"/></linearGradient></defs><path d=\"M40 160A80 80 0 0 1 200 160A92 92 0 0 0 40 160Z\" fill=\"#ffe3c8\"/><path d=\"M62 160A58 58 0 0 1 178 160A70 70 0 0 0 62 160Z\" fill=\"url(#ds-sunrise)\"/></svg><svg viewBox=\"0 0 240 160\" width=\"240\" height=\"160\" aria-hidden=\"true\"><path d=\"M40 160A80 80 0 0 1 200 160A92 92 0 0 0 40 160Z\" fill=\"#eef4fb\"/><path d=\"M62 160A58 58 0 0 1 178 160A70 70 0 0 0 62 160Z\" fill=\"#709cd0\"/></svg></div>",
+      "css": ".ds-arcs{display:flex;gap:24px;align-items:flex-end}.ds-arcs svg{display:block;border-bottom:1px solid #ece5de}"
+    },
+    {
+      "name": "Person Card",
+      "kind": "card",
+      "refersTo": "person-card",
+      "description": "Placeholder person: a 24px frame with a logo-style monogram (arc over initials); sunrise on sand for business, sky on sky tint for Shariah.",
+      "html": "<div class=\"ds-people\"><article class=\"ds-person\"><div class=\"ds-person__frame\"><span class=\"ds-person__mono\"><span class=\"ds-person__arc\"></span>AH</span></div><h3>Ahmad Hafiz</h3><p>Managing Director</p></article><article class=\"ds-person ds-person--shariah\"><div class=\"ds-person__frame\"><span class=\"ds-person__mono\"><span class=\"ds-person__arc\"></span>MS</span></div><h3>Muhammad Salleh</h3><p>Shariah Officer</p></article></div>",
+      "css": ".ds-people{display:flex;gap:24px;font-family:'Inter Tight',system-ui,sans-serif;color:#0b1838}.ds-person{width:220px}.ds-person__frame{display:grid;place-items:center;aspect-ratio:5/4;border-radius:24px;background:#fff6ee}.ds-person--shariah .ds-person__frame{background:#eef4fb}.ds-person__mono{display:grid;justify-items:center;gap:8px;font:500 56px/1 'Inter Tight',system-ui,sans-serif;letter-spacing:-0.025em}.ds-person__arc{display:block;width:72px;height:25px;background:linear-gradient(100deg,#ffc46b 0%,#f49830 50%,#f47b20 100%);-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E\") center/100% 100% no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E\") center/100% 100% no-repeat}.ds-person--shariah .ds-person__arc{background:#709cd0}.ds-person h3{margin:24px 0 0;font-size:24px;line-height:1.25;font-weight:500;letter-spacing:-0.01em}.ds-person p{margin:4px 0 0;color:#3c4560;font-size:16px;line-height:26px}"
     }
   ],
   "narrative": {
     "northStar": "The Arc in Orbit",
-    "overview": "The Masryef logo is an orange arc over a wordmark. This skin takes that one arc and multiplies it: it becomes half discs, quarter discs, rings, thick arcs, bands of concentric arcs, dots and pills, and those shapes drift, sway and draw themselves across a pure white page. Type is ink navy, large, tight and medium weight. Orange never colours a sentence; it lives in soft glowing fields and in crisp cut-out shapes.\n\nThe page is bright and confident rather than corporate. Content sits on white with warm hairlines; the moments that matter are painted onto big rounded orange or peach fields, and on those fields the type stays ink. Depth comes from light (glows, gradients, a rising sun) and from warm, brown-tinted shadows that appear when something is lifted, never from grey drop shadows.\n\nIt refuses two things on purpose: the category default of a navy finance page with a stock gradient hero, and the main proposal's dark \"one day\" sky. It is light from top to bottom.",
+    "overview": "The Masryef logo is an orange arc over a wordmark. This skin takes that one arc and multiplies it: it becomes half discs, quarter discs, rings, thick arcs, bands of concentric arcs, dots and pills, and those shapes drift, sway and draw themselves across a pure white page. Type is ink navy, large, tight and medium weight. Orange never colours a sentence; it lives in soft glowing fields and in crisp cut-out shapes.\n\nThe page is bright and confident rather than corporate. Content sits on white with warm hairlines; the moments that matter are painted onto big rounded orange or peach fields, and on those fields the type stays ink. Depth comes from light (glows, gradients, a rising sun) and from warm, brown-tinted shadows that appear when something is lifted, never from grey drop shadows.\n\nIt refuses two things on purpose: the category default of a navy finance page with a stock gradient hero, and the main proposal's dark \"one day\" sky. It is light from top to bottom.\n\nPages built on the stricter polish layer (today /polish/ and /about/) keep this world but follow tighter numbers; see Polish layer at the end.",
     "keyCharacteristics": [
       "Pure white ground (#ffffff), never an off-white.",
       "One family, Inter Tight, weight 500 for everything that is not running text, with negative tracking.",
@@ -637,8 +732,23 @@
         "section": "colors"
       },
       {
+        "name": "The Two Sides Rule",
+        "body": "Orange marks the business side, light blue the Shariah side. A Shariah piece takes sky where its business twin takes orange, and sky tint where it would take sand.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sky Ink for Words Rule",
+        "body": "When blue has to be read, it is sky ink (#3d6aa3) and nothing lighter. Sky is for shapes and markers only.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Blue Field Rule",
+        "body": "Light blue never fills a field, and it gets no gradient. The sunrise stays the only gradient.",
+        "section": "colors"
+      },
+      {
         "name": "The One Family Rule",
-        "body": "Inter Tight is the only face. Hierarchy comes from size and tracking, not from a second family or from bold: headings are 500, never 700.",
+        "body": "Inter Tight is the only face for Latin and Cyrillic text. Readex Pro sets Arabic script only and never sets an English word. Hierarchy comes from size and tracking, not from a second family or from bold: headings are 500, never 700.",
         "section": "typography"
       },
       {
@@ -681,7 +791,7 @@
       "**Don't** use cream or any broken white for the page ground.",
       "**Don't** place an ornament, glow or dot field behind body text.",
       "**Don't** set body text in tangerine, orange or flame on white.",
-      "**Don't** add a second typeface or set headings in bold.",
+      "**Don't** add a second typeface for Latin text or set headings in bold. Readex Pro is for Arabic script only.",
       "**Don't** use grey or black shadows, or hard offset shadows.",
       "**Don't** put reading content on the spring curve; it arrives on ease-out.",
       "**Don't** reintroduce the main proposal's dark navy sky as a section ground; this skin is light throughout."
