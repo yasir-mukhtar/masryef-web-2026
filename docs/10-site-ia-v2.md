@@ -271,7 +271,7 @@ Skin B stays: its look, its shapes and its motion. Its sections are re-ordered a
 | 5 | Who we serve | Is this for me? | Skin B’s sector panels, now 6 sectors, each linking to its page | Site, brief |
 | 6 | How we work | What would working with you look like? | The 6 steps, idea to endorsement, plus review after launch | Site |
 | 7 | **Our approach: Beyond** (replaces “Why Masryef”) | Why you? | The four “beyond”s, short; link to About | Brief (proposed text) |
-| 8 | **Global presence** (replaces “Impact and reach”) | Are you really global? | The dotted globe pins all 6 countries (Kuala Lumpur HQ, Dubai hub, and the four representative countries), with dotted flight paths from Kuala Lumpur in light blue (today it pins 3 and draws paths to Dubai and Perth only), and each representative country’s director (the principals for Malaysia); the numbers (100+ clients, 200+ deals and projects, 13 countries, RM 15bn+, 90%+ retention) | Brief, site, Academy deck |
+| 8 | **Global presence** (replaces “Impact and reach”) | Are you really global? | The dotted globe pins all 6 countries (Kuala Lumpur HQ, Dubai hub, and the four representative countries), with dotted flight paths from Kuala Lumpur in light blue (today it pins 3 and draws paths to Dubai and Perth only), and each country’s director (the principals for Malaysia); the numbers (100+ clients, 200+ deals and projects, 13 countries, RM 15bn+, 90%+ retention) | Brief, site, Academy deck |
 | 9 | **Masryef Academy** (new) | Do you train people? | “Developing future-ready Islamic finance talent.” The 4 programme families as cards, in the Academy’s light blue; link | Academy deck |
 | 10 | Awards | Who else says you’re good? | The 6 awards | Site |
 | 11 | Latest insights | Do you know the field? | 3 newest posts (mix of article, news, event) | Site |
@@ -423,7 +423,7 @@ One form, used everywhere. It opens on the right path when it comes from a servi
 
 **Step 3: About you.** Name · work email · company · country · message (optional).
 
-**After sending:** a confirmation that says who will reply (the team for that path, and the country director for that market) and when (“within 1 business day”, to be confirmed). Each answer is saved as a field, so Masryef can route and count inquiries by type, product and market.
+**After sending:** a confirmation that says who will reply (the team for that path, and the country director for that market, or the principals for Malaysia) and when (“within 1 business day”, to be confirmed). Each answer is saved as a field, so Masryef can route and count inquiries by type, product and market.
 
 ---
 
