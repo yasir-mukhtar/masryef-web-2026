@@ -1,0 +1,167 @@
+---
+/* Our story: the record since 2018 as a sentence, not a stat strip, then the growth the plan names
+   (docs/10, section 6.2): founded, registered with the Securities Commission, the first of the
+   firsts, Dubai, Perth, and the countries and Academy of today. Only the founding year can be dated
+   from the sources (the Academy deck says 2018; the company number dates from 2019), so the other
+   years are marked to confirm rather than guessed. The awards live in Registered, not here. The line
+   draws from the founding to today once and each step lights as it is reached (motion.js arms it;
+   the text never waits).
+
+   Sources: the figures are the Academy deck's ("200+ deals and projects", "100+ clients and
+   partners"); "more than ten countries" agrees with both the deck (13) and today's site (10+), which
+   Masryef still has to reconcile (docs/10, section 9). The lede is today's FAQ, question 7, and the
+   deck ("over five decades of combined experience", "agile, business-driven advisory solutions"). */
+const steps = [
+  { year: '2018', text: 'Founded in Kuala Lumpur, and incorporated as Masryef Advisory Sdn Bhd in 2019.' },
+  { text: 'Registered as a Shariah adviser with the Securities Commission Malaysia.' },
+  { text: 'The first of many first-of-their-kind products.' },
+  { text: 'A hub in Dubai.' },
+  { text: 'A representative in Perth, Australia.' },
+  { year: 'Today', text: 'Representatives in Singapore, Indonesia and Uzbekistan, and Masryef Academy.' },
+];
+---
+
+<section class="asec story" id="story" aria-labelledby="story-title">
+  <div class="container">
+    <div class="ahead ahead--split">
+      <h2 class="t-heading" id="story-title">
+        Since 2018: 200+ deals and projects for 100+ clients and partners in more than ten countries.
+      </h2>
+      <p class="t-lede">
+        Masryef was founded in Kuala Lumpur by industry veterans with more than five decades of combined experience in
+        Islamic banking and investment. We give agile, business-driven advice that strengthens governance, drives
+        innovation and creates lasting value.
+      </p>
+    </div>
+
+    <div class="tl" data-motion style={`--n: ${steps.length}`}>
+      <span class="tl__line" aria-hidden="true"></span>
+      <ol class="tl__list">
+      {
+        steps.map((s, i) => (
+          <li class:list={['tl__step', { 'tl__step--now': s.year === 'Today' }]} style={`--i: ${i}`}>
+            <span class="tl__mark" aria-hidden="true" />
+            {s.year ? <span class="tl__year">{s.year}</span> : <span class="tl__year tl__year--todo">Year to confirm</span>}
+            <p class="tl__text">{s.text}</p>
+          </li>
+        ))
+      }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tl {
+    position: relative;
+    padding-top: 40px;
+  }
+  .tl__list {
+    display: grid;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: var(--sp-24);
+  }
+  /* the line runs through the markers, from the first year to today */
+  .tl__line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 7px;
+    height: 1px;
+    background: var(--hairline-strong);
+    transform-origin: left center;
+  }
+  .tl__step {
+    position: relative;
+  }
+  /* each year's marker is the logo's arc, sitting on the line */
+  .tl__mark {
+    position: absolute;
+    left: 0;
+    top: -40px;
+    width: 20px;
+    height: 7px;
+    background: var(--logo);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+  .tl__step--now .tl__mark {
+    background: var(--sunrise);
+  }
+  .tl__year {
+    display: block;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl__step--now .tl__year {
+    color: var(--rust);
+  }
+  /* a year Masryef still has to give: the quietest ink, on the same line as the years */
+  .tl__year--todo {
+    color: var(--mist);
+    font-size: var(--fs-small);
+    letter-spacing: 0;
+    line-height: 30px;
+  }
+  .tl__text {
+    margin-top: var(--sp-8);
+    max-width: 30ch;
+    color: var(--slate);
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+
+  /* the moment: the line draws from 2018 to today and each marker lights as the line reaches it */
+  .tl:global(.is-pending) .tl__line {
+    transform: scaleX(0);
+  }
+  .tl:global(.is-in) .tl__line {
+    transition: transform var(--t-draw) var(--ease-draw);
+  }
+  .tl:global(.is-pending) .tl__mark {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  .tl:global(.is-in) .tl__mark {
+    transition:
+      opacity var(--t-state) ease,
+      transform var(--t-state) var(--ease-arrive);
+    transition-delay: calc(var(--i) * var(--t-draw) / var(--n));
+  }
+
+  @media (max-width: 1023px) {
+    .tl {
+      padding-top: 0;
+      padding-left: 40px;
+    }
+    .tl__list {
+      grid-template-columns: 1fr;
+      gap: var(--sp-32);
+    }
+    .tl__line {
+      left: 7px;
+      right: auto;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      height: auto;
+      transform-origin: center top;
+    }
+    .tl:global(.is-pending) .tl__line {
+      transform: scaleY(0);
+    }
+    .tl__mark {
+      left: -43px;
+      top: 9px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tl__line,
+    .tl__mark {
+      transition: none !important;
+    }
+  }
+</style>

@@ -1,4 +1,5 @@
 import { createGlobe } from '../globe.js';
+import { lens } from './lens.js';
 
 /* Hero on the polish rules (src/components/polish/Hero.astro).
 
@@ -49,24 +50,6 @@ const params = new URLSearchParams(location.search);
 const still = params.has('still') || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const easeDraw = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 const easeArrive = (x) => 1 - Math.pow(1 - x, 4);
-
-/* the lens between the circle of radius rho round c and a second circle through its two tips that
-   bulges out by t at the middle. phi is the middle's direction (clockwise from the top). */
-function lens(cx, cy, rho, t, phi, half) {
-  const at = (a) => [cx + rho * Math.sin(a), cy - rho * Math.cos(a)];
-  const [ax, ay] = at(phi - half),
-    [bx, by] = at(phi + half);
-  if (t < 0.01) return { d: '', ax, bx };
-  // the outer circle's centre sits on the line from c through the middle, k from c
-  const k = (2 * rho * t + t * t) / (2 * (rho * (1 - Math.cos(half)) + t));
-  const R = rho + t - k;
-  const f = (n) => n.toFixed(2);
-  return {
-    d: `M${f(ax)} ${f(ay)}A${f(rho)} ${f(rho)} 0 0 1 ${f(bx)} ${f(by)}A${f(R)} ${f(R)} 0 0 0 ${f(ax)} ${f(ay)}Z`,
-    ax,
-    bx,
-  };
-}
 
 function init(root) {
   const art = root.querySelector('[data-art]');

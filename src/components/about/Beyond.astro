@@ -1,0 +1,186 @@
+---
+/* Our approach: Beyond, the first of the page's two orange fields. "Beyond the expected role" is the
+   line from the company video; its narration is still to come (decision of 1 November), so the four
+   beyonds are the proposed ones from docs/10, section 4.1. The logo's arc steps outwards from the
+   field's top-right corner in four arcs cut by its edges, one per beyond, each lighter and further
+   out, and they draw one after another when the field arrives. Type on the field is ink. */
+import Arcs from '../polish/Arcs.astro';
+import Icon from '../Icon.astro';
+
+const beyonds = [
+  {
+    title: 'Beyond compliance',
+    text: 'We weigh the business case, not only the ruling, so a product works commercially as well as in Shariah.',
+    link: { label: 'Business and operational strategy', href: '/expertise/strategy/' },
+  },
+  {
+    title: 'Beyond sign-off',
+    text: 'We help structure the product and build its rules into your systems, then endorse it.',
+    link: { label: 'Product and system development', href: '/expertise/product-system-development/' },
+  },
+  {
+    title: 'Beyond launch',
+    text: 'We keep reviewing and auditing after you go live, so the product stays compliant as it grows.',
+    link: { label: 'Shariah review and audit', href: '/expertise/shariah-review-audit/' },
+  },
+  {
+    title: 'Beyond borders',
+    text: 'One team across Malaysia, the GCC, Asia and Australia, for clients in more than ten countries.',
+    link: { label: 'Where we are', href: '#presence' },
+  },
+];
+// white on the field, each step lighter: the inner arc is compliance, the outer one borders
+const steps = ['#FFFFFF', 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.5)', 'rgba(255, 255, 255, 0.32)'];
+---
+
+<section class="asec asec--field beyond" id="approach" aria-labelledby="beyond-title">
+  <div class="container">
+    <div class="field">
+      <Arcs
+        class="field__arcs"
+        w={640}
+        h={560}
+        circle={{ cx: 640, cy: 0, r: 200 }}
+        light={225}
+        arcs={[
+          { gap: 0.06, t: 0.22, span: 52, paint: steps[0] },
+          { gap: 0.1, t: 0.13, span: 46, paint: steps[1] },
+          { gap: 0.1, t: 0.09, span: 40, paint: steps[2] },
+          { gap: 0.1, t: 0.06, span: 34, paint: steps[3] },
+        ]}
+        draw
+      />
+
+      <div class="field__copy">
+        <h2 class="t-heading" id="beyond-title">Beyond the expected role.</h2>
+        <p class="field__lede t-lede">
+          An adviser who only signs at the end leaves you alone with the hard parts. We go further, in four ways.
+        </p>
+        <ol class="beyonds">
+          {
+            beyonds.map((b) => (
+              <li class="beyond">
+                <h3 class="beyond__title">{b.title}</h3>
+                <p class="beyond__text">{b.text}</p>
+                <a class="beyond__link" href={b.link.href}>
+                  {b.link.label}
+                  <Icon name="arrow" size={16} />
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* the field: the sunrise, 24px corners; the arcs are cut by its top-right corner */
+  .field {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-24);
+    background: linear-gradient(100deg, #ffc46b 0%, #f49830 55%, #f47b20 100%);
+    color: var(--ink);
+  }
+  .field :global(.field__arcs) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 640px;
+    height: auto;
+    pointer-events: none;
+  }
+  .field__copy {
+    position: relative;
+    padding: var(--sp-64);
+    max-width: 840px;
+  }
+  .field__lede {
+    max-width: 520px;
+    margin-top: var(--head-gap);
+    color: var(--ink);
+  }
+  .beyonds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-48) var(--sp-48);
+    margin-top: var(--head-to-content);
+  }
+  /* each beyond on its own hairline, ink on the field */
+  .beyond {
+    padding-top: var(--sp-24);
+    border-top: 1px solid rgba(11, 24, 56, 0.2);
+  }
+  .beyond__title {
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .beyond__text {
+    margin-top: var(--sp-8);
+    max-width: 38ch;
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+  .beyond__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: var(--sp-12);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: rgba(11, 24, 56, 0.35);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .beyond__link :global(svg) {
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .beyond__link:hover {
+    text-decoration-color: var(--ink);
+  }
+  .beyond__link:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  @media (max-width: 1199px) {
+    .field :global(.field__arcs) {
+      width: 520px;
+    }
+    .field__copy {
+      max-width: 760px;
+    }
+  }
+  /* below 1024px the four beyonds stack and the arcs keep the corner above them */
+  @media (max-width: 1023px) {
+    .field :global(.field__arcs) {
+      width: 420px;
+      right: -120px;
+    }
+    .field__copy {
+      padding: 200px var(--sp-48) var(--sp-48);
+    }
+  }
+  @media (max-width: 767px) {
+    .field {
+      margin-inline: calc(-1 * var(--gutter) + 8px);
+    }
+    .field :global(.field__arcs) {
+      width: 340px;
+      right: -110px;
+    }
+    .field__copy {
+      padding: 160px var(--sp-24) var(--sp-32);
+    }
+    .beyonds {
+      grid-template-columns: 1fr;
+      gap: var(--sp-32);
+    }
+  }
+</style>

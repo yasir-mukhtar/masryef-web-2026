@@ -10,7 +10,9 @@ A proposal for a new home page for [masryef.com](https://masryef.com/). The desi
 
 Full-page previews: [current site](design/previews/current-home-desktop.jpg) · [lo-fi wireframe](design/previews/lofi-home-desktop.jpg) · [hi-fi v1](design/previews/hifi-home-desktop.jpg) · [hi-fi v2](design/previews/hifi-v2-home-desktop.jpg) · [sections v3](design/previews/sections-v3-home-desktop.jpg)
 
-**Latest: the whole-site plan for v2.0.** Masryef's content brief studied, its gaps filled, and every page of the site structured on skin B: [`docs/10-site-ia-v2.md`](docs/10-site-ia-v2.md).
+**Latest: the About page**, at `/about/`, built on the polish rules from the plan's section 6.2. It opens on the name: Masryef's two Arabic root words, مصرف (masraf, bank) and مشرف (mushrif, principal), are one letter apart and line up with the two halves of "Business savvy, Shariah ready." Then the record since 2018, the four ways Masryef goes beyond the expected role, the leaders, a globe that turns to each of the six countries, the Shariah officers, registrations and awards, and the close. Light blue, the logo's wordmark blue, marks the Shariah side. Page: [`src/pages/about.astro`](src/pages/about.astro) · sections: [`src/components/about/`](src/components/about) · direction: [`.impeccable/surfaces/src-pages-about-astro.md`](.impeccable/surfaces/src-pages-about-astro.md).
+
+**Before that: the whole-site plan for v2.0.** Masryef's content brief studied, its gaps filled, and every page of the site structured on skin B: [`docs/10-site-ia-v2.md`](docs/10-site-ia-v2.md).
 
 **Before that: the skin B polish.** Skin B's structure and content stay; its looks, motion and interaction are being finished section by section. Every section was benchmarked again (6 Mobbin references each, plus the live Stripe and Jeton pages), one page of rules was fixed before anything was built, and the hero is the first section rebuilt on them. Rebuilt sections are shown at `/polish/` (kept out of search) until the client approves them; the home page does not change until then. [Benchmark notes](docs/08-polish-benchmark.md) · [the rules](docs/09-polish-rules.md) · rules in code: [`src/styles/polish.css`](src/styles/polish.css) · hero: [`src/components/polish/Hero.astro`](src/components/polish/Hero.astro), [`src/scripts/polish/hero.js`](src/scripts/polish/hero.js).
 
@@ -51,12 +53,25 @@ On the main proposal, add `?h=12` to the address to hold a moment of the day. On
 | [`src/components/home/`](src/components/home) | The ten home page sections, from `Credentials.astro` to `SiteFooter.astro` |
 | [`src/scripts/home.js`](src/scripts/home.js) | The section interactions listed above |
 | [`src/styles/home.css`](src/styles/home.css) | What the sections share: section label, type sizes, chips, section head |
+| [`src/pages/about.astro`](src/pages/about.astro), [`src/components/about/`](src/components/about) | The About page and its eight sections, on the polish rules |
+| [`src/components/polish/`](src/components/polish) | Pieces built on the polish rules: the hero, `Arcs.astro` (the logo's arc and its echoes, drawn from [`src/scripts/polish/lens.js`](src/scripts/polish/lens.js)) and the site footer from the plan |
+| [`src/scripts/polish/`](src/scripts/polish) | The polish hero, the arcs that draw themselves (`arcs.js`), the About page (`about.js`) and its globe of the six countries (`presence.js`) |
 | [`src/data/art.json`](src/data/art.json) | Positions for the process steps and the map labels, written with the artwork |
 | [`src/styles/tokens.css`](src/styles/tokens.css) | Colours, spacing and type (skin B's light palette and Inter Tight) |
 | [`public/`](public) | Fonts, icons and images exported from Figma, the land map, and the section artwork in `public/art/` |
 | [`wrangler.jsonc`](wrangler.jsonc) | Cloudflare settings: the built site is served as static files; environment `b` is skin B's own Worker |
 
-Pages that are not built yet (About, Services, and so on) show a short "still being built" page.
+The navigation now follows the plan's sections (About, Expertise, Who we serve, Academy, Insights). Pages that are not built yet show a short "still being built" page.
+
+## Wireframes for the rest of the site
+
+Every page in the site plan (`docs/10-site-ia-v2.md`, sections 5 and 6) now exists as a low-fidelity wireframe, so the structure, the content and the links can be reviewed before design rounds. The home page and About stay high fidelity.
+
+- **Pages:** Expertise and its 4 service pages, Fast-Track, Our firsts and the 11 case studies; Who we serve and its 6 sector pages; Masryef Academy and its 4 programme pages; Insights, News, Events and a sample article; Our people; Careers; Contact; FAQ; Privacy policy; Terms of use.
+- **How they are built:** `src/layouts/WireLayout.astro` (the real navigation and footer, a "wireframe" banner), the pieces in `src/components/wire/`, greys from `src/styles/wire.css`. All content comes from one file, `src/data/site.ts` (FAQ answers in `src/data/faqs.json`), so a service, sector, first or programme reads the same everywhere. Each section carries a note with its name and the visitor question it answers; anything still to come from Masryef is marked "to confirm".
+- **The form:** the Contact page has the one inquiry form (docs/10, section 7). Links with `?path=advisory`, `fast-track`, `academy` or `other` open it on that path. Nothing is sent yet.
+- **Languages and old links:** `public/_redirects` sends `/ar`, `/uz` and `/ru` addresses to the English page until translations exist, and today's `/about-us/`, `/our-services/` and `/contact-us/` to their new pages.
+- **Turning a wireframe into a designed page:** build it on the polish rules like `src/pages/about.astro`, keeping the section order and content from the wireframe.
 
 ## Skin B, "Orbit"
 

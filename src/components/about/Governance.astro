@@ -1,0 +1,153 @@
+---
+/* Shariah governance: who checks the Shariah. This is the page's Shariah half, so it carries the
+   light blue: the officers sit on a sky-tint stage whose corner holds the logo's arc in sky, stepping
+   outwards like the business side's arcs in Beyond, and their monograms carry sky arcs. The
+   framework and the three practices come from today's FAQ (questions 11 and 12), Masryef's own
+   words; the three Shariah officers and their LinkedIn links come from the brief (page 1). The
+   Shariah Advisory Board joins this section once it has at least three members (docs/10, section
+   4.2); until then it is left out rather than promised. */
+import PersonCard from './PersonCard.astro';
+import Arcs from '../polish/Arcs.astro';
+
+const checks = [
+  { title: 'Independent Shariah audit', text: 'An independent Shariah audit function checks our work.' },
+  { title: 'Documented references', text: 'Our opinions are documented against the fatwas and standards they rely on.' },
+  { title: 'Regular reporting', text: 'Clients receive quarterly compliance reports from us.' },
+];
+const officers = [
+  { name: 'Muttmaein Zairul', role: 'Shariah Officer', linkedin: 'https://www.linkedin.com/in/muttmaeinzairul/' },
+  { name: 'Nurul Awfa', role: 'Shariah Officer', linkedin: 'https://www.linkedin.com/in/nurulawfahabibi/' },
+  { name: 'Munira Abu Bakar', role: 'Shariah Officer', linkedin: 'https://www.linkedin.com/in/munira-abu-bakar-37540122a/' },
+];
+---
+
+<section class="asec asec--rule gov" id="shariah" aria-labelledby="gov-title">
+  <div class="container gov__grid">
+    <div class="gov__copy">
+      <h2 class="t-heading" id="gov-title">Who checks the Shariah.</h2>
+      <p class="gov__lede t-lede">
+        We work under Bank Negara Malaysia’s Shariah Governance Framework, and our opinions cite recognised national
+        and international Shariah standards, so they hold up in a regulator’s review.
+      </p>
+      <ul class="checks">
+        {
+          checks.map((c) => (
+            <li class="check">
+              <h3 class="check__title">{c.title}</h3>
+              <p class="check__text">{c.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="gov__people">
+      <Arcs
+        class="gov__arcs"
+        w={200}
+        h={200}
+        circle={{ cx: 200, cy: 0, r: 96 }}
+        light={225}
+        arcs={[
+          { gap: 0.08, t: 0.24, span: 50, paint: '#709CD0' },
+          { gap: 0.12, t: 0.12, span: 44, paint: 'rgba(112, 156, 208, 0.5)' },
+          { gap: 0.12, t: 0.07, span: 38, paint: 'rgba(112, 156, 208, 0.28)' },
+        ]}
+        draw
+      />
+      <h3 class="gov__people-title">Our Shariah officers</h3>
+      <div class="gov__list">
+        {officers.map((o) => <PersonCard {...o} side="shariah" layout="row" onTint />)}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .gov__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    column-gap: var(--sp-96);
+    align-items: start;
+  }
+  .gov__lede {
+    margin-top: var(--head-gap);
+    max-width: 560px;
+  }
+  /* the three practices: a quiet list on hairlines, the words doing the work */
+  .checks {
+    margin-top: var(--sp-48);
+    border-top: 1px solid var(--hairline);
+  }
+  .check {
+    padding: var(--sp-16) 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .check__title {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+  }
+  .check__text {
+    color: var(--slate);
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+
+  /* the officers' stage: the sky tint, with the arc in its top-right corner, cut by its edges */
+  .gov__people {
+    position: relative;
+    overflow: hidden;
+    padding: var(--card-pad);
+    border-radius: var(--r-24);
+    background: var(--sky-tint);
+  }
+  .gov__people :global(.gov__arcs) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 200px;
+    height: auto;
+    pointer-events: none;
+  }
+  .gov__people-title {
+    position: relative;
+    max-width: calc(100% - 200px);
+    margin-bottom: var(--sp-32);
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .gov__list {
+    position: relative;
+    display: grid;
+    gap: var(--sp-24);
+  }
+  .gov__list > :global(* + *) {
+    padding-top: var(--sp-24);
+    border-top: 1px solid rgba(61, 106, 163, 0.16);
+  }
+
+  @media (max-width: 1023px) {
+    .gov__grid {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-48);
+    }
+    .gov__people {
+      max-width: 588px;
+    }
+  }
+  /* phones: the arc keeps the corner to itself and the heading starts below its reach */
+  @media (max-width: 599px) {
+    .gov__people {
+      padding: 136px var(--sp-24) var(--sp-24);
+    }
+    .gov__people :global(.gov__arcs) {
+      width: 140px;
+    }
+    .gov__people-title {
+      max-width: none;
+    }
+  }
+</style>

@@ -25,6 +25,9 @@ colors:
   sun-mid: "#f9a23b"
   field-1: "#fff4de"
   field-6: "#982f08"
+  sky: "#709cd0"
+  sky-ink: "#3d6aa3"
+  sky-tint: "#eef4fb"
 typography:
   display:
     fontFamily: "Inter Tight, system-ui, sans-serif"
@@ -105,6 +108,9 @@ typography:
     fontSize: "10px"
     fontWeight: 400
     lineHeight: "12px"
+  arabic:
+    fontFamily: "Readex Pro, Inter Tight, system-ui, sans-serif"
+    fontWeight: 500
 rounded:
   hair: "2px"
   r3: "3px"
@@ -116,6 +122,8 @@ rounded:
   r16: "20px"
   r24: "28px"
   pill: "999px"
+  polish-12: "12px"
+  polish-24: "24px"
 spacing:
   s4: "4px"
   s8: "8px"
@@ -196,6 +204,8 @@ The page is bright and confident rather than corporate. Content sits on white wi
 
 It refuses two things on purpose: the category default of a navy finance page with a stock gradient hero, and the main proposal's dark "one day" sky. It is light from top to bottom.
 
+Pages built on the stricter polish layer (today /polish/ and /about/) keep this world but follow tighter numbers; see Polish layer at the end.
+
 **Key Characteristics:**
 - Pure white ground (#ffffff), never an off-white.
 - One family, Inter Tight, weight 500 for everything that is not running text, with negative tracking.
@@ -243,12 +253,27 @@ A light ink-and-sun palette: one navy ink, warm neutrals for lines, and a single
 
 **The Rust for Words Rule.** Tangerine, orange and flame are for shapes, lines and focus. When orange has to be read as text on white, it is rust (#b3410e) and nothing lighter.
 
+### Tertiary (light blue, the Shariah side)
+The logo wordmark's blue. It is defined in the polish layer only (src/styles/polish.css), so it appears on polish pages.
+- **Sky** (sky): shapes and markers on the Shariah side: the officers' arc group, the arc over a Shariah person's monogram.
+- **Sky Ink** (sky-ink): the only blue for words (5.5:1 on white). The Shariah letter in the About hero's name, a Shariah person's link on hover.
+- **Sky Tint** (sky-tint): the stage behind Shariah artefacts (the officers' panel, a Shariah monogram's frame), the way Sand sits behind the rest.
+
+**The Two Sides Rule.** Orange marks the business side, light blue the Shariah side. A Shariah piece takes sky where its business twin takes orange, and sky tint where it would take sand.
+
+**The Sky Ink for Words Rule.** When blue has to be read, it is sky ink (#3d6aa3) and nothing lighter. Sky is for shapes and markers only.
+
+**The No Blue Field Rule.** Light blue never fills a field, and it gets no gradient. The sunrise stays the only gradient.
+
 ## Typography
 
 **Display Font:** Inter Tight (with system-ui, sans-serif)
 **Body Font:** Inter Tight (with system-ui, sans-serif)
+**Arabic Font:** Readex Pro (Arabic script only)
 
 **Character:** A single grotesque chosen as the closest free face to Sequel Sans: set large, tight and at medium weight it feels like a modern product brand rather than a bank. Self-hosted from public/fonts (SIL Open Font License), variable 100 to 900, with Latin, Latin Extended and Cyrillic subsets.
+
+Inter Tight has no Arabic. Readex Pro is the geometric Arabic face that sits beside it: self-hosted as public/fonts/readex-pro-arabic.woff2 (SIL Open Font License), variable 160 to 700, loaded with an Arabic unicode range. It sits second in the head and body stacks, so any Arabic word falls to it on its own; set Arabic on purpose with the arabic stack (Readex Pro first) at 500. Today it sets the Arabic words in the About hero and the language menu, and later the Arabic pages.
 
 ### Hierarchy
 - **Display** (500, 46px to 84px, line height 0.98, -0.028em): the hero headline only. Each word rises from behind its own horizon on load.
@@ -264,7 +289,7 @@ A light ink-and-sun palette: one navy ink, warm neutrals for lines, and a single
 - **Artboard** (11px and 10px): only inside the miniature documents in Services (the certificate, the chart, the review report), which are drawn at a reduced scale.
 
 ### Named Rules
-**The One Family Rule.** Inter Tight is the only face. Hierarchy comes from size and tracking, not from a second family or from bold: headings are 500, never 700.
+**The One Family Rule.** Inter Tight is the only face for Latin and Cyrillic text. Readex Pro sets Arabic script only and never sets an English word. Hierarchy comes from size and tracking, not from a second family or from bold: headings are 500, never 700.
 
 **The Tight Display Rule.** The bigger the type, the tighter the tracking: -0.028em at display size, -0.02em at titles, -0.01em at body and buttons.
 
@@ -353,6 +378,14 @@ White bar with the logo at left, four links in 16px/500 ink, and the language sw
 ### Hero globe (signature)
 A light dotted globe rises from the bottom right with Kuala Lumpur (HQ), Dubai and Perth pinned as white pill labels and flame flight arcs between them. A painted sun rises behind it once on load, inside a soft orange field of four large radial glows (gold, tangerine, peach, flame) that drift on 17 to 27 second loops. A ring, a dot field, a disc and an arc float above and lean toward the pointer. The globe can be dragged.
 
+### Polish layer pieces
+These live in src/components/polish/ and src/components/about/ and follow docs/09.
+- **Arc group** (src/components/polish/Arcs.astro, with src/scripts/polish/lens.js): the logo's arc as true geometry, a lens between two circles, thick in the middle and pointed at both ends. It lies on the edge of the circle it belongs to and repeats outwards in lighter steps, optionally with the circle painted as a sun. Paint is the sunrise, an orange, or sky on the Shariah side. It is drawn final at build time, so it shows without JavaScript; with draw on, each arc grows from its middle once as it comes into view (src/scripts/polish/arcs.js, 1200ms on the draw curve, 160ms apart). The parent places it so an edge cuts it.
+- **Person card** (src/components/about/PersonCard.astro): a placeholder until photos arrive. A 24px-radius frame holds a monogram set like the logo: the arc over the initials, in figure size. Business people get the sunrise arc on sand; Shariah people get a sky arc on sky tint (white frames on a tinted stage). Name, role, country, and a marked line for content still to come. A photo takes the monogram's place in the same frame.
+- **Site footer** (src/components/polish/SiteFooter.astro): white, ink and hairlines, no shapes. The line and how to reach Masryef, the site's columns, the countries with an address, then companies, legal links and languages.
+- **Presence globe** (src/components/about/Presence.astro, with src/scripts/polish/presence.js): the dotted globe rises from the section's bottom line, cut by it. Country tabs turn it to each country, pin it and draw the route from Kuala Lumpur; the globe stays still between choices and can be dragged. Without JavaScript the countries read as a plain list. On phones the globe sits above a row of country chips.
+- **Name device** (src/components/about/AboutHero.astro): the About hero's headline. Each half of "Business savvy, Shariah ready." shares a baseline with its Arabic root word, مصرف (masraf) and مشرف (mushrif), set in Readex Pro. The one letter that differs is coloured: rust for the business word, sky ink for the Shariah word. The headline rises line by line, then the two letters settle in.
+
 ### Motion grammar
 Motion is part of the system, and it has one idea: **the arc draws itself.**
 - **Arrive once.** A section that starts below the fold plays its entrance once as it comes into view; a section already on screen simply shows its final state.
@@ -380,7 +413,19 @@ Motion is part of the system, and it has one idea: **the arc draws itself.**
 - **Don't** use cream or any broken white for the page ground.
 - **Don't** place an ornament, glow or dot field behind body text.
 - **Don't** set body text in tangerine, orange or flame on white.
-- **Don't** add a second typeface or set headings in bold.
+- **Don't** add a second typeface for Latin text or set headings in bold. Readex Pro is for Arabic script only.
 - **Don't** use grey or black shadows, or hard offset shadows.
 - **Don't** put reading content on the spring curve; it arrives on ease-out.
 - **Don't** reintroduce the main proposal's dark navy sky as a section ground; this skin is light throughout.
+
+## Polish layer
+
+A stricter rule layer over this skin, from commit b23e42a. A page opts in with `<BaseLayout rules="polish">`; today that is /polish/ and /about/. Those pages are kept out of search until the client approves them. The binding rules are docs/09-polish-rules.md, in code src/styles/polish.css. Read docs/09 before building on it; it is not copied here.
+
+On polish pages, docs/09 wins wherever it differs from the sections above. In short:
+- Nine type sizes (figure to micro) and nothing in between, two weights (400 and 500).
+- The 8px spacing scale and docs/09's named distances only.
+- Three radii: 12px (inputs, small images, menus), 24px (cards, fields, large images) and pills (buttons, chips, tags, pins). The base skin's 28px and 14px do not apply.
+- At most two full orange fields on a page, never in neighbouring sections. The sunrise is the only gradient. Light blue marks the Shariah side (see Colors).
+- One shape, the logo's arc, and its family. Every shape is anchored (cut by an edge or lying on its picture), kept 48px clear of text (32px on phones), one arc group per section, and flat.
+- One motion moment per section, on two curves (arrive and draw) with nothing overshooting. Headings do not animate, except the hero's.

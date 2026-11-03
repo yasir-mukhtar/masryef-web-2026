@@ -1,0 +1,29 @@
+---
+/* Careers (docs/10, 6.2; phase 2, proposed, to confirm with Masryef). */
+import WireLayout from '../../layouts/WireLayout.astro';
+import Hero from '../../components/wire/Hero.astro';
+import Sec from '../../components/wire/Sec.astro';
+import Todo from '../../components/wire/Todo.astro';
+---
+
+<WireLayout title="Careers" description="Work at Masryef." crumbs={[{ label: 'About', href: '/about/' }]}>
+  <Hero title="Work with us." lede="Why work at Masryef, in two lines." actions={[{ label: 'Send us your CV', href: 'mailto:info@masryef.com?subject=Careers' }]}>
+    <p class="w-small">Whole page proposed <Todo /></p>
+  </Hero>
+  <Sec name="Why Masryef" q="What is it like to work here?">
+    <div class="w-grid" style="--cols:3">
+      <div class="w-card"><h3 class="w-h3">Reason one</h3><p class="w-small">To write</p></div>
+      <div class="w-card"><h3 class="w-h3">Reason two</h3><p class="w-small">To write</p></div>
+      <div class="w-card"><h3 class="w-h3">Reason three</h3><p class="w-small">To write</p></div>
+    </div>
+  </Sec>
+  <Sec name="Staff stories" q="Who works here?">
+    <p class="w-lede">The staff stories from today’s About page <Todo text="keep, update or drop" /></p>
+  </Sec>
+  <Sec name="Open roles" q="Is there a job for me?">
+    <p class="w-lede">Open roles, or “send us your CV”.</p>
+  </Sec>
+  <Sec name="Internships" q="Can I intern?">
+    <p class="w-lede">Internships, with a link to <a href="/academy/">Masryef Academy</a>.</p>
+  </Sec>
+</WireLayout>

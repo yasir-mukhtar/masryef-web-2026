@@ -9,13 +9,22 @@ import Button from '../Button.astro';
 import Ornament from '../Ornament.astro';
 
 const company = [
-  { label: 'About', href: '/about-us/' },
-  { label: 'Services', href: '/our-services/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Expertise', href: '/expertise/' },
+  { label: 'Who we serve', href: '/who-we-serve/' },
+  { label: 'Masryef Academy', href: '/academy/' },
   { label: 'Insights', href: '/insights/' },
-  { label: 'Contact', href: '/#contact' },
-  { label: 'FAQ', href: '/#faq' },
+  { label: 'Contact', href: '/contact/' },
+  { label: 'FAQ', href: '/faq/' },
 ];
-const services = ['Shariah Endorsement', 'Strategy', 'Product & System', 'Review & Audit', 'Training'];
+const services = [
+  { label: 'Shariah Endorsement', href: '/expertise/shariah-endorsement/' },
+  { label: 'Strategy', href: '/expertise/strategy/' },
+  { label: 'Product & System', href: '/expertise/product-system-development/' },
+  { label: 'Review & Audit', href: '/expertise/shariah-review-audit/' },
+  { label: 'Fast-Track', href: '/expertise/fast-track/' },
+  { label: 'Training', href: '/academy/' },
+];
 const offices = [
   { city: 'Kuala Lumpur (HQ)', address: '17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur', tel: '+603 2697 2692', href: 'tel:+60326972692' },
   { city: 'Dubai', address: 'Garhoud Community, Office 302, Dubai, United Arab Emirates', tel: '(04) 235 9909', href: 'tel:+97142359909' },
@@ -23,9 +32,9 @@ const offices = [
 ];
 const languages = [
   { label: 'English', lang: 'en', href: '/', current: true },
-  { label: 'العربية', lang: 'ar', href: '/ar/home-arabic/' },
-  { label: 'O‘zbek', lang: 'uz', href: '/uz/home-uzbek/' },
-  { label: 'Русский', lang: 'ru', href: '/ru/home-russian/' },
+  { label: 'العربية', lang: 'ar', href: '/ar/' },
+  { label: 'O‘zbek', lang: 'uz', href: '/uz/' },
+  { label: 'Русский', lang: 'ru', href: '/ru/' },
 ];
 const year = new Date().getFullYear();
 ---
@@ -65,7 +74,7 @@ const year = new Date().getFullYear();
       </nav>
       <nav aria-labelledby="foot-services">
         <h3 class="col__title" id="foot-services">Services</h3>
-        <ul>{services.map((s) => <li><a href="/our-services/">{s}</a></li>)}</ul>
+        <ul>{services.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
       </nav>
       <div class="offices">
         {

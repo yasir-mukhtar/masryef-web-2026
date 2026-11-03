@@ -1,0 +1,29 @@
+---
+/* The "Let's talk" band that closes most pages. It opens the inquiry form on the right path. */
+interface Props {
+  title?: string;
+  text?: string;
+  path?: string;
+  label?: string;
+}
+const {
+  title = 'Let’s talk about what you’re building.',
+  text = 'Tell us a little about your needs and we’ll connect you with the right team.',
+  path,
+  label = 'Let’s talk',
+} = Astro.props;
+const href = path ? `/contact/?path=${encodeURIComponent(path)}#form` : '/contact/#form';
+---
+
+<section class="w-sec w-sec--tint">
+  <div class="container">
+    <p class="w-note"><b>Let’s talk</b><span>How do I start?</span></p>
+    <div class="w-cta">
+      <div>
+        <h2 class="w-h2">{title}</h2>
+        <p class="w-lede">{text}</p>
+      </div>
+      <a class="w-btn" href={href}>{label}</a>
+    </div>
+  </div>
+</section>

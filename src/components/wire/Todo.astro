@@ -1,0 +1,9 @@
+---
+/* Marks content that still has to come from Masryef. */
+interface Props {
+  text?: string;
+}
+const { text = 'to confirm' } = Astro.props;
+---
+
+<span class="w-todo">{text}</span>

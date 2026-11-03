@@ -1,0 +1,81 @@
+/* About page (src/pages/about.astro): what its sections share, on the polish rules
+   (src/styles/polish.css). A section is white with 96px above and below (64px on phones); its head is
+   one heading and a lede, either stacked or split (heading left, lede right, on one bottom line),
+   then 64px to the content. Each section adds its own styles. */
+
+.asec {
+  position: relative;
+  padding-top: var(--section-y);
+  padding-bottom: var(--section-y);
+  background: var(--white);
+  color: var(--ink);
+}
+.asec--rule {
+  border-top: 1px solid var(--hairline);
+}
+/* a section that holds an orange field: the field's own padding does the work, so less white */
+.asec--field {
+  padding-top: var(--sp-48);
+  padding-bottom: var(--sp-48);
+}
+
+.ahead {
+  max-width: 720px;
+  margin-bottom: var(--head-to-content);
+}
+.ahead .t-lede {
+  margin-top: var(--head-gap);
+  max-width: 600px;
+}
+.ahead--split {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--sp-64);
+  align-items: end;
+  max-width: none;
+}
+.ahead--split .t-lede {
+  margin-top: 0;
+}
+@media (max-width: 1023px) {
+  .ahead--split {
+    grid-template-columns: 1fr;
+    max-width: 720px;
+  }
+  .ahead--split .t-lede {
+    margin-top: var(--head-gap);
+  }
+}
+
+/* a text link: ink, a hairline underline that turns tangerine, and an arrow that steps forward */
+.alink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-body);
+  line-height: 26px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  transition:
+    color var(--t-hover) ease,
+    text-decoration-color var(--t-hover) ease;
+}
+.alink svg {
+  flex: none;
+  transition: transform var(--t-hover) var(--ease-arrive);
+}
+.alink:hover {
+  text-decoration-color: var(--tangerine);
+}
+.alink:hover svg {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

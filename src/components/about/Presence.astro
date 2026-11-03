@@ -1,0 +1,505 @@
+---
+/* Global presence: one team in six countries. The countries are tabs; choosing one turns the
+   dotted globe to it, pins it and draws the route from Kuala Lumpur (src/scripts/polish/presence.js).
+   The globe rises from the section's bottom line at the right, cut by it, and can be dragged.
+   Without JavaScript the six countries read as a plain list with every detail. Addresses and phone
+   numbers are the three on today's masryef.com (decision of 1 November); the other countries show
+   their representative only. Roles from the Academy deck (HQ, hub, representatives); directors from
+   the brief (page 1), with the two given only as "Abdulla" marked to confirm. On narrow screens the
+   globe sits between the lede and the countries, which become a row of chips, so the globe that
+   turns is the one in view. */
+interface Place {
+  id: string;
+  country: string;
+  /** what the pin and the tab say */
+  label: string;
+  role: 'Headquarters' | 'Hub' | 'Representative';
+  lat: number;
+  lon: number;
+  tz: string;
+  /** the time zone's city, said when the representative's own city is not known */
+  tzCity?: string;
+  /** confirm: the name is only what the brief gives (docs/10, section 4.2) */
+  lead: { title: string; names: string; confirm?: boolean };
+  address?: string;
+  tel?: { text: string; href: string };
+}
+const places: Place[] = [
+  {
+    id: 'my',
+    country: 'Malaysia',
+    label: 'Kuala Lumpur',
+    role: 'Headquarters',
+    lat: 3.14,
+    lon: 101.69,
+    tz: 'Asia/Kuala_Lumpur',
+    lead: { title: 'Principals', names: 'Khairil Anuar and Hilmi Hithir' },
+    address: '17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur',
+    tel: { text: '+603 2697 2692', href: 'tel:+60326972692' },
+  },
+  {
+    id: 'ae',
+    country: 'United Arab Emirates',
+    label: 'Dubai',
+    role: 'Hub',
+    lat: 25.2,
+    lon: 55.27,
+    tz: 'Asia/Dubai',
+    lead: { title: 'Country director', names: 'Abdulla', confirm: true },
+    address: 'Garhoud Community, Office 302, Dubai',
+    tel: { text: '+971 4 235 9909', href: 'tel:+97142359909' },
+  },
+  {
+    id: 'au',
+    country: 'Australia',
+    label: 'Perth',
+    role: 'Representative',
+    lat: -31.95,
+    lon: 115.86,
+    tz: 'Australia/Perth',
+    lead: { title: 'Country director', names: 'Edham Abdul Rahman' },
+    address: '202/37 Barrack St, Perth WA 6000',
+    tel: { text: '+61 414 009 804', href: 'tel:+61414009804' },
+  },
+  {
+    id: 'sg',
+    country: 'Singapore',
+    label: 'Singapore',
+    role: 'Representative',
+    lat: 1.35,
+    lon: 103.82,
+    tz: 'Asia/Singapore',
+    lead: { title: 'Country director', names: 'Hamrey Mohamad' },
+  },
+  {
+    id: 'id',
+    country: 'Indonesia',
+    label: 'Indonesia',
+    role: 'Representative',
+    lat: -6.2,
+    lon: 106.85,
+    tz: 'Asia/Jakarta',
+    tzCity: 'Jakarta',
+    lead: { title: 'Country director', names: 'Nurul Meirama Irsyan' },
+  },
+  {
+    id: 'uz',
+    country: 'Uzbekistan',
+    label: 'Uzbekistan',
+    role: 'Representative',
+    lat: 41.3,
+    lon: 69.24,
+    tz: 'Asia/Tashkent',
+    lead: { title: 'Country director', names: 'Abdulla', confirm: true },
+  },
+];
+---
+
+<section class="presence" id="presence" aria-labelledby="presence-title" data-presence data-mask="/images/land-mask.png">
+  <div class="container presence__inner">
+    <div class="presence__copy">
+      <h2 class="t-heading" id="presence-title">One team in six countries.</h2>
+      <p class="presence__lede t-lede">
+        Kuala Lumpur is our headquarters and Dubai our hub. Country directors look after the UAE, Australia,
+        Singapore, Indonesia and Uzbekistan. Choose a country to see who is there.
+      </p>
+
+  <div class="presence__stage" aria-hidden="true">
+    <canvas class="presence__globe" data-globe></canvas>
+    <div class="presence__pins">
+      {
+        places.map((p) => (
+          <span
+            class:list={['pin', { 'pin--hq': p.role === 'Headquarters' }]}
+            data-pin={p.id}
+            data-lat={p.lat}
+            data-lon={p.lon}
+          >
+            <b />
+            <em>
+              {p.label}
+              {p.role !== 'Representative' && <i>{p.role === 'Headquarters' ? 'HQ' : 'Hub'}</i>}
+            </em>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+      <div class="places" data-places>
+        <div class="tabs" role="tablist" aria-label="Countries" aria-orientation="vertical" hidden data-tabs>
+          {
+            places.map((p, i) => (
+              <button
+                class="tab"
+                type="button"
+                role="tab"
+                id={`tab-${p.id}`}
+                aria-controls={`place-${p.id}`}
+                aria-selected={i === 0 ? 'true' : 'false'}
+                tabindex={i === 0 ? 0 : -1}
+                data-tab={p.id}
+              >
+                <span class="tab__country">{p.country}</span>
+                <span class="tab__role">{p.role}</span>
+              </button>
+            ))
+          }
+        </div>
+
+        <div class="panels">
+          {
+            places.map((p) => (
+              <article class="place" id={`place-${p.id}`} data-panel={p.id} aria-labelledby={`place-${p.id}-title`}>
+                <h3 class="place__title" id={`place-${p.id}-title`}>
+                  {p.label === p.country ? p.country : `${p.label}, ${p.country}`}
+                  <span class="place__role">{p.role}</span>
+                </h3>
+                <dl class="place__facts">
+                  <div class="place__wide">
+                    <dt>{p.lead.title}</dt>
+                    <dd>
+                      {p.lead.names}
+                      {p.lead.confirm && <>{' '}<span class="place__todo">full name to confirm</span></>}
+                    </dd>
+                  </div>
+                  {p.address && (
+                    <div class="place__wide">
+                      <dt>Address</dt>
+                      <dd>{p.address}</dd>
+                    </div>
+                  )}
+                  <div>
+                    <dt>{p.tel ? 'Phone' : 'Contact'}</dt>
+                    <dd>
+                      {p.tel ? (
+                        <a href={p.tel.href}>{p.tel.text}</a>
+                      ) : (
+                        <a href="mailto:info@masryef.com">info@masryef.com</a>
+                      )}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{p.tzCity ? `Local time in ${p.tzCity}` : 'Local time'}</dt>
+                    <dd data-clock={p.tz}>&nbsp;</dd>
+                  </div>
+                </dl>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .presence {
+    position: relative;
+    overflow: hidden;
+    background: var(--white);
+    color: var(--ink);
+    border-top: 1px solid var(--hairline);
+  }
+  /* the copy and the stage share a column on narrow screens; on wide screens the stage is placed
+     against the section itself, so these two stay unpositioned */
+  .presence__inner {
+    padding-top: var(--section-y);
+    padding-bottom: var(--section-y);
+    pointer-events: none;
+  }
+  .presence__copy {
+    max-width: 480px;
+    pointer-events: auto;
+  }
+  .presence__copy > :not(.presence__stage) {
+    position: relative;
+  }
+  .presence__lede {
+    margin-top: var(--head-gap);
+  }
+
+  /* the globe: the right of the section, rising from its bottom line */
+  .presence__stage {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 58%;
+  }
+  .presence__globe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .presence__pins {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    opacity: 0;
+    will-change: transform;
+  }
+  .pin b {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--tangerine);
+    box-shadow: 0 0 0 3px var(--white);
+  }
+  .pin--hq b {
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    box-shadow:
+      0 0 0 3px var(--white),
+      0 0 0 7px rgba(244, 123, 32, 0.22);
+  }
+  .pin em {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    margin-top: -5px;
+    padding: 4px 12px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    box-shadow: var(--lift);
+    font-style: normal;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .pin em i {
+    padding: 0 6px;
+    border-radius: var(--r-pill);
+    background: var(--peach);
+    color: var(--rust);
+    font-style: normal;
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+  }
+  .pin:global(.is-current) em {
+    display: flex;
+  }
+  .pin:global(.is-flipped) {
+    flex-direction: row-reverse;
+  }
+  .pin:global(.is-flipped) b {
+    margin: -5px -5px 0 0;
+  }
+
+  /* the countries: a vertical list of tabs and the chosen country's details */
+  .places {
+    margin-top: var(--sp-48);
+  }
+  .tabs {
+    display: grid;
+    border-top: 1px solid var(--hairline);
+  }
+  .tabs[hidden] {
+    display: none;
+  }
+  .tab {
+    position: relative;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-16);
+    padding: var(--sp-12) 0 var(--sp-12) var(--sp-24);
+    border: 0;
+    border-bottom: 1px solid var(--hairline);
+    background: none;
+    color: var(--slate);
+    text-align: left;
+    cursor: pointer;
+    transition: color var(--t-hover) ease;
+  }
+  .tab__country {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+  }
+  .tab__role {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+  }
+  /* the chosen country: ink, with the logo's arc as its marker */
+  .tab::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 14px;
+    height: 5px;
+    margin-top: -3px;
+    background: var(--logo);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    transform: scaleX(0.3);
+    opacity: 0;
+    transition:
+      transform var(--t-state) var(--ease-arrive),
+      opacity var(--t-hover) ease;
+  }
+  .tab:hover {
+    color: var(--ink);
+  }
+  .tab[aria-selected='true'] {
+    color: var(--ink);
+  }
+  .tab[aria-selected='true']::before {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  .tab:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .panels {
+    display: grid;
+    gap: var(--sp-32);
+  }
+  .tabs:not([hidden]) + .panels {
+    margin-top: var(--sp-32);
+  }
+  .place__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-8) var(--sp-12);
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .place__role {
+    padding: 2px 10px;
+    border-radius: var(--r-pill);
+    background: var(--sand);
+    color: var(--rust);
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .place__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-16) var(--sp-24);
+    margin: var(--sp-16) 0 0;
+  }
+  .place__facts .place__wide {
+    grid-column: 1 / -1;
+  }
+  .place__facts dt {
+    color: var(--mist);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .place__facts dd {
+    margin: 2px 0 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+  .place__todo {
+    margin-left: var(--sp-4);
+    color: var(--mist);
+    font-size: var(--fs-small);
+  }
+  .place__facts a {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition:
+      color var(--t-hover) ease,
+      text-decoration-color var(--t-hover) ease;
+  }
+  .place__facts a:hover {
+    color: var(--rust);
+    text-decoration-color: var(--tangerine);
+  }
+  [data-clock] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* below 1024px the globe has its own stage between the lede and the countries, cut by a horizon
+     line, and the countries become a row of chips right under it */
+  @media (max-width: 1023px) {
+    .presence__copy {
+      max-width: none;
+    }
+    .presence__lede {
+      max-width: 588px;
+    }
+    .presence__stage {
+      position: relative;
+      width: auto;
+      height: clamp(320px, 74vw, 500px);
+      margin: var(--sp-32) calc(-1 * var(--gutter)) 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .places {
+      margin-top: var(--sp-24);
+    }
+    .tabs {
+      display: flex;
+      gap: var(--sp-8);
+      margin: 0 calc(-1 * var(--gutter));
+      padding: 0 var(--gutter) var(--sp-4);
+      border-top: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+    .tab {
+      flex: none;
+      padding: var(--sp-8) var(--sp-16);
+      border: 1px solid var(--hairline-strong);
+      border-radius: var(--r-pill);
+    }
+    .tab::before,
+    .tab__role {
+      display: none;
+    }
+    .tab__country {
+      font-size: var(--fs-small);
+      line-height: 20px;
+    }
+    .tab[aria-selected='true'] {
+      border-color: var(--ink);
+      background: var(--sand);
+    }
+    .tab:focus-visible {
+      outline-offset: 2px;
+    }
+    .panels {
+      max-width: 588px;
+    }
+  }
+  @media (max-width: 599px) {
+    .place__facts {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

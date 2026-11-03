@@ -1,0 +1,42 @@
+---
+/* Low-fidelity wireframe pages: the real navigation and footer around grey boxes, so the structure,
+   content and links of every page can be reviewed before design rounds. Each section carries a
+   small note with its name and the visitor question it answers. Kept out of search. */
+import BaseLayout from './BaseLayout.astro';
+import SiteFooter from '../components/polish/SiteFooter.astro';
+import '../styles/polish.css';
+import '../styles/wire.css';
+
+interface Props {
+  title: string;
+  description: string;
+  /** breadcrumb trail above the page title, without the current page */
+  crumbs?: { label: string; href: string }[];
+}
+const { title, description, crumbs = [] } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+
+<BaseLayout title={`${title} · Masryef (wireframe)`} description={description} rules="wire">
+  <div class="w-banner" role="note">
+    <div class="container">Wireframe: structure and content only. The design comes in later rounds.</div>
+  </div>
+  <div class="w-page">
+    {
+      crumbs.length > 0 && (
+        <nav class="container w-crumbs" aria-label="Breadcrumb">
+          <ol>
+            {crumbs.map((c) => (
+              <li>
+                <a href={c.href}>{c.label}</a>
+              </li>
+            ))}
+            <li aria-current="page">{title}</li>
+          </ol>
+        </nav>
+      )
+    }
+    <slot />
+  </div>
+  <Fragment slot="footer"><SiteFooter path={path} /></Fragment>
+</BaseLayout>

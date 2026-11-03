@@ -1,20 +1,24 @@
 ---
 /* Navigation, skin B: ink on the white hero. Below 1024px the links and languages move into a
-   menu panel. */
+   menu panel. The links are the whole-site plan's sections (docs/10, section 5.3); pages not built
+   yet answer with the "still being built" page. The language links keep the visitor on the same
+   page (decision of 1 November). */
 import Button from './Button.astro';
 
 const links = [
-  { label: 'About', href: '/about-us/' },
-  { label: 'Services', href: '/our-services/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Expertise', href: '/expertise/' },
+  { label: 'Who we serve', href: '/who-we-serve/' },
+  { label: 'Academy', href: '/academy/' },
   { label: 'Insights', href: '/insights/' },
-  { label: 'Contact', href: '/contact-us/' },
 ];
-// the languages today's site offers (docs/01-current-ia.md)
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => path === href || path.startsWith(href);
 const languages = [
-  { label: 'English', short: 'EN', lang: 'en', href: '/', current: true },
-  { label: 'العربية', short: 'AR', lang: 'ar', href: '/ar/home-arabic/' },
-  { label: 'O‘zbek', short: 'UZ', lang: 'uz', href: '/uz/home-uzbek/' },
-  { label: 'Русский', short: 'RU', lang: 'ru', href: '/ru/home-russian/' },
+  { label: 'English', short: 'EN', lang: 'en', href: path, current: true },
+  { label: 'العربية', short: 'AR', lang: 'ar', href: `/ar${path}` },
+  { label: 'O‘zbek', short: 'UZ', lang: 'uz', href: `/uz${path}` },
+  { label: 'Русский', short: 'RU', lang: 'ru', href: `/ru${path}` },
 ];
 ---
 
@@ -25,7 +29,7 @@ const languages = [
     </a>
 
     <ul class="nav__links">
-      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      {links.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
     </ul>
 
     <div class="nav__actions">
@@ -59,7 +63,7 @@ const languages = [
   <div class="nav-panel" id="nav-panel" hidden>
     <div class="container">
       <ul class="nav-panel__links">
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {links.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
       </ul>
       <ul class="nav-panel__langs" aria-label="Language">
         {
@@ -185,9 +189,19 @@ const languages = [
     letter-spacing: -0.01em;
   }
   :global([data-rules='polish']) .nav__links a:hover::after,
-  :global([data-rules='polish']) .nav__links a:focus-visible::after {
+  :global([data-rules='polish']) .nav__links a:focus-visible::after,
+  :global([data-rules='polish']) .nav__links a[aria-current]::after {
     transform: translate(-50%, 0) scaleX(1);
     opacity: 1;
+  }
+  .nav-panel__links a[aria-current] {
+    color: var(--rust);
+  }
+  @media (max-width: 1199px) {
+    .nav__links {
+      gap: var(--space-24);
+      margin-left: var(--space-48);
+    }
   }
   .nav-panel a:hover {
     color: var(--rust);
@@ -304,6 +318,9 @@ const languages = [
   }
   .nav-panel__links li:nth-child(4) {
     animation-delay: 0.09s;
+  }
+  .nav-panel__links li:nth-child(5) {
+    animation-delay: 0.12s;
   }
   @keyframes menu-in {
     from {
