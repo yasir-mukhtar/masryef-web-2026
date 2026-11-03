@@ -22,24 +22,26 @@ const officers = [
 ---
 
 <section class="asec asec--rule gov" id="shariah" aria-labelledby="gov-title">
-  <div class="container gov__grid">
-    <div class="gov__copy">
+  <div class="container">
+    <div class="ahead ahead--split">
       <h2 class="t-heading" id="gov-title">Who checks the Shariah.</h2>
-      <p class="gov__lede t-lede">
+      <p class="t-lede">
         We work under Bank Negara Malaysia’s Shariah Governance Framework, and our opinions cite recognised national
         and international Shariah standards, so they hold up in a regulator’s review.
       </p>
-      <ul class="checks">
-        {
-          checks.map((c) => (
-            <li class="check">
-              <h3 class="check__title">{c.title}</h3>
-              <p class="check__text">{c.text}</p>
-            </li>
-          ))
-        }
-      </ul>
     </div>
+
+    <ul class="checks">
+      {
+        checks.map((c) => (
+          <li class="check">
+            <span class="check__mark" aria-hidden="true" />
+            <h3 class="check__title">{c.title}</h3>
+            <p class="check__text">{c.text}</p>
+          </li>
+        ))
+      }
+    </ul>
 
     <div class="gov__people">
       <Arcs
@@ -64,41 +66,50 @@ const officers = [
 </section>
 
 <style>
-  .gov__grid {
-    display: grid;
-    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-    column-gap: var(--sp-96);
-    align-items: start;
-  }
-  .gov__lede {
-    margin-top: var(--head-gap);
-    max-width: 560px;
-  }
-  /* the three practices: a quiet list on hairlines, the words doing the work */
+  /* the three practices (docs/11, section 6: Linear, Vercel): a row of three equal columns divided
+     by thin lines, each with the logo's arc in sky as a small marker (16px) */
   .checks {
-    margin-top: var(--sp-48);
-    border-top: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .check {
-    padding: var(--sp-16) 0;
-    border-bottom: 1px solid var(--hairline);
+    padding: 0 var(--sp-32);
+    border-left: 1px solid var(--hairline);
+  }
+  .check:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .check__mark {
+    display: block;
+    width: 16px;
+    height: 6px;
+    margin-bottom: var(--sp-16);
+    background: var(--sky);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   }
   .check__title {
-    font-size: var(--fs-body);
-    line-height: 26px;
+    font-size: var(--fs-title);
+    line-height: 1.25;
     font-weight: 500;
+    letter-spacing: -0.01em;
   }
   .check__text {
+    margin-top: var(--sp-8);
+    max-width: 34ch;
     color: var(--slate);
     font-size: var(--fs-body);
     line-height: 26px;
   }
 
-  /* the officers' stage: the sky tint, with the arc in its top-right corner, cut by its edges */
+  /* the officers' stage: a sky-tint card inside the column, with the arc group in its top-right
+     corner, cut by its edges; the three people side by side */
   .gov__people {
     position: relative;
     overflow: hidden;
-    padding: var(--card-pad);
+    margin-top: var(--sp-64);
+    padding: var(--sp-48);
     border-radius: var(--r-24);
     background: var(--sky-tint);
   }
@@ -112,42 +123,61 @@ const officers = [
   }
   .gov__people-title {
     position: relative;
-    max-width: calc(100% - 200px);
-    margin-bottom: var(--sp-32);
-    font-size: var(--fs-title);
-    line-height: 1.25;
+    max-width: calc(100% - 248px);
+    /* the title's row is as tall as the arcs' reach, so the three people start 48px below the arcs
+       and the third one keeps clear of them */
+    min-height: 160px;
+    margin-bottom: 0;
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
     font-weight: 500;
     letter-spacing: -0.01em;
   }
   .gov__list {
     position: relative;
     display: grid;
-    gap: var(--sp-24);
-  }
-  .gov__list > :global(* + *) {
-    padding-top: var(--sp-24);
-    border-top: 1px solid rgba(61, 106, 163, 0.16);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-32);
   }
 
   @media (max-width: 1023px) {
-    .gov__grid {
-      grid-template-columns: 1fr;
-      row-gap: var(--sp-48);
+    .gov__people-title {
+      min-height: 0;
+      margin-bottom: var(--sp-48);
+      max-width: calc(100% - 200px);
     }
-    .gov__people {
-      max-width: 588px;
+    .checks {
+      grid-template-columns: 1fr;
+      gap: var(--sp-24);
+    }
+    .check,
+    .check:first-child {
+      padding: var(--sp-24) 0 0;
+      border-left: 0;
+      border-top: 1px solid var(--hairline);
+    }
+    .gov__list {
+      grid-template-columns: 1fr;
+      gap: var(--sp-24);
+    }
+    .gov__list > :global(* + *) {
+      padding-top: var(--sp-24);
+      border-top: 1px solid rgba(61, 106, 163, 0.16);
     }
   }
-  /* phones: the arc keeps the corner to itself and the heading starts below its reach */
+  /* phones: the arc keeps the corner to itself and the title starts below its reach */
   @media (max-width: 599px) {
     .gov__people {
+      margin-top: var(--sp-48);
       padding: 136px var(--sp-24) var(--sp-24);
     }
     .gov__people :global(.gov__arcs) {
-      width: 140px;
+      width: 150px;
     }
     .gov__people-title {
       max-width: none;
+      min-height: 0;
+      margin-bottom: var(--sp-32);
     }
   }
 </style>

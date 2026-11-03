@@ -11,28 +11,45 @@
    partners"); "more than ten countries" agrees with both the deck (13) and today's site (10+), which
    Masryef still has to reconcile (docs/10, section 9). The lede is today's FAQ, question 7, and the
    deck ("over five decades of combined experience", "agile, business-driven advisory solutions"). */
+/* the benchmark (docs/11, section 2): the figures stand apart from the heading (Legora,
+   Mailchimp), and every step has a name (Büro), so a step whose year is not known yet still reads
+   complete; the year to confirm is a quiet tag above the name */
+const figures = [
+  { n: '200+', label: 'deals and projects' },
+  { n: '100+', label: 'clients and partners' },
+  { n: '6', label: 'countries where our team is' },
+];
 const steps = [
-  { year: '2018', text: 'Founded in Kuala Lumpur, and incorporated as Masryef Advisory Sdn Bhd in 2019.' },
-  { text: 'Registered as a Shariah adviser with the Securities Commission Malaysia.' },
-  { text: 'The first of many first-of-their-kind products.' },
-  { text: 'A hub in Dubai.' },
-  { text: 'A representative in Perth, Australia.' },
-  { year: 'Today', text: 'Representatives in Singapore, Indonesia and Uzbekistan, and Masryef Academy.' },
+  { year: '2018', name: 'Founded', text: 'In Kuala Lumpur, and incorporated as Masryef Advisory Sdn Bhd in 2019.' },
+  { name: 'Registered', text: 'As a Shariah adviser with the Securities Commission Malaysia.' },
+  { name: 'A first of its kind', text: 'The first of many first-of-their-kind products.' },
+  { name: 'Dubai', text: 'A hub in Dubai.' },
+  { name: 'Perth', text: 'A representative in Perth, Australia.' },
+  { year: 'Today', name: 'Today', text: 'Representatives in Singapore, Indonesia and Uzbekistan, and Masryef Academy.' },
 ];
 ---
 
 <section class="asec story" id="story" aria-labelledby="story-title">
   <div class="container">
     <div class="ahead ahead--split">
-      <h2 class="t-heading" id="story-title">
-        Since 2018: 200+ deals and projects for 100+ clients and partners in more than ten countries.
-      </h2>
+      <h2 class="t-heading" id="story-title">Since 2018, from Kuala Lumpur to clients in more than ten countries.</h2>
       <p class="t-lede">
-        Masryef was founded in Kuala Lumpur by industry veterans with more than five decades of combined experience in
-        Islamic banking and investment. We give agile, business-driven advice that strengthens governance, drives
-        innovation and creates lasting value.
+        Masryef was founded by industry veterans with more than five decades of combined experience in Islamic banking
+        and investment. We give agile, business-driven advice that strengthens governance, drives innovation and creates
+        lasting value.
       </p>
     </div>
+
+    <dl class="figs">
+      {
+        figures.map((f) => (
+          <div class="fig">
+            <dt class="fig__label">{f.label}</dt>
+            <dd class="fig__n t-title-l">{f.n}</dd>
+          </div>
+        ))
+      }
+    </dl>
 
     <div class="tl" data-motion style={`--n: ${steps.length}`}>
       <span class="tl__line" aria-hidden="true"></span>
@@ -41,7 +58,12 @@ const steps = [
         steps.map((s, i) => (
           <li class:list={['tl__step', { 'tl__step--now': s.year === 'Today' }]} style={`--i: ${i}`}>
             <span class="tl__mark" aria-hidden="true" />
-            {s.year ? <span class="tl__year">{s.year}</span> : <span class="tl__year tl__year--todo">Year to confirm</span>}
+            {s.year && s.year !== 'Today' ? (
+              <span class="tl__year">{s.year}</span>
+            ) : s.year ? null : (
+              <span class="tl__year tl__year--todo">Year to confirm</span>
+            )}
+            <h3 class="tl__name">{s.name}</h3>
             <p class="tl__text">{s.text}</p>
           </li>
         ))
@@ -52,6 +74,31 @@ const steps = [
 </section>
 
 <style>
+  /* the three figures: a Title L number over a short caption, each on its own hairline */
+  .figs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--card-gap);
+    margin: 0 0 var(--sp-64);
+  }
+  .fig {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: var(--sp-4);
+    padding-top: var(--sp-24);
+    border-top: 1px solid var(--hairline);
+  }
+  .fig__n {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .fig__label {
+    color: var(--slate);
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+
   .tl {
     position: relative;
     padding-top: 40px;
@@ -88,23 +135,31 @@ const steps = [
   .tl__step--now .tl__mark {
     background: var(--sunrise);
   }
+  /* the year sits above the step's name: 2018 in ink, a year still to come from Masryef as the
+     quietest tag; Today needs no year, its name says it */
   .tl__year {
     display: block;
+    color: var(--slate);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+  .tl__year--todo {
+    color: var(--mist);
+    font-weight: 400;
+  }
+  .tl__step:not(:has(.tl__year)) .tl__name {
+    margin-top: 20px;
+  }
+  .tl__name {
     font-size: var(--fs-title);
     line-height: 1.25;
     font-weight: 500;
     letter-spacing: -0.01em;
-    font-variant-numeric: tabular-nums;
   }
-  .tl__step--now .tl__year {
+  .tl__step--now .tl__name {
     color: var(--rust);
-  }
-  /* a year Masryef still has to give: the quietest ink, on the same line as the years */
-  .tl__year--todo {
-    color: var(--mist);
-    font-size: var(--fs-small);
-    letter-spacing: 0;
-    line-height: 30px;
   }
   .tl__text {
     margin-top: var(--sp-8);
@@ -132,7 +187,17 @@ const steps = [
     transition-delay: calc(var(--i) * var(--t-draw) / var(--n));
   }
 
+  @media (max-width: 767px) {
+    .figs {
+      grid-template-columns: 1fr;
+      gap: var(--sp-16);
+      margin-bottom: var(--sp-64);
+    }
+  }
   @media (max-width: 1023px) {
+    .tl__step:not(:has(.tl__year)) .tl__name {
+      margin-top: 0;
+    }
     .tl {
       padding-top: 0;
       padding-left: 40px;

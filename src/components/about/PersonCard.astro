@@ -33,13 +33,17 @@ const initials = name
       {initials}
     </span>
   </div>
-  <h3 class="person__name">{name}</h3>
-  <p class="person__role">{role}{country && <span class="person__country"> · {country}</span>}</p>
-  <p class="person__todo">{country ? 'Bio and photo to come' : 'Country, bio and photo to come'}</p>
+  <div class="person__body">
+    <h3 class="person__name">{name}</h3>
+    <p class="person__role">{role}{country && <span class="person__country"> · {country}</span>}</p>
+    <p class="person__todo">{country ? 'Bio and photo to come' : 'Country, bio and photo to come'}</p>
+  </div>
   {
     linkedin && (
       <a class="person__link" href={linkedin} target="_blank" rel="noopener">
-        LinkedIn<span class="sr-only"> profile of {name}</span>
+        <span class="person__link-text">LinkedIn</span>
+        <span class="person__in" aria-hidden="true">in</span>
+        <span class="sr-only"> profile of {name}</span>
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"
           ><path d="M8 16L16 8M9 8h7v7"></path></svg
         >
@@ -164,33 +168,92 @@ const initials = name
   .person--row .person__link {
     margin-top: var(--sp-8);
   }
+  /* card (docs/11, section 4: Apollo, Origin, Tines): the person is the card. One sand card, the
+     monogram in its upper part, the name, role and what is still to come at its foot, inside the
+     card, and LinkedIn as a round button in the bottom right corner. Only the button is a link,
+     so only it reacts to the pointer. When a photo arrives it fills the frame behind the name. */
+  .person--card {
+    position: relative;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    aspect-ratio: 1;
+    border-radius: var(--r-24);
+    background: var(--sand);
+    overflow: hidden;
+  }
+  .person--card .person__frame {
+    aspect-ratio: auto;
+    border-radius: 0;
+    background: none;
+    padding-top: var(--sp-24);
+  }
+  .person--card .person__mono {
+    font-size: 72px;
+    letter-spacing: -0.02em;
+  }
+  .person--card .person__arc {
+    width: 92px;
+    height: 32px;
+  }
+  .person--card .person__body {
+    padding: 0 calc(var(--card-pad) + 44px + var(--sp-16)) var(--card-pad) var(--card-pad);
+  }
+  .person--card .person__name {
+    margin-top: 0;
+  }
+  .person--card .person__link {
+    position: absolute;
+    right: var(--card-pad);
+    bottom: var(--card-pad);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      background-color var(--t-hover) ease,
+      color var(--t-hover) ease;
+  }
+  .person--card .person__link-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* the button says what it opens: LinkedIn's "in", set in the page's own type */
+  .person__in {
+    display: none;
+  }
+  .person--card .person__in {
+    display: block;
+    font-size: var(--fs-body);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .person--card .person__link svg {
+    display: none;
+  }
+  .person--card .person__link:hover {
+    background: var(--ink);
+    color: var(--white);
+  }
+  @media (max-width: 899px) {
+    .person--card .person__mono {
+      font-size: 56px;
+    }
+  }
+  /* phones: a shorter card, the monogram smaller, the text and button as on wide screens */
   @media (max-width: 599px) {
     .person--card {
-      display: grid;
-      grid-template-columns: 88px minmax(0, 1fr);
-      grid-template-rows: auto auto auto 1fr;
-      column-gap: var(--sp-24);
-      align-items: start;
-    }
-    .person--card .person__frame {
-      grid-row: 1 / -1;
-      aspect-ratio: 1;
-      border-radius: var(--r-12);
-    }
-    .person--card .person__mono {
-      gap: 4px;
-      font-size: var(--fs-title-l);
-      letter-spacing: -0.01em;
-    }
-    .person--card .person__arc {
-      width: 40px;
-      height: 14px;
-    }
-    .person--card .person__name {
-      margin-top: var(--sp-4);
-    }
-    .person--card .person__link {
-      margin-top: var(--sp-8);
+      aspect-ratio: auto;
+      min-height: 320px;
     }
   }
 </style>

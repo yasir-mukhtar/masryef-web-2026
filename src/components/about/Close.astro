@@ -6,6 +6,16 @@
    the hero's sun. */
 import Button from '../Button.astro';
 import Arcs from '../polish/Arcs.astro';
+import Icon from '../Icon.astro';
+
+/* the three ways in (docs/11, section 8: Sprout Social, Mews). They open the home page's working
+   form with its About line already set (src/scripts/home.js reads ?path); they move to the Contact
+   page once it can send. */
+const doors = [
+  { title: 'Shariah advisory', text: 'Structure, certify, build and audit a product.', path: 'advisory' },
+  { title: 'Fast-Track certification', text: 'A Shariah certificate, quickly, for financing and Ar-Rahnu providers.', path: 'fast-track' },
+  { title: 'Masryef Academy', text: 'Training for universities, institutions and individuals.', path: 'academy' },
+];
 ---
 
 <section class="asec asec--field close" aria-labelledby="close-title">
@@ -36,6 +46,20 @@ import Arcs from '../polish/Arcs.astro';
             Request our company profile
           </Button>
         </div>
+        <h3 class="doors__title">Or go straight to the right team</h3>
+        <ul class="doors">
+          {
+            doors.map((d) => (
+              <li>
+                <a class="door" href={`/?path=${d.path}#contact`}>
+                  <span class="door__title">{d.title}</span>
+                  <span class="door__text">{d.text}</span>
+                  <Icon name="arrow" size={18} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </div>
@@ -73,6 +97,55 @@ import Arcs from '../polish/Arcs.astro';
   }
   .close__ctas :global(.btn--ghost) {
     background: rgba(255, 255, 255, 0.6);
+  }
+  /* the three ways in: text links on hairlines, so Let's talk stays the one button that shouts;
+     480px wide, which keeps them 48px clear of the sun's arcs */
+  .doors__title {
+    margin-top: var(--sp-48);
+    color: var(--ink);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .doors {
+    max-width: 480px;
+    margin-top: var(--sp-12);
+    border-top: 1px solid rgba(11, 24, 56, 0.16);
+  }
+  .door {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--sp-16);
+    align-items: center;
+    padding: var(--sp-12) 0;
+    border-bottom: 1px solid rgba(11, 24, 56, 0.16);
+  }
+  .door__title {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .door__text {
+    grid-column: 1;
+    color: var(--slate);
+    font-size: var(--fs-small);
+    line-height: 20px;
+  }
+  .door :global(svg) {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .door:hover .door__title {
+    text-decoration-color: var(--tangerine);
+  }
+  .door:hover :global(svg) {
+    transform: translateX(3px);
   }
   @media (max-width: 1199px) {
     .close__field :global(.close__sun) {

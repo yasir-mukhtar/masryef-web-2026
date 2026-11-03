@@ -43,18 +43,19 @@ import Arcs from '../polish/Arcs.astro';
         <span class="name__line"><span>Business savvy,</span></span>
         <span class="name__line"><span>Shariah ready.</span></span>
       </h1>
+      <p class="sr-only">
+        Our name joins two Arabic words that are one letter apart: maṣraf, bank, and mushrif, principal. Business and
+        Shariah, in one name.
+      </p>
       <div class="name__ar" lang="ar" dir="rtl" aria-hidden="true">
         <span class="ar">م<b class="ar__b">ص</b>رف</span>
         <span class="ar">م<b class="ar__s">ش</b>رف</span>
       </div>
       <div class="name__gloss" aria-hidden="true">
-        <span><b>maṣraf</b> bank</span>
-        <span><b>mushrif</b> principal</span>
+        <span><b>maṣraf</b> <span>bank</span></span>
+        <span><b>mushrif</b> <span>principal</span></span>
       </div>
-      <p class="name__note">
-        Our name joins two Arabic words that are one letter apart: <bdi lang="ar">مصرف</bdi> (maṣraf), bank,
-        and{' '}<bdi lang="ar">مشرف</bdi> (mushrif), principal. Business and Shariah, in one name.
-      </p>
+      <p class="name__note" aria-hidden="true">One letter apart: business and Shariah, in one name.</p>
     </div>
 
     <div class="ahero__foot">
@@ -148,9 +149,6 @@ import Arcs from '../polish/Arcs.astro';
     font-size: var(--fs-small);
     line-height: 20px;
   }
-  .name__note bdi {
-    font-family: var(--font-arabic);
-  }
 
   .ahero__foot {
     max-width: 560px;
@@ -218,27 +216,29 @@ import Arcs from '../polish/Arcs.astro';
     transition: opacity var(--t-enter) var(--ease-arrive) 720ms;
   }
 
-  /* the gloss shows only where each word and its meaning fit on one line, which is from 1440px (the
-     content column is at its full 1200px there). Narrower, it would wrap and run past the content
-     edge, so it gives way and the note under the two words explains them. The two words keep to
-     the left of their wider column, so the note starts under them as it does at 1440px. */
+  /* the gloss stays beside its word at every width, so each row keeps its height and the two
+     headline lines stay one headline (docs/11, section 1). From 1440px it is one line; from 1180px
+     to 1439px it is the word over its meaning at Body size, in a narrow third column. Measured:
+     "Business savvy," at 76px is about 505px, the Arabic about 384px at 120px and 282px at 88px,
+     the stacked gloss about 62px; that fits the content column down to 1280px with 48px gaps and
+     the 120px Arabic, and down to 1180px with 32px gaps and the 88px Arabic. */
   @media (max-width: 1439px) {
-    .name {
-      grid-template-columns: max-content minmax(0, 1fr);
-    }
-    .name__ar {
-      justify-self: left;
-    }
     .name__gloss {
-      display: none;
+      font-size: var(--fs-body);
+      line-height: 26px;
     }
-    .name__note {
-      grid-column: 2;
+    .name__gloss > span {
+      display: flex;
+      flex-direction: column;
+    }
+    .name__gloss b {
+      margin-right: 0;
     }
   }
-  /* 88px keeps the two words inside the content edge down to 1024px, where the column beside the
-     headline is narrowest */
   @media (max-width: 1279px) {
+    .name {
+      column-gap: var(--sp-32);
+    }
     .ahero :global(.ahero__sun) {
       right: -220px;
       width: 600px;
@@ -247,8 +247,8 @@ import Arcs from '../polish/Arcs.astro';
       font-size: 88px;
     }
   }
-  /* below 1024px the headline stacks above the two words, each with its gloss beside it */
-  @media (max-width: 1023px) {
+  /* below 1180px the headline stacks above the two words, each with its gloss beside it */
+  @media (max-width: 1179px) {
     .name {
       grid-template-columns: max-content minmax(0, 1fr);
       grid-template-rows: auto auto auto auto;
@@ -263,18 +263,12 @@ import Arcs from '../polish/Arcs.astro';
     .name__ar {
       grid-column: 1;
       grid-row: 2 / 4;
+      justify-self: left;
       font-size: 72px;
     }
     .name__gloss {
-      display: grid;
       grid-column: 2;
       grid-row: 2 / 4;
-      font-size: var(--fs-body);
-      line-height: 26px;
-    }
-    .name__gloss span {
-      display: flex;
-      flex-direction: column;
     }
     .name__note {
       grid-column: 1 / 3;

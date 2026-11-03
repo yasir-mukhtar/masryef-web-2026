@@ -1,6 +1,6 @@
 # 11 · About page: what each section says, 48 Mobbin references, and the redesign
 
-The About page at [b-masryef.luncur.in/about/](https://b-masryef.luncur.in/about/) was built in one go on the polish rules ([09](09-polish-rules.md)), with no benchmark of its own. This document gives it one. For each of its eight sections it says what the section has to tell a visitor, the ways a web page can say that, six Mobbin references with what makes each one work, and then the design that combines the best of them. The page was then rebuilt on that design.
+The About page at [b-masryef.luncur.in/about/](https://b-masryef.luncur.in/about/) was built in one go on the polish rules ([09](09-polish-rules.md)), with no benchmark of its own. This document gives it one. For each of its eight sections it says what the section has to tell a visitor, the ways a web page can say that, six Mobbin references with what makes each one work, and then the design that combines the best of them. The plan was checked by an independent reviewer before anything was built (see "Review" at the end), and the page is built from the version that passed.
 
 The rules do not change: pure white page, ink Inter Tight at 400 and 500, the nine type sizes, the 8px spacing scale, the logo's arc as the only shape, at most two orange fields (Beyond and the close, never side by side), orange for the business side and light blue for the Shariah side, one moment of motion per section, and reduced motion showing everything still. Content does not change either, except where a section had to be reorganised; nothing new is claimed and anything still to come from Masryef stays marked "to confirm".
 
@@ -19,7 +19,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 1. Too many separate text blocks in the hero (headline, two Arabic words, two glosses, a note that repeats the glosses, a lede, two buttons), so the eye does not know where to start.
 2. Numbers hidden inside sentences. The Story heading is a 20-word sentence with three figures in it; none of them can be scanned.
 3. Placeholders that look like gaps. Five of the six timeline steps start with "Year to confirm" where the eye expects a year, and the people cards are large empty sand boxes with two letters in them. Honest, but they read as unfinished.
-4. Wasted width. Beyond keeps its four points in the left two thirds and leaves the right third to the arcs; Governance leaves a tall empty area under its three practices.
+4. Wasted width. Beyond keeps its four points in the left two thirds of its field and leaves the right third to the arcs, so its four claims are squeezed into narrow columns.
 5. Proof set as plain lists. Registrations and awards are two lists of the same weight, with the same award ("Best Islamic Finance Consultancy") listed twice.
 
 ---
@@ -32,7 +32,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **Ways the web can say it:** a typographic statement with nothing else; the statement over a team photo; a split hero with a picture; a "why our name" moment that explains a word like a dictionary entry; letters that change as you watch; a short video.
 
-**Today:** The idea is right and unique to Masryef: each half of the line sits on the baseline of its Arabic word, with the one differing letter coloured. But there are seven blocks, the small note under the Arabic repeats the glosses beside it, the glosses disappear below 1440px, and nothing tells the reader that "Business savvy" belongs to مصرف and "Shariah ready" to مشرف except their position.
+**Today:** The idea is right and unique to Masryef: each half of the line sits on the baseline of its Arabic word, with the one differing letter coloured. But there are seven blocks, the small note under the Arabic repeats the glosses beside it, the glosses disappear between 1024px and 1439px (the note stands in for them there), and nothing tells the reader that "Business savvy" belongs to مصرف and "Shariah ready" to مشرف except their position.
 
 | # | Site | What it shows | What makes it good | Link |
 |---|---|---|---|---|
@@ -40,22 +40,24 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | 2 | Sketch | "What makes us different" in very large type; the word "different" is filled with team photos. | One word of the headline carries the meaning, so the picture is the type. | [Open on Mobbin](https://mobbin.com/sites/sections/0f703c89-2a03-4e12-8913-e868d9f5c43e) |
 | 3 | Runway | One four-line statement in large light type, and nothing else on the screen. | Confidence by subtraction: a single statement is the whole hero. | [Open on Mobbin](https://mobbin.com/sites/sections/10d39ce5-31db-4556-8169-96098e3e8ede) |
 | 4 | Speakeasy | A statement on the left with a short lede under it; the mission line is set apart lower down, between two thin lines. | Two levels only: the claim, then its explanation, each with its own space. | [Open on Mobbin](https://mobbin.com/sites/sections/5722b15d-798d-4b8a-b49a-61bb35b737b0) |
-| 5 | Varo Bank | Statement on the left in large type, a two-line lede on the right on the same top line. | The lede sits beside the claim, so the hero reads as one line of thought. | [Open on Mobbin](https://mobbin.com/sites/sections/9dd05db7-254f-4c67-b03c-813eace1e654) |
-| 6 | VanMoof | "Since 2009, we've been on a relentless quest…": the words darken one by one as you read. | Emphasis moves through the sentence, so the reader is shown which words matter. | [Open on Mobbin](https://mobbin.com/sites/sections/572adcbe-3cce-44fc-8485-ed61a29c9b6f) |
+| 5 | Voiceflow | A two-line statement, a two-line lede straight under it, then a wide picture band. | Nothing sits between the claim and its explanation, so they are read as one. | [Open on Mobbin](https://mobbin.com/sites/sections/93930c79-e280-4b12-a823-52ee62c58ee8) |
+| 6 | VanMoof | "Since 2009, we've been on a relentless quest…": the words darken one by one as you scroll. | Emphasis sits on the words that matter, by colour, inside the sentence. | [Open on Mobbin](https://mobbin.com/sites/sections/572adcbe-3cce-44fc-8485-ed61a29c9b6f) |
 
 **What the best ones do**
 
-- **One idea, few blocks.** None has more than three text blocks: the claim, one explanation, the action.
+- **One idea, few blocks** (Runway, Speakeasy, Voiceflow): the claim, one explanation, the action, with nothing between the claim and its explanation.
 - **A name is explained like a dictionary entry** (Luffu): the word, its sound, its meaning, right next to each other.
 - **The type is the picture** (Sketch, Runway): no photo is needed when one word carries the meaning.
-- **Emphasis is shown, not described** (VanMoof): the page lights the words that matter.
+- **Emphasis by colour inside the words** (VanMoof). VanMoof lights its words as you scroll; the polish rules never make text wait for a scroll, so only the look is taken: colour on the part that matters.
 
 **The redesign**
 
-- Keep the composition: each half of the line on the baseline of its Arabic word. It is Masryef's own and nothing in the references does it.
-- **Each Arabic word becomes a dictionary entry** (Luffu): the transliteration and meaning sit directly under the word, on every screen size. The separate gloss column and the note that repeated it are removed. One short caption under the pair says what the reader should notice: "One letter apart. Business and Shariah, in one name."
-- **The pairs light together** (VanMoof): pointing at "Business savvy," or at مصرف lights that row (the English, the Arabic and its gloss) and quietens the other, so the link between each half and its word is shown. Touch screens and reduced motion keep both rows at full strength.
-- Lede and buttons stay; the lede moves up so the hero has three blocks: the name, the lede, the buttons. The sun stays at the bottom right.
+- Keep the composition: each half of the line on the baseline of its Arabic word. It is Masryef's own and nothing in the references does it. The two differing letters stay coloured (rust and sky ink): VanMoof's emphasis by colour.
+- **Each Arabic word is a dictionary entry at every width** (Luffu): its transliteration and meaning sit beside it, on its own row, so the rows keep their height and the two Display lines stay one headline. From 1440px the gloss is one line ("maṣraf bank", as today). From 1180px to 1439px, where it disappears today, it is two short lines (the transliteration over the meaning, at Body size, about 62px wide) in a narrow third column. Below 1180px the hero uses today's narrow layout (the headline above the two words, each gloss beside its word), which today starts at 1023px.
+  The arithmetic, with the gutter of `clamp(20px, 8.333vw, 120px)` and "Business savvy," at Display 76px about 505px wide: at 1280px the column is 1066px, and 505 + 48 + 384 (the Arabic at 120px) + 48 + 62 = 1047px fits; at 1180px the column is 984px, and with the Arabic at 88px and 32px gaps, 505 + 32 + 282 + 32 + 62 = 913px fits. So: 1280px and up, Arabic 120px and 48px gaps; 1180px to 1279px, Arabic 88px and 32px gaps; below 1180px, the stacked layout.
+- **The note that repeated the glosses goes.** In its place one short caption under the pair says what to notice: "One letter apart: business and Shariah, in one name." The name block (headline, words, glosses, caption) is one composition, so with the lede and the buttons the hero has three blocks (Speakeasy, Voiceflow), and the lede now follows the name with nothing between them.
+- **Screen readers get the whole meaning.** The Arabic, the glosses and the caption are drawn for the eye and hidden from screen readers, as today; a visually hidden paragraph of its own, right after the headline (outside the `<h1>`, so the heading is still read as "Business savvy, Shariah ready."), says it in full: "Our name joins two Arabic words that are one letter apart: maṣraf, bank, and mushrif, principal. Business and Shariah, in one name."
+- No new motion: the hero keeps its one moment (the headline rises line by line, then the two letters settle in). The sun stays at the bottom right.
 
 ## 2 · Our story: the record
 
@@ -85,7 +87,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 **The redesign**
 
 - **A short heading**: "Since 2018, from Kuala Lumpur to clients in more than ten countries." The lede keeps the founders and the way Masryef advises.
-- **Three figures in a row** (Legora, Mailchimp): 200+ deals and projects, 100+ clients and partners, 50+ years of combined experience. Each is a Title L number with a one-line caption, on its own hairline. (Title L, not Figure: the rules allow one Figure per section, and three equal figures read better at one size.)
+- **Three figures in a row** (Legora, Mailchimp): 200+ deals and projects, 100+ clients and partners, and 6 countries where our team is. Each is a Title L number with a one-line caption, on its own hairline. (Title L, not Figure: the rules allow one Figure per section, and three equal figures read better at one size.) The principals' "five decades of combined experience" stays in words, in the lede and in Leadership, where the source puts it. 200+ and 100+ are the Academy deck's figures and are already on the page; they stay on the list Masryef still has to reconcile (PRODUCT.md, docs/10 section 9).
 - **The timeline keeps its line** (HubSpot) and its arc markers, but **every step gets a name** (Büro): Founded, Registered, A first of its kind, Dubai, Perth, Today. The year sits above the name: 2018 for the first, "Today" for the last, and a small quiet "year to confirm" tag for the rest, so the step reads complete and the gap is still said.
 - The moment stays: the line draws from 2018 to today and each marker lights as the line reaches it.
 
@@ -111,21 +113,24 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 **What the best ones do**
 
 - **The words do the work** (United Carriers, Wise): short endings in large type; the paragraph is secondary.
-- **One thing lit at a time** (United Carriers): the reader always knows which point is being made.
-- **A fixed title, a moving list** (Harvest).
+- **Large words stacked down one edge** (United Carriers, Harvest): the endings line up under each other, so the set reads in one look. United Carriers also lights one word at a time as you scroll; that would hide the other claims, so only the stack is taken.
+- **A row per item across the full width** (Harvest, Metalab): the title on the left, its words on the right, on lines.
 
 **The redesign**
 
 - The field stays (the first of the page's two orange fields), and so does the heading "Beyond the expected role." and its lede.
-- **The four beyonds become a stack of large words** (United Carriers): compliance, sign-off, launch, borders, each after the same "Beyond", in Title L. One is lit in ink; the others are quieter. Choosing one (point, click, tab, or the arrow keys) shows its sentence and service link beside the stack.
-- **Each word lights its own arc.** The four arcs in the field's corner already step outwards one per beyond, from compliance (inner) to borders (outer); now the chosen beyond's arc turns full white and the others fade, so the shape and the words say the same thing.
-- Without the script, on phones and on narrow screens, the four beyonds show as a plain list with every sentence and link, as today.
+- **The four beyonds become four rows across the field's full width** (Harvest, Metalab), each on its own hairline: on the left the beyond in large type, "Beyond compliance", "Beyond sign-off", "Beyond launch", "Beyond borders" (Title L, ink), stacked so the four endings line up (United Carriers); on the right its sentence and its service link (Body, about 50 characters a line). All four are visible all the time, on every screen and without the script. This fixes the squeezed two-column grid.
+- **Each beyond has its own arc.** The four arcs in the field's top right corner already step outwards one per beyond, from compliance (inner) to borders (outer). Pointing at a row or moving keyboard focus into it (its link) turns that row's arc full white and fades the other three; leaving the row brings them back. It is emphasis only: no text changes, appears or hides. It is part of Beyond's one moment, with the arcs drawing outwards when the field arrives. Reduced motion changes the arcs at once, without easing.
+- **Clear of the arcs: the rows stop short of them, and the numbers are measured on the render.** Hand estimates of row height proved unreliable, so the layout was set by measuring the built page in a browser (`tools/about_clearance.js` for the clearance, and the arc group's visible height against the field's height), with each row at 24px above and below its text.
+  - **1280px and up:** the arcs keep the top right corner and the rows (their text and their hairlines) end 340px before the field's right edge, a column of their own for the arcs. The rows' grid is the beyond in a 300px column, a 48px gap, and the sentence (about 50 characters a line). The arc group is today's, with its circle at 224px (outer arc about 417px from the corner). Measured: the field is 893px tall at 1440px and 997px at 1280px; the arcs reach 396px down, 44% and 40% of it; the closest text is 99px to 108px away. Up to 1365px the group slides 24px past the field's right edge so it stays clear of the heading.
+  - **Below 1280px:** the rows and the arcs' column no longer fit side by side, so the arcs stay in the top right corner above the heading and the head and the stacked beyonds start below their reach (300px down from 1024px to 1279px, 290px on tablets, 224px on phones). Measured clearance: 58px to 196px, and 113px on phones (the rule there is 32px). The group is smaller than 40% of these tall stacked fields (19% to 38%), as it is on today's page at those widths.
+- Below 1280px each row stacks (the beyond, then its sentence and link).
 
 ## 4 · Leadership
 
 **The visitor asks:** Who leads the firm, and are they credible?
 
-**What it has to say:** Three named leaders (two principals in Malaysia and the Masryef Academy director), with more than five decades of combined senior experience; their profiles on LinkedIn; a way to meet everyone. Photos and bios are still to come.
+**What it has to say:** Three named leaders (two principals in Malaysia and the Masryef Academy director); the principals' more than five decades of combined senior experience; their profiles on LinkedIn; a way to meet everyone. Photos and bios are still to come.
 
 **Ways the web can say it:** photo cards with bios; a row of round portraits; a grid with a hover bio; illustrated portraits; large cards with the name inside.
 
@@ -149,7 +154,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 - **The name moves inside the card** (Apollo, Origin): one sand card per person; the monogram (the logo's arc over the initials) sits in its upper part, smaller than today; name, role and country sit at the bottom left inside the card; LinkedIn is a round button at the bottom right (Tines, Apollo).
 - "Bio and photo to come" stays, as a quiet line under the role, so nothing is promised that is not there. When a photo arrives it fills the card behind the name.
-- Hover: the card's edge darkens and the LinkedIn button fills (polish rules: cards do not lift).
+- Only the LinkedIn button is a link, so only it reacts on hover (it fills ink); the card itself stays still. The button keeps its spoken name, "LinkedIn profile of …". When photos arrive, the name sits on a white strip at the card's foot so it stays readable over any picture.
 
 ## 5 · Global presence
 
@@ -179,7 +184,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 - Keep the globe, the tabs and the details: it already matches the best reference.
 - **Each tab shows the city as well as the country** where they differ (Kuala Lumpur, Dubai, Perth), so the list answers "where" without a click.
-- **Addressed offices get a "Get directions" link** (Zendesk) that opens the address in Google Maps.
+- **Addressed offices get a "Get directions" link** (Zendesk) that opens a Google Maps search for the full address, country included (checked for each of the three addresses).
 
 ## 6 · Shariah governance
 
@@ -189,7 +194,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **Ways the web can say it:** a security-and-compliance style section with badges; a row of controls with icons; a step-by-step chain; people beside the principles.
 
-**Today:** The heading, lede and three practices on the left; the three officers on a sky-tint panel on the right. The left column ends early and leaves a tall empty space.
+**Today:** The heading, lede and three practices on the left; the three officers on a sky-tint panel on the right. It works, but the practices are a narrow list beside the people, so the eye reads them as small print.
 
 | # | Site | What it shows | What makes it good | Link |
 |---|---|---|---|---|
@@ -207,15 +212,15 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **The redesign**
 
-- **Head, then two tiers** (Vercel): the heading and lede (the framework) as a split head; then the three practices in a row of three columns divided by thin lines (Linear), each with a small sky arc as its marker; then the officers.
-- **The officers sit on one wide sky-tint stage** with the sky arc group in its top right corner, the three people side by side, so the Shariah half ends on the people who do the work.
+- **Head, then two tiers** (Vercel): the heading and lede (the framework) as a split head; then the three practices in a row of three columns divided by thin lines (Linear), each with the logo's arc in sky as a marker of 16px or less (the rules' small markers, so the section keeps one arc group); then the officers.
+- **The officers sit on one sky-tint stage**, a card with 24px corners inside the content column (a stage behind people, not a band of colour across the page), with the sky arc group in its top right corner, the three people side by side, so the Shariah half ends on the people who do the work. The stage's title row is as tall as the arcs' reach, so the three people start below them (measured clearance 54px to 71px; today the third officer's name comes within 0px to 30px of the arcs).
 - The arcs draw once when the stage arrives, as today.
 
 ## 7 · Registered and recognised
 
 **The visitor asks:** Who vouches for you?
 
-**What it has to say:** Registered as a Shariah adviser with the Securities Commission Malaysia, Labuan FSA and Suruhanjaya Koperasi Malaysia (and the public registers prove it); on MDEC's Shariah adviser panel; an associate member of FinTech Association of Malaysia; six awards since 2024.
+**What it has to say:** Registered as a Shariah adviser with the Securities Commission Malaysia, Labuan FSA and Suruhanjaya Koperasi Malaysia, each linked to the regulator's own site; on MDEC's Shariah adviser panel; an associate member of FinTech Association of Malaysia; six awards since 2024.
 
 **Ways the web can say it:** a logo wall; badge tiles; a list with links; award cards with years; a table of awards.
 
@@ -238,7 +243,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **The redesign**
 
-- **Registrations first, as three tiles** (Mural, Grammarly): each tile has the regulator's logo on a sand stage, its name, "Registered Shariah adviser", and "Check the register ↗"; the whole tile opens the regulator's site.
+- **Registrations first, as three tiles** (Mural, Grammarly): each tile has the regulator's logo on a sand stage, its name, "Registered Shariah adviser", and the regulator's web address with an arrow ("sc.com.my ↗"); the whole tile opens that site in a new tab, and says so to screen readers ("opens the regulator's site in a new tab"). Today's "Check the register" is renamed because the links open the regulators' home pages, not their registers; when Masryef sends the register pages, the label can say "Check the register" again.
 - **Memberships as one quiet line** under the tiles: MDEC (on the Shariah adviser panel) and FinTech Association of Malaysia (associate member).
 - **Awards as five rows, repeat wins grouped** (Mews, Ragged Edge): the award name, the programme, and the years as chips at the right, newest first. "Best Islamic Finance Consultancy" shows once, with 2024 and 2025. The lede still says "recognised six times since 2024".
 
@@ -269,7 +274,8 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 **The redesign**
 
 - The peach field and its sun stay, and so do the heading, lede and the one primary button, "Let's talk".
-- **Under the buttons, the three ways in** (Sprout Social, Mews): Advisory, Fast-Track certification and Masryef Academy, each a short line and a link that opens the contact form on its own path (`/contact/?path=advisory`, `fast-track`, `academy`). They are text links, so "Let's talk" stays the only button that shouts.
+- **Under the buttons, the three ways in** (Sprout Social, Mews): Advisory, Fast-Track certification and Masryef Academy, each a short line and a link that opens the contact form with that topic already set (see the next point). They are text links, so "Let's talk" stays the only button that shouts.
+- **One working form for every way in.** The Contact page's form is still a wireframe that sends nothing, so nothing on this page links to it yet. Both "Let's talk" buttons stay on `/#contact`, the home page's form, which opens the visitor's email app with the message. The three ways in go to the same form with a path, `/?path=advisory#contact` (and `fast-track`, `academy`): the home page's contact script reads the path and fills the form's existing "About" line with "Shariah advisory", "Fast-Track certification" or "Masryef Academy", which then goes into the email's subject and body. Without the script the links still open the same working form. When the Contact page is designed and can send, all of them move there (`/contact/?path=…#form`).
 - "Request our company profile" stays as the outlined button.
 
 ---
@@ -278,13 +284,22 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 | Section | Moment |
 |---|---|
-| Hero | The headline rises line by line, the letters settle in; pointing at a row lights its pair |
+| Hero | The headline rises line by line, then the two letters settle in |
 | Story | The line draws from 2018 to today; markers light as it reaches them |
-| Beyond | The arcs draw outwards; choosing a beyond lights its arc |
-| Leadership | None; hover darkens a card's edge |
+| Beyond | The arcs draw outwards; pointing at or focusing a row lights its arc |
+| Leadership | None; only the LinkedIn button reacts to the pointer |
 | Presence | The globe turns to the chosen country |
 | Governance | The sky arcs draw on the officers' stage |
 | Registered | None |
 | Let's talk | The sun's arcs draw |
 
-Reduced motion and `?still` show every section in its final state; the Beyond words and the hero pairs stay readable without the script.
+Reduced motion and `?still` show every section in its final state; every word on the page is readable without the script.
+
+## Review
+
+Before anything was built, the plan was reviewed by an independent reviewer against PRODUCT.md, the polish rules, the direction contract, docs/10 section 6.2, the code and the live page.
+
+- **First pass: fail.** The hero gloss under each word would have pulled the two headline lines apart; the hover on the hero rows dimmed a heading and worked only with a mouse; removing the note left screen readers without the name's meaning; Beyond's tabs hid three of four claims; "Check the register" opened home pages, not registers; the close sent visitors to two different forms. All fixed above.
+- **Second pass: fail.** The hero's three columns did not fit at 1024px; Beyond's arc size, clearance and spacing rules contradicted each other; moving "Let's talk" to the Contact wireframe would have sent the page's main action to a form that sends nothing. Fixed with the measured breakpoints in section 1, the measured layout in section 3 and the routing in section 8.
+- **Third pass: fail.** Beyond's clearance rested on a row height of 110px that real rows exceed, so with honest spacing the 40% size and the 48px clearance could not both hold. Fixed by measuring the built page instead (section 3), with a wider column for the arcs. The same measurement found two places where today's page breaks the 48px rule (Governance's arcs over the third officer, Beyond's arcs at 1024px to 1366px); both are fixed.
+
