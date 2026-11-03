@@ -86,8 +86,9 @@ const steps = ['#FFFFFF', 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.5)
     background: linear-gradient(100deg, #ffc46b 0%, #f49830 55%, #f47b20 100%);
     color: var(--ink);
   }
-  /* the arc group: outer arc 308px from the corner (166px circle x 1.86), at least 40% of the
-     field's height, and at least 48px from the head and the rows (docs/11, section 3) */
+  /* the arc group: its circle is 224px, so the outer arc is about 417px from the corner; it reaches
+     about 396px down, 40% to 44% of the field from 1280px, and stays at least 48px from the head
+     and the rows (docs/11, section 3; measured with tools/about_clearance.cjs) */
   .field :global(.field__arcs) {
     position: absolute;
     top: 0;
@@ -115,7 +116,7 @@ const steps = ['#FFFFFF', 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.5)
   }
 
   /* the four beyonds as rows (docs/11, section 3: Harvest, Metalab), the four endings stacked down
-     the left (United Carriers); the rows stop 280px short of the field's right edge, the arcs' column */
+     the left (United Carriers); the rows stop 340px short of the field's right edge, the arcs' column */
   .beyonds {
     max-width: calc(100% - 340px);
     margin-top: var(--head-to-content);
@@ -135,7 +136,9 @@ const steps = ['#FFFFFF', 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.5)
     font-weight: 500;
     letter-spacing: -0.01em;
   }
+  /* the sentence keeps a reading measure at every width (Body: at most 65 characters a line) */
   .beyond__text {
+    max-width: 440px;
     font-size: var(--fs-body);
     line-height: 26px;
   }
@@ -190,6 +193,12 @@ const steps = ['#FFFFFF', 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.5)
     fill: #ffffff;
   }
 
+  /* from 1280px to 1365px a narrower name column gives the sentence more room */
+  @media (min-width: 1280px) and (max-width: 1365px) {
+    .byd {
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+  }
   /* up to 1365px the field is narrower, so the arcs slide 24px out past its right edge to stay 48px
      clear of the heading; their height, and so their size, stays the same */
   @media (max-width: 1365px) {

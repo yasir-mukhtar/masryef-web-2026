@@ -1,7 +1,10 @@
 // Measures, for every arc group on the About page, how close it comes to text, buttons and links
-// (polish rules: 48px, 32px on phones), at seven widths. Usage: node tools/about_clearance.js [url]
+// (polish rules: 48px, 32px on phones), at seven widths. Usage: node tools/about_clearance.cjs [url]
 // every arc group on the page: the closest it comes to text, buttons or links (rule: 48px, 32px under 768px)
-const { chromium } = require('playwright');
+// Playwright from the project if it is installed there, else the globally installed one
+let playwright;
+try { playwright = require('playwright'); } catch { playwright = require(require('path').join(require('child_process').execSync('npm root -g').toString().trim(), 'playwright')); }
+const { chromium } = playwright;
 const url = process.argv[2] || 'http://localhost:4321/about/?still';
 (async () => {
   const b = await chromium.launch();

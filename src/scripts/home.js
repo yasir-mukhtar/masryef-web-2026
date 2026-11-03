@@ -302,8 +302,8 @@ function contact() {
   });
   // a link with ?path= (the About page's three ways in) opens the form with its About line set
   const PATHS = { advisory: 'Shariah advisory', 'fast-track': 'Fast-Track certification', academy: 'Masryef Academy' };
-  const path = PATHS[new URLSearchParams(location.search).get('path')];
-  if (path) setAbout(path);
+  const p = new URLSearchParams(location.search).get('path');
+  if (p && Object.hasOwn(PATHS, p)) setAbout(PATHS[p]);
 
   // the time in each office, with a sunrise, sun, sunset or moon for the hour
   const offices = $$('[data-clock]', root).map(el => ({
