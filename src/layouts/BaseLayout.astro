@@ -5,8 +5,9 @@ import SiteNav from '../components/SiteNav.astro';
 interface Props {
   title: string;
   description: string;
-  /** 'polish': the page is built on the polish rules (src/styles/polish.css) and kept out of search */
-  rules?: 'polish';
+  /** 'polish': the page is built on the polish rules (src/styles/polish.css); 'wire': a low-fidelity
+      wireframe (src/layouts/WireLayout.astro). Both are kept out of search. */
+  rules?: 'polish' | 'wire';
 }
 const { title, description, rules } = Astro.props;
 ---

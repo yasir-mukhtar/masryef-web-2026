@@ -1,0 +1,34 @@
+---
+/* Article template (docs/10, 6.6). */
+import WireLayout from '../../layouts/WireLayout.astro';
+import Sec from '../../components/wire/Sec.astro';
+import Cta from '../../components/wire/Cta.astro';
+import Box from '../../components/wire/Box.astro';
+---
+
+<WireLayout title="Sample article" description="The template for an article, a news item or an event." crumbs={[{ label: 'Insights', href: '/insights/' }]}>
+  <Sec name="Article header" q="What is this about, and who wrote it?">
+    <span class="w-tag">Article · Fintech</span>
+    <h1 class="w-h1" style="margin-top:12px">Article title, one or two lines</h1>
+    <p class="w-small">By <a href="/about/people/">Author name</a> · date · reading time</p>
+    <div style="margin-top:32px"><Box label="Article image" h={320} /></div>
+  </Sec>
+
+  <Sec name="Body" q="">
+    <div style="max-width:68ch">
+      <p class="w-p">Article body. Today’s articles keep their old addresses, or redirect one to one.</p>
+      <p class="w-p">Headings, paragraphs, quotes and images as the writer needs.</p>
+      <h2 class="w-h3" style="margin-top:24px">A subheading</h2>
+      <p class="w-p">More body text.</p>
+    </div>
+  </Sec>
+
+  <Sec name="Related" q="Where does this lead?">
+    <div class="w-grid" style="--cols:2">
+      <a class="w-card" href="/expertise/product-system-development/"><span class="w-tag">Related service</span><h3 class="w-h3">Product & System Development</h3></a>
+      <a class="w-card" href="/who-we-serve/fintech/"><span class="w-tag">Related sector</span><h3 class="w-h3">Fintech & digital finance</h3></a>
+    </div>
+  </Sec>
+
+  <Cta title="Talk to the author’s team." path="advisory" />
+</WireLayout>

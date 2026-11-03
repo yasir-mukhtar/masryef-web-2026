@@ -1,0 +1,26 @@
+---
+import WireLayout from '../../layouts/WireLayout.astro';
+import Hero from '../../components/wire/Hero.astro';
+import Sec from '../../components/wire/Sec.astro';
+import Cta from '../../components/wire/Cta.astro';
+import { sectors } from '../../data/site';
+---
+
+<WireLayout title="Who we serve" description="The kinds of clients Masryef works with.">
+  <Hero title="Pick the one closest to you." lede="Six kinds of clients, each with its own challenges, services and firsts." />
+
+  <Sec name="Sectors" q="Is this for me?">
+    <div class="w-grid" style="--cols:3">
+      {
+        sectors.map((s) => (
+          <a class="w-card" href={`/who-we-serve/${s.slug}/`}>
+            <h3 class="w-h3">{s.name}</h3>
+            <p class="w-p">{s.forYou}</p>
+          </a>
+        ))
+      }
+    </div>
+  </Sec>
+
+  <Cta title="Not sure where you fit?" text="Tell us what you’re building and we’ll point you to the right team." path="advisory" />
+</WireLayout>

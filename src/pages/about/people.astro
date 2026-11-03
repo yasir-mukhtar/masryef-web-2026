@@ -1,0 +1,43 @@
+---
+/* Our people (docs/10, 6.2): one page, four groups. Each card opens a profile with bio,
+   qualifications and LinkedIn when they arrive. The Advisory Board stays hidden until it has 3. */
+import WireLayout from '../../layouts/WireLayout.astro';
+import Hero from '../../components/wire/Hero.astro';
+import Sec from '../../components/wire/Sec.astro';
+import Cta from '../../components/wire/Cta.astro';
+import { people } from '../../data/site';
+const initials = (n: string) => n.split(' ').filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join('');
+const groups = [
+  { name: 'Principals & Directors', list: people.leaders },
+  { name: 'Shariah Officers', list: people.officers },
+  { name: 'Country Directors', list: people.directors },
+];
+---
+
+<WireLayout title="Our people" description="The people behind Masryef." crumbs={[{ label: 'About', href: '/about/' }]}>
+  <Hero title="Our people." lede="Practitioners in Islamic banking, Shariah and fintech, across six countries." />
+  {
+    groups.map((g) => (
+      <Sec name={g.name}>
+        <div class="w-grid" style="--cols:3">
+          {g.list.map((p) => (
+            <div class="w-card">
+              <div class="w-person">
+                <span class="w-avatar">{initials(p.name)}</span>
+                <div>
+                  <h3 class="w-h3">{p.name}</h3>
+                  <p class="w-small">{p.role}{p.country && ` · ${p.country}`}</p>
+                </div>
+              </div>
+              <p class="w-small">Bio, qualifications, LinkedIn and photo to come. Opens a profile panel.</p>
+            </div>
+          ))}
+        </div>
+      </Sec>
+    ))
+  }
+  <Sec name="Shariah Advisory Board" q="Hidden until it has at least 3 members">
+    <p class="w-small">Not shown on the live site yet.</p>
+  </Sec>
+  <Cta />
+</WireLayout>

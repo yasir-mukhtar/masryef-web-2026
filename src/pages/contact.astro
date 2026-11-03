@@ -1,0 +1,45 @@
+---
+/* Contact (docs/10, 6.7). */
+import WireLayout from '../layouts/WireLayout.astro';
+import Sec from '../components/wire/Sec.astro';
+import InquiryForm from '../components/wire/InquiryForm.astro';
+import Todo from '../components/wire/Todo.astro';
+import { places } from '../data/site';
+---
+
+<WireLayout title="Contact" description="Talk to Masryef: one form that routes your question to the right team.">
+  <Sec name="Let’s talk" q="How do I start?" id="form">
+    <div class="w-head">
+      <h1 class="w-h1">Let’s talk about what you’re building.</h1>
+      <p class="w-lede">One form. It sends your question to the right team and the director for your market.</p>
+    </div>
+    <InquiryForm />
+  </Sec>
+
+  <Sec name="Where we are" q="Who is near me?">
+    <div class="w-grid" style="--cols:3">
+      {
+        places.map((p) => (
+          <div class="w-card">
+            <span class="w-tag">{p.role}</span>
+            <h3 class="w-h3">{p.city ? `${p.city}, ${p.country}` : p.country}</h3>
+            <p class="w-p">{p.lead}</p>
+            {p.address && <p class="w-small">{p.address}</p>}
+            {p.tel && <p class="w-small">{p.tel}</p>}
+            <p class="w-small">Local time</p>
+          </div>
+        ))
+      }
+    </div>
+  </Sec>
+
+  <Sec name="Other ways" q="Can I just email you?">
+    <ul class="w-list">
+      <li>info@masryef.com</li>
+      <li><a href="https://www.linkedin.com/in/masryef-group-327116171/" target="_blank" rel="noopener">Masryef Group on LinkedIn</a></li>
+      <li>Masryef Advisory Sdn Bhd, 201901030636 (1339966-H)</li>
+      <li>Masryef Advisors LLC-FZ, Dubai <Todo text="show or not" /></li>
+    </ul>
+    <a class="w-btn w-btn--ghost" style="margin-top:24px" href="mailto:info@masryef.com?subject=Company%20profile%20request">Request our company profile (PDF to come)</a>
+  </Sec>
+</WireLayout>

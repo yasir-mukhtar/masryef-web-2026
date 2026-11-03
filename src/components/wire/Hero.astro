@@ -1,0 +1,37 @@
+---
+/* A wireframe page hero: title, one line, the actions and, optionally, the visual's place. */
+interface Props {
+  title: string;
+  lede?: string;
+  actions?: { label: string; href: string; ghost?: boolean }[];
+  visual?: string;
+  eyebrow?: string;
+}
+const { title, lede, actions = [], visual, eyebrow } = Astro.props;
+---
+
+<section class="w-sec w-hero">
+  <div class="container">
+    <p class="w-note"><b>Hero</b><span>What is this page about?</span></p>
+    <div class:list={['w-hero__grid', { 'w-hero__grid--solo': !visual }]}>
+      <div>
+        {eyebrow && <p class="w-eyebrow">{eyebrow}</p>}
+        <h1 class="w-h1">{title}</h1>
+        {lede && <p class="w-lede">{lede}</p>}
+        <slot />
+        {
+          actions.length > 0 && (
+            <div class="w-actions">
+              {actions.map((a) => (
+                <a class:list={['w-btn', { 'w-btn--ghost': a.ghost }]} href={a.href}>
+                  {a.label}
+                </a>
+              ))}
+            </div>
+          )
+        }
+      </div>
+      {visual && <div class="w-box" style="min-height:320px" role="img" aria-label={`Placeholder: ${visual}`}><span>{visual}</span></div>}
+    </div>
+  </div>
+</section>

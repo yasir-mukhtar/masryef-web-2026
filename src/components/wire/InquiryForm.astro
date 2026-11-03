@@ -1,0 +1,112 @@
+---
+/* The one inquiry form (docs/10, section 7), as a wireframe: step 1 picks the path, step 2 asks
+   that path's questions, step 3 asks about the visitor. A link with ?path=advisory, fast-track,
+   academy or other opens it on that path. Nothing is sent yet: submitting shows the reply note. */
+const paths = [
+  { id: 'advisory', label: 'I need Shariah advisory or product support' },
+  { id: 'fast-track', label: 'I want a Fast-Track certificate' },
+  { id: 'academy', label: 'I’m interested in training or Masryef Academy' },
+  { id: 'other', label: 'I have another inquiry (media, partnership, careers)' },
+];
+const step2: Record<string, { q: string; options?: string[]; text?: boolean }[]> = {
+  advisory: [
+    { q: 'Product type', options: ['Financing', 'Factoring', 'Ar-Rahnu', 'Investment or fund', 'Digital asset', 'P2P or crowdfunding', 'BNPL or EWA', 'Banking or takaful', 'Other'] },
+    { q: 'Stage', options: ['Idea', 'Building', 'Live'] },
+    { q: 'Market(s)', options: ['Malaysia', 'GCC', 'Indonesia', 'Singapore', 'Australia', 'Central Asia', 'Other'] },
+  ],
+  'fast-track': [
+    { q: 'Product', options: ['Islamic financing', 'Ar-Rahnu'] },
+    { q: 'Is your document pack ready?', options: ['Yes', 'Not yet'] },
+    { q: 'Target launch date', text: true },
+  ],
+  academy: [
+    { q: 'I am', options: ['A university', 'An institution or company', 'An individual'] },
+    { q: 'Interested in', options: ['Micro-Credential', 'Masterclass', 'Elective course', 'Study visit or expert visit', 'Internship'] },
+    { q: 'Group size (if not individual)', text: true },
+  ],
+  other: [{ q: 'Topic', text: true }],
+};
+---
+
+<form class="w-form" data-inquiry novalidate>
+  <fieldset>
+    <legend>1 · What brings you here?</legend>
+    <div class="w-choices">
+      {
+        paths.map((p, i) => (
+          <label class="w-choice">
+            <input type="radio" name="path" value={p.id} checked={i === 0} />
+            {p.label}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+
+  {
+    paths.map((p, i) => (
+      <fieldset data-step2={p.id} hidden={i !== 0}>
+        <legend>2 · A few details</legend>
+        {step2[p.id].map((g) => (
+          <div class="w-field">
+            <span class="w-field__label">{g.q}</span>
+            {g.options ? (
+              <div class="w-chips">
+                {g.options.map((o) => (
+                  <label class="w-chip">
+                    <input type="checkbox" name={`${p.id}-${g.q}`} value={o} />
+                    {o}
+                  </label>
+                ))}
+              </div>
+            ) : (
+              <input class="w-input" type="text" aria-label={g.q} />
+            )}
+          </div>
+        ))}
+      </fieldset>
+    ))
+  }
+
+  <fieldset>
+    <legend>3 · About you</legend>
+    <div class="w-fields">
+      <label class="w-field"><span class="w-field__label">Name</span><input class="w-input" type="text" /></label>
+      <label class="w-field"><span class="w-field__label">Work email</span><input class="w-input" type="email" /></label>
+      <label class="w-field"><span class="w-field__label">Company</span><input class="w-input" type="text" /></label>
+      <label class="w-field"><span class="w-field__label">Country</span><input class="w-input" type="text" /></label>
+      <label class="w-field w-field--wide"><span class="w-field__label">Message (optional)</span><textarea class="w-input" rows="3"></textarea></label>
+    </div>
+  </fieldset>
+
+  <div class="w-actions">
+    <button class="w-btn" type="submit">Send</button>
+  </div>
+  <p class="w-reply" data-reply hidden>
+    After sending: “Thank you. The team for this path, with the country director for your market, will reply within 1
+    business day.” (Reply time to confirm. Nothing is sent from this wireframe.)
+  </p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-inquiry]').forEach((form) => {
+    const show = (id: string) =>
+      form.querySelectorAll<HTMLElement>('[data-step2]').forEach((f) => (f.hidden = f.dataset.step2 !== id));
+    const preset = new URLSearchParams(location.search).get('path');
+    if (preset) {
+      const r = form.querySelector<HTMLInputElement>(`input[name="path"][value="${CSS.escape(preset)}"]`);
+      if (r) {
+        r.checked = true;
+        show(preset);
+      }
+    }
+    form.addEventListener('change', (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === 'path') show(t.value);
+    });
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      form.querySelector<HTMLElement>('[data-reply]')!.hidden = false;
+    });
+  });
+</script>

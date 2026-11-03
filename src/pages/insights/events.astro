@@ -1,0 +1,24 @@
+---
+import WireLayout from '../../layouts/WireLayout.astro';
+import Hero from '../../components/wire/Hero.astro';
+import Sec from '../../components/wire/Sec.astro';
+import Box from '../../components/wire/Box.astro';
+---
+
+<WireLayout title="Events" description="Events Masryef speaks at or hosts, and material from past ones." crumbs={[{ label: 'Insights', href: '/insights/' }]}>
+  <Hero title="Events" lede="Events Masryef speaks at or hosts, and material from past ones." />
+  <Sec name="Feed" q="What’s new?">
+    <div class="w-grid" style="--cols:3">
+      {
+        [1, 2, 3].map(() => (
+          <a class="w-card" href="/insights/sample-article/">
+            <Box label="Image" h={120} />
+            <span class="w-tag">Events</span>
+            <h3 class="w-h3">Sample event title</h3>
+            <p class="w-small">Date · place · slides or recording</p>
+          </a>
+        ))
+      }
+    </div>
+  </Sec>
+</WireLayout>

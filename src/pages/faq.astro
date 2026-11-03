@@ -1,0 +1,25 @@
+---
+/* FAQ (docs/10, 6.8): today's 17 answers, grouped. Service and sector pages pull from the same list. */
+import WireLayout from '../layouts/WireLayout.astro';
+import Hero from '../components/wire/Hero.astro';
+import Sec from '../components/wire/Sec.astro';
+import Faqs from '../components/wire/Faqs.astro';
+import Cta from '../components/wire/Cta.astro';
+import { faqs, faqGroups } from '../data/site';
+---
+
+<WireLayout title="FAQ" description="Answers to the questions people ask Masryef most.">
+  <Hero title="Questions, answered." lede="The questions people ask us most, grouped by topic.">
+    <div class="w-filters" style="margin-top:24px">
+      {faqGroups.map((g) => <a class="w-filter" href={`#${g.id}`}>{g.name}</a>)}
+    </div>
+  </Hero>
+  {
+    faqGroups.map((g) => (
+      <Sec name={g.name} id={g.id}>
+        <Faqs items={faqs.filter((f) => f.group === g.id)} />
+      </Sec>
+    ))
+  }
+  <Cta title="Can’t find your question?" text="Send it and an advisor will reply by email." />
+</WireLayout>

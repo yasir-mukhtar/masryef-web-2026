@@ -1,0 +1,11 @@
+# Translations are not built yet: each language link opens the English page for now.
+/ar / 302
+/ar/* /:splat 302
+/uz / 302
+/uz/* /:splat 302
+/ru / 302
+/ru/* /:splat 302
+# Today's masryef.com addresses (docs/10, section 11)
+/about-us/ /about/ 301
+/our-services/ /expertise/ 301
+/contact-us/ /contact/ 301

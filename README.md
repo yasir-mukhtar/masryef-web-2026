@@ -63,6 +63,16 @@ On the main proposal, add `?h=12` to the address to hold a moment of the day. On
 
 The navigation now follows the plan's sections (About, Expertise, Who we serve, Academy, Insights). Pages that are not built yet show a short "still being built" page.
 
+## Wireframes for the rest of the site
+
+Every page in the site plan (`docs/10-site-ia-v2.md`, sections 5 and 6) now exists as a low-fidelity wireframe, so the structure, the content and the links can be reviewed before design rounds. The home page and About stay high fidelity.
+
+- **Pages:** Expertise and its 4 service pages, Fast-Track, Our firsts and the 11 case studies; Who we serve and its 6 sector pages; Masryef Academy and its 4 programme pages; Insights, News, Events and a sample article; Our people; Careers; Contact; FAQ; Privacy policy; Terms of use.
+- **How they are built:** `src/layouts/WireLayout.astro` (the real navigation and footer, a "wireframe" banner), the pieces in `src/components/wire/`, greys from `src/styles/wire.css`. All content comes from one file, `src/data/site.ts` (FAQ answers in `src/data/faqs.json`), so a service, sector, first or programme reads the same everywhere. Each section carries a note with its name and the visitor question it answers; anything still to come from Masryef is marked "to confirm".
+- **The form:** the Contact page has the one inquiry form (docs/10, section 7). Links with `?path=advisory`, `fast-track`, `academy` or `other` open it on that path. Nothing is sent yet.
+- **Languages and old links:** `public/_redirects` sends `/ar`, `/uz` and `/ru` addresses to the English page until translations exist, and today's `/about-us/`, `/our-services/` and `/contact-us/` to their new pages.
+- **Turning a wireframe into a designed page:** build it on the polish rules like `src/pages/about.astro`, keeping the section order and content from the wireframe.
+
 ## Skin B, "Orbit"
 
 **Brief:** keep the structure of masryef.luncur.in, but make it light; use orange in decorative backgrounds and ornaments; playful and animated, with thoughtful animation and ornament placement; modern abstract; typography close to Sequel Sans. References: [stripe.com](https://stripe.com) and [jeton.com](https://www.jeton.com).
