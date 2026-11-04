@@ -14,10 +14,10 @@ import Icon from '../Icon.astro';
 import { lens } from '../../scripts/polish/lens.js';
 
 const days = [
-  { n: 'Day 0', what: 'You send a complete pack' },
-  { n: 'Day 1', what: 'We review it' },
-  { n: 'Day 2', what: 'Questions and fixes' },
-  { n: 'Day 3', what: 'Your Shariah certificate' },
+  { n: '0', what: 'You send a complete pack' },
+  { n: '1', what: 'We review it' },
+  { n: '2', what: 'Questions and fixes' },
+  { n: '3', what: 'Your Shariah certificate' },
 ];
 // three hops in the logo's proportions, tips 300 apart on one baseline
 const HOP = 300;
@@ -48,7 +48,9 @@ const forYou = [
       <div class="ft__top">
         <div class="ft__promise">
           <h2 class="ft__title" id="ft-title">
-            <span class="ft__figure">3 days</span>
+            <span class="ft__figure">
+              3 days<span class="ft__name"><span class="sr-only">, with</span> Fast-Track</span>
+            </span>
             <span class="ft__rest">to your Shariah certificate.</span>
           </h2>
           <p class="ft__lede">
@@ -97,14 +99,17 @@ const forYou = [
               ))
             }
           </defs>
-          {hops.map((h, i) => <path d={h.d} fill="#FFFFFF" fill-opacity="0.85" mask={`url(#ft-pen-${i})`} />)}
+          {hops.map((h, i) => <path d={h.d} fill="#FFFFFF" mask={`url(#ft-pen-${i})`} />)}
         </svg>
         <ol class="days__list">
           {
             days.map((d, i) => (
               <li class:list={['day', { 'day--cert': i === 3 }]}>
-                <i class="day__dot" aria-hidden="true" />
-                <span class="day__n">{d.n}</span>
+                {i === 3 && <i class="day__dot" aria-hidden="true" />}
+                <span class="day__n">
+                  <small>Day</small>
+                  {d.n}
+                </span>
                 <span class="day__what">{d.what}</span>
               </li>
             ))
@@ -112,7 +117,7 @@ const forYou = [
         </ol>
       </div>
 
-      <p class="ft__note">Which products qualify, what goes in the pack and when the three days start are being confirmed.</p>
+      <p class="ft__note">The day plan, the pack and the approved structures it starts from are being confirmed.</p>
     </div>
   </div>
 </section>
@@ -137,12 +142,28 @@ const forYou = [
     margin: 0;
     font-weight: 500;
   }
-  /* "3 days" is the biggest thing in the section: the page's one figure */
+  /* "3 days" is the biggest thing in the section: the page's one figure, with the offer's name
+     beside it as a small white tag (no label above the heading, docs/09) */
   .ft__figure {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-8) var(--sp-24);
     font-size: var(--fs-figure);
     line-height: 1;
     letter-spacing: -0.025em;
+  }
+  .ft__name {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 var(--sp-12);
+    border-radius: var(--r-pill);
+    background: var(--white);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    letter-spacing: 0;
+    white-space: nowrap;
   }
   .ft__rest {
     display: block;
@@ -269,33 +290,41 @@ const forYou = [
     padding: 0;
     list-style: none;
   }
+  /* each day: the numeral large and its unit small, 48px under the hops' tips; only the
+     certificate keeps a point, the light blue one the hero's arc also lands on */
   .day {
     position: relative;
     display: grid;
-    row-gap: var(--sp-4);
-    padding-top: var(--sp-24);
+    align-content: start;
+    row-gap: var(--sp-8);
+    padding-top: var(--sp-48);
   }
   .day__dot {
     position: absolute;
     left: 0;
     top: 0;
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
-    background: var(--white);
-    transform: translate(-50%, -50%);
-  }
-  .day--cert .day__dot {
-    width: 20px;
-    height: 20px;
     background: var(--sky);
     box-shadow: 0 0 0 3px var(--white);
+    transform: translate(-50%, -50%);
   }
   .day__n {
-    font-size: var(--fs-title);
-    line-height: 1.25;
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-8);
+    font-size: var(--fs-heading);
+    line-height: 1;
     font-weight: 500;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+    font-variant-numeric: tabular-nums;
+  }
+  .day__n small {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    letter-spacing: 0;
   }
   .day__what {
     font-size: var(--fs-body);
@@ -332,12 +361,15 @@ const forYou = [
     transition: transform var(--t-state) var(--ease-arrive) 1650ms;
   }
 
-  @media (max-width: 1023px) {
+  @media (max-width: 1100px) {
     .ft__top {
       grid-template-columns: 1fr;
       row-gap: var(--sp-48);
     }
     .ft__promise {
+      max-width: 640px;
+    }
+    .ft__fit {
       max-width: 640px;
     }
   }
@@ -360,9 +392,8 @@ const forYou = [
     .days__list {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-    .day__n {
-      font-size: var(--fs-body);
-      line-height: 24px;
+    .day {
+      padding-top: var(--sp-32);
     }
     .day__what {
       font-size: var(--fs-small);
@@ -377,16 +408,15 @@ const forYou = [
     .days__hops {
       display: none;
     }
-    .day__dot {
-      display: none;
-    }
     .day {
       padding-top: 0;
       padding-left: var(--sp-16);
-      border-left: 2px solid rgba(255, 255, 255, 0.85);
+      border-left: 2px solid var(--white);
     }
-    .day--cert {
-      border-left-color: var(--sky);
+    /* the certificate keeps its light blue point, on its rule */
+    .day--cert .day__dot {
+      top: 12px;
+      left: -1px;
     }
   }
 </style>

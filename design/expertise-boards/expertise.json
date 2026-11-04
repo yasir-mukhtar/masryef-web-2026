@@ -729,15 +729,15 @@
       ],
       "design": {
         "name": "Three hops",
-        "summary": "Fast-Track is the page's one orange field, the sunrise running from light gold at the top to deep orange at the foot. '3 days' is the largest thing on it, set at figure size as the first words of the heading, 'to your Shariah certificate.' One line says who it is for and why it is quick, then Let's talk on the Fast-Track path and a link to the Fast-Track page. Beside the promise, a white panel sorts the fit with ticks and a cross, and sends new or complex products to a standard engagement. Along the foot, the hero's one long arc becomes three short white hops, one per day, from Day 0 (you send a complete pack) to Day 3, which lands on the same light blue point as the hero: the certificate. One plain line says what is still being confirmed. The moment: the hops draw one after another, day by day, then the light blue point lands.",
+        "summary": "Fast-Track is the page's one orange field, the sunrise running from light gold at the top to deep orange at the foot. '3 days' is the largest thing on it, set at figure size as the first words of the heading, 'to your Shariah certificate.', with the offer's name beside it in a small white tag. One line says who it is for and why it is quick, then Let's talk on the Fast-Track path and a link to the Fast-Track page. Beside the promise (under it below 1100px), a white panel sorts the fit with ticks and a cross and sends new or complex products to a standard engagement. Along the foot, the hero's one long arc becomes three short white hops, one per day, over a countdown of large numerals with a small 'Day' tag, from 0 (you send a complete pack) to 3, where the last hop lands on the same light blue point as the hero: the certificate. One plain line names what is still being confirmed. The moment: the hops draw one after another, day by day, then the light blue point lands.",
         "recipe": [
           [
-            "'3 days' as the heading's first words, at figure size",
-            "Teak, Humble"
+            "'3 days' as the heading's first words, at figure size, with the name beside it",
+            "Teak"
           ],
           [
-            "The days as the steps, along one line",
-            "Giga"
+            "The days as a countdown: numeral large, 'Day' small",
+            "Humble, Giga"
           ],
           [
             "Three short hops landing on the certificate's light blue point",
@@ -748,7 +748,7 @@
             "Front, Zaro"
           ],
           [
-            "One plain line at the foot for what is still being confirmed",
+            "One plain line at the foot naming what is still proposed",
             "Cloudstudio"
           ],
           [
@@ -760,6 +760,26 @@
         "confirm": [
           "From the brief: Fast-Track, 3 days, Islamic financing and Ar-Rahnu. Proposed: why it is quick (structures already approved), the four days, the pack, and the examples murabahah and tawarruq.",
           "When the three days start, which products qualify, and whether to show a price."
+        ]
+      },
+      "critique": {
+        "by": "An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1024, 768, 480, 479, 390 and 360px, measured the hops against the day points and the text, sampled the colours, and traced the drawing frame by frame.",
+        "found": [
+          "The section works and should stay: '3 days' is the first thing seen at every width, the hops land exactly on their points, the drawing plays in order, ink on the gradient is at least 6.4:1, and it is the page's only orange field.",
+          "Major: at 85% white over orange the hops sampled as #FEF0E1, cream beside the pure white panel: the broken white the client ruled out.",
+          "Major: the day labels started 24px under the hops' tips, inside the 48px clearance.",
+          "Major: the line at the foot questioned the audience and the three-day promise itself, while not naming what is actually proposed (the day plan, the pack, why it is quick).",
+          "Major: white points on a line with labels under them, ending on a light blue point, repeated the grammar of How we work just above; 'Day 0' to 'Day 3' were all one size.",
+          "Minor: day lines stepped out of line when a neighbour wrapped; on phones the certificate was marked only by a thin light blue rule; the fit panel was cramped at 1024; the name 'Fast-Track' appeared only inside the lede; the top half echoed About's Beyond field."
+        ],
+        "changed": [
+          "The hops are solid white.",
+          "The days sit 48px under the hops' tips (32px on phones).",
+          "The foot line now reads: 'The day plan, the pack and the approved structures it starts from are being confirmed.'",
+          "The days are a countdown: the numeral at heading size with a small 'Day' tag; only the certificate keeps a point, the light blue one.",
+          "Each day's lines start at the top of its cell; on phones the certificate keeps its light blue point on its rule.",
+          "The fit panel stacks under the promise from 1100px down, which also sets the field further apart from About's Beyond.",
+          "'Fast-Track' sits beside '3 days' in a small white tag, read by screen readers as part of the heading."
         ]
       }
     },
