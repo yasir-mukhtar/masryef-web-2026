@@ -378,7 +378,127 @@
     "One of the page's two strong colour moments.",
     "The links are clear but secondary to the four ideas."
    ],
-   "today": "Four rows on an orange field. Better than the old 2×2 grid, but the arcs in the corner don't say anything about going further, and much of the field is empty orange."
+   "today": "Four rows on an orange field. Better than the old 2×2 grid, but the arcs in the corner don't say anything about going further, and much of the field is empty orange.",
+   "refs": [
+    {
+     "site": "AngelList",
+     "mobbin_url": "https://mobbin.com/sites/sections/1741a25e-41c2-4584-9d14-f9aee79775a2",
+     "file": "refs/s03/02-angellist.jpg",
+     "shows": "A heading across the top, a list of four benefits on the left (the first open with a short paragraph), and on the right a large dark panel filled with about twelve concentric rings, coral at the centre and lavender at the edge, with dots and pill labels sitting on some rings.",
+     "good": "The rings fill the panel and read as one widening shape before any label is read. The pill labels sit on the rings themselves, so each name is tied to a distance from the centre.",
+     "take": "Widening rings with a label on each ring, so every name sits at its distance from the centre."
+    },
+    {
+     "site": "Altitude",
+     "mobbin_url": "https://mobbin.com/sites/sections/efd9064c-ef33-4dbc-9fed-7283811c5f49",
+     "file": "refs/s03/01-altitude.jpg",
+     "shows": "A white band where \"The old way\" is a flat line from USD to MXN through three bank stops, each with its fee in red, and one large arc labelled \"Altitude, ~30 mins, $0 fees\" spans over the whole line from end to end.",
+     "good": "The contrast is drawn, not written: the old route is a straight line broken by stops, the better one is a single arc that clears all of them. Each label is short and sits on the line or arc it describes.",
+     "take": "The contrast drawn, not written: the better route is one arc over the usual line."
+    },
+    {
+     "site": "Customer.io",
+     "mobbin_url": "https://mobbin.com/sites/sections/2337e759-77ff-4719-bb46-52bdb5e92eba",
+     "file": "refs/s03/04-customer-io.jpg",
+     "shows": "A small \"The difference\" label, then one large sentence (\"Most teams measure campaigns. The best teams measure outcomes. Customer.io gives you both.\") with four words in four colours, a short quote at the bottom left, and three points in a narrow right column split by thin vertical lines.",
+     "good": "The contrast sits in one sentence read at heading size, and only the words that carry it are coloured, so the claim is caught in one look. The points on the right stay secondary: a bold lead-in and one grey line each.",
+     "take": "The contrast in one heading-size sentence; the points stay secondary, one line each."
+    },
+    {
+     "site": "Mother Design",
+     "mobbin_url": "https://mobbin.com/sites/sections/9514d24a-05d7-4439-8425-02de8f64c348",
+     "file": "refs/s03/06-mother-design.jpg",
+     "shows": "Four single words (Rigor, Rebellion, Depth, Care) set very large, one per quarter of the screen, split by thin lines that run edge to edge over a full-bleed photo; one quarter turns white and shows a short paragraph in a small box.",
+     "good": "The type is the picture: at this size the four words are read in one look and leave no empty field. The extra text appears only next to the word it explains.",
+     "take": "Four short words set large enough to be read in one look."
+    },
+    {
+     "site": "Zaro",
+     "mobbin_url": "https://mobbin.com/sites/sections/c0ae2a9c-2077-43e1-8054-390c0a670de7",
+     "file": "refs/s03/08-zaro.jpg",
+     "shows": "A centred problem statement in two tones (\"The problem is not the tools.\" in ink, \"It's that nothing underneath them knows the whole business.\" in grey), then Before and With Zaro columns, the Before text in grey and the With text in ink.",
+     "good": "The problem line is set at heading size and split in two tones, so the point lands in the first few words. Grey for the old way and ink for the new ranks them without any extra marks.",
+     "take": "The problem said first, in one line, before any solution."
+    },
+    {
+     "site": "Parker AI",
+     "mobbin_url": "https://mobbin.com/sites/sections/34c27591-02c4-49ee-9452-875696403b6e",
+     "file": "refs/s03/03-parker-ai.jpg",
+     "shows": "A full green field with a large serif heading (\"Creative strategy used to be a maze\"), a two-button switch (\"The old way\" and \"The new way\"), and a white maze where a red dashed path enters and stops at an X.",
+     "good": "The problem is seen before it is read: the path visibly hits a dead end. One heading, one switch and one picture on a single colour field make one strong moment.",
+     "take": "One heading, one picture and one colour field make a single strong moment."
+    }
+   ],
+   "good": [
+    [
+     "Draw the difference.",
+     "Altitude and Parker AI show the contrast as a picture (an arc over the usual line, a path that stops), so it is felt before it is read."
+    ],
+    [
+     "Distance means more.",
+     "AngelList puts a label on each ring, so a wider ring reads as a wider reach without a sentence."
+    ],
+    [
+     "The problem comes first.",
+     "Zaro and Customer.io open with the problem in one plain line; the solution lands harder after it."
+    ],
+    [
+     "Few words, large.",
+     "Mother Design and Customer.io keep each idea to a few large words, so the four ideas read in one look."
+    ]
+   ],
+   "design": {
+    "name": "Further out",
+    "summary": "The orange field draws the difference. The expected role of a Shariah adviser is a small white sun standing on the field's bottom edge, labelled \"A ruling\". Masryef's four beyonds are the logo's arc repeated outwards around it, each wider and lighter, each labelled with what it adds: the business case, the build, audits after launch, other markets. Beside it, the four beyonds are four short rows with their proof links; pointing at a row lights its arc. The moment: the arcs draw outwards one after another as the field arrives.",
+    "recipe": [
+     [
+      "The expected role as a small sun; four widening arcs around it",
+      "AngelList, the logo's arc"
+     ],
+     [
+      "A label on each arc, saying what it adds",
+      "AngelList"
+     ],
+     [
+      "The problem line before the four beyonds",
+      "Zaro, Customer.io"
+     ],
+     [
+      "Four short rows, the titles large, each with one line and a proof link",
+      "Mother Design, Customer.io"
+     ],
+     [
+      "One field, one heading, one picture",
+      "Parker AI"
+     ],
+     [
+      "Pointing at a row lights its arc",
+      "New"
+     ]
+    ],
+    "page_tie": "The first of the page's two orange fields. Its shape is the logo's own: the arc over the sun, repeated outwards, so the brand mark becomes the explanation. Type on the field stays ink.",
+    "confirm": [
+     "The four beyonds are proposed (docs/10, section 4.1) until the video narration arrives."
+    ]
+   },
+   "critique": {
+    "by": "An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1199, 1024, 1023 and 390px, with keyboard focus on every link and the draw played once.",
+    "found": [
+     "The idea fits, but the drawing read as a pretty sunrise: \"a ruling\" was the biggest, whitest shape and Masryef's arcs faded as they went out.",
+     "Blocker: the tangerine focus ring disappeared on the tangerine field.",
+     "Major: on phones the drawing came last, about 950px below the heading; from 1024 to 1199px it shrank to 330px and its labels collided.",
+     "Major: the labels used other words than the rows and ran in the opposite order, and they floated before their arcs appeared.",
+     "Minor: empty orange under the lede, small link targets, a 160ms stagger, and a shadow on a non-floating label."
+    ],
+    "changed": [
+     "The sun is smaller (radius 120) and half white, labelled \"Where most advisers stop: A ruling\"; the arcs stay strong as they go out (100, 85, 70 and 60% white).",
+     "The focus ring on the field is ink.",
+     "Each arc grows outwards from the sun's edge to its place, 100ms apart, and its label arrives with it.",
+     "The labels are the rows' own titles, Beyond compliance to Beyond borders, and the active row's rule turns to 2px ink.",
+     "Below 1200px the heading and the drawing get their own orange panel, cut by its bottom edge, and the rows follow on white, two by two.",
+     "Row titles at Title L so the four read as one set, and link targets at least 32px tall (44px on phones)."
+    ]
+   }
   },
   {
    "id": "s04",
@@ -401,7 +521,125 @@
     "The 'five decades' claim sits with the people it describes.",
     "Different from the Shariah officers' layout further down."
    ],
-   "today": "Three equal sand cards with monograms. Tidy, but small and generic: it could be any team page."
+   "today": "Three equal sand cards with monograms. Tidy, but small and generic: it could be any team page.",
+   "refs": [
+    {
+     "site": "IntegratedBio",
+     "mobbin_url": "https://mobbin.com/sites/sections/4578235b-faa6-4c5f-b607-8513d6f8e340",
+     "file": "refs/s04/02-integratedbio.jpg",
+     "shows": "A very large two-tone heading ('Meet the' dark, 'Team' pale), then a split: on the left a 'Founders' tag and a four-line statement about what the founders bring, on the right two white cards with blue engraved-style portraits, the name with its degree ('Felix Wong, PhD'), the role in small mono capitals and a 'View profile' row.",
+     "good": "The statement has its own column right beside the exactly two people it describes, under a shared top rule, so claim and people read as one group. Both portraits get the same blue drawn treatment, so the pair looks like a set.",
+     "take": "The claim beside exactly the people it describes, under one shared rule."
+    },
+    {
+     "site": "Siena Film Foundation",
+     "mobbin_url": "https://mobbin.com/sites/sections/039627e5-89e9-4fc1-8144-235e1eb5bb49",
+     "file": "refs/s04/03-siena-film-foundation.jpg",
+     "shows": "Two wide split cards side by side, each half black-and-white portrait and half text: a small spaced 'Founder' label, the name stacked in very large capitals over two or three lines, and a short bio.",
+     "good": "The name is as big as the picture, so each person is named before they are seen. The picture half is a fixed frame and the text half stands on its own, so either can change without the other.",
+     "take": "A split card: the name as large as the picture, and a frame that can change without the text."
+    },
+    {
+     "site": "Creative Intelligence Company",
+     "mobbin_url": "https://mobbin.com/sites/sections/23f1ed91-c92f-4946-92c2-f2d153913862",
+     "file": "refs/s04/01-creative-intelligence-company.jpg",
+     "shows": "One short line at the top left, 'Three founders. One long-term conviction.', then three large square tiles on a pale pink ground, each holding a sculpted clay bust, set at three different heights across the width, with the name and a short grey bio under each tile.",
+     "good": "The line counts the people and gives them one claim, so the three read as one group. The busts stand in for photos and look finished, and the stepped heights avoid an equal row while keeping a clear reading order.",
+     "take": "Stand-ins for photos that look finished, and one line that makes the group one claim."
+    },
+    {
+     "site": "Studio Freight",
+     "mobbin_url": "https://mobbin.com/sites/sections/a05caf3c-12d7-4cb8-a150-d43397743939",
+     "file": "refs/s04/04-studio-freight.jpg",
+     "shows": "A small 'Team' label, then the whole section is a list of names set in very large serif type, one person per line as 'Name, Role', with no photos at all.",
+     "good": "The names are the picture: type size alone makes the people the focal point, and nothing looks missing because no image was ever expected.",
+     "take": "Names at display size are enough to make people the focal point."
+    },
+    {
+     "site": "TinyWins",
+     "mobbin_url": "https://mobbin.com/sites/sections/04eaf97e-e0d8-43c5-a6b2-995a5d519238",
+     "file": "refs/s04/06-tinywins.jpg",
+     "shows": "A very large all-caps headline about the founders across the top ('A founder-led studio that grew from 5 to 75+ all by word of mouth'), three tall portraits in a row under it, each with the name in large serif and the role in tiny type beside the name, then a closing paragraph.",
+     "good": "One big claim heads the group and the people under it are the evidence. Name and tiny role on one line read like a credit, which feels senior.",
+     "take": "One big claim heads the group; the people under it are its evidence."
+    },
+    {
+     "site": "Pitch",
+     "mobbin_url": "https://mobbin.com/sites/sections/6c53247e-0a4e-49ca-a322-49408a5c7c76",
+     "file": "refs/s04/09-pitch.jpg",
+     "shows": "A mosaic of portraits in different sizes: the founder's photo is the largest tile, with name, role and social icons over its bottom left, and the others are smaller tiles around it; every photo is lit half orange, half blue.",
+     "good": "Size shows seniority without a label, and the name sits inside the picture, so each tile is complete. The warm and cool split light ties all the photos together.",
+     "take": "Size shows seniority without a label."
+    }
+   ],
+   "good": [
+    [
+     "Claim and people together.",
+     "IntegratedBio and TinyWins put the group's claim right over the people it covers, so the people are its proof."
+    ],
+    [
+     "The name as large as the picture.",
+     "Siena Film Foundation and Studio Freight set names at display size, so people are named before they are seen."
+    ],
+    [
+     "Stand-ins that look finished.",
+     "Creative Intelligence Company replaces photos with a consistent, designed image, so nothing looks missing."
+    ],
+    [
+     "Size shows order.",
+     "Pitch makes the founder's tile the largest, so seniority reads without a label."
+    ]
+   ],
+   "design": {
+    "name": "Names first",
+    "summary": "The claim belongs to the two principals, so an orange bracket over both their cards carries it: more than five decades of combined senior experience. Each principal is a wide split card: a portrait frame on one side (the monogram set like the logo, the arc over the initials, on sand, until a photo takes its place) and on the other the name in heading size over two lines, the role in rust, and LinkedIn. The Academy's director follows in a smaller card outside the bracket, beside the link to all our people.",
+    "recipe": [
+     [
+      "A bracket over the two principals carries the five-decades claim",
+      "IntegratedBio, TinyWins"
+     ],
+     [
+      "Split cards: frame and name at the same weight",
+      "Siena Film Foundation"
+     ],
+     [
+      "Names at heading size, over two lines",
+      "Studio Freight"
+     ],
+     [
+      "Monograms set like the logo, ready to swap for photos",
+      "Creative Intelligence Company"
+     ],
+     [
+      "The Academy's director smaller and outside the bracket",
+      "Pitch"
+     ]
+    ],
+    "page_tie": "White and calm after the orange Beyond field. Business people sit on sand with the sunrise arc; the Shariah officers further down take the blue side, in a layout of their own.",
+    "confirm": [
+     "Bios, photos and qualifications for all three.",
+     "The spelling of Noor Maliana Mansor's name and her country."
+    ]
+   },
+   "critique": {
+    "by": "An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1199, 1024, 899 and 390px.",
+    "found": [
+     "Better than yesterday in structure, with the claim beside the two principals and the names set like a credit, but the 96px initials were still the loudest thing.",
+     "Major: the director's half-width card beside an empty half looked like a missing card.",
+     "Major: \"to come\" printed three times made the page look unfinished, and the LinkedIn links were small to tap.",
+     "Major: the bracket read as an underline, and on phones it grouped nothing.",
+     "Major (bug): from 600 to 1199px a media query widened the director's frame.",
+     "Minor: no motion moment, a weak 899px layout, and a flat hierarchy on phones."
+    ],
+    "changed": [
+     "The initials are at heading size with a 72px arc, so each name is the heaviest thing in its card.",
+     "The director has one full-width strip; one shared caption says photos and full bios are being added.",
+     "Each principal card says what is known (\"Leads the Kuala Lumpur headquarters.\") and has a 44px \"View on LinkedIn\" link.",
+     "The bracket now clamps the cards (24px hooks ending 8px above them); on phones it runs down the left of the claim and the two principals.",
+     "The bracket draws outwards from its middle to both hooks when it comes into view.",
+     "From 600 to 1199px the cards keep two columns with the frame on top; on phones the names keep a step in size."
+    ]
+   }
   },
   {
    "id": "s05",
