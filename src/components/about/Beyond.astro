@@ -1,9 +1,15 @@
 ---
-/* Our approach: Beyond, the first of the page's two orange fields. "Beyond the expected role" is the
-   line from the company video; its narration is still to come (decision of 1 November), so the four
-   beyonds are the proposed ones from docs/10, section 4.1. The logo's arc steps outwards from the
-   field's top-right corner in four arcs cut by its edges, one per beyond, each lighter and further
-   out, and they draw one after another when the field arrives. Type on the field is ink. */
+/* Our approach, "Further out" (docs/12, section 3), the first of the page's two orange fields. The
+   difference is drawn, not only said: where most Shariah advisers stop, a ruling, is a small pale
+   sun standing on the field's bottom edge, and Masryef's four beyonds are the logo's arc repeated
+   outwards around it, each wider, each labelled with its row's title (AngelList's rings, Altitude's
+   arc over the usual line). The beyonds stay strong as they go out, so the further reach carries
+   the weight, not the ruling. The four rows sit beside the drawing with their proof links; pointing
+   at a row, or focusing its link, lights that row's arc and label. The moment (src/scripts/motion.js
+   arms the drawing): each arc grows outwards from the sun's edge to its place, 100ms apart, and its
+   label arrives with it. "Beyond the expected role" is the line from the company video; its
+   narration is still to come (decision of 1 November), so the four beyonds are the proposed ones
+   from docs/10, section 4.1. Type on the field is ink, and so is the focus ring. */
 import Arcs from '../polish/Arcs.astro';
 import Icon from '../Icon.astro';
 
@@ -29,107 +35,158 @@ const beyonds = [
     link: { label: 'Where we are', href: '#presence' },
   },
 ];
-// white on the field, each step lighter: the inner arc is compliance, the outer one borders
-const steps = ['#FFFFFF', 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.5)', 'rgba(255, 255, 255, 0.32)'];
+/* the drawing, 600 x 440: the sun (radius 120) is centred on the bottom edge, so the field's edge
+   cuts it in half. The arcs step out 0.4 of the radius apart: their middles lie at radii 186, 266,
+   340 and 407, so from the top the labels sit at 254, 174, 100 and 33, and the outer arc's top is
+   25 below the drawing's top. The draw scales each arc from the sun's edge (120 / its middle
+   radius: 0.645, 0.451, 0.353, 0.295) up to its place, about the sun's centre (300, 440). */
+const W = 600,
+  H = 440,
+  sun = { cx: 300, cy: 440, r: 120 };
+const labelY = [254, 174, 100, 33];
+const paint = ['#FFFFFF', 'rgba(255, 255, 255, 0.85)', 'rgba(255, 255, 255, 0.7)', 'rgba(255, 255, 255, 0.6)'];
 ---
 
 <section class="asec asec--field beyond" id="approach" aria-labelledby="beyond-title">
   <div class="container">
     <div class="field">
-      <Arcs
-        class="field__arcs"
-        w={640}
-        h={560}
-        circle={{ cx: 640, cy: 0, r: 200 }}
-        light={225}
-        arcs={[
-          { gap: 0.06, t: 0.22, span: 52, paint: steps[0] },
-          { gap: 0.1, t: 0.13, span: 46, paint: steps[1] },
-          { gap: 0.1, t: 0.09, span: 40, paint: steps[2] },
-          { gap: 0.1, t: 0.06, span: 34, paint: steps[3] },
-        ]}
-        draw
-      />
+      <div class="field__art">
+        <div class="field__head">
+          <h2 class="t-heading" id="beyond-title">Beyond the expected role.</h2>
+          <p class="field__lede t-lede">
+            An adviser who only signs at the end leaves you alone with the hard parts. We go further, in four ways.
+          </p>
+        </div>
 
-      <div class="field__copy">
-        <h2 class="t-heading" id="beyond-title">Beyond the expected role.</h2>
-        <p class="field__lede t-lede">
-          An adviser who only signs at the end leaves you alone with the hard parts. We go further, in four ways.
-        </p>
-        <ol class="beyonds">
-          {
-            beyonds.map((b) => (
-              <li class="beyond">
-                <h3 class="beyond__title">{b.title}</h3>
-                <p class="beyond__text">{b.text}</p>
-                <a class="beyond__link" href={b.link.href}>
-                  {b.link.label}
-                  <Icon name="arrow" size={16} />
-                </a>
-              </li>
-            ))
-          }
-        </ol>
+        <figure class="scope" aria-hidden="true" data-motion>
+          <div class="scope__box">
+            <Arcs
+              class="scope__arcs"
+              w={W}
+              h={H}
+              circle={sun}
+              arcs={[
+                { gap: 0.4, t: 0.3, span: 64, paint: paint[0] },
+                { gap: 0.4, t: 0.24, span: 56, paint: paint[1] },
+                { gap: 0.4, t: 0.18, span: 48, paint: paint[2] },
+                { gap: 0.4, t: 0.14, span: 42, paint: paint[3] },
+              ]}
+              fill="rgba(255, 255, 255, 0.5)"
+            />
+            <span class="scope__core"><span>Where most advisers stop</span><b>A ruling</b></span>
+            {
+              beyonds.map((b, i) => (
+                <span class="scope__tag" data-tag={i} style={`top: ${((labelY[i] / H) * 100).toFixed(2)}%; --i: ${i}`}>
+                  {b.title}
+                </span>
+              ))
+            }
+          </div>
+        </figure>
       </div>
+
+      <ol class="byds">
+        {
+          beyonds.map((b) => (
+            <li class="byd">
+              <h3 class="byd__title">{b.title}</h3>
+              <p class="byd__text">{b.text}</p>
+              <a class="byd__link" href={b.link.href}>
+                {b.link.label}
+                <Icon name="arrow" size={16} />
+              </a>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </div>
 </section>
 
 <style>
-  /* the field: the sunrise, 24px corners; the arcs are cut by its top-right corner */
+  /* the field: the sunrise, 24px corners. The heading and the drawing share the left column, the
+     drawing standing on the field's bottom edge; the four rows fill the right column. */
   .field {
     position: relative;
     overflow: hidden;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 512px;
+    column-gap: var(--sp-64);
     border-radius: var(--r-24);
-    background: linear-gradient(100deg, #ffc46b 0%, #f49830 55%, #f47b20 100%);
+    background: var(--sunrise);
     color: var(--ink);
   }
-  .field :global(.field__arcs) {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 640px;
-    height: auto;
-    pointer-events: none;
+  .field :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
-  .field__copy {
-    position: relative;
-    padding: var(--sp-64);
-    max-width: 840px;
+  .field__art {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .field__head {
+    padding: var(--sp-64) 0 0 var(--sp-64);
   }
   .field__lede {
     max-width: 520px;
     margin-top: var(--head-gap);
     color: var(--ink);
   }
-  .beyonds {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--sp-48) var(--sp-48);
-    margin-top: var(--head-to-content);
+
+  /* the four beyonds: rows on ink hairlines, the title at Title L so the four read as one set */
+  .byds {
+    align-self: center;
+    margin: 0;
+    padding: var(--sp-64) var(--sp-64) var(--sp-64) 0;
+    list-style: none;
   }
-  /* each beyond on its own hairline, ink on the field */
-  .beyond {
-    padding-top: var(--sp-24);
+  .byd {
+    position: relative;
+    display: grid;
+    row-gap: var(--sp-4);
+    padding: var(--sp-16) 0 var(--sp-16);
     border-top: 1px solid rgba(11, 24, 56, 0.2);
   }
-  .beyond__title {
-    font-size: var(--fs-title);
-    line-height: 1.25;
+  .byd:last-child {
+    border-bottom: 1px solid rgba(11, 24, 56, 0.2);
+  }
+  /* the active row: its top rule turns into a 2px ink rule */
+  .byd::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -1px;
+    height: 2px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--t-state) var(--ease-arrive);
+  }
+  .byd:is(:hover, :focus-within)::before {
+    transform: scaleX(1);
+  }
+  .byd__title {
+    margin: 0;
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
     font-weight: 500;
     letter-spacing: -0.01em;
   }
-  .beyond__text {
-    margin-top: var(--sp-8);
-    max-width: 38ch;
+  .byd__text {
+    margin: var(--sp-4) 0 0;
+    max-width: 440px;
     font-size: var(--fs-body);
     line-height: 26px;
   }
-  .beyond__link {
+  .byd__link {
+    justify-self: start;
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin-top: var(--sp-12);
+    min-height: 32px;
     font-size: var(--fs-small);
     line-height: 20px;
     font-weight: 500;
@@ -139,48 +196,195 @@ const steps = ['#FFFFFF', 'rgba(255, 255, 255, 0.72)', 'rgba(255, 255, 255, 0.5)
     text-underline-offset: 4px;
     transition: text-decoration-color var(--t-hover) ease;
   }
-  .beyond__link :global(svg) {
+  .byd__link :global(svg) {
     transition: transform var(--t-hover) var(--ease-arrive);
   }
-  .beyond__link:hover {
+  .byd__link:hover {
     text-decoration-color: var(--ink);
   }
-  .beyond__link:hover :global(svg) {
+  .byd__link:hover :global(svg) {
     transform: translateX(3px);
   }
 
-  @media (max-width: 1199px) {
-    .field :global(.field__arcs) {
-      width: 520px;
-    }
-    .field__copy {
-      max-width: 760px;
-    }
+  /* the drawing: the pale sun and its four arcs, a label on each arc's middle; it stands on the
+     field's bottom edge */
+  .scope {
+    margin: auto 0 0;
+    padding: var(--sp-48) 0 0 var(--sp-64);
   }
-  /* below 1024px the four beyonds stack and the arcs keep the corner above them */
-  @media (max-width: 1023px) {
-    .field :global(.field__arcs) {
-      width: 420px;
-      right: -120px;
+  .scope__box {
+    position: relative;
+  }
+  .scope :global(.scope__arcs) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .scope :global(.scope__arcs [data-arc]) {
+    transform-box: view-box;
+    transform-origin: 300px 440px;
+    transition: opacity var(--t-state) ease;
+  }
+  .scope__core {
+    position: absolute;
+    left: 50%;
+    bottom: 3%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    white-space: nowrap;
+  }
+  .scope__core span {
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+  .scope__core b {
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .scope__tag {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 var(--sp-16);
+    border-radius: var(--r-pill);
+    border: 1.5px solid transparent;
+    background: var(--white);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: border-color var(--t-state) ease;
+  }
+
+  /* pointing at a row, or focusing its link, lights that beyond's arc and label and quietens the
+     rest (compliance is the inner arc, borders the outer one). Emphasis only: no text changes. */
+  .field:has(.byd:nth-child(1):is(:hover, :focus-within)) :global([data-arc]:not([data-arc='0'])),
+  .field:has(.byd:nth-child(2):is(:hover, :focus-within)) :global([data-arc]:not([data-arc='1'])),
+  .field:has(.byd:nth-child(3):is(:hover, :focus-within)) :global([data-arc]:not([data-arc='2'])),
+  .field:has(.byd:nth-child(4):is(:hover, :focus-within)) :global([data-arc]:not([data-arc='3'])) {
+    opacity: 0.35;
+  }
+  .field:has(.byd:nth-child(1):is(:hover, :focus-within)) .scope__tag[data-tag='0'],
+  .field:has(.byd:nth-child(2):is(:hover, :focus-within)) .scope__tag[data-tag='1'],
+  .field:has(.byd:nth-child(3):is(:hover, :focus-within)) .scope__tag[data-tag='2'],
+  .field:has(.byd:nth-child(4):is(:hover, :focus-within)) .scope__tag[data-tag='3'] {
+    border-color: var(--ink);
+  }
+
+  /* the moment: when the drawing arrives from below the fold, each arc grows outwards from the sun's
+     edge to its place and its label comes with it, 100ms apart */
+  .scope:global(.is-pending) :global([data-arc]) {
+    opacity: 0;
+  }
+  .scope:global(.is-pending) :global([data-arc='0']) {
+    transform: scale(0.645);
+  }
+  .scope:global(.is-pending) :global([data-arc='1']) {
+    transform: scale(0.451);
+  }
+  .scope:global(.is-pending) :global([data-arc='2']) {
+    transform: scale(0.353);
+  }
+  .scope:global(.is-pending) :global([data-arc='3']) {
+    transform: scale(0.295);
+  }
+  .scope:global(.is-in) :global([data-arc]) {
+    transition:
+      transform var(--t-draw) var(--ease-arrive),
+      opacity var(--t-enter) var(--ease-arrive);
+  }
+  .scope:global(.is-in) :global([data-arc='1']) {
+    transition-delay: 100ms;
+  }
+  .scope:global(.is-in) :global([data-arc='2']) {
+    transition-delay: 200ms;
+  }
+  .scope:global(.is-in) :global([data-arc='3']) {
+    transition-delay: 300ms;
+  }
+  .scope:global(.is-pending) .scope__tag {
+    opacity: 0;
+  }
+  .scope:global(.is-in) .scope__tag {
+    transition:
+      opacity var(--t-enter) var(--ease-arrive) calc(var(--i) * 100ms + 300ms),
+      border-color var(--t-state) ease;
+  }
+
+  /* below 1200px the drawing gets its own orange panel with the heading, cut by the panel's bottom
+     edge, and the four rows follow on white, two by two */
+  @media (max-width: 1199px) {
+    .field {
+      display: block;
+      overflow: visible;
+      background: none;
+      border-radius: 0;
     }
-    .field__copy {
-      padding: 200px var(--sp-48) var(--sp-48);
+    .field__art {
+      overflow: hidden;
+      border-radius: var(--r-24);
+      background: var(--sunrise);
+    }
+    .field__head {
+      padding: var(--sp-48) var(--sp-48) 0;
+    }
+    .scope {
+      width: min(100%, 680px);
+      align-self: center;
+      padding: var(--sp-48) var(--sp-48) 0;
+    }
+    .byds {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--sp-32);
+      padding: var(--sp-32) 0 0;
+    }
+    .byd:nth-last-child(2) {
+      border-bottom: 1px solid rgba(11, 24, 56, 0.2);
+    }
+    .byds :focus-visible {
+      outline-color: var(--tangerine);
     }
   }
   @media (max-width: 767px) {
-    .field {
-      margin-inline: calc(-1 * var(--gutter) + 8px);
+    .field__head {
+      padding: var(--sp-32) var(--sp-24) 0;
     }
-    .field :global(.field__arcs) {
-      width: 340px;
-      right: -110px;
+    .scope {
+      padding: var(--sp-32) var(--sp-16) 0;
     }
-    .field__copy {
-      padding: 160px var(--sp-24) var(--sp-32);
+    .scope__tag {
+      height: 26px;
+      padding: 0 var(--sp-12);
+      font-size: var(--fs-micro);
     }
-    .beyonds {
+    .scope__core b {
+      font-size: var(--fs-body);
+      line-height: 22px;
+    }
+    .byds {
       grid-template-columns: 1fr;
-      gap: var(--sp-32);
+      padding-top: var(--sp-24);
+    }
+    .byd:nth-last-child(2) {
+      border-bottom: 0;
+    }
+    .byd__title {
+      font-size: var(--fs-title);
+      line-height: 1.25;
+    }
+    .byd__link {
+      min-height: 44px;
     }
   }
 </style>

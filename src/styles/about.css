@@ -10,9 +10,6 @@
   background: var(--white);
   color: var(--ink);
 }
-.asec--rule {
-  border-top: 1px solid var(--hairline);
-}
 /* a section that holds an orange field: the field's own padding does the work, so less white */
 .asec--field {
   padding-top: var(--sp-48);
@@ -47,18 +44,29 @@
   }
 }
 
-/* a text link: ink, a hairline underline that turns tangerine, and an arrow that steps forward */
+/* a note on something still being added: one wording ("… being added"), small, in mist, directly
+   under the thing it is about and lined up with its left edge */
+.anote {
+  margin: var(--sp-16) 0 0;
+  font-size: var(--fs-small);
+  line-height: 20px;
+  color: var(--mist);
+}
+
+/* a text link, the same as every other on the page: small, ink, a hairline underline that turns
+   tangerine, and an arrow that steps forward */
 .alink {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: var(--fs-body);
-  line-height: 26px;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  line-height: 20px;
   font-weight: 500;
   text-decoration: underline;
   text-decoration-color: var(--hairline-strong);
   text-decoration-thickness: 1.5px;
-  text-underline-offset: 5px;
+  text-underline-offset: 4px;
   transition:
     color var(--t-hover) ease,
     text-decoration-color var(--t-hover) ease;

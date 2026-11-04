@@ -1,61 +1,362 @@
 ---
-/* Leadership: the three people the brief names first ("Principals and Directors", brief page 1), as
-   placeholders until photos and bios arrive (decision of 1 November). Names as given; the Academy
-   director's full name is read from the LinkedIn address the brief gives for her (spelling to
-   confirm). The principals lead the Kuala Lumpur headquarters (docs/10, section 6.2). LinkedIn links
-   from the brief and today's site. The lede is today's FAQ, question 7 ("over 50 years of combined
-   senior experience"), which the Academy deck repeats ("over five decades of combined experience"). */
-import PersonCard from './PersonCard.astro';
+/* Leadership, "Names first" (docs/12, section 4). The claim and the people it describes sit
+   together: the five-decades line is the section's lede, set like every other lede, and it rests on
+   the orange bracket that clamps the two principals' cards (IntegratedBio, TinyWins). Each principal is a split card, a portrait frame and the name at the
+   same weight (Siena Film Foundation), so the people are named before they are seen and a photo can
+   later take the frame without a redesign. Until photos arrive the frame holds the monogram set like
+   the logo, the arc over the initials, on sand (Creative Intelligence Company: stand-ins that look
+   finished). The Academy's director follows on one full-width strip, a deliberate two-then-one
+   order (Pitch), then the note on what is being added and the link to all our people. The moment: the bracket draws outwards
+   from its middle to both hooks when it comes into view (src/scripts/motion.js arms it).
+
+   Sources: names as given in the brief; the Academy director's full name is read from the LinkedIn
+   address the brief gives for her (spelling to confirm). The principals lead the Kuala Lumpur
+   headquarters (docs/10, section 6.2). The claim is today's FAQ, question 7 ("over 50 years of
+   combined senior experience"), which the Academy deck repeats ("over five decades of combined
+   experience"); it describes the principals, so the bracket holds only them. */
 import Icon from '../Icon.astro';
 
-const leaders = [
-  { name: 'Khairil Anuar', role: 'Principal', country: 'Malaysia', linkedin: 'https://www.linkedin.com/in/khairil-anuar-mohd-noor-77040313/' },
-  { name: 'Hilmi Hithir', role: 'Principal', country: 'Malaysia', linkedin: 'https://www.linkedin.com/in/hilmi-hithir-19960219/' },
-  {
-    name: 'Noor Maliana Mansor',
-    role: 'Director, Masryef Academy',
-    linkedin: 'https://www.linkedin.com/in/noor-maliana-mansor-860a71147/',
-  },
+const principals = [
+  { first: 'Khairil', last: 'Anuar', linkedin: 'https://www.linkedin.com/in/khairil-anuar-mohd-noor-77040313/' },
+  { first: 'Hilmi', last: 'Hithir', linkedin: 'https://www.linkedin.com/in/hilmi-hithir-19960219/' },
 ];
+const director = {
+  name: 'Noor Maliana Mansor',
+  initials: 'NM',
+  role: 'Director, Masryef Academy',
+  linkedin: 'https://www.linkedin.com/in/noor-maliana-mansor-860a71147/',
+};
+const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E")`;
 ---
 
-<section class="asec leaders" id="leaders" aria-labelledby="leaders-title">
+<section class="asec leaders" id="leaders" aria-labelledby="leaders-title" style={`--arc: ${arc}`}>
   <div class="container">
-    <div class="ahead ahead--split">
-      <h2 class="t-heading" id="leaders-title">Led by practitioners.</h2>
-      <p class="t-lede">
+    <h2 class="t-heading leaders__title" id="leaders-title">Led by practitioners.</h2>
+
+    <div class="group" data-motion>
+      <p class="t-lede claim">
         Our principals bring more than five decades of combined senior experience in Islamic banking and investment,
         across Malaysia, the GCC and wider Asia.
       </p>
+      <ul class="principals">
+        {
+          principals.map((p) => (
+            <li class="lead">
+              <div class="lead__frame" aria-hidden="true">
+                <span class="lead__mono">
+                  <span class="lead__arc" />
+                  {p.first[0] + p.last[0]}
+                </span>
+              </div>
+              <div class="lead__body">
+                <p class="lead__role">Principal · Malaysia</p>
+                <h3 class="lead__name">
+                  <span>{p.first}</span> <span>{p.last}</span>
+                </h3>
+                <p class="lead__fact">Leads the Kuala Lumpur headquarters.</p>
+                <a class="lead__link" href={p.linkedin} target="_blank" rel="noopener">
+                  View on LinkedIn
+                  <span class="sr-only"> : {p.first} {p.last} (opens in a new tab)</span>
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 16L16 8M9 8h7v7" />
+                  </svg>
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
     </div>
-    <div class="leaders__grid">
-      {leaders.map((l) => <PersonCard {...l} />)}
-    </div>
-    <p class="leaders__more">
-      <a class="alink" href="/about/people/">Meet all our people <Icon name="arrow" size={18} /></a>
-    </p>
+
+    <article class="strip">
+      <div class="strip__frame" aria-hidden="true">
+        <span class="lead__mono lead__mono--small">
+          <span class="lead__arc" />
+          {director.initials}
+        </span>
+      </div>
+      <div class="strip__body">
+        <p class="lead__role">{director.role}</p>
+        <h3 class="strip__name">{director.name}</h3>
+      </div>
+      <a class="lead__link strip__link" href={director.linkedin} target="_blank" rel="noopener">
+        View on LinkedIn
+        <span class="sr-only"> : {director.name} (opens in a new tab)</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M8 16L16 8M9 8h7v7" />
+        </svg>
+      </a>
+    </article>
+
+    <p class="anote">Photos and full bios are being added.</p>
+    <a class="alink leaders__all" href="/about/people/">Meet all our people <Icon name="arrow" size={16} /></a>
   </div>
 </section>
 
 <style>
-  .leaders__grid {
+  .leaders__title {
+    max-width: 680px;
+    margin: 0;
+  }
+
+  /* the claim belongs to the two principals: it is the lede, and it rests on the bracket's line */
+  .group {
+    position: relative;
+    margin-top: var(--head-gap);
+  }
+  .claim {
+    max-width: 640px;
+    margin: 0;
+    padding-bottom: var(--sp-8);
+  }
+  .principals {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--card-gap);
+    margin: 0;
+    padding: var(--sp-32) 0 0;
+    list-style: none;
   }
-  .leaders__more {
-    margin-top: var(--sp-48);
+  /* the bracket: its line runs 32px above the cards and its hooks come down to 8px above them */
+  .principals::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 24px;
+    border: 2px solid var(--logo);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    pointer-events: none;
   }
-  @media (max-width: 899px) {
-    .leaders__grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: var(--sp-48);
+
+  /* a principal: frame and name at the same weight */
+  .lead {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    min-width: 0;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-24);
+    overflow: hidden;
+    background: var(--white);
+    transition: border-color var(--t-hover) ease;
+  }
+  .lead:hover {
+    border-color: var(--hairline-strong);
+  }
+  .lead__frame {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    background: var(--sand);
+  }
+  /* the monogram: the logo's lockup, the arc over the letters, a step under the name */
+  .lead__mono {
+    display: grid;
+    justify-items: center;
+    gap: var(--sp-8);
+    font-size: var(--fs-heading);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--ink);
+  }
+  .lead__arc {
+    display: block;
+    width: 72px;
+    height: 25px;
+    background: var(--sunrise);
+    -webkit-mask: var(--arc) center / 100% 100% no-repeat;
+    mask: var(--arc) center / 100% 100% no-repeat;
+  }
+  .lead__mono--small {
+    gap: 6px;
+    font-size: var(--fs-title);
+    letter-spacing: -0.01em;
+  }
+  .lead__mono--small .lead__arc {
+    width: 36px;
+    height: 13px;
+  }
+  .lead__body {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: var(--card-pad);
+  }
+  .lead__role {
+    margin: 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--rust);
+  }
+  .lead__name {
+    margin: var(--sp-12) 0 0;
+    font-size: var(--fs-heading);
+    line-height: 1.04;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .lead__name span {
+    display: block;
+  }
+  .lead__fact {
+    margin: var(--sp-16) 0 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+  .lead__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: flex-start;
+    min-height: 44px;
+    margin-top: auto;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .lead__link:hover {
+    text-decoration-color: var(--tangerine);
+  }
+
+  /* the Academy's director: one full-width strip under the pair */
+  .strip {
+    display: grid;
+    grid-template-columns: 136px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: var(--sp-32);
+    margin-top: var(--card-gap);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-24);
+    overflow: hidden;
+    padding-right: var(--card-pad);
+  }
+  .strip__frame {
+    display: grid;
+    place-items: center;
+    width: 136px;
+    height: 136px;
+    background: var(--sand);
+  }
+  .strip__name {
+    margin: var(--sp-4) 0 0;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .strip__link {
+    align-self: center;
+    margin-top: 0;
+  }
+  .leaders__all {
+    margin-top: var(--sp-16);
+  }
+
+  /* the moment: the bracket draws outwards from its middle to both hooks, once */
+  .group:global(.is-pending) .principals::before {
+    clip-path: inset(0 50% 0 50%);
+  }
+  .group:global(.is-in) .principals::before {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path var(--t-draw) var(--ease-draw);
+  }
+
+  /* 600 to 1199px: two columns, the frame on top of each card */
+  @media (max-width: 1199px) {
+    .lead {
+      grid-template-columns: 1fr;
+    }
+    .lead__frame {
+      aspect-ratio: 4 / 3;
+    }
+    .lead__name {
+      font-size: var(--fs-title-l);
+      line-height: 1.15;
+    }
+    .lead__link {
+      margin-top: var(--sp-8);
     }
   }
+  /* below 600px: one column; the bracket turns into a rule down the left of the two principals */
   @media (max-width: 599px) {
-    .leaders__grid {
+    .principals {
       grid-template-columns: 1fr;
-      row-gap: var(--sp-24);
+      padding-top: var(--sp-24);
+    }
+    .group {
+      padding-left: var(--sp-24);
+    }
+    .principals::before {
+      display: none;
+    }
+    .group::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      bottom: 0;
+      left: 0;
+      width: 12px;
+      border: 2px solid var(--logo);
+      border-right: 0;
+      border-radius: 12px 0 0 12px;
+      pointer-events: none;
+    }
+    .group:global(.is-pending)::before {
+      clip-path: inset(50% 0 50% 0);
+    }
+    .group:global(.is-in)::before {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path var(--t-draw) var(--ease-draw);
+    }
+    .claim {
+      padding-bottom: 0;
+    }
+    .lead {
+      grid-template-columns: 112px minmax(0, 1fr);
+    }
+    .lead__frame {
+      aspect-ratio: auto;
+      align-self: start;
+      height: 112px;
+    }
+    .lead__mono {
+      font-size: var(--fs-title);
+      gap: 6px;
+    }
+    .lead__arc {
+      width: 36px;
+      height: 13px;
+    }
+    .lead__body {
+      padding: var(--sp-16) var(--sp-16) var(--sp-8) var(--sp-16);
+    }
+    .lead__fact {
+      font-size: var(--fs-small);
+      line-height: 20px;
+    }
+    .strip {
+      grid-template-columns: 112px minmax(0, 1fr);
+      column-gap: var(--sp-16);
+      padding-right: var(--sp-16);
+    }
+    .strip__frame {
+      width: 112px;
+      height: 112px;
+    }
+    .strip__link {
+      grid-column: 2;
+      margin-bottom: var(--sp-8);
     }
   }
 </style>
