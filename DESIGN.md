@@ -204,7 +204,7 @@ The page is bright and confident rather than corporate. Content sits on white wi
 
 It refuses two things on purpose: the category default of a navy finance page with a stock gradient hero, and the main proposal's dark "one day" sky. It is light from top to bottom.
 
-Pages built on the stricter polish layer (today /polish/ and /about/) keep this world but follow tighter numbers; see Polish layer at the end.
+Pages built on the stricter polish layer (today /polish/, /about/ and /expertise/) keep this world but follow tighter numbers; see Polish layer at the end.
 
 **Key Characteristics:**
 - Pure white ground (#ffffff), never an off-white.
@@ -392,6 +392,13 @@ These live in src/components/polish/ and src/components/about/ and follow docs/0
   - **Shared by the sections** (src/styles/about.css): one note style for anything still being added (the words "being added", 14px, mist, directly under what it is about) and one text link (14px, ink, a hairline underline that turns tangerine). Sections are separated by white space alone, with no full-width rules.
   - **On the record** (Registered.astro): a register extract with each regulator's mark, status tick and website, and the awards as a record by year.
   - **The next step** (Close.astro): the second orange moment as a contained tile with the logo's arc in its corner, the routes beside it on white.
+- **The Expertise page, section by section** (docs/13, src/components/expertise/, styles in src/styles/expertise.css, script in src/scripts/polish/expertise.js): the same rules and conventions as About, one focal point per section.
+  - **Under one arc** (Hero.astro): the logo lockup, the one named exception to the shape rules (docs/09). The headline is set like the wordmark and the logo's own arc spans it in the logo's proportions (about five times as wide as tall, 8% of its width thick), centred, standing on an orange point (where the work starts) and a light blue one (where the certificate lands). When the headline wraps, the script narrows the arc to the lines of type. The arc is drawn like a pen stroke along its own circle (a masked stroke, so the front stays square to the curve), then the light blue point lands. Short on purpose: the firsts begin inside the first screen.
+  - **The record of firsts** (Firsts.astro): one row per first on hairlines, the title at Title L starting with a rust "First" that stacks into one column; a small sand flag after the title says where it was a first, only where the brief does; the client over the field in a quiet right column. Field pills with counts filter by dimming (ink and rust stay on the chosen field, mist on the rest), built on radio inputs and :has() with one count line per field, all written from the data.
+  - **Business savvy, Shariah ready** (Services.astro): four columns in the order of a product's life under the two halves of the brand line, each half on a 3px rule (orange for strategy and building, light blue for the certificate and the audit); every column has when you need it (rust or sky ink), the name as the link covering its column, one line and "What you get" on hairlines, lined up across columns with subgrid.
+  - **One path, three ways in** (HowWeWork.astro): from 1180px one straight line in unequal parts (five narrow build steps, the endorsement as a wide terminus on the largest station, after launch past the end of the solid line, dashed); the line is orange to step 05, light blue to the endorsement, dashed light blue after launch. Three pins named by where the buyer is stand on their stations on 1.5px stems. Below 1180px the line runs down the left, drawn per row in two halves so every piece between stations takes one colour.
+  - **Three hops** (FastTrack.astro): the page's one orange field, the sunrise top to bottom. "3 days" at figure size opens the heading with a white "Fast-Track" tag beside it; a pure white panel sorts the fit with ticks and a cross. Three solid white lens hops, one per day, land on the same light blue point as the hero's arc; the days are a countdown (numeral at heading size, a small "Day" tag) 48px under the hops.
+  - **Fill in the blank** (Close.astro): the brief's line, centred as the page's bookend to the hero (no arc): "Let's talk about" on one line and the blank on the next, on a 6px sunrise underline, so the sentence keeps one height for every choice. The product types (src/data/products.js, a no-break space after each "or") as one row of 14px chips in a real GET form, so the choice rewrites the sentence and travels with Let's talk to the home page's form (?path=advisory&product=), even without JavaScript.
 
 ### Motion grammar
 Motion is part of the system, and it has one idea: **the arc draws itself.**
@@ -427,12 +434,12 @@ Motion is part of the system, and it has one idea: **the arc draws itself.**
 
 ## Polish layer
 
-A stricter rule layer over this skin, from commit b23e42a. A page opts in with `<BaseLayout rules="polish">`; today that is /polish/ and /about/. Those pages are kept out of search until the client approves them. The binding rules are docs/09-polish-rules.md, in code src/styles/polish.css. Read docs/09 before building on it; it is not copied here.
+A stricter rule layer over this skin, from commit b23e42a. A page opts in with `<BaseLayout rules="polish">`; today that is /polish/, /about/ and /expertise/. Those pages are kept out of search until the client approves them. The binding rules are docs/09-polish-rules.md, in code src/styles/polish.css. Read docs/09 before building on it; it is not copied here.
 
 On polish pages, docs/09 wins wherever it differs from the sections above. In short:
 - Nine type sizes (figure to micro) and nothing in between, two weights (400 and 500).
 - The 8px spacing scale and docs/09's named distances only.
 - Three radii: 12px (inputs, small images, menus), 24px (cards, fields, large images) and pills (buttons, chips, tags, pins). The base skin's 28px and 14px do not apply.
 - At most two full orange fields on a page, never in neighbouring sections. The sunrise is the only gradient. Light blue marks the Shariah side (see Colors).
-- One shape, the logo's arc, and its family. Every shape is anchored (cut by an edge or lying on its picture), kept 48px clear of text (32px on phones), one arc group per section, and flat.
+- One shape, the logo's arc, and its family. Every shape is anchored (cut by an edge or lying on its picture), kept 48px clear of text (32px on phones), one arc group per section, and flat. One named exception: the logo lockup, an arc over a line of type in the logo's proportions, in a hero only (the Expertise hero).
 - One motion moment per section, on two curves (arrive and draw) with nothing overshooting. Headings do not animate, except the hero's.

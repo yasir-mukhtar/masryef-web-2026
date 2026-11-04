@@ -92,7 +92,12 @@ const css = fields
                   <b>First</b> {t.head}{' '}
                   <span class="first__end">
                     {t.last}
-                    {flag(f.market) && <em class="first__flag">{flag(f.market)}</em>}
+                    {flag(f.market) && (
+                      <>
+                        <span class="sr-only">, </span>
+                        <em class="first__flag">{flag(f.market)}</em>
+                      </>
+                    )}
                   </span>
                 </span>
                 <span class="first__meta">

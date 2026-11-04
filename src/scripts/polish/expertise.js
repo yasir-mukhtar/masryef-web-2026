@@ -79,3 +79,25 @@ onArrive(document.querySelector('[data-how]'), (s) => requestAnimationFrame(() =
 /* 5 · Fast-Track: the three hops draw one after another, day by day, as the days come into view,
    then the certificate's light blue point lands (the CSS in FastTrack.astro). */
 onArrive(document.querySelector('[data-fasttrack] .days'), (d) => requestAnimationFrame(() => d.classList.add('is-in')), '0px 0px -15% 0px');
+
+/* 6 · Close: picking what you are building rewrites the sentence's last words, and the sunrise
+   underline draws itself again under them. The choice travels with Let's talk as ?product= (a
+   real form), so this only changes the words and says them to screen readers. */
+const close = document.querySelector('[data-close-form]');
+if (close) {
+  const blank = close.querySelector('[data-close-blank]');
+  const words = close.querySelector('[data-close-words]');
+  const live = close.querySelector('[data-close-live]');
+  close.addEventListener('change', (e) => {
+    const input = e.target.closest('input[name="product"]');
+    if (!input) return;
+    const phrase = input.dataset.phrase;
+    words.textContent = phrase ? `your ${phrase}` : 'what you’re building';
+    live.textContent = `Let’s talk about ${words.textContent}.`;
+    if (!still) {
+      blank.classList.remove('is-redrawn');
+      void blank.offsetWidth; // restart the drawing
+      blank.classList.add('is-redrawn');
+    }
+  });
+}

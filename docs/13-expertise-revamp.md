@@ -86,6 +86,58 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - One primary action, Let's talk.
 - On a phone, the headline and both actions fit the first screen.
 
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Linear | On a dark page, a two-line headline, 'Plan and navigate from idea to launch', in large regular type at the left, with only a small '2.0 Plan' label above it and nothing else in the first screen. | The headline names both ends of the span, idea and launch, so the whole range is known in one line. Nothing else on the screen competes with it. | Name both ends of the span in the headline, and let nothing compete with it. | [Open on Mobbin](https://mobbin.com/sites/sections/b3297fc3-e235-42d0-b693-b826a9aca786) |
+| 2 | Giga | A heading and a short paragraph above one thin line that runs the full width, glowing from blue to orange and ending in a bright white point, with five numbered steps under the line, the later ones dimmer. | One line carries the whole process from left to right, and its end point is the brightest thing on the screen, so the eye finds the destination before reading a step. | One stroke for the whole span, with the destination as its brightest point. | [Open on Mobbin](https://mobbin.com/sites/sections/f850ffc1-be4a-4064-88d5-9b52d2ec9d52) |
+| 3 | beehiiv | A centred headline in heavy capitals and one button, then a row of five boxed stages (Launch website, Send newsletter, Grow list, Monetize, Repeat) joined by pink arcs that hop from each box to the next. | Arcs, not arrows, join the stages, so the order reads as movement from one place to the next without numbers. | The arc as the joining shape: it reads as going from one place to another. | [Open on Mobbin](https://mobbin.com/sites/sections/64b43b61-7ecb-466f-90f5-a7e730f88cab) |
+| 4 | Intercom | The headline 'Connect the dots from sign-up to success' on the left, and on the right a drawing of two hands, one holding a start dot and the other an end dot, joined by a line with dots along it. | The headline names the start and the finish, and the drawing shows them as two dots joined by a line, so the words and the picture say the same thing. | The start and the finish as two points, with the span drawn between them. | [Open on Mobbin](https://mobbin.com/sites/sections/f88ea381-60de-4565-b07f-ff1fe99776b7) |
+| 5 | Daylight | 'A simple path to Daylight' in a large serif over a photo of the sun at the horizon, with the path's three stages (Scope, Install, Power on) as yellow cards along the bottom of the hero. | The sun and the path share one picture, and the stages sit in the first screen, so the whole route is seen without scrolling. | Keep the hero short, so the next part of the page shows in the first screen. | [Open on Mobbin](https://mobbin.com/sites/sections/3d371462-eede-464f-9512-2ecc9a3e008a) |
+| 6 | TheyDo | A large black headline over four lines with small icons set inside it, and under it a curve that runs from edge to edge with three coloured points on it, held by two drawn hands. | The curve spans the width under the headline as one stroke, and only the points along it carry colour, so each point reads as a place on the way. | Colour on the points, not the stroke: each point says what kind of place it is. | [Open on Mobbin](https://mobbin.com/sites/sections/af6741e4-6ba9-45bc-a83a-23f574c39c14) |
+
+**What makes them good**
+
+- **The headline names both ends.** Linear and Intercom say where the span starts and where it ends in one line, so the range is known before anything else is read.
+- **One stroke carries the span.** Giga's line and TheyDo's curve run the full width as a single mark, so the eye follows it from start to finish.
+- **The joining shape is an arc.** beehiiv hops arcs between its stages, and an arc reads as travelling from one place to the next.
+- **The finish is lit, and the hero is short.** Giga's end point is the brightest thing on screen, and Daylight's stages sit in the first screen, so the destination and what follows are both in view.
+
+**The design: Under one arc.** The headline is set like the logo's wordmark, and the logo's own arc spans it the way it spans the name: a crisp sunrise crescent with the logo's proportions, about a fifth as tall as it is wide, thick in the middle and pointed at both ends, centred over the words. It stands on two points: orange at its left foot, where the work starts (the business side), and light blue at its right, where the certificate lands (the Shariah side). The lede and two buttons sit centred under it: Let's talk, and a way straight to Fast-Track. The hero is short, so the firsts begin inside the first screen. The moment: as the page opens, the arc is drawn like a pen stroke from its orange foot to its light blue one, and the light blue point lands last.
+
+| Part of the design | From |
+|---|---|
+| Both ends named in the headline: From concept to certificate. | Linear, Intercom |
+| One arc carries the whole span, over the words | Giga, TheyDo |
+| The logo's arc as the joining shape, in the logo's proportions | beehiiv, the Masryef logo |
+| Coloured points at the feet: orange where the work starts, light blue where the certificate lands | Intercom, TheyDo, the page's two-sides code |
+| The certificate's point lands last, after the arc draws | Giga |
+| A short hero, so the firsts show in the first screen | Daylight |
+
+**How it fits the page:** The hero sets the page's colour code with two points: orange for the business side, where the work starts, and light blue for the Shariah side, where the certificate lands. It is the logo's own composition, an arc over a name, so it can't be mistaken for the home hero's globe or the About hero's Arabic words.
+
+**To confirm with Masryef:**
+
+- The headline 'From concept to certificate.' is the site plan's proposal; Masryef confirms or replaces it.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1024, 768, 390 and 360px, with and without motion and without JavaScript, and traced the opening frame by frame.)
+
+- The hero meets the brief: short, tied to the logo, clear of the home and About heroes, one primary action. Points sit exactly 48px above the headline (32px on phones), nothing overflows, and both buttons fit the first screen on phones.
+- Blocker: the arc never drew. Its clip went from a value to 'none', which can't be animated, so the arc appeared at once and only the light blue point moved.
+- Major: at desktop widths the arc stood on 'concept' and 'certificate' and so sat 80px right of centre, reading as a misplaced logo; the link between point and word was too subtle to see. Without JavaScript, centred over the whole headline, it looked better.
+- Major: between about 1000 and 1100px the 76px headline wrapped, and the light blue point landed over 'concept'.
+- Minor: as written, the shape rules forbid an arc that floats and sits between the size steps; the logo lockup needs a named exception.
+- Minor: the light blue destination point was the weakest mark (2.9:1 on white) and touched the arc's tangerine tip.
+- Minor, sitewide: the menu's Let's talk and the hero's make two primary buttons in the first screen, as on About.
+
+**What changed after it**
+
+- The arc is drawn: a pen stroke along its own circle reveals it from the orange foot to the light blue one in 1.2s, so the drawing front stays square to the curve; the light blue point lands at 1.5s.
+- The arc spans the whole headline again, centred like the logo's arc over the name; when the headline wraps, the script narrows it to the lines of type.
+- Between 768 and 1199px the centred hero has 64px side margins, so the headline stays on one line down to about 1010px.
+- Both points have a thin white ring, so each reads as its own landing.
+- docs/09 now names the logo lockup as the one exception to the shape rules: an arc over a line of type, in the logo's proportions, in a hero only.
+- Kept on purpose: the menu's Let's talk stays; it is the same on every page.
+
 ---
 
 ## 2 · Our firsts
@@ -115,6 +167,61 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Not About's record (no figure rows, no timeline) and no home section's layout.
 - On a phone each first is one block: the product first, then the client and sector.
 
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Locomotive | Under a small 'Featured work' label, five project names in a very large serif, centred, one per row, each row split from the next by a full-width hairline. | The names are the section. Set this large and stacked on hairlines, the list itself is the picture, and nothing else is needed to decorate it. | The list is the picture: one large line per first, on hairlines. | [Open on Mobbin](https://mobbin.com/sites/sections/d7f7059d-53e2-4055-83e2-4408b715a307) |
+| 2 | Locomotive | 'All projects' with its count (43) set small beside it, and under it a plain index in three columns, project, industry and city, one row per project at one small size. | Each column holds one kind of fact, so the eye can run down the industries or the cities without reading the names, and the count says how many there are before the list starts. | Quiet facts at the end of each row, one kind of fact per column. | [Open on Mobbin](https://mobbin.com/sites/sections/280c1a2d-41d4-4495-a4bd-816763c93ad3) |
+| 3 | Aino Agency | A long index of client names and years in small monospaced capitals, the current clients in black and the past ones in light grey, all in one list. | Nothing is hidden: the whole list stays on screen, and the colour of the type alone says which rows matter now. | Filter by dimming, not hiding: the chosen field stays dark and the rest fall back, still readable. | [Open on Mobbin](https://mobbin.com/sites/sections/aee9192a-eebd-4223-989c-64543cf5ec44) |
+| 4 | Fibery | Filter pills above the customer stories, each with a count beside its name (Product Management 12, Software Development 11), the chosen one filled. | The count on each pill says how much is behind it before it is pressed, so the visitor picks a field that has something for them. | A count on every filter pill. | [Open on Mobbin](https://mobbin.com/sites/sections/bb797393-b368-4916-8b34-9a207a739730) |
+| 5 | Retool | 'Customer stories' with a row of industry chips, and the line 'Showing 25 of 41 results' above a grid of stories. | One plain line says what the filter did, so the visitor knows how much of the list they are looking at. | One line that says what the filter shows. | [Open on Mobbin](https://mobbin.com/sites/sections/da031177-f624-4743-94b8-254c6282b647) |
+| 6 | TinyWins | A large two-part headline, and under it one row of three short proof lines in small type, among them '7 unicorns and counting'. | The count is stated as a plain fact with 'and counting', so it reads as a record still growing, not a final number. | 'And counting': the count as a record still growing. | [Open on Mobbin](https://mobbin.com/sites/sections/eb379572-6bc5-4f91-8ad9-ef6a2ff09f11) |
+
+**What makes them good**
+
+- **The list is the picture.** Locomotive sets its project names large on hairlines, so the record needs no images, logos or cards.
+- **One kind of fact per column.** Locomotive's index keeps the industry and the city in their own columns, so they can be scanned without reading the names.
+- **Filters that keep everything in view.** Aino dims instead of hiding, and Fibery and Retool say how much each choice holds and how much is shown.
+- **A record still growing.** TinyWins says 'and counting', so the number reads as a floor.
+
+**The design: The record of firsts.** Every first is one row on a hairline, its title set large and starting with the same word, so 'First' stacks into one rust column that is read eleven times before any detail. Where the brief says where it was a first, a small flag follows the title it qualifies. The right column holds one kind of fact per line: the client, where the brief names one, then the field. Pills with a count each pick a field: its rows keep their ink and rust and the others fall back to mist, so all eleven stay in view and nobody loses their place, and one line says how many the field holds. Each row opens its case study. The moment is the filter: as a field is chosen, the rust word stays lit on its rows and fades on the rest.
+
+| Part of the design | From |
+|---|---|
+| One large row per first, on hairlines | Locomotive (featured work) |
+| 'First' at the start of every title, stacked into one rust column | New: the brief's own wording |
+| One kind of fact per line at the end of each row: the client, then the field | Locomotive (index) |
+| Filter by dimming: the chosen field stays dark, the rest fall back | Aino |
+| A count on every pill, and one line that says what is shown | Fibery, Retool |
+| 'And counting' in the heading | TinyWins |
+
+**How it fits the page:** Rust, the business side's colour for words, marks the one word that carries the proof. It is a typographic record: no figure rows or timeline as on About, and no home section's layout.
+
+**To confirm with Masryef:**
+
+- The count: 11 is our merge of the brief's two lists, and the brief adds 'and more'.
+- Permission to name each client, and the clients behind the five unnamed firsts.
+- Where each of the six named firsts was a first (the world or Malaysia), and the years.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1024, 768, 390 and 360px, used every filter with the mouse, the keyboard and without JavaScript, and measured contrast in each state.)
+
+- On desktop it works: the eleven rust 'First' words stack into one column read as proof in about three seconds, the dimming filter keeps every row in view, and it looks like nothing on About or the home page.
+- Blocker: on phones the filter could not scroll (a fieldset is as wide as its content by default), so 'Digital assets' was cut off and 'Banks' could not be reached.
+- Major: the market flags on dimmed rows faded to about 2:1.
+- Major: without JavaScript the count line kept saying 'Showing all 11' while a field was chosen.
+- Major: the right column mixed two kinds of fact (a client on six rows, a flag on five), so the field landed at a different place on almost every row, and the world firsts were the smallest text on their rows.
+- Major: between 768 and 1023px the titles ran to three lines and the section was 2204px tall.
+- Minor: about 1.7 screens tall at 1440; a stray dot inside the flags on phones; the rust column started 8px right of the heading; dimmed rows kept their field and arrow in full ink; the flag's padding was off the spacing scale; colour fades still played with reduced motion.
+
+**What changed after it**
+
+- The pill row can scroll on phones, and every field can be reached and chosen.
+- On a dimmed row the flag turns to mist type with no fill (5.6:1), and the field and the arrow dim with the title.
+- One count line per field sits in the page and CSS shows the chosen one, so it is right without JavaScript; the script only announces it to screen readers.
+- The flag moved back beside the title it qualifies, kept on one line with the title's last word; the right column holds the client over the field on every row.
+- Below 1024px each first is the phone's single block, its title at 24px, with the client and field beneath (1738px at 768, down from 2204).
+- Rows are 16px tighter and the meta column 240px (1502px at 1440); the type starts on the content's left edge and the hover wash bleeds past it; the flag uses 8px padding; with reduced motion nothing fades or moves.
+- The per-field rules are written from the data, so a new field needs no CSS.
+
 ---
 
 ## 3 · Services
@@ -142,6 +249,57 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Not the home page's tiles: no illustrated cards, no sample certificate.
 - Each service is one clear link to its page, with visible focus.
 - On a phone each service stays one block, with its name first.
+
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Koto | Under 'Our services', one service at a time: its name (Strategy) on the left, a large statement of what it does on the right, and under the statement what it includes (Brand Positioning, Research and Insight and six more) on hairlines. | The statement says what the service is for and the list on hairlines says exactly what you get, so the service can be judged without opening anything. | What you get, as a list on hairlines under each service. | [Open on Mobbin](https://mobbin.com/sites/sections/968754c4-c525-4315-a823-07721be58b1b) |
+| 2 | basement.studio | Four services in a two-by-two grid on black, each a small label (Websites & Features, Visual Branding) over one large sentence that starts 'From ... to ...'. | Each service is one sentence that says its range, so all four are understood in the time it takes to read four lines. | One plain line per service, saying what it covers. | [Open on Mobbin](https://mobbin.com/sites/sections/46c7d616-63fa-43e1-9d92-a40549a89e16) |
+| 3 | Garden | A dark green band with a two-part switch (Offense, Defense), a title for the chosen side ('Capture Value, Expand Reach'), and that side's four numbered services beside it. | The services are grouped into two named sides, so the visitor picks the side that fits first, then the service. | Two named sides, each holding its own services; both shown at once instead of a switch. | [Open on Mobbin](https://mobbin.com/sites/sections/f4ae711d-b06a-4184-b985-a92c6076d9ee) |
+| 4 | Daydream | 'Approach' with four numbered phase cards in four colours (discovery, strategy, execution, optimisation), and one line under them saying each phase builds on the one before. | The phases stand in the order they happen and colour sets them apart, so the order and the differences are seen before any text is read. | The services in the order a product needs them, coloured by side. | [Open on Mobbin](https://mobbin.com/sites/sections/c93f0730-2be5-4d34-b6e6-c7ae4da069b7) |
+| 5 | Trawelt | An accordion of four phases, each named twice: a title ('Mapping the Expedition') and a plain gloss in grey ('Planning & Preparation'); the open one lists its services. | The grey gloss says in plain words when each phase applies, so a visitor finds their place without learning the names. | A plain line on when you need each service, above its name. | [Open on Mobbin](https://mobbin.com/sites/sections/4f9e148a-c050-401f-a9f4-0503c6627c79) |
+| 6 | Mews | Two wide service cards side by side, each with an icon, a name in heavy capitals, one line, and 'The highlights' as a checklist under a hairline. | Each card ends in a short checklist under the same label, so two services can be compared item by item. | The same 'What you get' label in every column, so the lists compare side by side. | [Open on Mobbin](https://mobbin.com/sites/sections/66a11c93-a0f5-48af-9a22-6743718e03a2) |
+
+**What makes them good**
+
+- **Each service says what you get.** Koto and Mews list what is included under a hairline, so a service can be judged without opening it.
+- **One line says the range.** basement.studio puts each service in one sentence of what it covers.
+- **Order and sides before details.** Daydream colours four phases in the order they happen, and Garden groups its services into two named sides, so the structure is seen first.
+- **Plain words for when.** Trawelt adds a plain gloss to each phase's name, so visitors find their place without learning the names.
+
+**The design: Business savvy, Shariah ready.** The four services stand in four columns in the order a product needs them, under the two halves of the brand line: 'Business savvy' on an orange rule over strategy and building, 'Shariah ready' on a light blue rule over the certificate and the audit. Each column starts with when you need it, in plain words and in its side's colour, then the service's name (the link to its page), one line, and what you get on hairlines. Every part lines up with its neighbours', so the four compare side by side. The certificate column points to Fast-Track, and one quiet line under the columns sends training to Masryef Academy. On phones the name comes first and what you get runs as wrapped items. The moment: each half's rule draws from left to right as it comes into view.
+
+| Part of the design | From |
+|---|---|
+| Four columns in the order of a product's life | Daydream |
+| Two named halves over them, taken from the brand line | Garden, the brand line |
+| When you need it, in plain words, above each name | Trawelt |
+| One line per service | basement.studio |
+| 'What you get' on hairlines, the same label in every column, lined up | Koto, Mews |
+| Orange rule and markers for the business side, light blue for the Shariah side | The page's two-sides code |
+
+**How it fits the page:** It carries the hero's two points into the services: the orange where the work starts becomes the business half, the light blue where the certificate lands becomes the Shariah half. Columns of text on hairlines, not the home page's illustrated tiles.
+
+**To confirm with Masryef:**
+
+- The plain lines on when you need each service are ours.
+- Training appears only as the way to Masryef Academy.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1200, 1199, 1024, 768, 390 and 360px, with the keyboard, hover, motion, reduced motion and no JavaScript, and measured the contrast of every text colour.)
+
+- The structure is right: the four services read in order in about three seconds, the two halves are clear, the shared grid lines every part up row by row, and every text colour passes 4.5:1, even on the washes.
+- Major: each column's box bled 24px into a 24px gap, so the focus ring crossed the next column's text and the hover wash touched it.
+- Major: the draw played while the rules were still below the screen (the whole section was the trigger), and on phones the Shariah rule's draw was always missed.
+- Major: on phones the section ran to 2262px, more than 2.5 screens, mostly from 14 list rows with a hairline each.
+- Minor: on phones the stage line came before the name; an arrow sat alone on a line at 1200px; the Fast-Track link was a 20px target that left '3 days' alone at 390px; four columns of 14px lists under small labels looked like the footer; the gap from rule to stage line was 56px, off the scale.
+
+**What changed after it**
+
+- The columns are 48px apart, so the boxes meet without overlapping, and the focus ring sits inside its own column.
+- Each half's rule is its own trigger and draws as it comes into view.
+- On phones what you get runs as wrapped items without hairlines, and the section is 1840px.
+- On phones the name comes first and the stage line follows it.
+- A name's last word and its arrow never part; the Fast-Track link is a normal 44px text link that keeps 'Fast-Track, in 3 days' and its arrow together.
+- The lists are 16px on desktop, and the rule sits 48px above the stage lines.
 
 ---
 
@@ -172,6 +330,60 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The steps are numbered, because their order matters (the polish rules allow numbers only here).
 - On a phone the path runs down the screen and the ways in stay on it.
 
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Wild | 'We build it with you.' over four phases on one thin line, each with a small coloured square on the line, a label ('Phase 1 · Wks 1–4'), a name and a short line on what it produces. | One quiet line holds the whole engagement, and every phase says what it produces in the same place, so the order and the outcomes are read together. | One line, a station per step, and what you get under each. | [Open on Mobbin](https://mobbin.com/sites/sections/1bac0acb-c4fe-46ec-acd7-fe0bf057faf2) |
+| 2 | Circle | 'Go live in the app stores in 6 weeks or less' over a track of six weeks, with what happens in boxes hung above and below the track on dashed stems, alternating. | The labels hang off the track on stems at two heights, so neighbours never collide and each label points at its exact place. | Labels standing on the line on stems, at two heights. | [Open on Mobbin](https://mobbin.com/sites/sections/591dfb9b-10ed-43e5-bbf6-bd91f83332bf) |
+| 3 | Function | 'How it works' with step 01 open, and beside it a picture of a ruler of ticks with a small 'Month 1' label pinned over one tick by a pointer. | A single label pinned onto one point of a scale says where you are without any other words. | A pin says where you join, right on the line. | [Open on Mobbin](https://mobbin.com/sites/sections/7c72acdf-c8a3-425c-b7a6-2e0c487bb17c) |
+| 4 | Patreon | 'Choose your adventure' over three doors, each named by where the visitor is: 'Get started on Patreon', 'Grow your membership', 'Run your creative business'. | The doors are named by the visitor's situation, not by the product's parts, so each visitor finds their own door without knowing the menu. | Ways in named by where the buyer is: an idea, a product, a live product. | [Open on Mobbin](https://mobbin.com/sites/sections/c1c073c4-723f-46a0-a567-54fdca60e5f0) |
+| 5 | Gumroad | A loop drawn as a pill-shaped track: 'Open Account', 'Add Product', 'Start Selling' along the top, and 'Get Paid' then 'Repeat' coming back along the bottom. | The last stage turns back on itself, so it reads as work that keeps going rather than a finish line. | After launch is drawn as ongoing: a dashed line and a loop. | [Open on Mobbin](https://mobbin.com/sites/sections/144ef7d0-168b-4ba8-9509-f320e8e6a9c9) |
+| 6 | SpaceXAI | 'Our path of progress' over a long dotted track from the first year to the latest, ending in one solid dot, with that milestone named under it. | The track ends in the only solid mark, so the eye goes straight to where the path arrives. | The endorsement as the largest station: the place the line arrives. | [Open on Mobbin](https://mobbin.com/sites/sections/8bd3ce2d-1ae9-4dea-864d-28025bfe2070) |
+
+**What makes them good**
+
+- **One line holds the whole engagement.** Wild and SpaceXAI run every step along one thin line, so order and progress are seen at once.
+- **Each step says what it produces.** Wild puts the outcome under every phase in the same place, so steps can be compared by what you hold.
+- **Labels point at their exact place.** Circle hangs labels on stems at two heights and Function pins one label onto one tick, so a label belongs to a point on the line.
+- **Doors named by the visitor's situation.** Patreon names its ways in by where the visitor is, and Gumroad draws the last stage as a loop that keeps going.
+
+**The design: One path, three ways in.** From 1180px the path is one straight line, built in unequal parts: five narrow steps that shape and build the product, each with its number, its name and what you get; then the endorsement as a wide terminus in larger type, on the line's largest station, with the way to Fast-Track under it; then after launch, past the end of the solid line, where the review and audit repeat. The line carries the page's colour code: orange through the five build steps, light blue from the hand-over to the endorsement, dashed light blue after launch. Three pins named by where the buyer is stand on their stations on stems: 'I have an idea' on step 01, 'I have a product' on the endorsement, 'I am already live' on review and audit, each a link to the service that starts there. Below 1180px the line runs down the left side, each step is one row with what you get beside it, and each pin sits on its step. The moment: as the path arrives, the pins' stems draw down onto their stations, one after another.
+
+| Part of the design | From |
+|---|---|
+| One straight line with a station per step and what you get under each | Wild |
+| The endorsement as a wide terminus on the largest station, where the line arrives | SpaceXAI |
+| After launch past the end of the solid line, dashed, with the loop | Gumroad |
+| Pins on stems, each landing on its exact station | Circle, Function |
+| The ways in named by where the buyer is | Patreon |
+| Orange line for the build steps, light blue from the hand-over | The page's two-sides code |
+
+**How it fits the page:** The line repeats the services' two rules end to end: orange for shaping and building, light blue for the certificate and the audit. It is straight and on white, so it does not repeat the home page's climbing sun path on an orange field, and the pins answer the plan's 'Which service do I need?' on the path itself.
+
+**To confirm with Masryef:**
+
+- The step names and deliverables are today's site's; the after-launch deliverable is the quarterly compliance report from the FAQ.
+- No durations: Masryef has given none for a standard engagement.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1100, 1024, 1023, 768, 390 and 360px, measured where the stems and line segments meet the stations, and compared it with About's 'Our story' and the home page's How we work.)
+
+- In about three seconds the section shows one straight line with three pins; the facts, colours, focus, the state without JavaScript and reduced motion are right, and every stem lands on its station's centre within half a pixel.
+- Major, close to a blocker: seven equal columns with pins above the line, round stations and labelled columns under it is the same skeleton as About's 'Our story' timeline, and the coloured labels and 'You get' echoed the services section just above.
+- Major: the endorsement was not the largest station (the after-launch ring was bigger), and the rings on all three pinned stations marked ways in rather than the destination.
+- Major: Fast-Track was missing from 'I have a product', though the brief says 'go to the endorsement, or Fast-Track'.
+- Major: from 1024 to 1100px the columns were about 105px wide, names ran to four or five lines, and the 'I am already live' pin ran 48px past the content edge and overlapped its neighbour.
+- Major: between 768 and 1023px the section was 1678px tall, one narrow column with half the width empty.
+- Minor: on phones the stations sat above the pins' centres; the rings broke the 16px marker rule; the moment barely showed, with 1px stems drawing 32 to 88px.
+
+**What changed after it**
+
+- The columns are unequal: five narrow build steps (number, name, what you get), the endorsement as a wide terminus in larger type, and after launch past the end of the solid line. The one-line descriptions stay only on the endorsement and after launch.
+- The endorsement's station is the largest (16px, the others 10px); the rings are gone; after launch is a small open station.
+- Under the endorsement: 'Standard financing or Ar-Rahnu? Fast-Track, in 3 days', linking to the Fast-Track section.
+- Below 1180px the line runs down the left side, so nothing is cramped; between 768 and 1179px the number and name share a line and what you get sits beside them (1197px at 1024).
+- On narrow screens each pin sits on its step and every station lines up with its step's number.
+- The stems are 1.5px and longer (about 66px), and draw one after another.
+- A vertical version with doors on the right was tried and dropped: 1226px tall at 1440 and mostly empty on the right.
+
 ---
 
 ## 5 · Fast-Track
@@ -200,6 +412,59 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - One of the page's two strong colour moments.
 - On a phone, the number and the action fit one screen.
 
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Teak | A small tab 'Integrate in under a week' over the headline 'From setup to launch in 7, 6, 5...', a short paragraph, one button, and three numbered moves on the right. | The time is the headline itself, counting down, so the speed is felt before anything else is read. | The time promise is the heading's first words. | [Open on Mobbin](https://mobbin.com/sites/sections/77605062-d064-422b-875f-7983b9f6351b) |
+| 2 | Giga | 'Lightning-quick deployment' over one glowing line, with three stops under it labelled Day 1, Day 6 and Day 12 in orange, each with what happens that day. | The days are the steps, set along one line, so the schedule reads as a short span of time rather than a process. | Days as the steps, on one line. | [Open on Mobbin](https://mobbin.com/sites/sections/b7389e02-f2ea-4571-8b63-fc6667f48528) |
+| 3 | Humble | 'What the 2 weeks looks like with humble', then a vertical timeline whose first stop is a large '1–2.' with a small 'Day' tag and a step name. | The day numbers are large and the word 'Day' is small, so the eye counts the days before it reads the steps. | The number large, its unit small. | [Open on Mobbin](https://mobbin.com/sites/sections/9ba75952-a7e5-4c37-bd80-79f22a33f93b) |
+| 4 | Cloudstudio | A blunt two-line headline, 'No decks. Three moves.', three numbered cards (scope, build, run) and one small closing line: 'Weeks, not quarters. That's the whole pitch.' | A short promise, three moves and one plain closing line keep the offer feeling simple and certain. | A short promise, a few days, one plain line at the foot. | [Open on Mobbin](https://mobbin.com/sites/sections/02af7de2-404c-4f43-8e02-8e6e2d15d446) |
+| 5 | Zaro | 'Start with one thing to prove. Scale when it has.' over two cards: 'Start here: Pilot', tinted, and 'Then: Enterprise', each with what it includes. | The quick, fixed way in and the full engagement sit side by side, so the visitor sees when each one fits. | Fast-Track against the standard engagement: when each one fits. | [Open on Mobbin](https://mobbin.com/sites/sections/0f80e77d-700f-4528-b4f8-86c96fdcc16e) |
+| 6 | Front | Two columns under 'Don't let a legacy help desk slow you down': Front's points with green ticks on a tinted panel, and the help desk's points with red crosses. | Ticks and crosses sort the lines before they are read, so a visitor sees at once whether they are on the right side. | Ticks for who it is for, a cross for who it is not for. | [Open on Mobbin](https://mobbin.com/sites/sections/887ca35c-b1cf-4975-82af-c178a50ff4a4) |
+
+**What makes them good**
+
+- **The time is the headline.** Teak counts down in its headline and Humble sets its day numbers large with a small 'Day' tag, so the speed is seen first.
+- **Days are the steps.** Giga lays three days along one line, so the schedule reads as a short span of time, not another process.
+- **Short and certain.** Cloudstudio keeps to a blunt promise, three moves and one plain closing line.
+- **Who it fits, at a glance.** Zaro sets the quick way in beside the full engagement, and Front sorts its lines with ticks and crosses.
+
+**The design: Three hops.** Fast-Track is the page's one orange field, the sunrise running from light gold at the top to deep orange at the foot. '3 days' is the largest thing on it, set at figure size as the first words of the heading, 'to your Shariah certificate.', with the offer's name beside it in a small white tag. One line says who it is for and why it is quick, then Let's talk on the Fast-Track path and a link to the Fast-Track page. Beside the promise (under it below 1100px), a white panel sorts the fit with ticks and a cross and sends new or complex products to a standard engagement. Along the foot, the hero's one long arc becomes three short white hops, one per day, over a countdown of large numerals with a small 'Day' tag, from 0 (you send a complete pack) to 3, where the last hop lands on the same light blue point as the hero: the certificate. One plain line names what is still being confirmed. The moment: the hops draw one after another, day by day, then the light blue point lands.
+
+| Part of the design | From |
+|---|---|
+| '3 days' as the heading's first words, at figure size, with the name beside it | Teak |
+| The days as a countdown: numeral large, 'Day' small | Humble, Giga |
+| Three short hops landing on the certificate's light blue point | New: the hero's arc, in three days |
+| Ticks for who it is for, a cross for who it is not, with the standard engagement as the other way | Front, Zaro |
+| One plain line at the foot naming what is still proposed | Cloudstudio |
+| The page's one orange field, top to bottom | The polish rules: at most two fields, never neighbours |
+
+**How it fits the page:** The hops answer the hero: the same arc and the same light blue landing point, but three short hops instead of one long span. It is the page's only orange field, so the speed offer is the page's strongest colour moment, and the white sections around it stay quiet.
+
+**To confirm with Masryef:**
+
+- From the brief: Fast-Track, 3 days, Islamic financing and Ar-Rahnu. Proposed: why it is quick (structures already approved), the four days, the pack, and the examples murabahah and tawarruq.
+- When the three days start, which products qualify, and whether to show a price.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1024, 768, 480, 479, 390 and 360px, measured the hops against the day points and the text, sampled the colours, and traced the drawing frame by frame.)
+
+- The section works and should stay: '3 days' is the first thing seen at every width, the hops land exactly on their points, the drawing plays in order, ink on the gradient is at least 6.4:1, and it is the page's only orange field.
+- Major: at 85% white over orange the hops sampled as #FEF0E1, cream beside the pure white panel: the broken white the client ruled out.
+- Major: the day labels started 24px under the hops' tips, inside the 48px clearance.
+- Major: the line at the foot questioned the audience and the three-day promise itself, while not naming what is actually proposed (the day plan, the pack, why it is quick).
+- Major: white points on a line with labels under them, ending on a light blue point, repeated the grammar of How we work just above; 'Day 0' to 'Day 3' were all one size.
+- Minor: day lines stepped out of line when a neighbour wrapped; on phones the certificate was marked only by a thin light blue rule; the fit panel was cramped at 1024; the name 'Fast-Track' appeared only inside the lede; the top half echoed About's Beyond field.
+
+**What changed after it**
+
+- The hops are solid white.
+- The days sit 48px under the hops' tips (32px on phones).
+- The foot line now reads: 'The day plan, the pack and the approved structures it starts from are being confirmed.'
+- The days are a countdown: the numeral at heading size with a small 'Day' tag; only the certificate keeps a point, the light blue one.
+- Each day's lines start at the top of its cell; on phones the certificate keeps its light blue point on its rule.
+- The fit panel stacks under the promise from 1100px down, which also sets the field further apart from About's Beyond.
+- 'Fast-Track' sits beside '3 days' in a small white tag, read by screen readers as part of the heading.
+
 ---
 
 ## 6 · Close
@@ -226,6 +491,39 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Not the About close (no orange tile beside three rows) and not the home contact (no form, no clocks, no orange field).
 - The choice is a real form control, so a keyboard and a screen reader can use it.
 - On a phone, the line, the choice and the button fit one screen.
+
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Fiasco | A form that opens with 'Let's talk about your next project...', then asks 'What sort of service?' and the budget and timing as rows of chips to tap, not fields to type. | The first line is about the visitor's project, and the key facts are chosen with one tap each, so the form feels like a conversation, not paperwork. | The visitor's project in the line, and the product type as chips. | [Open on Mobbin](https://mobbin.com/sites/sections/0eedc91f-6597-4066-a19d-bef70f75db55) |
+| 2 | Ploy | 'See Ploy in action.' beside a card that asks one question first, 'Which best describes you?', with five options and a '1/4' progress mark. | One easy question comes before any name or email, so starting costs one tap. | One question first, before the form. | [Open on Mobbin](https://mobbin.com/sites/sections/a2d5e64d-e57e-4908-83aa-6eabf7b440a1) |
+| 3 | V7 | A centred headline, 'Run reliable AI agents that automate ___ work', where the missing word is typed in colour, letter by letter, inside the sentence. | The changing word sits inside the headline, so the visitor reads their own case as part of the promise. | The blank is part of the headline, and it changes. | [Open on Mobbin](https://mobbin.com/sites/sections/26660d92-77ce-470d-a481-fa9873bd1b3e) |
+| 4 | Relume | 'Build a marketing site you'd actually PUBLISH' over a single input that reads 'Tell Relume what you're building...' with a Generate button. | The section asks what you are building in plain words, right under the line, so the first step is to describe your own product. | Ask what they are building, right under the line. | [Open on Mobbin](https://mobbin.com/sites/sections/503169fd-f0a9-49dd-9e68-33d1b8de0e3c) |
+| 5 | Fiasco | A yellow band with one line, 'Let's get going on your next project', and one small 'Talk to us' button under it. | One line and one button, so there is nothing to choose between at the end of the page. | One primary action; everything else stays quiet. | [Open on Mobbin](https://mobbin.com/sites/sections/755f3c1e-059d-4997-82bd-dfb55cd761bf) |
+| 6 | Samara | 'Want to build something great? Get in touch.' beside a form where one key fact, 'About how many units are you considering?', is three buttons (1–4, 5–20, 20+). | The fact that routes the request is asked as buttons, so it is answered quickly and the same way by everyone. | The fact that routes the request, as buttons. | [Open on Mobbin](https://mobbin.com/sites/sections/eea9720f-8f70-49b7-a3aa-c4038a6b085f) |
+
+**What makes them good**
+
+- **The line is about the visitor's project.** Fiasco opens with 'your next project', and V7 puts the changing word inside its headline, so the visitor reads their own case.
+- **One easy question first.** Ploy and Relume ask one plain question before anything else, so starting costs one tap or one line.
+- **Choices you tap, not type.** Fiasco and Samara ask the facts that route a request as chips or buttons.
+- **One action at the end.** Fiasco's band ends with one line and one button.
+
+**The design: Fill in the blank.** The close is the brief's own line, 'Let's talk about what you're building.', set as the section's one sentence, its last words standing on a sunrise underline: the blank. Under it, 'What are you building?' and the product types from the brief's call to action as chips. Picking one rewrites the sentence ('Let's talk about your P2P or crowdfunding platform.') and the underline draws itself again under the new words. Let's talk is the one primary action: it opens the working form on the home page with the advisory path and the product already set. Beside it, three quiet ways in: Fast-Track, Masryef Academy and email. It is a real form, so the choice travels even without JavaScript.
+
+| Part of the design | From |
+|---|---|
+| The brief's line as the sentence, the visitor's product as its last words | Fiasco (form), V7 |
+| One question first: what are you building? | Ploy, Relume |
+| The product types as chips, tapped not typed | Fiasco (form), Samara |
+| One primary action, Let's talk; the other ways in as quiet links | Fiasco (band) |
+| The sunrise as the blank's underline, drawn again on each choice | The page's one gradient, the arc that draws itself |
+
+**How it fits the page:** It closes where the hero opened: a typographic statement, with the sunrise as its only colour. It is white, with no tile, no form fields and no clocks, so it repeats neither the About close nor the home page's contact field, and the choice the visitor makes here is the first answer the home page's form needs.
+
+**To confirm with Masryef:**
+
+- The product types are the brief's, as the site plan's form lists them.
+- No reply time is promised; Masryef has not confirmed one.
 
 ---
 

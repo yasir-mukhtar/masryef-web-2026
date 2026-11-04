@@ -3,6 +3,8 @@
    the page still reads in full: the first panel, question and award are open, the numbers show
    their final values and the contact form falls back to a mailto: action. */
 
+import { productTypes } from '../data/products.js';
+
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
@@ -300,10 +302,13 @@ function contact() {
     setAbout('');
     field('message').focus();
   });
-  // a link with ?path= (the About page's three ways in) opens the form with its About line set
+  // a link with ?path= (the About page's three ways in) opens the form with its About line set;
+  // the Expertise page's close also sends ?product= on the advisory path (src/data/products.js)
   const PATHS = { advisory: 'Shariah advisory', 'fast-track': 'Fast-Track certification', academy: 'Masryef Academy' };
-  const p = new URLSearchParams(location.search).get('path');
-  if (p && Object.hasOwn(PATHS, p)) setAbout(PATHS[p]);
+  const params = new URLSearchParams(location.search);
+  const p = params.get('path');
+  const product = productTypes.find(t => t.id === params.get('product') && t.phrase);
+  if (p && Object.hasOwn(PATHS, p)) setAbout(p === 'advisory' && product ? `${PATHS[p]} · ${product.label}` : PATHS[p]);
 
   // the time in each office, with a sunrise, sun, sunset or moon for the hour
   const offices = $$('[data-clock]', root).map(el => ({

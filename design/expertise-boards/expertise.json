@@ -802,7 +802,123 @@
         "Not the About close (no orange tile beside three rows) and not the home contact (no form, no clocks, no orange field).",
         "The choice is a real form control, so a keyboard and a screen reader can use it.",
         "On a phone, the line, the choice and the button fit one screen."
-      ]
+      ],
+      "refs": [
+        {
+          "site": "Fiasco",
+          "mobbin_url": "https://mobbin.com/sites/sections/0eedc91f-6597-4066-a19d-bef70f75db55",
+          "file": "refs/s06/01-fiasco-form.jpg",
+          "shows": "A form that opens with 'Let's talk about your next project...', then asks 'What sort of service?' and the budget and timing as rows of chips to tap, not fields to type.",
+          "good": "The first line is about the visitor's project, and the key facts are chosen with one tap each, so the form feels like a conversation, not paperwork.",
+          "take": "The visitor's project in the line, and the product type as chips."
+        },
+        {
+          "site": "Ploy",
+          "mobbin_url": "https://mobbin.com/sites/sections/a2d5e64d-e57e-4908-83aa-6eabf7b440a1",
+          "file": "refs/s06/02-ploy.jpg",
+          "shows": "'See Ploy in action.' beside a card that asks one question first, 'Which best describes you?', with five options and a '1/4' progress mark.",
+          "good": "One easy question comes before any name or email, so starting costs one tap.",
+          "take": "One question first, before the form."
+        },
+        {
+          "site": "V7",
+          "mobbin_url": "https://mobbin.com/sites/sections/26660d92-77ce-470d-a481-fa9873bd1b3e",
+          "file": "refs/s06/03-v7.jpg",
+          "shows": "A centred headline, 'Run reliable AI agents that automate ___ work', where the missing word is typed in colour, letter by letter, inside the sentence.",
+          "good": "The changing word sits inside the headline, so the visitor reads their own case as part of the promise.",
+          "take": "The blank is part of the headline, and it changes."
+        },
+        {
+          "site": "Relume",
+          "mobbin_url": "https://mobbin.com/sites/sections/503169fd-f0a9-49dd-9e68-33d1b8de0e3c",
+          "file": "refs/s06/04-relume.jpg",
+          "shows": "'Build a marketing site you'd actually PUBLISH' over a single input that reads 'Tell Relume what you're building...' with a Generate button.",
+          "good": "The section asks what you are building in plain words, right under the line, so the first step is to describe your own product.",
+          "take": "Ask what they are building, right under the line."
+        },
+        {
+          "site": "Fiasco",
+          "mobbin_url": "https://mobbin.com/sites/sections/755f3c1e-059d-4997-82bd-dfb55cd761bf",
+          "file": "refs/s06/05-fiasco-band.jpg",
+          "shows": "A yellow band with one line, 'Let's get going on your next project', and one small 'Talk to us' button under it.",
+          "good": "One line and one button, so there is nothing to choose between at the end of the page.",
+          "take": "One primary action; everything else stays quiet."
+        },
+        {
+          "site": "Samara",
+          "mobbin_url": "https://mobbin.com/sites/sections/eea9720f-8f70-49b7-a3aa-c4038a6b085f",
+          "file": "refs/s06/06-samara.jpg",
+          "shows": "'Want to build something great? Get in touch.' beside a form where one key fact, 'About how many units are you considering?', is three buttons (1–4, 5–20, 20+).",
+          "good": "The fact that routes the request is asked as buttons, so it is answered quickly and the same way by everyone.",
+          "take": "The fact that routes the request, as buttons."
+        }
+      ],
+      "good": [
+        [
+          "The line is about the visitor's project.",
+          "Fiasco opens with 'your next project', and V7 puts the changing word inside its headline, so the visitor reads their own case."
+        ],
+        [
+          "One easy question first.",
+          "Ploy and Relume ask one plain question before anything else, so starting costs one tap or one line."
+        ],
+        [
+          "Choices you tap, not type.",
+          "Fiasco and Samara ask the facts that route a request as chips or buttons."
+        ],
+        [
+          "One action at the end.",
+          "Fiasco's band ends with one line and one button."
+        ]
+      ],
+      "design": {
+        "name": "Fill in the blank",
+        "summary": "The close is the brief's own line, centred as the page's bookend to the hero (without its arc): 'Let's talk about' on one line and, on the next, the blank, 'what you're building.', standing on a sunrise underline. Under it, 'What are you building?' and the product types from the brief's call to action as one row of chips. Picking one rewrites the blank ('your crowdfunding or P2P platform.') and the underline draws itself again under the new words; the sentence keeps its height for every choice. Let's talk is the one primary action: it opens the working form on the home page with the advisory path and the product already set. Under it, three quiet ways in: Fast-Track, Masryef Academy and email. It is a real form, so the choice travels even without JavaScript.",
+        "recipe": [
+          [
+            "The brief's line as the sentence, the visitor's product as its last words",
+            "Fiasco (form), V7"
+          ],
+          [
+            "One question first: what are you building?",
+            "Ploy, Relume"
+          ],
+          [
+            "The product types as chips, tapped not typed",
+            "Fiasco (form), Samara"
+          ],
+          [
+            "One primary action, Let's talk; the other ways in as quiet links",
+            "Fiasco (band)"
+          ],
+          [
+            "The sunrise as the blank's underline, drawn again on each choice",
+            "The page's one gradient, the arc that draws itself"
+          ]
+        ],
+        "page_tie": "It closes where the hero opened: a centred, typographic statement with the sunrise as its only colour, but no arc. It is white, with no tile, no form fields and no clocks, so it repeats neither the About close nor the home page's contact field, and the choice made here is the first answer the home page's form needs.",
+        "confirm": [
+          "The product types are the brief's, as the site plan's form lists them.",
+          "No reply time is promised; Masryef has not confirmed one."
+        ]
+      },
+      "critique": {
+        "by": "An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1024, 768, 390 and 360px, chose every product type, used the keyboard, submitted with and without a choice and without JavaScript, and read the home form's About line after each.",
+        "found": [
+          "The close does its job: it uses the brief's line, the choice is a real radio group, submitting works with and without JavaScript, the live text reads the whole sentence, and it repeats neither the About close nor the home contact.",
+          "Major: the section jumped under the pointer: a longer phrase added a line (524 to 576px at 1440), so the chips and Let's talk moved, and on a phone a different chip ended up under the finger.",
+          "Major: the sentence wrapped badly: 'your P2P / or crowdfunding platform.' on desktop, a line ending on 'or' at 390, and 'what' left alone with a stub of underline at 768 and 390.",
+          "Major: left-aligned at heading size with a ragged chip row and about 40% of the width empty, it read as the top of the footer rather than the page's ending.",
+          "Minor: hover stuck on touch; the chip edge is light (about 1.5:1); 'your digital asset' read as one token; the descenders touched the underline."
+        ],
+        "changed": [
+          "The close is centred, the page's bookend to the hero without the arc; the chips use the rules' 14px, so all nine sit on one row at desktop.",
+          "'Let's talk about' has its own line and the blank starts the next, so the sentence keeps one height for every choice at 1440, 1024, 390 and 360px; on phones it keeps room for three lines, and below 375px it steps down to the next type size.",
+          "No line ends on 'or' (a no-break space keeps 'or' with the next word), and the P2P phrase reads 'your crowdfunding or P2P platform'.",
+          "Hover applies only on devices that hover; 'digital asset platform'; 10px between the words and the underline.",
+          "Kept on purpose: the chip edge is the site's own chip edge (as on the firsts' filter and the home page's chips)."
+        ]
+      }
     }
   ]
 }

@@ -192,6 +192,15 @@ const ways: Record<number, { label: string; href: string }> = {
     font-weight: 500;
     text-wrap: balance;
   }
+  /* the five build steps keep their names to one height, so what you get lines up across them */
+  .step--build .step__name {
+    min-height: 44px;
+  }
+  @media (min-width: 1180px) and (max-width: 1319px) {
+    .step--build .step__name {
+      min-height: 66px;
+    }
+  }
   .step--after .step__name {
     font-size: var(--fs-title);
     line-height: 1.25;
@@ -457,6 +466,9 @@ const ways: Record<number, { label: string; href: string }> = {
       font-size: var(--fs-title);
       line-height: 1.25;
       letter-spacing: -0.01em;
+    }
+    .step--build .step__name {
+      min-height: 0;
     }
   }
   @media (max-width: 767px) {
