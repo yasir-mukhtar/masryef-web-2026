@@ -1,0 +1,392 @@
+---
+/* Fast-Track (docs/13, section 5): the page's one orange field. "3 days" is the largest thing on
+   it, set as the first words of the heading. The picture answers the hero: the hero's one long arc
+   from concept to certificate becomes three short hops here, one per day, landing on the same
+   light blue point, the certificate. Beside the promise, who it is for and who it is not for, with
+   the standard engagement as the way for new or complex products. From the brief: Fast-Track,
+   3 days, Islamic financing and Ar-Rahnu. Proposed (docs/10, 4.4), and marked once at the foot:
+   the mechanism (structures already approved), the four days and the pack. The field runs the
+   sunrise from top to bottom, so the type sits on the light gold and the white hops on the deeper
+   orange. The moment: the three hops draw one after another as the field arrives, then the light
+   blue point lands (src/scripts/polish/expertise.js). */
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { lens } from '../../scripts/polish/lens.js';
+
+const days = [
+  { n: 'Day 0', what: 'You send a complete pack' },
+  { n: 'Day 1', what: 'We review it' },
+  { n: 'Day 2', what: 'Questions and fixes' },
+  { n: 'Day 3', what: 'Your Shariah certificate' },
+];
+// three hops in the logo's proportions, tips 300 apart on one baseline
+const HOP = 300;
+const RISE = 38;
+const T = 20;
+const rho = ((HOP / 2) ** 2 + RISE ** 2) / (2 * RISE);
+const half = Math.asin(HOP / 2 / rho);
+const H = RISE + T + 2;
+const tipY = H;
+const hops = [0, 1, 2].map((k) => {
+  const cx = k * HOP + HOP / 2;
+  const cy = tipY + rho * Math.cos(half);
+  return {
+    d: lens(cx, cy, rho, T, 0, half).d,
+    pen: `M${k * HOP} ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${(k + 1) * HOP} ${tipY.toFixed(2)}`,
+  };
+});
+const forYou = [
+  'You offer Islamic financing: a money lender, credit company or cooperative',
+  'You run Ar-Rahnu, Islamic pawnbroking',
+  'Your product follows a common structure, such as murabahah or tawarruq',
+];
+---
+
+<section class="xsec xsec--field fasttrack" id="fast-track" aria-labelledby="ft-title" data-fasttrack>
+  <div class="container">
+    <div class="ft">
+      <div class="ft__top">
+        <div class="ft__promise">
+          <h2 class="ft__title" id="ft-title">
+            <span class="ft__figure">3 days</span>
+            <span class="ft__rest">to your Shariah certificate.</span>
+          </h2>
+          <p class="ft__lede">
+            Fast-Track is for standard Islamic financing and Ar-Rahnu products. It is quick because it starts from
+            structures we have already approved.
+          </p>
+          <div class="ft__ctas">
+            <Button href="/?path=fast-track#contact">Let’s talk</Button>
+            <a class="ft__more" href="/expertise/fast-track/">How Fast-Track works <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+
+        <div class="ft__fit">
+          <p class="ft__fit-title">For you if</p>
+          <ul class="ft__list ft__list--yes">
+            {
+              forYou.map((x) => (
+                <li>
+                  <Icon name="check" size={20} stroke={2} />
+                  <span>{x}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="ft__fit-title">Not for you if</p>
+          <ul class="ft__list ft__list--no">
+            <li>
+              <Icon name="x" size={20} stroke={2} />
+              <span>
+                Your product is new or complex. It goes to a{' '}
+                <a href="/expertise/shariah-endorsement/">standard engagement</a> instead.
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="days" data-arrive>
+        <svg class="days__hops" viewBox={`0 0 ${HOP * 3} ${H}`} fill="none" aria-hidden="true" focusable="false">
+          <defs>
+            {
+              hops.map((h, i) => (
+                <mask id={`ft-pen-${i}`} maskUnits="userSpaceOnUse" x="-10" y="-10" width={HOP * 3 + 20} height={H + 20}>
+                  <path class="days__pen" d={h.pen} stroke="#fff" stroke-width={T * 2.6} fill="none" pathLength="1" />
+                </mask>
+              ))
+            }
+          </defs>
+          {hops.map((h, i) => <path d={h.d} fill="#FFFFFF" fill-opacity="0.85" mask={`url(#ft-pen-${i})`} />)}
+        </svg>
+        <ol class="days__list">
+          {
+            days.map((d, i) => (
+              <li class:list={['day', { 'day--cert': i === 3 }]}>
+                <i class="day__dot" aria-hidden="true" />
+                <span class="day__n">{d.n}</span>
+                <span class="day__what">{d.what}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <p class="ft__note">Which products qualify, what goes in the pack and when the three days start are being confirmed.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* the field: the sunrise from top to bottom, light gold behind the type, deeper orange under the hops */
+  .ft {
+    position: relative;
+    overflow: hidden;
+    padding: var(--sp-64);
+    border-radius: var(--r-24);
+    background: linear-gradient(180deg, #ffc46b 0%, #f9a23b 58%, #f47b20 100%);
+    color: var(--ink);
+  }
+  .ft__top {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--sp-64);
+    align-items: start;
+  }
+  .ft__title {
+    margin: 0;
+    font-weight: 500;
+  }
+  /* "3 days" is the biggest thing in the section: the page's one figure */
+  .ft__figure {
+    display: block;
+    font-size: var(--fs-figure);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .ft__rest {
+    display: block;
+    margin-top: var(--sp-8);
+    font-size: var(--fs-heading);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .ft__lede {
+    max-width: 520px;
+    margin: var(--head-gap) 0 0;
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+  .ft__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-12) var(--sp-24);
+    margin-top: var(--lede-to-actions);
+  }
+  /* on the orange the primary stays ink on hover (the rising sun would vanish into the field) */
+  .ft :global(.btn--primary::before) {
+    display: none;
+  }
+  .ft :global(.btn--primary:hover) {
+    color: var(--white);
+    box-shadow: inset 0 -3px 0 var(--gold);
+  }
+  .ft :focus-visible {
+    outline-color: var(--ink);
+  }
+  .ft__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: var(--fs-body);
+    line-height: 24px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+  .ft__more :global(svg) {
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .ft__more:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  /* who it is for and who it is not for, on a pure white panel (never a tinted, broken white) so the
+     ticks and crosses read crisply */
+  .ft__fit {
+    padding: var(--sp-32);
+    border-radius: var(--r-24);
+    background: var(--white);
+  }
+  .ft__fit-title {
+    margin: 0 0 var(--sp-12);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .ft__list + .ft__fit-title {
+    margin-top: var(--sp-24);
+  }
+  .ft__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ft__list li {
+    display: flex;
+    gap: var(--sp-12);
+    font-size: var(--fs-body);
+    line-height: 24px;
+  }
+  .ft__list li + li {
+    margin-top: var(--sp-12);
+  }
+  .ft__list :global(svg) {
+    flex: none;
+    margin-top: 2px;
+  }
+  .ft__list--yes :global(svg) {
+    color: var(--rust);
+  }
+  .ft__list--no :global(svg) {
+    color: var(--slate);
+  }
+  .ft__list a {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    text-decoration-color: var(--hairline-strong);
+  }
+  .ft__list a:hover {
+    text-decoration-color: var(--tangerine);
+  }
+
+  /* the days: three hops between four days, the last one landing on the certificate */
+  .days {
+    --gap: var(--sp-24);
+    --col: calc((100% - 3 * var(--gap)) / 4);
+    --step: calc(var(--col) + var(--gap));
+    position: relative;
+    margin-top: var(--sp-64);
+  }
+  .days__hops {
+    display: block;
+    width: calc(3 * var(--step));
+    height: auto;
+    overflow: visible;
+  }
+  .days__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .day {
+    position: relative;
+    display: grid;
+    row-gap: var(--sp-4);
+    padding-top: var(--sp-24);
+  }
+  .day__dot {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--white);
+    transform: translate(-50%, -50%);
+  }
+  .day--cert .day__dot {
+    width: 20px;
+    height: 20px;
+    background: var(--sky);
+    box-shadow: 0 0 0 3px var(--white);
+  }
+  .day__n {
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .day__what {
+    font-size: var(--fs-body);
+    line-height: 24px;
+  }
+  .ft__note {
+    margin: var(--sp-48) 0 0;
+    padding-top: var(--sp-16);
+    border-top: 1px solid rgba(11, 24, 56, 0.2);
+    font-size: var(--fs-small);
+    line-height: 20px;
+  }
+
+  /* the moment: the hops draw one after another, day by day, then the certificate's point lands */
+  .days.is-armed .days__pen {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 1;
+  }
+  .days.is-armed.is-in .days__pen {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--t-enter) var(--ease-draw);
+  }
+  .days.is-armed.is-in #ft-pen-1 .days__pen {
+    transition-delay: 500ms;
+  }
+  .days.is-armed.is-in #ft-pen-2 .days__pen {
+    transition-delay: 1000ms;
+  }
+  .days.is-armed .day--cert .day__dot {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  .days.is-armed.is-in .day--cert .day__dot {
+    transform: translate(-50%, -50%);
+    transition: transform var(--t-state) var(--ease-arrive) 1650ms;
+  }
+
+  @media (max-width: 1023px) {
+    .ft__top {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-48);
+    }
+    .ft__promise {
+      max-width: 640px;
+    }
+  }
+  @media (max-width: 767px) {
+    .ft {
+      padding: var(--sp-32) var(--sp-24);
+    }
+    .ft__lede {
+      font-size: var(--fs-body);
+      line-height: 26px;
+    }
+    .ft__fit {
+      padding: var(--sp-24);
+    }
+    /* the hops stay a picture across the field; the days stack under it, two by two */
+    .days {
+      --gap: var(--sp-16);
+      margin-top: var(--sp-48);
+    }
+    .days__list {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .day__n {
+      font-size: var(--fs-body);
+      line-height: 24px;
+    }
+    .day__what {
+      font-size: var(--fs-small);
+      line-height: 20px;
+    }
+  }
+  @media (max-width: 479px) {
+    .days__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--sp-24);
+    }
+    .days__hops {
+      display: none;
+    }
+    .day__dot {
+      display: none;
+    }
+    .day {
+      padding-top: 0;
+      padding-left: var(--sp-16);
+      border-left: 2px solid rgba(255, 255, 255, 0.85);
+    }
+    .day--cert {
+      border-left-color: var(--sky);
+    }
+  }
+</style>

@@ -1,0 +1,501 @@
+---
+/* How we work (docs/13, section 4): one path, three ways in. From 1180px the path is one straight
+   line: five narrow steps that shape and build the product (number, name, what you get), then the
+   endorsement as a wide terminus in larger type, the line's largest station, then after launch,
+   past the end of the solid line, where the review and audit repeat. The line carries the page's
+   colour code: orange through the five build steps, light blue from the hand-over to the
+   endorsement, dashed light blue after launch. Three pins named by where the buyer is ("I have an
+   idea", "I have a product", "I am already live") stand on the stations where each one starts, on
+   stems, and open the service that starts there; under the endorsement, a line points to
+   Fast-Track. The unequal columns, the terminus and the pins keep it apart from the About
+   timeline's equal columns; it is straight and on white, unlike the home page's sun path.
+   Below 1180px the line runs down the left side, each row is one step, and each pin sits on its
+   step. The moment: as the path arrives, the pins' stems draw down onto their stations
+   (src/scripts/polish/expertise.js); every word is there from the start. */
+import Icon from '../Icon.astro';
+import art from '../../data/art.json';
+
+// after launch: the home page's after-launch line; its reports are the quarterly compliance
+// reports named in today's FAQ and on the About page
+const after = {
+  n: 'After launch',
+  title: 'Shariah review and audit',
+  text: 'Independent review and audit keep it compliant as it grows.',
+  get: 'Compliance reports',
+};
+const rows = [...art.path.steps, after].map((s, i) => ({
+  ...s,
+  i,
+  side: i < 5 ? 'business' : 'shariah',
+  kind: i < 5 ? 'build' : i === 5 ? 'end' : 'after',
+}));
+// the three ways in, on the step where each one starts (6 = after launch)
+const ways: Record<number, { label: string; href: string }> = {
+  0: { label: 'I have an idea', href: '/expertise/strategy/' },
+  5: { label: 'I have a product', href: '/expertise/shariah-endorsement/' },
+  6: { label: 'I am already live', href: '/expertise/shariah-review-audit/' },
+};
+---
+
+<section class="xsec how" id="how" aria-labelledby="how-title" data-how>
+  <div class="container">
+    <div class="xhead xhead--split">
+      <h2 class="t-heading" id="how-title">One path, three ways in.</h2>
+      <p class="t-lede">
+        We advise and we implement, from the first workshop to the endorsement, then review and audit after launch.
+        Join at the step you have reached.
+      </p>
+    </div>
+
+    <div class="path" data-arrive>
+      <div class="path__track" aria-hidden="true">
+        <i class="seg seg--build"></i>
+        <i class="seg seg--hand"></i>
+        <i class="seg seg--after"></i>
+      </div>
+      <ol class="path__steps">
+        {
+          rows.map((r) => (
+            <li class:list={['step', `step--${r.side}`, `step--${r.kind}`, { 'step--way': ways[r.i] }]}>
+              {ways[r.i] && (
+                <a class:list={['way', `way--${r.side}`]} href={ways[r.i].href}>
+                  <span class="way__pill">
+                    <b aria-hidden="true" />
+                    {ways[r.i].label}
+                    <Icon name="arrow" size={16} />
+                  </span>
+                  <i class="way__stem" aria-hidden="true" />
+                </a>
+              )}
+              <span class="step__dot" aria-hidden="true" />
+              <div class="step__body">
+                <span class="step__n">
+                  {r.kind === 'after' && <Icon name="loop" size={16} stroke={2} />}
+                  {r.n}
+                </span>
+                <h3 class="step__name">{r.title}</h3>
+                {r.kind !== 'build' && <p class="step__text">{r.text}</p>}
+              </div>
+              <p class="step__get">
+                <span>You get</span>
+                {r.get}
+              </p>
+              {r.kind === 'end' && (
+                <a class="step__also" href="#fast-track">
+                  Standard financing or Ar-Rahnu? <span>Fast-Track, in 3 days</span>
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---------- from 1180px: one straight line ---------- */
+  .path {
+    --gap: var(--sp-24);
+    /* five build steps at 1 part each, the endorsement at 2.2, after launch at 1.6 */
+    --part: calc((100% - 6 * var(--gap)) / 8.8);
+    --x5: calc(5 * (var(--part) + var(--gap))); /* where the endorsement starts */
+    --x6: calc(var(--x5) + 2.2 * var(--part) + var(--gap)); /* where after launch starts */
+    --pins: 112px;
+    position: relative;
+  }
+  .path__track {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: var(--pins);
+    height: 2px;
+  }
+  .seg {
+    position: absolute;
+    top: 0;
+    height: 2px;
+    border-radius: var(--r-pill);
+  }
+  /* orange through the five build steps, light blue from the hand-over (05) to the endorsement,
+     dashed light blue after launch */
+  .seg--build {
+    left: 0;
+    width: calc(4 * (var(--part) + var(--gap)));
+    background: var(--logo);
+  }
+  .seg--hand {
+    left: calc(4 * (var(--part) + var(--gap)));
+    width: calc(var(--x5) - 4 * (var(--part) + var(--gap)));
+    background: var(--sky);
+  }
+  .seg--after {
+    left: var(--x5);
+    width: calc(var(--x6) - var(--x5));
+    background: repeating-linear-gradient(90deg, var(--sky) 0 6px, transparent 6px 12px);
+  }
+  .path__steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(0, 2.2fr) minmax(0, 1.6fr);
+    column-gap: var(--gap);
+    margin: 0;
+    padding: var(--pins) 0 0;
+    list-style: none;
+  }
+  .step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--sp-32);
+  }
+  .step__dot {
+    position: absolute;
+    left: 0;
+    top: 1px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--logo);
+    box-shadow: 0 0 0 4px var(--white);
+    transform: translate(-50%, -50%);
+  }
+  .step--shariah .step__dot {
+    background: var(--sky);
+  }
+  /* the endorsement is where the line arrives: the largest station (16px); after launch, a small
+     open one */
+  .step--end .step__dot {
+    width: 16px;
+    height: 16px;
+  }
+  .step--after .step__dot {
+    background: var(--white);
+    border: 2px solid var(--sky);
+  }
+  .step__n {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--mist);
+  }
+  .step--after .step__n {
+    color: var(--sky-ink);
+  }
+  .step__name {
+    margin: var(--sp-8) 0 0;
+    font-size: var(--fs-body);
+    line-height: 22px;
+    font-weight: 500;
+    text-wrap: balance;
+  }
+  .step--after .step__name {
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  /* the terminus: the endorsement in larger type */
+  .step--end .step__name {
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .step__text {
+    margin: var(--sp-8) 0 0;
+    font-size: var(--fs-body);
+    line-height: 24px;
+    color: var(--slate);
+  }
+  .step__get {
+    margin: var(--sp-16) 0 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .step__get span {
+    display: block;
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    letter-spacing: 0.01em;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  .step--end .step__get {
+    font-size: var(--fs-body);
+    line-height: 24px;
+  }
+  .step__also {
+    align-self: flex-start;
+    margin-top: var(--sp-16);
+    padding: var(--sp-4) 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+  }
+  .step__also span {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--hairline-strong);
+    white-space: nowrap;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .step__also:hover span {
+    text-decoration-color: var(--tangerine);
+  }
+
+  /* the pins: a link standing on its station on a stem */
+  .way {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    height: calc(var(--pins) - 1px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transform: translateX(-22px);
+  }
+  .way__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    height: 44px;
+    padding: 0 var(--sp-16);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-pill);
+    background: var(--white);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background var(--t-hover) ease,
+      border-color var(--t-hover) ease;
+  }
+  .way__pill b {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--logo);
+  }
+  .way--shariah .way__pill b {
+    background: var(--sky);
+  }
+  .way__pill :global(svg) {
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .way:hover .way__pill {
+    border-color: var(--ink);
+    background: var(--sand);
+  }
+  .way--shariah:hover .way__pill {
+    background: var(--sky-tint);
+  }
+  .way:hover .way__pill :global(svg) {
+    transform: translateX(3px);
+  }
+  .way:focus-visible {
+    outline: none;
+  }
+  .way:focus-visible .way__pill {
+    outline: 2px solid var(--tangerine);
+    outline-offset: 3px;
+  }
+  .way__stem {
+    flex: 1;
+    width: 1.5px;
+    margin-left: 21.25px;
+    background: var(--ink);
+    transform-origin: top center;
+  }
+
+  /* the moment: the stems draw down onto their stations, one after another */
+  .how.is-armed .way__stem {
+    transform: scaleY(0);
+  }
+  .how.is-armed.is-in .way__stem {
+    transform: scaleY(1);
+    transition: transform var(--t-enter) var(--ease-draw);
+  }
+  .how.is-armed.is-in .step--end .way__stem {
+    transition-delay: 160ms;
+  }
+  .how.is-armed.is-in .step--after .way__stem {
+    transition-delay: 320ms;
+  }
+
+  /* ---------- below 1180px: the line runs down the left side ---------- */
+  @media (max-width: 1179px) {
+    .path__track {
+      display: none;
+    }
+    .path__steps {
+      grid-template-columns: 1fr;
+      padding: 0;
+    }
+    .step {
+      --dot-y: calc(var(--sp-16) + 15px);
+      --up: var(--logo);
+      --down: var(--logo);
+      --dash: repeating-linear-gradient(180deg, var(--sky) 0 6px, transparent 6px 12px);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+      grid-template-areas: 'body get' 'also .';
+      column-gap: var(--sp-32);
+      align-items: start;
+      padding: var(--sp-16) 0 var(--sp-16) var(--sp-48);
+    }
+    /* the number and the name share a line */
+    .step__body {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr);
+      align-items: baseline;
+    }
+    .step__name,
+    .step__text {
+      grid-column: 2;
+    }
+    .step__n {
+      grid-row: 1;
+    }
+    .step__name {
+      grid-row: 1;
+      margin-top: 0;
+    }
+    .step--way {
+      grid-template-areas: 'way way' 'body get' 'also .';
+    }
+    /* each row draws the half of the line above its station and the half below it */
+    .step::before,
+    .step::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 2px;
+      transform: translateX(-1px);
+    }
+    .step::before {
+      top: 0;
+      height: var(--dot-y);
+      background: var(--up);
+    }
+    .step::after {
+      top: var(--dot-y);
+      bottom: 0;
+      background: var(--down);
+    }
+    .step:first-child::before,
+    .step--after::after {
+      display: none;
+    }
+    .step:nth-child(5) {
+      --down: var(--sky);
+    }
+    .step--end {
+      --up: var(--sky);
+      --down: var(--dash);
+    }
+    .step--after {
+      --up: var(--dash);
+    }
+    .step__dot {
+      top: var(--dot-y);
+    }
+    .step__body {
+      grid-area: body;
+    }
+    .step__get {
+      grid-area: get;
+      margin-top: 0;
+      padding-top: 2px;
+    }
+    .step__also {
+      grid-area: also;
+    }
+    /* each pin sits on its step, above the number */
+    .way {
+      position: static;
+      grid-area: way;
+      height: auto;
+      transform: none;
+      margin-bottom: var(--sp-12);
+    }
+    .way__stem {
+      display: none;
+    }
+    .step--way {
+      --dot-y: calc(var(--sp-16) + 44px + var(--sp-12) + 15px);
+    }
+    /* after launch: its label on a line of its own above the name */
+    .step--after {
+      --dot-y: calc(var(--sp-16) + 44px + var(--sp-12) + 10px);
+    }
+    .step--after .step__n {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+    .step--after .step__name {
+      grid-row: 2;
+      margin-top: var(--sp-4);
+    }
+    .step--after .step__text {
+      grid-row: 3;
+    }
+    .step__also {
+      margin-left: 48px;
+    }
+    .step__get {
+      padding-top: 4px;
+    }
+    .step__name,
+    .step--after .step__name {
+      font-size: var(--fs-title);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+  }
+  @media (max-width: 767px) {
+    .step__body {
+      display: block;
+    }
+    .step__also {
+      margin-left: 0;
+    }
+    .step__name {
+      margin-top: var(--sp-8);
+    }
+    .step {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'body' 'get' 'also';
+      padding: var(--sp-16) 0 var(--sp-16) var(--sp-32);
+      --dot-y: calc(var(--sp-16) + 10px);
+    }
+    .step--way {
+      grid-template-areas: 'way' 'body' 'get' 'also';
+      --dot-y: calc(var(--sp-16) + 44px + var(--sp-12) + 10px);
+    }
+    .step__get {
+      margin-top: var(--sp-8);
+    }
+    .step__get span {
+      display: inline;
+      margin-right: 6px;
+      font-size: var(--fs-small);
+    }
+    .step--end .step__name {
+      font-size: var(--fs-title);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .way__pill,
+    .way__pill :global(svg),
+    .step__also span {
+      transition: none;
+    }
+  }
+</style>

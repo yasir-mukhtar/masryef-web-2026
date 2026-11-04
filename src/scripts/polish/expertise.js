@@ -71,3 +71,11 @@ function onArrive(section, play, margin = '0px 0px -20% 0px') {
 document
   .querySelectorAll('[data-services-half]')
   .forEach((half) => onArrive(half, (h) => requestAnimationFrame(() => h.classList.add('is-in')), '0px 0px -12% 0px'));
+
+/* 4 · How we work: as the path comes into view, the three pins' stems draw down onto their
+   stations, then those stations take a ring (the CSS in HowWeWork.astro). */
+onArrive(document.querySelector('[data-how]'), (s) => requestAnimationFrame(() => s.classList.add('is-in')), '0px 0px -25% 0px');
+
+/* 5 · Fast-Track: the three hops draw one after another, day by day, as the days come into view,
+   then the certificate's light blue point lands (the CSS in FastTrack.astro). */
+onArrive(document.querySelector('[data-fasttrack] .days'), (d) => requestAnimationFrame(() => d.classList.add('is-in')), '0px 0px -15% 0px');

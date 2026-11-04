@@ -512,7 +512,131 @@
         "Not the home page's sun path: no climbing diagonal, no orange field with floating steps.",
         "The steps are numbered, because their order matters (the polish rules allow numbers only here).",
         "On a phone the path runs down the screen and the ways in stay on it."
-      ]
+      ],
+      "refs": [
+        {
+          "site": "Wild",
+          "mobbin_url": "https://mobbin.com/sites/sections/1bac0acb-c4fe-46ec-acd7-fe0bf057faf2",
+          "file": "refs/s04/01-wild.jpg",
+          "shows": "'We build it with you.' over four phases on one thin line, each with a small coloured square on the line, a label ('Phase 1 · Wks 1–4'), a name and a short line on what it produces.",
+          "good": "One quiet line holds the whole engagement, and every phase says what it produces in the same place, so the order and the outcomes are read together.",
+          "take": "One line, a station per step, and what you get under each."
+        },
+        {
+          "site": "Circle",
+          "mobbin_url": "https://mobbin.com/sites/sections/591dfb9b-10ed-43e5-bbf6-bd91f83332bf",
+          "file": "refs/s04/02-circle.jpg",
+          "shows": "'Go live in the app stores in 6 weeks or less' over a track of six weeks, with what happens in boxes hung above and below the track on dashed stems, alternating.",
+          "good": "The labels hang off the track on stems at two heights, so neighbours never collide and each label points at its exact place.",
+          "take": "Labels standing on the line on stems, at two heights."
+        },
+        {
+          "site": "Function",
+          "mobbin_url": "https://mobbin.com/sites/sections/7c72acdf-c8a3-425c-b7a6-2e0c487bb17c",
+          "file": "refs/s04/03-function.jpg",
+          "shows": "'How it works' with step 01 open, and beside it a picture of a ruler of ticks with a small 'Month 1' label pinned over one tick by a pointer.",
+          "good": "A single label pinned onto one point of a scale says where you are without any other words.",
+          "take": "A pin says where you join, right on the line."
+        },
+        {
+          "site": "Patreon",
+          "mobbin_url": "https://mobbin.com/sites/sections/c1c073c4-723f-46a0-a567-54fdca60e5f0",
+          "file": "refs/s04/04-patreon.jpg",
+          "shows": "'Choose your adventure' over three doors, each named by where the visitor is: 'Get started on Patreon', 'Grow your membership', 'Run your creative business'.",
+          "good": "The doors are named by the visitor's situation, not by the product's parts, so each visitor finds their own door without knowing the menu.",
+          "take": "Ways in named by where the buyer is: an idea, a product, a live product."
+        },
+        {
+          "site": "Gumroad",
+          "mobbin_url": "https://mobbin.com/sites/sections/144ef7d0-168b-4ba8-9509-f320e8e6a9c9",
+          "file": "refs/s04/05-gumroad.jpg",
+          "shows": "A loop drawn as a pill-shaped track: 'Open Account', 'Add Product', 'Start Selling' along the top, and 'Get Paid' then 'Repeat' coming back along the bottom.",
+          "good": "The last stage turns back on itself, so it reads as work that keeps going rather than a finish line.",
+          "take": "After launch is drawn as ongoing: a dashed line and a loop."
+        },
+        {
+          "site": "SpaceXAI",
+          "mobbin_url": "https://mobbin.com/sites/sections/8bd3ce2d-1ae9-4dea-864d-28025bfe2070",
+          "file": "refs/s04/06-spacexai.jpg",
+          "shows": "'Our path of progress' over a long dotted track from the first year to the latest, ending in one solid dot, with that milestone named under it.",
+          "good": "The track ends in the only solid mark, so the eye goes straight to where the path arrives.",
+          "take": "The endorsement as the largest station: the place the line arrives."
+        }
+      ],
+      "good": [
+        [
+          "One line holds the whole engagement.",
+          "Wild and SpaceXAI run every step along one thin line, so order and progress are seen at once."
+        ],
+        [
+          "Each step says what it produces.",
+          "Wild puts the outcome under every phase in the same place, so steps can be compared by what you hold."
+        ],
+        [
+          "Labels point at their exact place.",
+          "Circle hangs labels on stems at two heights and Function pins one label onto one tick, so a label belongs to a point on the line."
+        ],
+        [
+          "Doors named by the visitor's situation.",
+          "Patreon names its ways in by where the visitor is, and Gumroad draws the last stage as a loop that keeps going."
+        ]
+      ],
+      "design": {
+        "name": "One path, three ways in",
+        "summary": "From 1180px the path is one straight line, built in unequal parts: five narrow steps that shape and build the product, each with its number, its name and what you get; then the endorsement as a wide terminus in larger type, on the line's largest station, with the way to Fast-Track under it; then after launch, past the end of the solid line, where the review and audit repeat. The line carries the page's colour code: orange through the five build steps, light blue from the hand-over to the endorsement, dashed light blue after launch. Three pins named by where the buyer is stand on their stations on stems: 'I have an idea' on step 01, 'I have a product' on the endorsement, 'I am already live' on review and audit, each a link to the service that starts there. Below 1180px the line runs down the left side, each step is one row with what you get beside it, and each pin sits on its step. The moment: as the path arrives, the pins' stems draw down onto their stations, one after another.",
+        "recipe": [
+          [
+            "One straight line with a station per step and what you get under each",
+            "Wild"
+          ],
+          [
+            "The endorsement as a wide terminus on the largest station, where the line arrives",
+            "SpaceXAI"
+          ],
+          [
+            "After launch past the end of the solid line, dashed, with the loop",
+            "Gumroad"
+          ],
+          [
+            "Pins on stems, each landing on its exact station",
+            "Circle, Function"
+          ],
+          [
+            "The ways in named by where the buyer is",
+            "Patreon"
+          ],
+          [
+            "Orange line for the build steps, light blue from the hand-over",
+            "The page's two-sides code"
+          ]
+        ],
+        "page_tie": "The line repeats the services' two rules end to end: orange for shaping and building, light blue for the certificate and the audit. It is straight and on white, so it does not repeat the home page's climbing sun path on an orange field, and the pins answer the plan's 'Which service do I need?' on the path itself.",
+        "confirm": [
+          "The step names and deliverables are today's site's; the after-launch deliverable is the quarterly compliance report from the FAQ.",
+          "No durations: Masryef has given none for a standard engagement."
+        ]
+      },
+      "critique": {
+        "by": "An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1100, 1024, 1023, 768, 390 and 360px, measured where the stems and line segments meet the stations, and compared it with About's 'Our story' and the home page's How we work.",
+        "found": [
+          "In about three seconds the section shows one straight line with three pins; the facts, colours, focus, the state without JavaScript and reduced motion are right, and every stem lands on its station's centre within half a pixel.",
+          "Major, close to a blocker: seven equal columns with pins above the line, round stations and labelled columns under it is the same skeleton as About's 'Our story' timeline, and the coloured labels and 'You get' echoed the services section just above.",
+          "Major: the endorsement was not the largest station (the after-launch ring was bigger), and the rings on all three pinned stations marked ways in rather than the destination.",
+          "Major: Fast-Track was missing from 'I have a product', though the brief says 'go to the endorsement, or Fast-Track'.",
+          "Major: from 1024 to 1100px the columns were about 105px wide, names ran to four or five lines, and the 'I am already live' pin ran 48px past the content edge and overlapped its neighbour.",
+          "Major: between 768 and 1023px the section was 1678px tall, one narrow column with half the width empty.",
+          "Minor: on phones the stations sat above the pins' centres; the rings broke the 16px marker rule; the moment barely showed, with 1px stems drawing 32 to 88px."
+        ],
+        "changed": [
+          "The columns are unequal: five narrow build steps (number, name, what you get), the endorsement as a wide terminus in larger type, and after launch past the end of the solid line. The one-line descriptions stay only on the endorsement and after launch.",
+          "The endorsement's station is the largest (16px, the others 10px); the rings are gone; after launch is a small open station.",
+          "Under the endorsement: 'Standard financing or Ar-Rahnu? Fast-Track, in 3 days', linking to the Fast-Track section.",
+          "Below 1180px the line runs down the left side, so nothing is cramped; between 768 and 1179px the number and name share a line and what you get sits beside them (1197px at 1024).",
+          "On narrow screens each pin sits on its step and every station lines up with its step's number.",
+          "The stems are 1.5px and longer (about 66px), and draw one after another.",
+          "A vertical version with doors on the right was tried and dropped: 1226px tall at 1440 and mostly empty on the right."
+        ]
+      }
     },
     {
       "id": "s05",
@@ -534,7 +658,110 @@
         "What is still proposed is marked once, plainly, without making the offer look unsure.",
         "One of the page's two strong colour moments.",
         "On a phone, the number and the action fit one screen."
-      ]
+      ],
+      "refs": [
+        {
+          "site": "Teak",
+          "mobbin_url": "https://mobbin.com/sites/sections/77605062-d064-422b-875f-7983b9f6351b",
+          "file": "refs/s05/01-teak.jpg",
+          "shows": "A small tab 'Integrate in under a week' over the headline 'From setup to launch in 7, 6, 5...', a short paragraph, one button, and three numbered moves on the right.",
+          "good": "The time is the headline itself, counting down, so the speed is felt before anything else is read.",
+          "take": "The time promise is the heading's first words."
+        },
+        {
+          "site": "Giga",
+          "mobbin_url": "https://mobbin.com/sites/sections/b7389e02-f2ea-4571-8b63-fc6667f48528",
+          "file": "refs/s05/02-giga.jpg",
+          "shows": "'Lightning-quick deployment' over one glowing line, with three stops under it labelled Day 1, Day 6 and Day 12 in orange, each with what happens that day.",
+          "good": "The days are the steps, set along one line, so the schedule reads as a short span of time rather than a process.",
+          "take": "Days as the steps, on one line."
+        },
+        {
+          "site": "Humble",
+          "mobbin_url": "https://mobbin.com/sites/sections/9ba75952-a7e5-4c37-bd80-79f22a33f93b",
+          "file": "refs/s05/03-humble.jpg",
+          "shows": "'What the 2 weeks looks like with humble', then a vertical timeline whose first stop is a large '1–2.' with a small 'Day' tag and a step name.",
+          "good": "The day numbers are large and the word 'Day' is small, so the eye counts the days before it reads the steps.",
+          "take": "The number large, its unit small."
+        },
+        {
+          "site": "Cloudstudio",
+          "mobbin_url": "https://mobbin.com/sites/sections/02af7de2-404c-4f43-8e02-8e6e2d15d446",
+          "file": "refs/s05/04-cloudstudio.jpg",
+          "shows": "A blunt two-line headline, 'No decks. Three moves.', three numbered cards (scope, build, run) and one small closing line: 'Weeks, not quarters. That's the whole pitch.'",
+          "good": "A short promise, three moves and one plain closing line keep the offer feeling simple and certain.",
+          "take": "A short promise, a few days, one plain line at the foot."
+        },
+        {
+          "site": "Zaro",
+          "mobbin_url": "https://mobbin.com/sites/sections/0f80e77d-700f-4528-b4f8-86c96fdcc16e",
+          "file": "refs/s05/05-zaro.jpg",
+          "shows": "'Start with one thing to prove. Scale when it has.' over two cards: 'Start here: Pilot', tinted, and 'Then: Enterprise', each with what it includes.",
+          "good": "The quick, fixed way in and the full engagement sit side by side, so the visitor sees when each one fits.",
+          "take": "Fast-Track against the standard engagement: when each one fits."
+        },
+        {
+          "site": "Front",
+          "mobbin_url": "https://mobbin.com/sites/sections/887ca35c-b1cf-4975-82af-c178a50ff4a4",
+          "file": "refs/s05/06-front.jpg",
+          "shows": "Two columns under 'Don't let a legacy help desk slow you down': Front's points with green ticks on a tinted panel, and the help desk's points with red crosses.",
+          "good": "Ticks and crosses sort the lines before they are read, so a visitor sees at once whether they are on the right side.",
+          "take": "Ticks for who it is for, a cross for who it is not for."
+        }
+      ],
+      "good": [
+        [
+          "The time is the headline.",
+          "Teak counts down in its headline and Humble sets its day numbers large with a small 'Day' tag, so the speed is seen first."
+        ],
+        [
+          "Days are the steps.",
+          "Giga lays three days along one line, so the schedule reads as a short span of time, not another process."
+        ],
+        [
+          "Short and certain.",
+          "Cloudstudio keeps to a blunt promise, three moves and one plain closing line."
+        ],
+        [
+          "Who it fits, at a glance.",
+          "Zaro sets the quick way in beside the full engagement, and Front sorts its lines with ticks and crosses."
+        ]
+      ],
+      "design": {
+        "name": "Three hops",
+        "summary": "Fast-Track is the page's one orange field, the sunrise running from light gold at the top to deep orange at the foot. '3 days' is the largest thing on it, set at figure size as the first words of the heading, 'to your Shariah certificate.' One line says who it is for and why it is quick, then Let's talk on the Fast-Track path and a link to the Fast-Track page. Beside the promise, a white panel sorts the fit with ticks and a cross, and sends new or complex products to a standard engagement. Along the foot, the hero's one long arc becomes three short white hops, one per day, from Day 0 (you send a complete pack) to Day 3, which lands on the same light blue point as the hero: the certificate. One plain line says what is still being confirmed. The moment: the hops draw one after another, day by day, then the light blue point lands.",
+        "recipe": [
+          [
+            "'3 days' as the heading's first words, at figure size",
+            "Teak, Humble"
+          ],
+          [
+            "The days as the steps, along one line",
+            "Giga"
+          ],
+          [
+            "Three short hops landing on the certificate's light blue point",
+            "New: the hero's arc, in three days"
+          ],
+          [
+            "Ticks for who it is for, a cross for who it is not, with the standard engagement as the other way",
+            "Front, Zaro"
+          ],
+          [
+            "One plain line at the foot for what is still being confirmed",
+            "Cloudstudio"
+          ],
+          [
+            "The page's one orange field, top to bottom",
+            "The polish rules: at most two fields, never neighbours"
+          ]
+        ],
+        "page_tie": "The hops answer the hero: the same arc and the same light blue landing point, but three short hops instead of one long span. It is the page's only orange field, so the speed offer is the page's strongest colour moment, and the white sections around it stay quiet.",
+        "confirm": [
+          "From the brief: Fast-Track, 3 days, Islamic financing and Ar-Rahnu. Proposed: why it is quick (structures already approved), the four days, the pack, and the examples murabahah and tawarruq.",
+          "When the three days start, which products qualify, and whether to show a price."
+        ]
+      }
     },
     {
       "id": "s06",
