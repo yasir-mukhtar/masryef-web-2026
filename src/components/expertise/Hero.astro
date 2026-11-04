@@ -1,0 +1,189 @@
+---
+/* Expertise hero (docs/13, section 1): "From concept to certificate." under the logo's own arc.
+   The headline is set like the logo's wordmark, and the arc spans it the way the logo's arc spans
+   the name: as wide as the words, about a fifth as tall as it is wide, thick in the middle and
+   pointed at both ends (measured from public/icons/masryef-logo.svg). The arc is the span itself,
+   from the first idea at its left foot to the certificate at its right, and it carries the page's
+   colour code: an orange point where the work starts (the business side) and a light blue point
+   where the certificate lands (the Shariah side). The hero is short on purpose, so the firsts begin
+   inside the first screen (the brief asks the page to open with them). The moment: the arc draws
+   itself once from left to right as the page opens, then the light blue point lands
+   (src/scripts/polish/expertise.js). Without the script, with ?still or with reduced motion it
+   shows its final state. */
+import Button from '../Button.astro';
+import { lens } from '../../scripts/polish/lens.js';
+
+// the arc as true geometry: a lens on the edge of a circle, its tips W apart, rising RISE to the
+// inner edge and T thicker in the middle (the logo: 4.9 times as wide as tall, 8% of its width thick)
+const W = 1000;
+const RISE = 132;
+const T = 72;
+const PAD = 2;
+const rho = ((W / 2) ** 2 + RISE ** 2) / (2 * RISE);
+const half = Math.asin(W / 2 / rho);
+const cy = PAD + T + rho;
+const arc = lens(W / 2, cy, rho, T, 0, half);
+const H = Math.ceil(PAD + T + RISE + PAD);
+// the pen that draws it: a wide stroke along the arc's inner circle, from the left tip to the right,
+// so the drawing front stays square to the curve
+const tipY = cy - rho * Math.cos(half);
+const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W} ${tipY.toFixed(2)}`;
+---
+
+<script is:inline>
+  // hold the arc until the script draws it (never with ?still or reduced motion); if the script
+  // never runs, show it after 3s
+  (function () {
+    if (/[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js-motion');
+    setTimeout(function () {
+      var h = document.querySelector('[data-xhero]');
+      if (h) h.classList.add('is-open');
+    }, 3000);
+  })();
+</script>
+
+<section class="xhero" aria-labelledby="xhero-title" data-xhero>
+  <div class="container xhero__inner">
+    <div class="xhero__lockup">
+      <div class="xhero__arc" aria-hidden="true">
+        <svg viewBox={`0 0 ${W} ${H}`} fill="none" focusable="false" data-xhero-arc>
+          <defs>
+            <linearGradient id="xhero-sunrise" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="0">
+              <stop offset="0" stop-color="#FFC46B"></stop>
+              <stop offset="0.5" stop-color="#F49830"></stop>
+              <stop offset="1" stop-color="#F47B20"></stop>
+            </linearGradient>
+            <mask id="xhero-pen" maskUnits="userSpaceOnUse" x="-20" y="-20" width={W + 40} height={H + 40}>
+              <path class="xhero__pen" d={pen} stroke="#fff" stroke-width={T * 2.4} fill="none" pathLength="1"></path>
+            </mask>
+          </defs>
+          <path d={arc.d} fill="url(#xhero-sunrise)" mask="url(#xhero-pen)"></path>
+        </svg>
+        <i class="xhero__point xhero__point--start"></i>
+        <i class="xhero__point xhero__point--end"></i>
+      </div>
+      <h1 class="t-display xhero__title" id="xhero-title">From concept to certificate.</h1>
+    </div>
+    <p class="t-lede xhero__lede">
+      End-to-end Shariah advisory: we shape the business, structure the product, certify it and keep it compliant after
+      launch.
+    </p>
+    <div class="xhero__actions">
+      <Button href="/?path=advisory#contact">Let’s talk</Button>
+      <Button href="#fast-track" variant="ghost">Fast-Track: certified in 3 days</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .xhero {
+    padding-top: calc(88px + var(--sp-64));
+    padding-bottom: var(--sp-64);
+    background: var(--white);
+    color: var(--ink);
+    text-align: center;
+  }
+  .xhero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  /* the lockup is as wide as the headline, so the arc spans the words the way the logo's arc spans
+     the name (97% of the width, centred) */
+  .xhero__lockup {
+    display: inline-block;
+    max-width: 100%;
+  }
+  .xhero__arc {
+    position: relative;
+    width: 97%;
+    margin: 0 auto var(--sp-48);
+  }
+  /* when the headline wraps, the script narrows the arc to the lines of type themselves, since the
+     wrapped lockup is as wide as the column (src/scripts/polish/expertise.js sets the two insets) */
+  .xhero__arc[style] {
+    width: auto;
+    margin-left: var(--from, 1.5%);
+    margin-right: var(--to, 1.5%);
+  }
+  .xhero__arc svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  /* the two points the arc stands on: orange where the work starts, light blue where the
+     certificate lands */
+  .xhero__point {
+    position: absolute;
+    bottom: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--white); /* a thin white gap, so each point reads as its own landing */
+    transform: translate(-50%, 50%);
+  }
+  .xhero__point--start {
+    left: 0;
+    background: var(--logo);
+  }
+  .xhero__point--end {
+    left: 100%;
+    background: var(--sky);
+  }
+  .xhero__title {
+    margin: 0;
+  }
+  .xhero__lede {
+    max-width: 640px;
+    margin: var(--head-gap) 0 0;
+  }
+  .xhero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-12);
+    margin-top: var(--lede-to-actions);
+  }
+
+  /* the opening, only when the script plays it: the arc draws from its left foot to its right,
+     then the light blue point lands */
+  :global(.js-motion) [data-xhero] .xhero__pen {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--t-draw) var(--ease-draw) 200ms;
+  }
+  :global(.js-motion) [data-xhero]:not(.is-open) .xhero__pen {
+    stroke-dashoffset: 1;
+  }
+  :global(.js-motion) [data-xhero]:not(.is-open) .xhero__point--end {
+    transform: translate(-50%, 50%) scale(0);
+  }
+  :global(.js-motion) [data-xhero] .xhero__point--end {
+    transition: transform var(--t-state) var(--ease-arrive) 1300ms;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .xhero__inner {
+      padding-inline: var(--sp-64);
+    }
+  }
+  @media (max-width: 767px) {
+    .xhero {
+      padding-top: calc(72px + var(--sp-48));
+      padding-bottom: var(--sp-48);
+    }
+    .xhero__arc {
+      margin-bottom: var(--sp-32);
+    }
+    .xhero__point {
+      width: 12px;
+      height: 12px;
+    }
+    .xhero__actions {
+      flex-direction: column;
+      align-self: stretch;
+    }
+  }
+</style>

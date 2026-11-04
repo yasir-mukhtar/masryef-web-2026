@@ -1,94 +1,27 @@
 ---
-import WireLayout from '../../layouts/WireLayout.astro';
-import Hero from '../../components/wire/Hero.astro';
-import Sec from '../../components/wire/Sec.astro';
-import Cta from '../../components/wire/Cta.astro';
-import Todo from '../../components/wire/Todo.astro';
-import { services, fastTrack, firsts, sectors, sectorBy } from '../../data/site';
+/* Expertise, on the polish rules (src/styles/polish.css, docs/09). The hub of the advisory
+   services, the firsts and Fast-Track. Sections and content follow the whole-site plan (docs/10,
+   section 6.3) as revised in the revamp brief (docs/13): Fast-Track has a section of its own, and
+   "Which service do I need?" is part of How we work. Content comes from src/data/site.ts, so the
+   service pages, the firsts and this page say the same thing. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/expertise/Hero.astro';
+import Firsts from '../../components/expertise/Firsts.astro';
+import SiteFooter from '../../components/polish/SiteFooter.astro';
+import '../../styles/polish.css';
+import '../../styles/expertise.css';
 ---
 
-<WireLayout title="Expertise" description="Masryef's Shariah advisory services, from concept to certificate.">
-  <Hero
-    title="From concept to certificate."
-    lede="End-to-end Shariah advisory: we shape the business, structure the product, certify it and keep it compliant after launch."
-    actions={[{ label: 'Let’s talk', href: '/contact/?path=advisory#form' }, { label: 'See our firsts', href: '#firsts', ghost: true }]}
-  />
+<BaseLayout
+  title="Masryef Expertise — From concept to certificate"
+  description="End-to-end Shariah advisory from Masryef: the firsts we advised on, our four services, how an engagement runs, and Fast-Track, a Shariah certificate in 3 days."
+  rules="polish"
+>
+  <Hero />
+  <Firsts />
+  <Fragment slot="footer"><SiteFooter path="/expertise/" /></Fragment>
+</BaseLayout>
 
-  <Sec name="Pioneer in the field" q="Have you done this before?" id="firsts">
-    <div class="w-head">
-      <h2 class="w-h2">11 first-of-their-kind products, and counting.</h2>
-      <p class="w-small">Count, clients and permissions <Todo /></p>
-    </div>
-    <div class="w-grid" style="--cols:3">
-      {
-        firsts.slice(0, 6).map((f) => (
-          <a class="w-card" href={`/expertise/firsts/${f.slug}/`}>
-            <span class="w-tag">{sectorBy(f.sector).name}</span>
-            <h3 class="w-h3">{f.title}</h3>
-            <p class="w-p">{f.client}</p>
-          </a>
-        ))
-      }
-    </div>
-    <a class="w-link" href="/expertise/firsts/">All 11 firsts</a>
-  </Sec>
-
-  <Sec name="Our services" q="What do you do?">
-    <div class="w-grid" style="--cols:3">
-      {
-        services.map((s) => (
-          <a class="w-card" href={`/expertise/${s.slug}/`}>
-            <h3 class="w-h3">{s.name}</h3>
-            <p class="w-p">{s.short}</p>
-          </a>
-        ))
-      }
-      <a class="w-card" href="/expertise/fast-track/">
-        <span class="w-tag">3 days</span>
-        <h3 class="w-h3">{fastTrack.name}</h3>
-        <p class="w-p">{fastTrack.short}</p>
-      </a>
-      <a class="w-card" href="/academy/">
-        <h3 class="w-h3">Training</h3>
-        <p class="w-p">Now part of Masryef Academy.</p>
-      </a>
-    </div>
-  </Sec>
-
-  <Sec name="How we work" q="What would working with you look like?">
-    <h2 class="w-h2 w-head">Six steps, from idea to endorsement.</h2>
-    <ol class="w-steps" style="--cols:6">
-      <li>Understand your idea</li>
-      <li>Shariah structure</li>
-      <li>Documents and contracts</li>
-      <li>System and workflow</li>
-      <li>Endorsement</li>
-      <li>Review after launch</li>
-    </ol>
-    <p class="w-small">Step names from today’s site <Todo /></p>
-  </Sec>
-
-  <Sec name="Which service do I need?" q="Where do I start?">
-    <div class="w-grid" style="--cols:3">
-      <div class="w-card">
-        <h3 class="w-h3">I have an idea</h3>
-        <p class="w-p">Start with strategy and product development.</p>
-        <a class="w-link" href="/expertise/strategy/">Business & Operational Strategy</a>
-        <a class="w-link" href="/expertise/product-system-development/">Product & System Development</a>
-      </div>
-      <div class="w-card">
-        <h3 class="w-h3">I have a product</h3>
-        <p class="w-p">Get it endorsed, or certified in 3 days.</p>
-        <a class="w-link" href="/expertise/shariah-endorsement/">Shariah Endorsement & Certification</a>
-        <a class="w-link" href="/expertise/fast-track/">Fast-Track Certification</a>
-      </div>
-      <div class="w-card">
-        <h3 class="w-h3">I’m already live</h3>
-        <p class="w-p">Keep it compliant with independent review.</p>
-        <a class="w-link" href="/expertise/shariah-review-audit/">Shariah Review & Audit</a>
-      </div>
-    </div>
-  </Sec>
-
-  <Cta path="advisory" />
-</WireLayout>
+<script>
+  import '../../scripts/polish/expertise.js';
+</script>
