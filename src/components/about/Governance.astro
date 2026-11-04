@@ -1,183 +1,315 @@
 ---
-/* Shariah governance: who checks the Shariah. This is the page's Shariah half, so it carries the
-   light blue: the officers sit on a sky-tint stage whose corner holds the logo's arc in sky, stepping
-   outwards like the business side's arcs in Beyond, and their monograms carry sky arcs. The
-   framework and the three practices come from today's FAQ (questions 11 and 12), Masryef's own
-   words; the three Shariah officers and their LinkedIn links come from the brief (page 1). The
-   Shariah Advisory Board joins this section once it has at least three members (docs/10, section
-   4.2); until then it is left out rather than promised. */
-import PersonCard from './PersonCard.astro';
-import Arcs from '../polish/Arcs.astro';
+/* Shariah governance, "The chain of checks" (docs/12, section 6). The page's Shariah half, so it
+   carries the light blue. The four ways the Shariah work is checked are drawn as one chain, the way
+   an approval flow shows its sign-offs in order (Ramp): numbered sky nodes on one line, the people
+   on the first step as a compact register of names (Superpower), so they look nothing like the
+   leadership cards. The chain rests on its foundation, Bank Negara Malaysia's Shariah Governance
+   Framework, set as the card's own base (Mercury) and named exactly, the way regulated firms name
+   their regulator (Public). The card sits on a sky-tint stage, as Shariah artefacts do; light blue
+   never fills a field. The moment (src/scripts/polish/about.js): when half the chain is in view,
+   the line draws down to the foundation and each node fills as the line reaches it.
 
-const checks = [
-  { title: 'Independent Shariah audit', text: 'An independent Shariah audit function checks our work.' },
-  { title: 'Documented references', text: 'Our opinions are documented against the fatwas and standards they rely on.' },
-  { title: 'Regular reporting', text: 'Clients receive quarterly compliance reports from us.' },
-];
+   Wording follows the sources only: the framework and the four practices are today's FAQ (questions
+   11 and 12), the officers and their LinkedIn links the brief (page 1). The Shariah Advisory Board
+   joins once it has at least three members (docs/10, section 4.2); until then it is left out. */
 const officers = [
-  { name: 'Muttmaein Zairul', role: 'Shariah Officer', linkedin: 'https://www.linkedin.com/in/muttmaeinzairul/' },
-  { name: 'Nurul Awfa', role: 'Shariah Officer', linkedin: 'https://www.linkedin.com/in/nurulawfahabibi/' },
-  { name: 'Munira Abu Bakar', role: 'Shariah Officer', linkedin: 'https://www.linkedin.com/in/munira-abu-bakar-37540122a/' },
+  { name: 'Muttmaein Zairul', initials: 'MZ', linkedin: 'https://www.linkedin.com/in/muttmaeinzairul/' },
+  { name: 'Nurul Awfa', initials: 'NA', linkedin: 'https://www.linkedin.com/in/nurulawfahabibi/' },
+  { name: 'Munira Abu Bakar', initials: 'MA', linkedin: 'https://www.linkedin.com/in/munira-abu-bakar-37540122a/' },
+];
+const steps = [
+  { title: 'Documented references', text: 'Our opinions are documented against the fatwas and standards they rely on.' },
+  { title: 'Independent Shariah audit', text: 'An independent Shariah audit function checks our work.' },
+  { title: 'Compliance reports', text: 'Clients receive compliance reports from us.', when: 'Every quarter' },
 ];
 ---
 
 <section class="asec asec--rule gov" id="shariah" aria-labelledby="gov-title">
-  <div class="container">
-    <div class="ahead ahead--split">
+  <div class="container gov__grid">
+    <div class="gov__head">
       <h2 class="t-heading" id="gov-title">Who checks the Shariah.</h2>
       <p class="t-lede">
-        We work under Bank Negara Malaysia’s Shariah Governance Framework, and our opinions cite recognised national
-        and international Shariah standards, so they hold up in a regulator’s review.
+        Our Shariah work is checked four ways: named officers, documented references, an independent audit and
+        quarterly reports to clients.
       </p>
     </div>
 
-    <ul class="checks">
-      {
-        checks.map((c) => (
-          <li class="check">
-            <span class="check__mark" aria-hidden="true" />
-            <h3 class="check__title">{c.title}</h3>
-            <p class="check__text">{c.text}</p>
+    <div class="gov__art">
+      <div class="stage">
+        <ol class="chain" data-chain>
+          <li class="link">
+            <span class="link__node" aria-hidden="true">1</span>
+            <h3 class="link__title">Our Shariah officers</h3>
+            <p class="link__text">The named officers on our Shariah work.</p>
+            <ul class="register">
+              {
+                officers.map((o) => (
+                  <li class="reg">
+                    <span class="reg__mono" aria-hidden="true">
+                      {o.initials}
+                    </span>
+                    <b class="reg__name">{o.name}</b>
+                    <a class="reg__in" href={o.linkedin} target="_blank" rel="noopener">
+                      LinkedIn
+                      <span class="sr-only"> : {o.name} (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
           </li>
-        ))
-      }
-    </ul>
-
-    <div class="gov__people">
-      <Arcs
-        class="gov__arcs"
-        w={200}
-        h={200}
-        circle={{ cx: 200, cy: 0, r: 96 }}
-        light={225}
-        arcs={[
-          { gap: 0.08, t: 0.24, span: 50, paint: '#709CD0' },
-          { gap: 0.12, t: 0.12, span: 44, paint: 'rgba(112, 156, 208, 0.5)' },
-          { gap: 0.12, t: 0.07, span: 38, paint: 'rgba(112, 156, 208, 0.28)' },
-        ]}
-        draw
-      />
-      <h3 class="gov__people-title">Our Shariah officers</h3>
-      <div class="gov__list">
-        {officers.map((o) => <PersonCard {...o} side="shariah" layout="row" onTint />)}
+          {
+            steps.map((s, i) => (
+              <li class="link" style={`--k: ${i + 1}`}>
+                <span class="link__node" aria-hidden="true">
+                  {i + 2}
+                </span>
+                <h3 class="link__title">
+                  {s.title}
+                  {s.when && <span class="link__when">{s.when}</span>}
+                </h3>
+                <p class="link__text">{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="base">
+          <p class="base__name">Bank Negara Malaysia’s Shariah Governance Framework</p>
+          <p class="base__text">
+            We work under it, and our opinions cite recognised national and international Shariah standards, so they
+            hold up in a regulator’s review.
+          </p>
+        </div>
       </div>
+      <p class="gov__note">Bios and photos of the officers are being added.</p>
     </div>
   </div>
 </section>
 
 <style>
-  /* the three practices (docs/11, section 6: Linear, Vercel): a row of three equal columns divided
-     by thin lines, each with the logo's arc in sky as a small marker (16px) */
-  .checks {
+  .gov__grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--sp-64);
+    align-items: start;
   }
-  .check {
-    padding: 0 var(--sp-32);
-    border-left: 1px solid var(--hairline);
+  .gov__head .t-lede {
+    margin-top: var(--head-gap);
+    max-width: 400px;
   }
-  .check:first-child {
-    padding-left: 0;
-    border-left: 0;
+
+  /* the stage: sky tint behind the Shariah artefact; the chain is a white card on it */
+  .stage {
+    padding: var(--sp-24);
+    border-radius: var(--r-24);
+    background: var(--sky-tint);
   }
-  .check__mark {
-    display: block;
-    width: 16px;
-    height: 6px;
-    margin-bottom: var(--sp-16);
+  .chain {
+    position: relative;
+    margin: 0;
+    padding: var(--sp-32) var(--sp-32) 0;
+    list-style: none;
+    border-radius: var(--r-24) var(--r-24) 0 0;
+    background: var(--white);
+  }
+  /* the chain's line: one sky line through every node, down to the foundation */
+  .chain::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--sp-32) + 9px);
+    top: calc(var(--sp-32) + 10px);
+    bottom: 0;
+    width: 2px;
     background: var(--sky);
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
   }
-  .check__title {
+  .link {
+    position: relative;
+    padding: 0 0 var(--sp-24) var(--sp-48);
+  }
+  /* numbered nodes: a sky ring with the number in sky ink */
+  .link__node {
+    position: absolute;
+    left: 0;
+    top: 2px;
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: inset 0 0 0 2px var(--sky);
+    font-size: var(--fs-micro);
+    line-height: 1;
+    font-weight: 500;
+    color: var(--sky-ink);
+    transition:
+      background var(--t-state) ease,
+      color var(--t-state) ease;
+  }
+  .link__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-12);
+    margin: 0;
     font-size: var(--fs-title);
     line-height: 1.25;
     font-weight: 500;
     letter-spacing: -0.01em;
   }
-  .check__text {
-    margin-top: var(--sp-8);
-    max-width: 34ch;
-    color: var(--slate);
+  .link__when {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--sky-ink);
+  }
+  .link__text {
+    margin: var(--sp-4) 0 0;
     font-size: var(--fs-body);
     line-height: 26px;
+    color: var(--slate);
   }
 
-  /* the officers' stage: a sky-tint card inside the column, with the arc group in its top-right
-     corner, cut by its edges; the three people side by side */
-  .gov__people {
-    position: relative;
-    overflow: hidden;
-    margin-top: var(--sp-64);
-    padding: var(--sp-48);
-    border-radius: var(--r-24);
+  /* the officers: a compact register on their step */
+  .register {
+    max-width: 480px;
+    margin: var(--sp-12) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--hairline);
+  }
+  .reg {
+    display: grid;
+    grid-template-columns: 32px auto auto;
+    justify-content: start;
+    align-items: center;
+    column-gap: var(--sp-12);
+    padding: var(--sp-8) 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .reg__mono {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
     background: var(--sky-tint);
+    font-size: var(--fs-micro);
+    line-height: 1;
+    font-weight: 500;
+    color: var(--sky-ink);
   }
-  .gov__people :global(.gov__arcs) {
-    position: absolute;
-    top: 0;
-    right: 0;
-    width: 200px;
-    height: auto;
-    pointer-events: none;
+  .reg__name {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
   }
-  .gov__people-title {
-    position: relative;
-    max-width: calc(100% - 248px);
-    /* the title's row is as tall as the arcs' reach, so the three people start 48px below the arcs
-       and the third one keeps clear of them */
-    min-height: 160px;
-    margin-bottom: 0;
-    font-size: var(--fs-title-l);
-    line-height: 1.15;
+  .reg__in {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    margin-left: var(--sp-8);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition:
+      color var(--t-hover) ease,
+      text-decoration-color var(--t-hover) ease;
+  }
+  .reg__in:hover {
+    color: var(--sky-ink);
+    text-decoration-color: var(--sky);
+  }
+
+  /* the foundation: the framework, set as the base the chain stands on */
+  .base {
+    padding: var(--sp-24) var(--sp-32);
+    border-top: 2px solid var(--sky);
+    border-radius: 0 0 var(--r-24) var(--r-24);
+    background: var(--white);
+  }
+  .base__name {
+    margin: 0;
+    font-size: var(--fs-title);
+    line-height: 1.25;
     font-weight: 500;
     letter-spacing: -0.01em;
+    color: var(--sky-ink);
   }
-  .gov__list {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--sp-32);
+  .base__text {
+    margin: var(--sp-8) 0 0;
+    max-width: 560px;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+  .gov__note {
+    margin: var(--sp-12) 0 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+  }
+
+  /* the moment: when half the chain is in view the line draws down to the foundation and each node
+     fills with sky as the line reaches it (about.js arms it with .is-pending, then .is-in) */
+  .chain:global(.is-pending)::before {
+    clip-path: inset(0 0 100% 0);
+  }
+  .chain:global(.is-in)::before {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path var(--t-draw) var(--ease-draw);
+  }
+  .chain:global(.is-in) .link__node,
+  .chain:not(:global(.is-pending)) .link__node {
+    background: var(--sky);
+    color: var(--white);
+    box-shadow: none;
+  }
+  .chain:global(.is-in) .link:nth-child(2) .link__node {
+    transition-delay: 380ms;
+  }
+  .chain:global(.is-in) .link:nth-child(3) .link__node {
+    transition-delay: 640ms;
+  }
+  .chain:global(.is-in) .link:nth-child(4) .link__node {
+    transition-delay: 880ms;
   }
 
   @media (max-width: 1023px) {
-    .gov__people-title {
-      min-height: 0;
+    .gov__grid {
+      grid-template-columns: 1fr;
+    }
+    .gov__head {
       margin-bottom: var(--sp-48);
-      max-width: calc(100% - 200px);
     }
-    .checks {
-      grid-template-columns: 1fr;
-      gap: var(--sp-24);
-    }
-    .check,
-    .check:first-child {
-      padding: var(--sp-24) 0 0;
-      border-left: 0;
-      border-top: 1px solid var(--hairline);
-    }
-    .gov__list {
-      grid-template-columns: 1fr;
-      gap: var(--sp-24);
-    }
-    .gov__list > :global(* + *) {
-      padding-top: var(--sp-24);
-      border-top: 1px solid rgba(61, 106, 163, 0.16);
+    .gov__art {
+      max-width: 720px;
     }
   }
-  /* phones: the arc keeps the corner to itself and the title starts below its reach */
   @media (max-width: 599px) {
-    .gov__people {
-      margin-top: var(--sp-48);
-      padding: 136px var(--sp-24) var(--sp-24);
+    .stage {
+      padding: var(--sp-8);
     }
-    .gov__people :global(.gov__arcs) {
-      width: 150px;
+    .chain {
+      padding: var(--sp-24) var(--sp-16) 0;
     }
-    .gov__people-title {
-      max-width: none;
-      min-height: 0;
-      margin-bottom: var(--sp-32);
+    .chain::before {
+      left: calc(var(--sp-16) + 9px);
+      top: calc(var(--sp-24) + 10px);
+    }
+    .link {
+      padding-left: var(--sp-32);
+    }
+    .base {
+      padding: var(--sp-16);
+    }
+    .reg__in {
+      min-height: 44px;
     }
   }
 </style>

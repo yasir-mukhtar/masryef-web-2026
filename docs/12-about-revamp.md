@@ -55,7 +55,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | 2 | Our story | How long have you been doing this, and how much? | The record in one look: the numbers, and the path from one city to six countries. |
 | 3 | Our approach: Beyond | What do you do that other Shariah advisers don't? | Going further, made visible: four steps outward from the usual adviser's role. |
 | 4 | Leadership | Who leads Masryef, and are they credible? | The leaders themselves: large, named and senior. |
-| 5 | Global presence | Are you where I am? | The six places on one picture of the world, with the person in each. |
+| 5 | Global presence | Are you where I am? | The six places, set large enough to be the picture, with the person in each. |
 | 6 | Shariah governance | Can I trust your Shariah opinion? Who checks it? | The chain of checks an opinion passes through, in the Shariah side's light blue. |
 | 7 | Registered and recognised | Who vouches for you? | Proof you can verify: the three regulators, each with a way to check, and the awards as a record over the years. |
 | 8 | Close | What should I do now? | One clear next step, Let's talk, with three quick routes beside it. |
@@ -382,7 +382,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **Job:** Show one team spread across six countries, and how to reach each.
 
-**Focal point:** The six places on one picture of the world, with the person in each.
+**Focal point:** The six places, set large enough to be the picture, with the person in each.
 
 **Before this round:** The interactive globe works and is the page's strongest picture, but it repeats the home hero's globe, and the country list beside it is a plain table.
 
@@ -396,9 +396,61 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 **What must be true: delivery**
 
 - The spread reads in one look, and picking a country shows its person and contact.
-- A fresh view of the world, not a copy of the home hero's globe.
+- A fresh way to show the spread, not a copy of the home hero's globe.
 - Works without JavaScript as a plain list.
 - On a phone the countries are easy to tap.
+
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Craft Agency | Under a small LOCATIONS label, four city names fill the width in very large serif capitals, stacked and centred; the chosen city (London) is black italic with two pink name pills (Paula, Fionn) sitting on the word, the other three are pale taupe, and a small white card below gives the address, phone and email. | The list of places is the picture: one look gives every city, and the one dark word tells you which place the card belongs to. Putting the people's names on the city ties each person to a place without a separate team grid. | The list of places is the picture; the chosen one is dark, with its people's names on the word. | [Open on Mobbin](https://mobbin.com/sites/sections/b9f10246-c8f9-47a1-9b5b-777dd981534e) |
+| 2 | Instrument | A contact page on an orange field: a large 'Contact Us' title, three dark pill buttons and a wide video still, then two offices side by side, each the city with its live local time beside it in a muted tone, the address and phone on one small line, and a 'Get Directions' link. | Each office is three short lines in a fixed order (city and time, address and phone, directions), so the local time is a quiet fact next to the place rather than a clock widget. | Each place in three short lines in a fixed order, the local time a quiet fact beside the city. | [Open on Mobbin](https://mobbin.com/sites/sections/ed75584c-e262-4a42-8477-056273e59bb9) |
+| 3 | YLLW | A team page with a narrow left index of offices grouped by country (Sweden, Finland, Norway), and a main column that sets the country and then each city in condensed capitals above black-and-white portraits with name, role, email and phone. | Country, city and person nest in one clear order and every person has a direct email and phone line, so 'who do I call here' is answered without a click; the index doubles as jump links. | Country, city and person in one order, with a direct line to each. | [Open on Mobbin](https://mobbin.com/sites/sections/c4545892-861f-4769-9028-8d1c825f172d) |
+| 4 | Sana | A two-column block with 'Our teams' on the left and, on the right, a large serif sentence 'in Stockholm, London, and New York.' with each city in a different colour italic, then three small address columns headed by the city in red, and one outline button. | The sentence names every place in one read, so the spread is clear before any detail, and the coloured city names connect the sentence to the addresses under it. | Name every place in one read, so the spread is clear before any detail. | [Open on Mobbin](https://mobbin.com/sites/sections/6fadbbf6-2ceb-4031-8eed-4d67d83b2903) |
+| 5 | Airtable | A 'Where we work' head with a short paragraph and link, then a list of offices on the left where the open one (San Francisco HQ) is a white card with the address and a link and the rest are closed rows with a chevron, beside a large office photo. | Only one place is open at a time, so details never crowd, while the closed rows still show every city; the rows are tall enough to tap comfortably. | Only one place open at a time, so details never crowd and every place stays in view. | [Open on Mobbin](https://mobbin.com/sites/sections/ab492b30-9577-4427-950f-d3a89449e585) |
+| 6 | Braintrust | A full-width flat world map drawn in thin black coastlines over a pale lavender halo, with five labels (a ring with a percentage, a region name, a short list of countries) lined up along the top and dropped onto their region by thin vertical lines. | The labels sit in clear space above the map instead of on it, so the land stays clean and every label is the same size and easy to read; the hairlines do the pointing. | Labels kept clear of the picture, the same size and easy to read. | [Open on Mobbin](https://mobbin.com/sites/sections/fdf2bafd-508b-4546-8054-282043a71e0c) |
+
+**What makes them good**
+
+- **The places are the picture.** Craft Agency and Sana let the names of the places carry the section, so the spread reads before any map is needed.
+- **People on the place.** Craft Agency and YLLW tie each person to a place directly, so "who is there" needs no separate team grid.
+- **A fixed order for the facts.** Instrument and YLLW give every place the same short lines (city and time, address, phone), so places compare at a glance.
+- **One open at a time.** Airtable opens one place and keeps the rest as rows, so the details never crowd.
+
+**The design: Six places.** The six places are set large, one under another, and they are the picture. The open place is ink, marked with a small sunrise dot, and its people's names sit on it as pills; the others wait in a quieter tone. Its card beside the list answers who to call in a fixed order: who leads it, the address and directions, the phone or email, and the local time. One place opens at a time. It is built on details and summary, so it works without a script, from the keyboard and with a screen reader; the script only fills in the local times. The globe, which repeated the home hero, is gone.
+
+| Part of the design | From |
+|---|---|
+| Six place names, large, as the section's picture | Craft Agency, Sana |
+| The open place's people as pills on its name | Craft Agency |
+| A card with the facts in a fixed order, local time included | Instrument, YLLW |
+| One place open at a time, the rest as rows | Airtable |
+| Labels and facts kept apart from the picture | Braintrust |
+
+**How it fits the page:** A quiet, white section between the people and the Shariah side. Orange appears only as the sunrise dot of the open place and the rust role words; no globe, so the home hero keeps its signature.
+
+**To confirm with Masryef:**
+
+- The full names of the two country directors given as Abdulla (UAE and Uzbekistan).
+- That the Perth number is an office line, not a personal mobile.
+- Phone numbers for Singapore, Indonesia and Uzbekistan, if any.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1199, 1023 and 390px, with the keyboard, without JavaScript and with each place opened.)
+
+- Clean, and the details build works without JavaScript and from the keyboard, but it did not yet earn being the picture: it read as a styled accordion and felt like a loss next to the old globe.
+- Major: no sense of spread, and half of every row was empty.
+- Major: only the open place showed its people.
+- Major: the names, at heading size, were not large enough to be the picture.
+- Major: on phones the open card pushed five of the six places below the first screen.
+- Minor: the side card floated far from a lower open row, names shifted when the dot appeared, the hover stuck on touch, and the naming mixed cities and countries.
+
+**What changed after it**
+
+- Every row ends on its local time, with its GMT offset under it, so the six times read as the spread from Dubai (GMT+4) to Perth (GMT+8). Without a script each row still shows its offset.
+- Every row names its people; the open place turns them into pills.
+- The names are at display size (a declared break: the names are the picture), 64px from 1199px and 48px from 1023px.
+- The open row unfolds its facts in place (who leads it, the address and directions, the phone or email); the side card is gone, and the unfolding is the section's moment.
+- On phones every place starts closed, so all six fit on one screen.
+- The sunrise dot hangs in the gutter, hover darkening only on devices that hover, and each city carries its country and role ("Malaysia · Headquarters").
 
 ---
 
@@ -425,6 +477,58 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The safeguards read as one process, not as three loose claims.
 - The officers are clearly the people who sign, and look different from the leadership section.
 - Light blue marks the Shariah side, with no blue field.
+
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Ramp | Under a centred heading, two light-blue panels; the left one holds a white card with a rule row ('If Request is software and > $5,000') and, under 'Require approvals from', four sign-offs in order (Manager, Security, IT, Finance), each a small square photo and a role on one dotted vertical line with blue square nodes. | The chain is short and literal: one condition, then each sign-off in order on a single dotted line, so four checks read as one path. The people are small and sit on their step, so the process stays the main thing. | The checks in order on one dotted line, each with the person on their step. | [Open on Mobbin](https://mobbin.com/sites/sections/c97365f0-4fee-4ad0-8ad9-c7ef4849bc6d) |
+| 2 | Mercury | One large 3D drawing fills a dark navy section: four stacked plates, the bottom one a bank building, each labelled by a thin pointer line with a small-caps 'LAYER 1' to 'LAYER 4' and a two-line name, alternating left and right. | The protections read as one structure where each layer rests on the one below, and the regulated part is the foundation. Numbered labels on pointer lines keep a busy drawing easy to read. | The regulated part drawn as the foundation the other layers rest on. | [Open on Mobbin](https://mobbin.com/sites/sections/3a483a4e-ab5c-494e-9db9-c6d41660be22) |
+| 3 | Symbolic | A small 'Fact checking' pill, a centred serif line 'Accurate. Transparent. Verified.', a three-line lede, then a wide screenshot: a draft article with underlined claims on the left and a research panel listing the sources behind them on the right. | It shows the proof rather than claiming it: the text and the sources it rests on sit side by side. The three-word line states the standard plainly before the evidence. | Show the proof (text beside its sources) and say the standard in a few plain words. | [Open on Mobbin](https://mobbin.com/sites/sections/9ae537c0-4eb7-4806-9331-5ec4dba518ce) |
+| 4 | Superpower | Centred heading and lede, then ten people in two columns split by one thin vertical line, each row a small square photo, a name in ink and a two-line grey credential; three university logos sit below between two horizontal hairlines. | People are set as a compact register of names and credentials instead of big portrait cards, so the eye reads who they are before what they look like. The centre line and hairlines keep it orderly. | People as a compact register of names and roles, not portrait cards. | [Open on Mobbin](https://mobbin.com/sites/sections/ac4f4ecd-d94b-4a5c-a653-a229189b53c0) |
+| 5 | Public | A two-line serif statement ('Secure by design. Transparent by choice.', the second line in pale blue) over a dark gradient, then six claims in a three-by-two grid, each under a hairline: a title, two or three exact lines naming the regulator or the limit, small FINRA, FDIC and SIPC marks, a text link, and one source note ('Based on calendar year 2024'). | Each claim names who regulates it and to what limit, with the mark and a source note, so trust comes from precise facts, not adjectives. The two-tone statement says the idea in six words. | Name the regulator exactly; trust from precise facts, not adjectives. | [Open on Mobbin](https://mobbin.com/sites/sections/a68d588f-1d33-489d-9e65-920c5df68e2f) |
+| 6 | Runway | Large heading on the left and a two-line note on the right, then one wide white card ('Onboarding guided by finance experts', orange 'Book a demo' button) with a three-stage track: a thin line with square markers, a numbered pill per stage (01 Kickoff, 02 Model, 03 Strategize), a bold line, two lines of text and a grey timing note (1-week average, 4-week average, Ongoing). | Three stages in one card on one line read as one process, not three claims. The grey timing row is a precise, quiet detail, and the card carries a single action. | A quiet timing note beside a stage ("Every quarter"). | [Open on Mobbin](https://mobbin.com/sites/sections/bcbe23c6-95ea-467d-abc5-d913d2bc3667) |
+
+**What makes them good**
+
+- **One process, not loose claims.** Ramp and Runway put the checks on one line in order, so they read as a single path.
+- **The rules are the foundation.** Mercury draws the regulated layer as the base everything rests on.
+- **Precision earns trust.** Public names the regulator and the limit exactly; Symbolic shows the sources behind a claim.
+- **People as a register.** Superpower lists people as names and credentials, so the eye reads who they are first.
+
+**The design: The chain of checks.** One white card on a sky-tint stage holds the chain: a dotted sky line runs through four steps in order, our Shariah officers, documented references, an independent Shariah audit and regular reporting (every quarter), and ends on the foundation, Bank Negara Malaysia's Shariah Governance Framework, set as the base the chain stands on. The three officers sit on the first step as a compact register (monogram, name, role, LinkedIn), so they read as the people behind every opinion and look nothing like the leadership cards. The heading stays in view while the chain is read. The moment: the chain's line draws down from the first step to the foundation.
+
+| Part of the design | From |
+|---|---|
+| The checks in order on one dotted sky line | Ramp, Runway |
+| The framework as the base the chain stands on | Mercury |
+| The officers as a compact register on their step | Superpower, Ramp |
+| The framework named exactly, in sky ink | Public |
+| "Every quarter" as a quiet timing note | Runway |
+| White card on a sky-tint stage: the Shariah side's colours, no blue field | The page's two-sides rule |
+
+**How it fits the page:** The page's Shariah half: sky for markers, sky ink for words, sky tint behind the artefact, the way the business side uses orange and sand. Its people are a register, the leaders are cards, so the two sides never look alike.
+
+**To confirm with Masryef:**
+
+- Bios, photos and countries for the three Shariah officers.
+- Whether to name the independent Shariah audit function.
+- The Shariah Advisory Board, once it has at least three members.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1199, 1023 and 390px, and measured the draw moment with motion allowed.)
+
+- The chain works as an idea; the register looks nothing like the leadership cards, and the sky colours follow the rule.
+- Major: two lines claimed more than the sources ("Every opinion passes the same checks", "The team behind every opinion"), and "you" spoke to every visitor where the source says clients.
+- Major: in the first seconds the eye saw three people and a faint dotted rule, not a process.
+- Major: the card was taller than a 900px screen, so the foundation never shared the screen with the first step.
+- Major: the line drew mostly below the fold, so its arrival at the foundation was never seen.
+- Minor: the sticky heading earned little, the phone's double frame narrowed the text, and links were far from the names at 1023px.
+
+**What changed after it**
+
+- Wording now follows the FAQ: "Our Shariah work is checked four ways: named officers, documented references, an independent audit and quarterly reports to clients." Step 1: "The named officers on our Shariah work." Step 4 is "Compliance reports", every quarter, to clients.
+- Numbered sky nodes (1 to 4) on a solid sky line; the register is lighter (32px monograms, names only, LinkedIn beside each name).
+- The stage is shorter (24px padding, 48px register rows, the note moved under it), so heading, steps and foundation fit in one view.
+- The line draws when half the chain is in view, and each node fills with sky as the line reaches it.
+- No sticky heading; columns at 4 to 8; the stage capped at 720px from 1023px; 8px stage padding and 44px link targets on phones.
 
 ---
 
