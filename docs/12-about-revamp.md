@@ -646,7 +646,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Contained colour.** Ada keeps the orange to one object on a light page, so it reads as the thing to act on rather than a background.
 - **Say what each route is for.** Altitude starts each route with its purpose, so a visitor picks their team by reading one line.
 
-**The design: The next step.** The page's second orange moment is one contained tile, not a band: the closing line, Let's talk (the one primary button) and the request for the company profile, with the logo's arc cut by the tile's corner. Beside it, on white, the three ways in are rows a visitor can scan in one look (Shariah advisory, Fast-Track certification, Masryef Academy), each saying what it is for, with a round arrow that fills with the sunrise on hover. The moment: the arc draws itself into the corner when the tile arrives.
+**The design: The next step.** The page's second orange moment is one contained tile, not a band, and it is the page's sunset: the sunrise runs top to bottom, and the logo's sun sets into the tile's bottom-right corner with its arc, well clear of the words. The tile holds the closing line, Let's talk (the one primary button, which stays ink on hover) and the request for the company profile, labelled as an email. Beside it, on white, the three ways in are rows a visitor can scan in one look, each saying what it is for. The moment: the arc draws itself around the setting sun when the tile arrives.
 
 | Part of the design | From |
 |---|---|
@@ -654,13 +654,30 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | One primary button, the profile as the second action | Apple, Dropbox |
 | Three routes beside the tile, one line each | Stripe, TravelPerk |
 | Each route says what it is for, on hairlines | Altitude |
-| The logo's arc drawn into the tile's corner | The page's one shape |
+| The logo's sun setting into the tile's corner, the page's sunset | The page's one shape |
 
 **How it fits the page:** It bookends the page with the hero's colour code: orange for the action, ink for the words. It has no form and no clocks, so it does not repeat the home page's contact section, and its orange is a tile, so it does not repeat the Beyond field.
 
 **To confirm with Masryef:**
 
 - The company profile PDF, so the button can download it instead of asking by email.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1199, 1023, 768, 600, 390 and 320px, measured the arc's clearance and tried every hover.)
+
+- The order of importance and the words are right: the tile, the closing line, the one dark button, three plain routes beside it.
+- Blocker: the corner arc touched the heading at 1280px and came within 14 to 29px of it at 600 and 768px.
+- Major: on hover the primary button filled with the sunrise and vanished into the orange, while the ghost button filled white and became the strongest thing.
+- Major: the tile read as a smaller copy of the Beyond field (same gradient direction, arcs in a corner, rows on hairlines).
+- Major: from 600 to 1023px the tile became a wide band with an empty right half and the routes dropped under it as a list.
+- Minor: on phones the profile button looked heavier than Let's talk; the profile button opened email without saying so; the last hairline doubled the footer's.
+
+**What changed after it**
+
+- The tile is the page's sunset: the sunrise runs top to bottom and the logo's sun sets into the bottom-right corner, so no shape comes near the words at any width.
+- Inside the tile, Let's talk stays ink on hover (with a gold underline), and the ghost button takes a light white wash.
+- Below 1024px the tile keeps a 680px reading width and the routes sit under it as a row of three (one column on phones).
+- On phones both buttons are full width; the profile button reads "Email us for the company profile".
+- The routes lose their outer rules, so the page ends on the footer's line, and the hover arrow moves inside its circle.
 
 ---
 
