@@ -1,23 +1,25 @@
 ---
-/* Global presence, "Six places" (docs/12, section 5). The places are the picture: six names set at
-   display size, one under another, so the spread reads in one look (Craft Agency, Sana). Every row
-   names its people and ends on its local time, so the six times read as the spread itself, from
-   Dubai at GMT+4 to Perth at GMT+8: are they awake when I am? (Instrument). The open place is ink,
-   marked with a sunrise dot in the gutter, its people turn into pills, and its row unfolds the facts
-   in a fixed order: who leads it, the address and directions, the phone or email (YLLW). One place
-   opens at a time (Airtable). It is built on <details>, so it works without JavaScript, from the
-   keyboard and with a screen reader; the script fills in the times (without it each row shows its
-   GMT offset) and, on phones, starts with every place closed so all six fit on one screen. The
-   moment: the open row unfolds (where the browser can animate it). It replaces the dotted globe,
-   which repeated the home hero; the display size is a declared break, the names are the picture.
+/* Global presence, "Six places" (docs/12, section 5). The places are the picture: six names set as
+   one stacked block of type, close together and with no rules between them, so the spread reads in
+   one look and it looks nothing like the record's rows (Craft Agency, Sana). The open place is ink,
+   marked with a sunrise dot in the gutter; the others wait in mist. Beside the names, one sand card
+   answers for the open place in a fixed order: who leads it and their role, the local time (are
+   they awake when I am? Instrument), then the address with directions and the phone or email
+   (YLLW). The card fills the height of the names, so it never floats away from a lower place. One
+   place opens at a time (Airtable). It is built on <details>, so it works without JavaScript, from
+   the keyboard and with a screen reader; the script fills in the times (without it each card shows
+   its GMT offset), keeps the open place open when it is chosen again on wide screens and lets the
+   list grow if a card is taller than the names. Below 1024px it is a list that opens in place, each
+   name with a plus that turns into a sunrise minus, and Kuala Lumpur starts open. The moment: the
+   card settles in when a place is chosen (on phones the place unfolds), where motion is allowed.
 
    Addresses and phone numbers are the three on today's masryef.com (decision of 1 November); the
    other countries show their representative only. Roles from the Academy deck (HQ, hub,
    representatives); directors from the brief (page 1), with the two given only as "Abdulla" marked
-   to confirm. */
+   as being added. */
 interface Place {
   label: string;
-  /** said beside the name when the name is a city */
+  /** said beside the role when the name is a city */
   country?: string;
   role: 'Headquarters' | 'Hub' | 'Representative';
   tz: string;
@@ -101,60 +103,53 @@ const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${en
           <details class="place" name="place" open={i === 0}>
             <summary class="place__sum">
               <span class="place__name">{p.label}</span>
-              <span class="place__meta">
-                <span class="place__role">{p.country ? `${p.country} · ${p.role}` : p.role}</span>
-                <span class="place__people">
-                  {p.lead.names.map((n) => (
-                    <span class="place__pill">{n}</span>
-                  ))}
-                </span>
-              </span>
-              <span class="place__clock">
+              <span class="place__mark" aria-hidden="true" />
+            </summary>
+            <div class="place__card">
+              <div class="place__who">
+                <p class="place__role">{p.country ? `${p.country} · ${p.role}` : p.role}</p>
+                <p class="place__people">{p.lead.names.join(' and ')}</p>
+                <p class="place__title">{p.lead.title}</p>
+                {p.lead.confirm && <p class="place__confirm">Full name being added.</p>}
+              </div>
+              <p class="place__clock">
                 <time class="place__time" data-tz={p.tz} />
                 <span class="place__gmt">
-                  {p.tzCity ? `${p.tzCity}, ` : ''}
-                  {p.gmt}
+                  Local time{p.tzCity ? ` in ${p.tzCity}` : ''}, {p.gmt}
                 </span>
-              </span>
-            </summary>
-            <dl class="place__facts">
-              <div>
-                <dt>{p.lead.title}</dt>
-                <dd>
-                  {p.lead.names.join(' and ')}
-                  {p.lead.confirm && <span class="place__confirm">Full name to confirm</span>}
-                </dd>
-              </div>
-              {p.address && (
+              </p>
+              <dl class="place__facts">
+                {p.address && (
+                  <div>
+                    <dt>Address</dt>
+                    <dd>
+                      {p.address}
+                      <a class="place__link" href={maps(p)} target="_blank" rel="noopener">
+                        Get directions
+                        <span class="sr-only"> to {p.label} (opens Google Maps in a new tab)</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M8 16L16 8M9 8h7v7" />
+                        </svg>
+                      </a>
+                    </dd>
+                  </div>
+                )}
                 <div>
-                  <dt>Address</dt>
+                  <dt>{p.tel ? 'Phone' : 'Email'}</dt>
                   <dd>
-                    {p.address}
-                    <a class="place__link" href={maps(p)} target="_blank" rel="noopener">
-                      Get directions
-                      <span class="sr-only"> to {p.label} (opens Google Maps in a new tab)</span>
-                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M8 16L16 8M9 8h7v7" />
-                      </svg>
-                    </a>
+                    {p.tel ? (
+                      <a class="place__tel" href={p.tel.href}>
+                        {p.tel.text}
+                      </a>
+                    ) : (
+                      <a class="place__tel" href="mailto:info@masryef.com">
+                        info@masryef.com
+                      </a>
+                    )}
                   </dd>
                 </div>
-              )}
-              <div>
-                <dt>{p.tel ? 'Phone' : 'Contact'}</dt>
-                <dd>
-                  {p.tel ? (
-                    <a class="place__tel" href={p.tel.href}>
-                      {p.tel.text}
-                    </a>
-                  ) : (
-                    <a class="place__tel" href="mailto:info@masryef.com">
-                      info@masryef.com
-                    </a>
-                  )}
-                </dd>
-              </div>
-            </dl>
+              </dl>
+            </div>
           </details>
         ))
       }
@@ -171,21 +166,17 @@ const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${en
     margin-top: var(--head-gap);
   }
 
-  /* the six places: the name at display size, its country, role and people, and its local time */
+  /* below 1024px: a list that opens in place, each name with a plus that turns into a sunrise minus */
   .places {
-    border-top: 1px solid var(--hairline);
     interpolate-size: allow-keywords;
-  }
-  .place {
-    border-bottom: 1px solid var(--hairline);
   }
   .place__sum {
     position: relative;
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr) auto;
+    display: flex;
     align-items: center;
-    column-gap: var(--sp-32);
-    padding: var(--sp-16) 0;
+    justify-content: space-between;
+    gap: var(--sp-16);
+    padding: var(--sp-8) 0;
     cursor: pointer;
     list-style: none;
   }
@@ -193,10 +184,10 @@ const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${en
     display: none;
   }
   .place__name {
-    font-size: var(--fs-display);
-    line-height: 1.04;
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
     font-weight: 500;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
     color: var(--mist);
     transition: color var(--t-hover) ease;
   }
@@ -208,64 +199,93 @@ const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${en
   .place[open] .place__name {
     color: var(--ink);
   }
-  /* the open place's sunrise dot hangs in the gutter, so names never shift */
-  .place[open] .place__sum::before {
+  .place__mark {
+    position: relative;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    transition:
+      background var(--t-state) ease,
+      border-color var(--t-state) ease;
+  }
+  .place__mark::before,
+  .place__mark::after {
     content: '';
     position: absolute;
-    left: -28px;
+    left: 50%;
     top: 50%;
-    width: 14px;
-    height: 14px;
-    margin-top: -7px;
-    border-radius: 999px;
+    width: 12px;
+    height: 2px;
+    margin: -1px 0 0 -6px;
+    border-radius: 1px;
+    background: var(--ink);
+    transition: transform var(--t-state) var(--ease-arrive);
+  }
+  .place__mark::after {
+    transform: rotate(90deg);
+  }
+  .place[open] .place__mark {
+    border-color: transparent;
     background: var(--sunrise);
   }
-  .place__meta {
+  .place[open] .place__mark::after {
+    transform: rotate(0deg);
+  }
+
+  /* the card: who leads the place, the local time, then how to reach them */
+  .place__card {
     display: grid;
-    row-gap: var(--sp-4);
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'who clock' 'facts facts';
+    column-gap: var(--sp-24);
+    margin: var(--sp-4) 0 var(--sp-16);
+    padding: var(--card-pad);
+    border-radius: var(--r-24);
+    background: var(--sand);
+  }
+  .place__who {
+    grid-area: who;
     min-width: 0;
+  }
+  .place__who p {
+    margin: 0;
   }
   .place__role {
     font-size: var(--fs-small);
     line-height: 20px;
     font-weight: 500;
-    color: var(--mist);
-  }
-  .place[open] .place__role {
     color: var(--rust);
   }
-  .place__people {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-4) var(--sp-8);
+  .place__who .place__people {
+    margin-top: var(--sp-12);
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: balance;
   }
-  /* closed: the people as quiet text; open: as pills */
-  .place__pill {
+  .place__who .place__title {
+    margin-top: var(--sp-4);
     font-size: var(--fs-small);
     line-height: 20px;
     color: var(--slate);
   }
-  .place__pill + .place__pill::before {
-    content: ', ';
-    margin-left: -8px;
-  }
-  .place[open] .place__pill {
-    display: inline-flex;
-    align-items: center;
-    height: 28px;
-    padding: 0 var(--sp-12);
-    border-radius: var(--r-pill);
-    border: 1px solid var(--hairline);
-    background: var(--sand);
-    font-weight: 500;
-    color: var(--ink);
-  }
-  .place[open] .place__pill + .place__pill::before {
-    content: none;
+  .place__who .place__confirm {
+    margin-top: var(--sp-4);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
   }
   .place__clock {
+    grid-area: clock;
     display: grid;
     justify-items: end;
+    align-content: start;
+    margin: 0;
     text-align: right;
   }
   .place__time {
@@ -286,14 +306,16 @@ const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${en
     letter-spacing: 0.01em;
     color: var(--mist);
   }
-
-  /* the open row unfolds its facts in a fixed order */
   .place__facts {
+    grid-area: facts;
+    align-self: end;
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--sp-32);
-    margin: 0;
-    padding: var(--sp-8) 0 var(--sp-32);
+    row-gap: var(--sp-16);
+    margin: var(--sp-32) 0 0;
+    padding-top: var(--sp-24);
+    border-top: 1px solid var(--hairline-strong);
   }
   .place__facts dt {
     font-size: var(--fs-micro);
@@ -307,12 +329,6 @@ const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${en
     font-size: var(--fs-body);
     line-height: 26px;
     color: var(--ink);
-  }
-  .place__confirm {
-    display: block;
-    font-size: var(--fs-small);
-    line-height: 20px;
-    color: var(--mist);
   }
   .place__link,
   .place__tel {
@@ -338,8 +354,69 @@ const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${en
     text-decoration-color: var(--tangerine);
   }
 
-  /* the moment: the open row unfolds, where the browser can animate a details element */
-  @media (prefers-reduced-motion: no-preference) {
+  /* 1024px and up: the names are one stacked block of type on the left, and the open place's card
+     fills the right-hand seven columns, as tall as the names */
+  @media (min-width: 1024px) {
+    .places {
+      position: relative;
+      min-height: 368px; /* the tallest card (Dubai) at 1200px; about.js grows it if a card needs more */
+      padding-right: calc((100% - var(--sp-64)) * 7 / 12 + var(--sp-64));
+    }
+    .place__sum {
+      display: block;
+      padding: 2px 0;
+    }
+    .place__name {
+      font-size: var(--fs-heading);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+    }
+    .place__mark {
+      display: none;
+    }
+    /* the open place's sunrise dot hangs in the gutter, so names never shift */
+    .place[open] .place__sum::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      margin-top: -7px;
+      border-radius: 999px;
+      background: var(--sunrise);
+    }
+    .place__card {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: calc((100% - var(--sp-64)) * 7 / 12);
+      min-height: 100%;
+      margin: 0;
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .places {
+      min-height: 416px;
+    }
+    .place__facts {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* the moment: the card settles in when a place is chosen; on phones the place unfolds */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .place[open] .place__card {
+      animation: place-card-in var(--t-state) var(--ease-arrive);
+    }
+  }
+  @keyframes place-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
     .place::details-content {
       block-size: 0;
       overflow: clip;
@@ -352,53 +429,32 @@ const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${en
     }
   }
 
-  @media (max-width: 1199px) {
-    .place__name {
-      font-size: 64px;
-    }
-  }
   @media (max-width: 1023px) {
-    .place__sum {
-      grid-template-columns: minmax(0, 1fr) auto;
-      grid-template-areas: 'name clock' 'meta meta';
-      row-gap: var(--sp-8);
-    }
-    .place__name {
-      grid-area: name;
-      font-size: var(--fs-heading);
-      line-height: 1.08;
-    }
-    .place__meta {
-      grid-area: meta;
-    }
-    .place__clock {
-      grid-area: clock;
-    }
-    .place[open] .place__sum::before {
-      top: 28px;
-    }
-    .place__facts {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      row-gap: var(--sp-16);
+    .places {
+      max-width: 720px;
     }
   }
   @media (max-width: 599px) {
-    .place__name {
-      font-size: var(--fs-display);
+    .place__card {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'who' 'clock' 'facts';
+    }
+    .place__clock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: var(--sp-8);
+      margin-top: var(--sp-12);
+      text-align: left;
     }
     .place__time {
       font-size: var(--fs-body);
       line-height: 22px;
     }
-    .place[open] .place__sum::before {
-      left: -16px;
-      width: 8px;
-      height: 8px;
-      margin-top: 0;
-      top: 22px;
-    }
     .place__facts {
       grid-template-columns: 1fr;
+      margin-top: var(--sp-16);
+      padding-top: var(--sp-16);
     }
   }
 </style>

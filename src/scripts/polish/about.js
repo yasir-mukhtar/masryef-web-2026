@@ -20,9 +20,11 @@ function hero() {
   );
 }
 
-/* global presence: fill in each place's local time (without the script each row shows its GMT
-   offset); on phones start with every place closed, so all six fit on one screen; and keep one
-   place open where the browser does not support <details name> on its own */
+/* global presence: fill in each place's local time (without the script each card shows its GMT
+   offset), and keep one place open where the browser does not support <details name> on its own.
+   From 1024px the open place's card fills the right-hand column, so choosing the open place again
+   keeps it open (the column is never left empty), and the list grows if a card is taller than the
+   names. Kuala Lumpur starts open at every size. */
 function places() {
   const root = document.querySelector('[data-places]');
   if (!root) return;
@@ -41,12 +43,23 @@ function places() {
   tick();
   setInterval(tick, 30000);
   const all = [...root.querySelectorAll('details')];
-  if (matchMedia('(max-width: 599px)').matches) all.forEach((d) => (d.open = false));
-  all.forEach((d) =>
+  const wide = matchMedia('(min-width: 1024px)');
+  const fit = () => {
+    root.style.minHeight = '';
+    const card = root.querySelector('details[open] .place__card');
+    if (wide.matches && card && card.scrollHeight > root.clientHeight) root.style.minHeight = `${card.scrollHeight}px`;
+  };
+  all.forEach((d) => {
+    d.querySelector('summary').addEventListener('click', (e) => {
+      if (wide.matches && d.open) e.preventDefault();
+    });
     d.addEventListener('toggle', () => {
       if (d.open) all.forEach((o) => o !== d && (o.open = false));
-    }),
-  );
+      fit();
+    });
+  });
+  fit();
+  wide.addEventListener('change', fit);
 }
 
 /* Shariah governance: the chain's line draws down to its foundation once half the chain is in view,

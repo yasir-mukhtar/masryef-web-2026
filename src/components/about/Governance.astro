@@ -24,7 +24,7 @@ const steps = [
 ];
 ---
 
-<section class="asec asec--rule gov" id="shariah" aria-labelledby="gov-title">
+<section class="asec gov" id="shariah" aria-labelledby="gov-title">
   <div class="container gov__grid">
     <div class="gov__head">
       <h2 class="t-heading" id="gov-title">Who checks the Shariah.</h2>
@@ -50,13 +50,17 @@ const steps = [
                     </span>
                     <b class="reg__name">{o.name}</b>
                     <a class="reg__in" href={o.linkedin} target="_blank" rel="noopener">
-                      LinkedIn
+                      View on LinkedIn
                       <span class="sr-only"> : {o.name} (opens in a new tab)</span>
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M8 16L16 8M9 8h7v7" />
+                      </svg>
                     </a>
                   </li>
                 ))
               }
             </ul>
+            <p class="anote">Bios and photos of the officers are being added.</p>
           </li>
           {
             steps.map((s, i) => (
@@ -81,7 +85,6 @@ const steps = [
           </p>
         </div>
       </div>
-      <p class="gov__note">Bios and photos of the officers are being added.</p>
     </div>
   </div>
 </section>
@@ -181,6 +184,7 @@ const steps = [
   .reg {
     display: grid;
     grid-template-columns: 32px auto auto;
+    grid-template-areas: 'mono name in';
     justify-content: start;
     align-items: center;
     column-gap: var(--sp-12);
@@ -188,6 +192,7 @@ const steps = [
     border-bottom: 1px solid var(--hairline);
   }
   .reg__mono {
+    grid-area: mono;
     display: grid;
     place-items: center;
     width: 32px;
@@ -200,13 +205,17 @@ const steps = [
     color: var(--sky-ink);
   }
   .reg__name {
+    grid-area: name;
     font-size: var(--fs-body);
     line-height: 26px;
     font-weight: 500;
   }
   .reg__in {
+    grid-area: in;
+    justify-self: start;
     display: inline-flex;
     align-items: center;
+    gap: 6px;
     min-height: 32px;
     margin-left: var(--sp-8);
     font-size: var(--fs-small);
@@ -247,12 +256,6 @@ const steps = [
     font-size: var(--fs-body);
     line-height: 26px;
     color: var(--slate);
-  }
-  .gov__note {
-    margin: var(--sp-12) 0 0;
-    font-size: var(--fs-small);
-    line-height: 20px;
-    color: var(--mist);
   }
 
   /* the moment: when half the chain is in view the line draws down to the foundation and each node
@@ -308,8 +311,15 @@ const steps = [
     .base {
       padding: var(--sp-16);
     }
+    /* the link moves under the name, so a long name never squeezes it */
+    .reg {
+      grid-template-columns: 32px minmax(0, 1fr);
+      grid-template-areas: 'mono name' '. in';
+      row-gap: 0;
+    }
     .reg__in {
       min-height: 44px;
+      margin-left: 0;
     }
   }
 </style>

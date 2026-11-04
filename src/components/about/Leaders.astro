@@ -1,12 +1,12 @@
 ---
 /* Leadership, "Names first" (docs/12, section 4). The claim and the people it describes sit
-   together: an orange bracket clamps the two principals' cards and carries the five-decades line
-   (IntegratedBio, TinyWins). Each principal is a split card, a portrait frame and the name at the
+   together: the five-decades line is the section's lede, set like every other lede, and it rests on
+   the orange bracket that clamps the two principals' cards (IntegratedBio, TinyWins). Each principal is a split card, a portrait frame and the name at the
    same weight (Siena Film Foundation), so the people are named before they are seen and a photo can
    later take the frame without a redesign. Until photos arrive the frame holds the monogram set like
    the logo, the arc over the initials, on sand (Creative Intelligence Company: stand-ins that look
    finished). The Academy's director follows on one full-width strip, a deliberate two-then-one
-   order (Pitch), with the link to all our people under it. The moment: the bracket draws outwards
+   order (Pitch), then the note on what is being added and the link to all our people. The moment: the bracket draws outwards
    from its middle to both hooks when it comes into view (src/scripts/motion.js arms it).
 
    Sources: names as given in the brief; the Academy director's full name is read from the LinkedIn
@@ -34,7 +34,7 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
     <h2 class="t-heading leaders__title" id="leaders-title">Led by practitioners.</h2>
 
     <div class="group" data-motion>
-      <p class="claim">
+      <p class="t-lede claim">
         Our principals bring more than five decades of combined senior experience in Islamic banking and investment,
         across Malaysia, the GCC and wider Asia.
       </p>
@@ -88,33 +88,26 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
       </a>
     </article>
 
-    <div class="leaders__foot">
-      <p class="leaders__note">Photos and full bios are being added.</p>
-      <a class="alink" href="/about/people/">Meet all our people <Icon name="arrow" size={18} /></a>
-    </div>
+    <p class="anote">Photos and full bios are being added.</p>
+    <a class="alink leaders__all" href="/about/people/">Meet all our people <Icon name="arrow" size={16} /></a>
   </div>
 </section>
 
 <style>
   .leaders__title {
     max-width: 680px;
-    margin: 0 0 var(--sp-48);
+    margin: 0;
   }
 
-  /* the claim belongs to the two principals: the bracket clamps their cards and carries it */
+  /* the claim belongs to the two principals: it is the lede, and it rests on the bracket's line */
   .group {
     position: relative;
+    margin-top: var(--head-gap);
   }
   .claim {
-    max-width: 760px;
+    max-width: 640px;
     margin: 0;
-    padding-bottom: var(--sp-16);
-    font-size: var(--fs-lede);
-    line-height: 1.5;
-    letter-spacing: -0.005em;
-    font-weight: 500;
-    color: var(--ink);
-    text-wrap: balance;
+    padding-bottom: var(--sp-8);
   }
   .principals {
     position: relative;
@@ -266,19 +259,8 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
     align-self: center;
     margin-top: 0;
   }
-  .leaders__foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--sp-16);
-    margin-top: var(--sp-24);
-  }
-  .leaders__note {
-    margin: 0;
-    font-size: var(--fs-small);
-    line-height: 20px;
-    color: var(--mist);
+  .leaders__all {
+    margin-top: var(--sp-16);
   }
 
   /* the moment: the bracket draws outwards from its middle to both hooks, once */
@@ -375,10 +357,6 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
     .strip__link {
       grid-column: 2;
       margin-bottom: var(--sp-8);
-    }
-    .leaders__foot {
-      flex-direction: column;
-      align-items: flex-start;
     }
   }
 </style>

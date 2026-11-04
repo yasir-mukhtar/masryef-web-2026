@@ -188,6 +188,12 @@ def brief_board():
         src, h = fit_width(fp, 1200, scale=1)
         full = (f'<div class="h"><h2>The whole page</h2><p>Rendered from the code at 1440px, scaled to fit.</p></div>'
                 f'<img src="{src}" width="1200" height="{h}" style="display:block;border:1px solid #ECE5DE;border-radius:12px">')
+    rv = p.get("review")
+    review = ""
+    if rv:
+        review = (f'<div class="h"><h2>The whole page, reviewed</h2><p>{esc(rv.get("by", "An independent reviewer"))}</p></div>'
+                  f'<div class="crit"><div><h3>What the review found</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in rv.get("found", []))}</ul></div>'
+                  f'<div><h3>What changed</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in rv.get("changed", []))}</ul></div></div>')
     return f'''<div class="board" data-frame="brief">
   <p class="crumb"><b>09.00</b>About page revamp · the brief</p>
   <h1 class="big">What the About page<br>has to do.</h1>
@@ -203,6 +209,7 @@ def brief_board():
   <div class="h"><h2>Eight sections, eight focal points</h2><p>The question each section answers, and the one thing you see first.</p></div>
   <ul class="table">{rows}</ul>
   <p class="note-y"><b>Why a second round.</b> {esc(p["yesterday"])}</p>
+  {review}
   {full}
 </div>'''
 
@@ -305,6 +312,11 @@ def write_doc(path):
         if c:
             L += ["", f"**Design critique** ({c.get('by', 'independent reviewer')})", ""] + [f"- {x}" for x in c.get("found", [])]
             L += ["", "**What changed after it**", ""] + [f"- {x}" for x in c.get("changed", [])]
+    rv = p.get("review")
+    if rv:
+        L += ["", "---", "", "## The whole page, reviewed", "", f"*{rv.get('by', 'An independent reviewer')}*", "", "**What the review found**", ""]
+        L += [f"- {x}" for x in rv.get("found", [])]
+        L += ["", "**What changed after it**", ""] + [f"- {x}" for x in rv.get("changed", [])]
     L += ["", "---", "", "## Rebuilding the boards", "", "```bash",
           "python3 -I tools/build_about_boards.py <work_dir> out/about-boards   # boards for Figma, and this document",
           "```", "", "`<work_dir>` holds the reference images, the before crops and the screenshots of the new sections (see the script's header).", ""]

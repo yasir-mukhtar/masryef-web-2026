@@ -183,16 +183,16 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Time has a direction.** AngelList and V7 run the steps along one line, left to right, with colour only on the step that matters.
 - **Figures apart from the story.** Customer.io keeps the figures in their own column beside the text, so they can be scanned without reading.
 
-**The design: The record.** The figures are the section: three full-width rows, each a number at figure size with its noun beside it and a short note at the far end, split by hairlines; the plus signs are the only colour. Under them, the growth: six named steps on one track, each with a small tag for its year, and above each step the places Masryef had reached by then, the new one filled with the sunrise. The stacks rise from one city to six countries like a bar chart, so the growth is seen without reading a date. The moment: the stacks rise one step after another as the section arrives.
+**The design: The record.** The figures are the section: three full-width rows, each a number at figure size with its noun beside it and a short note at the far end, split by hairlines; the plus signs are the only colour. Under them, the growth: six named steps on one track, each with a small tag for its year, and above each step the places Masryef had reached by then, every one named: the earliest at the foot in quiet pills, the places that step adds on top on the sunrise. The stacks rise from one city to six countries like a bar chart, so the growth is seen without reading a date. The moment: the stacks rise one step after another as the section arrives.
 
 | Part of the design | From |
 |---|---|
 | Three figure rows on hairlines, number and noun at one glance | Instrument |
 | A short note at the end of each row | Instrument, Customer.io |
-| Named steps with a small year tag, 'Year to confirm' where unknown | Hims, fal |
+| Named steps with a small year tag; one note says the other dates are being added | Hims, fal |
 | One track through the steps, the last mark filled | V7, fal |
 | Places stacked above each step, rising from one city to six countries | New: AngelList's row read as growth |
-| Rust plus signs, sunrise chips for the place each step adds | The page's colour code |
+| Rust plus signs; the places each step adds on the sunrise, earlier places in quiet named pills | The page's colour code |
 
 **How it fits the page:** Orange marks growth and business (the plus signs and the new places); there are no tiles or dot pictures, so it does not repeat the home page's Impact section. It is the only section built on numbers.
 
@@ -339,11 +339,11 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Stand-ins that look finished.** Creative Intelligence Company replaces photos with a consistent, designed image, so nothing looks missing.
 - **Size shows order.** Pitch makes the founder's tile the largest, so seniority reads without a label.
 
-**The design: Names first.** The claim belongs to the two principals, so an orange bracket over both their cards carries it: more than five decades of combined senior experience. Each principal is a wide split card: a portrait frame on one side (the monogram set like the logo, the arc over the initials, on sand, until a photo takes its place) and on the other the name in heading size over two lines, the role in rust, and LinkedIn. The Academy's director follows in a smaller card outside the bracket, beside the link to all our people.
+**The design: Names first.** The claim belongs to the two principals, so it is the section's lede, set like every other lede, and it rests on an orange bracket over both their cards: more than five decades of combined senior experience. Each principal is a wide split card: a portrait frame on one side (the monogram set like the logo, the arc over the initials, on sand, until a photo takes its place) and on the other the name in heading size over two lines, the role in rust, and LinkedIn. The Academy's director follows on one full-width strip outside the bracket; under it, one note on what is being added and the link to all our people.
 
 | Part of the design | From |
 |---|---|
-| A bracket over the two principals carries the five-decades claim | IntegratedBio, TinyWins |
+| The five-decades claim as the lede, resting on a bracket over the two principals | IntegratedBio, TinyWins |
 | Split cards: frame and name at the same weight | Siena Film Foundation |
 | Names at heading size, over two lines | Studio Freight |
 | Monograms set like the logo, ready to swap for photos | Creative Intelligence Company |
@@ -416,17 +416,17 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **A fixed order for the facts.** Instrument and YLLW give every place the same short lines (city and time, address, phone), so places compare at a glance.
 - **One open at a time.** Airtable opens one place and keeps the rest as rows, so the details never crowd.
 
-**The design: Six places.** The six places are set large, one under another, and they are the picture. The open place is ink, marked with a small sunrise dot, and its people's names sit on it as pills; the others wait in a quieter tone. Its card beside the list answers who to call in a fixed order: who leads it, the address and directions, the phone or email, and the local time. One place opens at a time. It is built on details and summary, so it works without a script, from the keyboard and with a screen reader; the script only fills in the local times. The globe, which repeated the home hero, is gone.
+**The design: Six places.** The six places are one stacked block of type at heading size, close together and with no rules between them, so the spread reads in one look and it looks nothing like the record's rows. The open place is ink, marked with a small sunrise dot; the others wait in mist. Beside the names, one sand card answers for the open place in a fixed order: who leads it and their role, the local time (are they awake when I am?), then the address with directions and the phone or email. The card is as tall as the names, so it never floats away from a lower place. One place opens at a time. It is built on details and summary, so it works without a script, from the keyboard and with a screen reader. Below 1024px it is a list that opens in place, each name with a plus that turns into a sunrise minus, and Kuala Lumpur starts open. The globe, which repeated the home hero, is gone.
 
 | Part of the design | From |
 |---|---|
-| Six place names, large, as the section's picture | Craft Agency, Sana |
-| The open place's people as pills on its name | Craft Agency |
-| A card with the facts in a fixed order, local time included | Instrument, YLLW |
-| One place open at a time, the rest as rows | Airtable |
+| Six place names as one stacked block of type, the section's picture | Craft Agency, Sana |
+| One card for the open place, with its facts in a fixed order | YLLW |
+| The local time in the card: are they awake when I am? | Instrument |
+| One place open at a time; on phones a plus that turns into a minus | Airtable |
 | Labels and facts kept apart from the picture | Braintrust |
 
-**How it fits the page:** A quiet, white section between the people and the Shariah side. Orange appears only as the sunrise dot of the open place and the rust role words; no globe, so the home hero keeps its signature.
+**How it fits the page:** A quiet, white section between the people and the Shariah side. Orange appears only as the sunrise dot (a sunrise minus on phones) and the rust role words, and the card is the business side's sand; no globe, so the home hero keeps its signature, and no rows, so it does not repeat the record.
 
 **To confirm with Masryef:**
 
@@ -494,11 +494,11 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Precision earns trust.** Public names the regulator and the limit exactly; Symbolic shows the sources behind a claim.
 - **People as a register.** Superpower lists people as names and credentials, so the eye reads who they are first.
 
-**The design: The chain of checks.** One white card on a sky-tint stage holds the chain: a dotted sky line runs through four steps in order, our Shariah officers, documented references, an independent Shariah audit and regular reporting (every quarter), and ends on the foundation, Bank Negara Malaysia's Shariah Governance Framework, set as the base the chain stands on. The three officers sit on the first step as a compact register (monogram, name, role, LinkedIn), so they read as the people behind every opinion and look nothing like the leadership cards. The heading stays in view while the chain is read. The moment: the chain's line draws down from the first step to the foundation.
+**The design: The chain of checks.** One white card on a sky-tint stage holds the chain: a sky line runs through four numbered steps in order, our Shariah officers, documented references, an independent Shariah audit and compliance reports (every quarter), and ends on the foundation, Bank Negara Malaysia's Shariah Governance Framework, set as the base the chain stands on. The three officers sit on the first step as a compact register (monogram, name and a View on LinkedIn link), with the note on their bios right under it, so they read as the people behind every opinion and look nothing like the leadership cards. The moment: the chain's line draws down from the first step to the foundation.
 
 | Part of the design | From |
 |---|---|
-| The checks in order on one dotted sky line | Ramp, Runway |
+| The checks in order on one sky line, numbered | Ramp, Runway |
 | The framework as the base the chain stands on | Mercury |
 | The officers as a compact register on their step | Superpower, Ramp |
 | The framework named exactly, in sky ink | Public |
@@ -678,6 +678,35 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Below 1024px the tile keeps a 680px reading width and the routes sit under it as a row of three (one column on phones).
 - On phones both buttons are full width; the profile button reads "Email us for the company profile".
 - The routes lose their outer rules, so the page ends on the footer's line, and the hover arrow moves inside its circle.
+
+---
+
+## The whole page, reviewed
+
+*An independent reviewer (Opus, high effort) read the whole page at 1440px and on an iPhone 13, with and without motion: console, failed requests, sideways scrolling, layout shift, every link target and keyboard focus.*
+
+**What the review found**
+
+- The page tells its story in order, keeps to skin B's numbers and is clearly better than yesterday's round; nothing is broken (no errors, no sideways scrolling, no layout shift, every link works).
+- Major: Our story and Global presence shared one composition (big words on rows split by hairlines), and Global presence borrowed the hero's display size.
+- Major: the growth chart's earlier places were blank pills that looked like loading placeholders.
+- Major (phones): every place started closed, with nothing to show it could be opened.
+- Minor: two full-width divider lines, one making a double line under Global presence.
+- Minor: the Leadership claim was styled unlike every other lede and floated above its bracket.
+- Minor: the notes on things still to come used three wordings in three places, and the links and rules differed in small ways.
+- Minor: Let's talk goes to the home page's form, while the footer's Contact link goes to the Contact page.
+
+**What changed after it**
+
+- Global presence is now a stacked block of place names at heading size with one sand card beside it for the open place (who, local time, address, phone or email). The card is as tall as the names, which also fixes the section review's note about a side card floating away from a lower place.
+- On phones Kuala Lumpur starts open and every place has a plus that turns into a sunrise minus.
+- Every place in the growth chart is named: the earliest at the foot in quiet pills, the newest on top on the sunrise, so the stacks rise like a staircase.
+- The divider lines are gone; white space alone separates the sections.
+- The Leadership claim is a normal lede, 24px under the heading, resting on the bracket's line.
+- One note style everywhere: '... being added', 14px, mist, directly under what it is about (the growth chart, the leaders, the officers, a director's full name).
+- One link style everywhere: the officers' links read 'View on LinkedIn' with the arrow, 'Meet all our people' is 14px, and the Awards column's top rule is a hairline.
+- Let's talk stays on the home page's form, the same place as the menu's Let's talk button, because the Contact page's form cannot send yet; it moves to the Contact page once that page can send.
+- Also found in this pass: on the narrowest phones (320px) the hero's two Arabic words were 15px too wide; they are set a little smaller there.
 
 ---
 

@@ -335,4 +335,12 @@ import Button from '../Button.astro';
       padding-top: var(--sp-24);
     }
   }
+  /* the smallest phones (under 380px): the two words at 60px, so words and gloss fit in 280px
+     (60 x 3.264 = 196, + 16 + the 56px gloss = 268) */
+  @media (max-width: 379px) {
+    .name {
+      --ar: 60px;
+      column-gap: var(--sp-16);
+    }
+  }
 </style>
