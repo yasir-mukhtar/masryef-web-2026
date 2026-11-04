@@ -27,7 +27,8 @@
   margin: var(--head-gap) 0 0;
   max-width: 600px;
 }
-/* split: heading left, lede right, on one bottom line (stacked below 1024px) */
+/* split: heading left, lede right, on one bottom line (stacked below 1200px, where the heading
+   would otherwise run to three lines). The firsts' own head: the other sections stack theirs */
 .xhead--split {
   display: grid;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
@@ -38,7 +39,7 @@
 .xhead--split .t-lede {
   margin-top: 0;
 }
-@media (max-width: 1023px) {
+@media (max-width: 1199px) {
   .xhead--split {
     grid-template-columns: 1fr;
     max-width: 720px;
@@ -46,6 +47,11 @@
   .xhead--split .t-lede {
     margin-top: var(--head-gap);
   }
+}
+
+/* a compound word that must not break at its hyphen at the end of a line ("Shariah-ready") */
+.nobr {
+  white-space: nowrap;
 }
 
 /* a note on something still being confirmed: one wording ("… being confirmed" or "… proposed"),
@@ -58,12 +64,14 @@
 }
 
 /* a text link, the same as every other on the page (and on About): small, ink, a hairline
-   underline that turns tangerine, and an arrow that steps forward */
+   underline that turns tangerine, and an arrow that steps forward. The arrow means it opens a page
+   or a section; the close's email link is the one without. */
 .xlink {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 44px;
+  color: var(--ink);
   font-size: var(--fs-small);
   line-height: 20px;
   font-weight: 500;
@@ -84,6 +92,22 @@
 }
 .xlink:hover svg {
   transform: translateX(3px);
+}
+/* on the orange field (Fast-Track): one size up, and an ink underline, since a hairline or tangerine
+   one would vanish into the orange */
+.xlink--field {
+  font-size: var(--fs-body);
+  line-height: 24px;
+  text-decoration-color: currentColor;
+}
+.xlink--field:hover {
+  text-decoration-color: currentColor;
+}
+@media (prefers-reduced-motion: reduce) {
+  .xlink,
+  .xlink svg {
+    transition: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -3,36 +3,13 @@
 
 const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* 1 · Hero. The arc spans the headline the way the logo's arc spans the name. When the headline
-   wraps, the lockup is as wide as the column, so the arc is narrowed to the lines of type
-   themselves; on one line, or without the script, it spans the lockup (the CSS default). Then the
-   arc draws from its left foot to its right and the light blue point lands (the CSS in Hero.astro). */
+/* 1 · Hero. The arc spans the headline the way the logo's arc spans the name, sized by the layout
+   alone (two set lines below 1024px, Hero.astro). Once the fonts are in, the arc draws from its left
+   foot to its right and the light blue point lands (the CSS in Hero.astro). */
 const hero = document.querySelector('[data-xhero]');
-if (hero) {
-  const arc = hero.querySelector('.xhero__arc');
-  const lockup = hero.querySelector('.xhero__lockup');
-  const title = hero.querySelector('.xhero__title');
-  const fit = () => {
-    const range = document.createRange();
-    range.selectNodeContents(title);
-    const lines = [...range.getClientRects()].filter((r) => r.width > 1);
-    const tops = new Set(lines.map((r) => Math.round(r.top)));
-    if (tops.size < 2) {
-      arc.removeAttribute('style');
-      return;
-    }
-    const box = lockup.getBoundingClientRect();
-    const left = Math.min(...lines.map((r) => r.left));
-    const right = Math.max(...lines.map((r) => r.right));
-    arc.style.setProperty('--from', `${Math.max(0, left - box.left)}px`);
-    arc.style.setProperty('--to', `${Math.max(0, box.right - right)}px`);
-  };
+if (hero && !still) {
   const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  ready.then(() => {
-    fit();
-    new ResizeObserver(fit).observe(lockup);
-    if (!still) requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-open')));
-  });
+  ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-open'))));
 }
 
 /* 2 · Our firsts. The filter and its count line work without the script (radio buttons and :has()

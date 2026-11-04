@@ -1,14 +1,15 @@
 ---
 /* The close (docs/13, section 6): the brief's own line, "Let's talk about what you're building",
    with the blank filled in by the visitor. The sentence is the section; its last words stand on a
-   sunrise underline, the blank. Under it, the product types from the brief's call to action as
-   chips: picking one rewrites the sentence ("Let's talk about your P2P or crowdfunding
-   platform.") and the underline draws itself again under the new words. Let's talk opens the
-   working form on the home page with the advisory path and the product already set
+   sunrise lens, the logo's arc laid flat, the blank. Under it, the product types from the brief's
+   call to action as chips: picking one rewrites the sentence ("Let's talk about your P2P or
+   crowdfunding platform.") and the underline draws itself again under the new words. Let's talk
+   opens the working form on the home page with the advisory path and the product already set
    (src/scripts/home.js reads ?path= and ?product=). It is a real form, so without JavaScript the
-   choice still travels with Let's talk. Fast-Track, Masryef Academy and email sit beside the
-   button as quiet ways in. White, typographic and centred, the page's bookend to the hero (without
-   its arc): not the About close's orange tile, not the home page's contact field. */
+   choice still travels with Let's talk. Fast-Track (its own page), Masryef Academy and email sit
+   under the button as quiet ways in, in the page's one link style. White, typographic and centred,
+   the page's bookend to the hero (without its arc): not the About close's orange tile, not the
+   home page's contact field. */
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
 import { productTypes } from '../../data/products.js';
@@ -41,16 +42,16 @@ import { productTypes } from '../../data/products.js';
         <Button type="submit">Let’s talk</Button>
         <ul class="close__ways">
           <li>
-            Need a certificate fast?
-            <a href="#fast-track">Fast-Track, in 3 days</a>
+            Need a certificate fast?{' '}
+            <a class="xlink" href="/expertise/fast-track/">Fast-Track, in 3 days <Icon name="arrow" size={16} /></a>
           </li>
           <li>
-            Training for your team?
-            <a href="/academy/">Masryef Academy</a>
+            Training for your team?{' '}
+            <a class="xlink" href="/academy/">Masryef Academy <Icon name="arrow" size={16} /></a>
           </li>
           <li>
-            Prefer to write?
-            <a href="mailto:info@masryef.com">info@masryef.com</a>
+            Prefer to write?{' '}
+            <a class="xlink" href="mailto:info@masryef.com">info@masryef.com</a>
           </li>
         </ul>
       </div>
@@ -81,11 +82,21 @@ import { productTypes } from '../../data/products.js';
     display: block;
     text-wrap: balance;
   }
+  /* the blank: a sunrise lens under the words, thick in the middle and pointed at both ends (the
+     logo's arc laid flat), one per line when the words wrap. To draw it again, a white cover over it
+     slides away to the right, so it appears from left to right at its full shape */
   .close__blank {
-    background-image: var(--sunrise);
+    --line: 6px;
+    background-image:
+      linear-gradient(var(--white), var(--white)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3ClinearGradient id='s'%3E%3Cstop offset='0' stop-color='%23ffc46b'/%3E%3Cstop offset='.5' stop-color='%23f49830'/%3E%3Cstop offset='1' stop-color='%23f47b20'/%3E%3C/linearGradient%3E%3Cpath d='M0 3Q50-3 100 3Q50 9 0 3Z' fill='url(%23s)'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 100% 6px;
+    background-position:
+      100% 100%,
+      0 100%;
+    background-size:
+      0% var(--line),
+      100% var(--line);
     padding-bottom: 10px;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
@@ -95,10 +106,14 @@ import { productTypes } from '../../data/products.js';
   }
   @keyframes close-draw {
     from {
-      background-size: 0% 6px;
+      background-size:
+        100% var(--line),
+        100% var(--line);
     }
     to {
-      background-size: 100% 6px;
+      background-size:
+        0% var(--line),
+        100% var(--line);
     }
   }
 
@@ -192,29 +207,16 @@ import { productTypes } from '../../data/products.js';
     line-height: 20px;
     color: var(--slate);
   }
-  .close__ways a {
-    display: inline-block;
-    padding: 12px 0;
-    margin-left: 4px;
-    color: var(--ink);
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
-    text-decoration-color: var(--hairline-strong);
-    transition: text-decoration-color var(--t-hover) ease;
-  }
-  .close__ways a:hover {
-    text-decoration-color: var(--tangerine);
-  }
 
-  @media (max-width: 767px) {
-    /* on phones a phrase may take two lines: the sentence keeps room for three, so it never jumps */
+  /* below 1024px a phrase may take two lines: the sentence keeps room for three, so it never jumps */
+  @media (max-width: 1023px) {
     .close__line {
       min-height: calc(3 * 1.08em);
     }
+  }
+  @media (max-width: 767px) {
     .close__blank {
-      background-size: 100% 4px;
+      --line: 4px;
     }
     .close__types {
       margin-top: var(--sp-32);
@@ -243,8 +245,7 @@ import { productTypes } from '../../data/products.js';
     .close__blank.is-redrawn {
       animation: none;
     }
-    .chip span,
-    .close__ways a {
+    .chip span {
       transition: none;
     }
   }

@@ -4,10 +4,11 @@
    build the business, on an orange rule; "Shariah ready" spans the two that certify it and keep it
    compliant, on a light blue rule (the About page's colour code). Each service is a column: when
    you need it, its name (the link to its page), one line, and what you get on hairlines, so the
-   four can be compared side by side without opening anything. Fast-Track is pointed to from the
-   certificate column; training points to Masryef Academy. Not the home page's tiles: no
-   illustrations, no sample certificate. The moment: as the section arrives, the two rules draw
-   from left to right, business first, then Shariah (src/scripts/polish/expertise.js). */
+   four can be compared side by side without opening anything. Training points to Masryef Academy;
+   Fast-Track has its own section, pointed to once, from How we work. The head is stacked (the
+   split head is the firsts' own). Not the home page's tiles: no illustrations, no sample
+   certificate. The moment: as the section arrives, the two rules draw from left to right, business
+   first, then Shariah (src/scripts/polish/expertise.js). */
 import Icon from '../Icon.astro';
 import { services } from '../../data/site';
 
@@ -26,11 +27,11 @@ const sides = [
 
 <section class="xsec services" id="services" aria-labelledby="services-title" data-services>
   <div class="container">
-    <div class="xhead xhead--split">
+    <div class="xhead">
       <h2 class="t-heading" id="services-title">Four services, in the order your product needs them.</h2>
       <p class="t-lede">
-        Two shape and build the business. Two make it Shariah-ready and keep it that way. Start with the one you need
-        now.
+        Two shape and build the business. Two make it <span class="nobr">Shariah-ready</span> and keep it that way.
+        Start with the one you need now.
       </p>
     </div>
 
@@ -63,14 +64,6 @@ const sides = [
                         <li>{g}</li>
                       ))}
                     </ul>
-                    {s.slug === 'shariah-endorsement' && (
-                      <a class="xlink svc__also" href="#fast-track">
-                        A standard financing or Ar-Rahnu product?{' '}
-                        <span class="svc__nowrap">
-                          Fast-Track, in 3 days <Icon name="arrow" size={16} />
-                        </span>
-                      </a>
-                    )}
                   </div>
                 </li>
               ))}
@@ -191,8 +184,7 @@ const sides = [
     outline: 2px solid var(--tangerine);
     outline-offset: -2px;
   }
-  .svc__last,
-  .svc__nowrap {
+  .svc__last {
     white-space: nowrap;
   }
   .svc__name :global(svg) {
@@ -243,22 +235,6 @@ const sides = [
   }
   .side--shariah .svc__gets li::before {
     background: var(--sky);
-  }
-  /* the one link inside a column is a normal text link, and sits above the column's own link */
-  .svc__also {
-    position: relative;
-    z-index: 1;
-    display: inline-block;
-    margin-top: var(--sp-8);
-    padding: 12px 0;
-  }
-  .svc__also :global(svg) {
-    display: inline-block;
-    margin-left: 4px;
-    vertical-align: -3px;
-  }
-  .svc__also:hover :global(svg) {
-    transform: translateX(3px);
   }
 
   .services__academy {

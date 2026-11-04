@@ -6,12 +6,13 @@
    colour code: orange through the five build steps, light blue from the hand-over to the
    endorsement, dashed light blue after launch. Three pins named by where the buyer is ("I have an
    idea", "I have a product", "I am already live") stand on the stations where each one starts, on
-   stems, and open the service that starts there; under the endorsement, a line points to
-   Fast-Track. The unequal columns, the terminus and the pins keep it apart from the About
-   timeline's equal columns; it is straight and on white, unlike the home page's sun path.
-   Below 1180px the line runs down the left side, each row is one step, and each pin sits on its
-   step. The moment: as the path arrives, the pins' stems draw down onto their stations
-   (src/scripts/polish/expertise.js); every word is there from the start. */
+   stems, and open the service that starts there; under the endorsement, the page's one pointer to
+   Fast-Track. The head is one line with the lede under it, so the path is the first thing seen.
+   The unequal columns, the terminus and the pins keep it apart from the About timeline's equal
+   columns; it is straight and on white, unlike the home page's sun path. Below 1180px the line
+   runs down the left side, each row is one step, and each pin sits on its step. The moment: as the
+   path arrives, the pins' stems draw down onto their stations (src/scripts/polish/expertise.js);
+   every word is there from the start. */
 import Icon from '../Icon.astro';
 import art from '../../data/art.json';
 
@@ -39,7 +40,7 @@ const ways: Record<number, { label: string; href: string }> = {
 
 <section class="xsec how" id="how" aria-labelledby="how-title" data-how>
   <div class="container">
-    <div class="xhead xhead--split">
+    <div class="xhead">
       <h2 class="t-heading" id="how-title">One path, three ways in.</h2>
       <p class="t-lede">
         We advise and we implement, from the first workshop to the endorsement, then review and audit after launch.
@@ -77,13 +78,16 @@ const ways: Record<number, { label: string; href: string }> = {
                 {r.kind !== 'build' && <p class="step__text">{r.text}</p>}
               </div>
               <p class="step__get">
-                <span>You get</span>
+                <span>You get</span>{' '}
                 {r.get}
               </p>
               {r.kind === 'end' && (
-                <a class="step__also" href="#fast-track">
-                  Standard financing or Ar-Rahnu? <span>Fast-Track, in 3 days</span>
-                </a>
+                <p class="step__also">
+                  Standard financing or <span class="nobr">Ar-Rahnu?</span>{' '}
+                  <a class="xlink" href="#fast-track">
+                    Fast-Track, in 3 days <Icon name="arrow" size={16} />
+                  </a>
+                </p>
               )}
             </li>
           ))
@@ -236,26 +240,15 @@ const ways: Record<number, { label: string; href: string }> = {
     font-size: var(--fs-body);
     line-height: 24px;
   }
+  /* the page's one pointer to Fast-Track: the question in slate, then the page's text link */
   .step__also {
-    align-self: flex-start;
-    margin-top: var(--sp-16);
-    padding: var(--sp-4) 0;
+    margin: var(--sp-8) 0 0;
     font-size: var(--fs-small);
     line-height: 20px;
     color: var(--slate);
   }
-  .step__also span {
-    color: var(--ink);
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
-    text-decoration-color: var(--hairline-strong);
+  .step__also .xlink {
     white-space: nowrap;
-    transition: text-decoration-color var(--t-hover) ease;
-  }
-  .step__also:hover span {
-    text-decoration-color: var(--tangerine);
   }
 
   /* the pins: a link standing on its station on a stem */
@@ -496,7 +489,7 @@ const ways: Record<number, { label: string; href: string }> = {
     }
     .step__get span {
       display: inline;
-      margin-right: 6px;
+      margin-right: 2px;
       font-size: var(--fs-small);
     }
     .step--end .step__name {
@@ -505,8 +498,7 @@ const ways: Record<number, { label: string; href: string }> = {
   }
   @media (prefers-reduced-motion: reduce) {
     .way__pill,
-    .way__pill :global(svg),
-    .step__also span {
+    .way__pill :global(svg) {
       transition: none;
     }
   }

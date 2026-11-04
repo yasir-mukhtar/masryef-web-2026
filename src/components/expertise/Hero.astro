@@ -63,7 +63,10 @@ const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W
         <i class="xhero__point xhero__point--start"></i>
         <i class="xhero__point xhero__point--end"></i>
       </div>
-      <h1 class="t-display xhero__title" id="xhero-title">From concept to certificate.</h1>
+      <h1 class="t-display xhero__title" id="xhero-title">
+        <span class="xhero__line">From concept</span>{' '}
+        <span class="xhero__line">to certificate.</span>
+      </h1>
     </div>
     <p class="t-lede xhero__lede">
       End-to-end Shariah advisory: we shape the business, structure the product, certify it and keep it compliant after
@@ -71,7 +74,7 @@ const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W
     </p>
     <div class="xhero__actions">
       <Button href="/?path=advisory#contact">Let’s talk</Button>
-      <Button href="#fast-track" variant="ghost">Fast-Track: certified in 3 days</Button>
+      <Button href="#fast-track" variant="ghost">Fast-Track, in 3 days</Button>
     </div>
   </div>
 </section>
@@ -99,13 +102,7 @@ const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W
     position: relative;
     width: 97%;
     margin: 0 auto var(--sp-48);
-  }
-  /* when the headline wraps, the script narrows the arc to the lines of type themselves, since the
-     wrapped lockup is as wide as the column (src/scripts/polish/expertise.js sets the two insets) */
-  .xhero__arc[style] {
-    width: auto;
-    margin-left: var(--from, 1.5%);
-    margin-right: var(--to, 1.5%);
+    contain: inline-size; /* the arc takes the lockup's width and never widens it (an SVG's default 300px would) */
   }
   .xhero__arc svg {
     display: block;
@@ -134,6 +131,14 @@ const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W
   }
   .xhero__title {
     margin: 0;
+  }
+  /* below 1024px the headline no longer fits on one line, so it is set in two by the layout itself:
+     "From concept" over "to certificate.". The lockup is then as wide as the longer line and the arc
+     takes its final size on first draw, with nothing measured after load (so nothing moves) */
+  @media (max-width: 1023px) {
+    .xhero__line {
+      display: block;
+    }
   }
   .xhero__lede {
     max-width: 640px;

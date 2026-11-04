@@ -3,12 +3,14 @@
    it, set as the first words of the heading. The picture answers the hero: the hero's one long arc
    from concept to certificate becomes three short hops here, one per day, landing on the same
    light blue point, the certificate. Beside the promise, who it is for and who it is not for, with
-   the standard engagement as the way for new or complex products. From the brief: Fast-Track,
-   3 days, Islamic financing and Ar-Rahnu. Proposed (docs/10, 4.4), and marked once at the foot:
-   the mechanism (structures already approved), the four days and the pack. The field runs the
-   sunrise from top to bottom, so the type sits on the light gold and the white hops on the deeper
-   orange. The moment: the three hops draw one after another as the field arrives, then the light
-   blue point lands (src/scripts/polish/expertise.js). */
+   the standard engagement as the way for new or complex products. From the brief: Fast-Track, 3
+   days, Islamic financing and Ar-Rahnu. Proposed (docs/10, 4.4), and marked once at the foot: the
+   four days and the pack. The lede gives only the plain reason (standard products follow common
+   structures) until Masryef confirms the mechanism. The field runs the sunrise from top to bottom,
+   so the type sits on the light gold and the white hops on the deeper orange. The moment: the
+   three hops draw one after another as the field arrives, then the light blue point lands
+   (src/scripts/polish/expertise.js). On the narrowest phones the hops stay, as one picture over
+   the days set two by two. */
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
 import { lens } from '../../scripts/polish/lens.js';
@@ -54,12 +56,14 @@ const forYou = [
             <span class="ft__rest">to your Shariah certificate.</span>
           </h2>
           <p class="ft__lede">
-            Fast-Track is for standard Islamic financing and Ar-Rahnu products. It is quick because it starts from
-            structures we have already approved.
+            Fast-Track is for standard Islamic financing and <span class="nobr">Ar-Rahnu</span> products. They
+            follow common structures, so the review is quick.
           </p>
           <div class="ft__ctas">
             <Button href="/?path=fast-track#contact">Let’s talk</Button>
-            <a class="ft__more" href="/expertise/fast-track/">How Fast-Track works <Icon name="arrow" size={16} /></a>
+            <a class="xlink xlink--field" href="/expertise/fast-track/">
+              How Fast-Track works <Icon name="arrow" size={16} />
+            </a>
           </div>
         </div>
 
@@ -89,6 +93,7 @@ const forYou = [
       </div>
 
       <div class="days" data-arrive>
+        <div class="days__pic">
         <svg class="days__hops" viewBox={`0 0 ${HOP * 3} ${H}`} fill="none" aria-hidden="true" focusable="false">
           <defs>
             {
@@ -101,6 +106,8 @@ const forYou = [
           </defs>
           {hops.map((h, i) => <path d={h.d} fill="#FFFFFF" mask={`url(#ft-pen-${i})`} />)}
         </svg>
+          <i class="days__land" aria-hidden="true" />
+        </div>
         <ol class="days__list">
           {
             days.map((d, i) => (
@@ -117,7 +124,7 @@ const forYou = [
         </ol>
       </div>
 
-      <p class="ft__note">The day plan, the pack and the approved structures it starts from are being confirmed.</p>
+      <p class="ft__note">The day plan and the pack are being confirmed.</p>
     </div>
   </div>
 </section>
@@ -198,24 +205,6 @@ const forYou = [
   .ft :focus-visible {
     outline-color: var(--ink);
   }
-  .ft__more {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    font-size: var(--fs-body);
-    line-height: 24px;
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
-  }
-  .ft__more :global(svg) {
-    transition: transform var(--t-hover) var(--ease-arrive);
-  }
-  .ft__more:hover :global(svg) {
-    transform: translateX(3px);
-  }
 
   /* who it is for and who it is not for, on a pure white panel (never a tinted, broken white) so the
      ticks and crosses read crisply */
@@ -261,7 +250,7 @@ const forYou = [
   .ft__list a {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
+    text-underline-offset: 4px;
     text-decoration-color: var(--hairline-strong);
   }
   .ft__list a:hover {
@@ -276,11 +265,19 @@ const forYou = [
     position: relative;
     margin-top: var(--sp-64);
   }
+  .days__pic {
+    position: relative;
+  }
   .days__hops {
     display: block;
     width: calc(3 * var(--step));
     height: auto;
     overflow: visible;
+  }
+  /* the landing point at the end of the hops, used only on the narrowest phones (below 480px),
+     where the days sit two by two under the hops */
+  .days__land {
+    display: none;
   }
   .days__list {
     display: grid;
@@ -360,6 +357,13 @@ const forYou = [
     transform: translate(-50%, -50%);
     transition: transform var(--t-state) var(--ease-arrive) 1650ms;
   }
+  .days.is-armed .days__land {
+    transform: translate(50%, 50%) scale(0);
+  }
+  .days.is-armed.is-in .days__land {
+    transform: translate(50%, 50%);
+    transition: transform var(--t-state) var(--ease-arrive) 1650ms;
+  }
 
   @media (max-width: 1100px) {
     .ft__top {
@@ -400,23 +404,38 @@ const forYou = [
       line-height: 20px;
     }
   }
+  /* the narrowest phones: the three hops run across the field as one picture and land on the
+     certificate's light blue point; the days sit two by two under them */
   @media (max-width: 479px) {
+    .days__pic {
+      margin-bottom: var(--sp-24);
+    }
+    .days__hops {
+      width: 100%;
+    }
+    .days__land {
+      display: block;
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--sky);
+      box-shadow: 0 0 0 3px var(--white);
+      transform: translate(50%, 50%);
+    }
+    .day--cert .day__dot {
+      display: none;
+    }
     .days__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       row-gap: var(--sp-24);
-    }
-    .days__hops {
-      display: none;
     }
     .day {
       padding-top: 0;
       padding-left: var(--sp-16);
       border-left: 2px solid var(--white);
-    }
-    /* the certificate keeps its light blue point, on its rule */
-    .day--cert .day__dot {
-      top: 12px;
-      left: -1px;
     }
   }
 </style>

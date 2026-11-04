@@ -54,7 +54,37 @@
       "Motion: one meaningful moment per section. Nothing waits for a scroll to become readable, and reduced motion shows the final state.",
       "Accessible: text contrast of at least 4.5:1, visible focus, and a filter and choices that work with a keyboard and say what they changed."
     ],
-    "yesterday": "Before this round the page was a low-fidelity wireframe: grey cards in grids, with the plan's content in the plan's order but no design. This round keeps that content and gives each section a design of its own. Two changes to the plan's structure: Fast-Track leaves the services grid for a section of its own, because it is a different offer for a different buyer, with its own way in; and 'Which service do I need?' joins How we work, because its three starting points (an idea, a product, a live product) are places on the same path."
+    "yesterday": "Before this round the page was a low-fidelity wireframe: grey cards in grids, with the plan's content in the plan's order but no design. This round keeps that content and gives each section a design of its own. Two changes to the plan's structure: Fast-Track leaves the services grid for a section of its own, because it is a different offer for a different buyer, with its own way in; and 'Which service do I need?' joins How we work, because its three starting points (an idea, a product, a live product) are places on the same path.",
+    "review": {
+      "by": "An independent reviewer (Opus, high effort) read the whole page against the brief, the polish rules, the home page and the About page, at 1440, 1024, 768 and 390px, with and without motion, with ?still and without JavaScript, and checked every link, the heading order, the ids and layout shift.",
+      "found": [
+        "The page tells one story: the focal points alone (the arc over 'From concept to certificate.', the rust 'First' column, the two halves, the path, '3 days' and the sentence the visitor completes) carry the message. No blockers; the technical checks were clean.",
+        "Major: Firsts, Services and How we work opened the same way (heading left, lede right, white with hairlines), about 3,300px in a row at 1440px before the first bold section, and the home page uses that head three times too.",
+        "Major: four links to Fast-Track, in three styles and four wordings. The Services one sat a screen above How we work's and pointed to the same place; the close's sent visitors back up the page.",
+        "Major: below 1024px the hero moved after loading (layout shift 0.064 at 768px, 0.034 at 390px): the script narrowed the arc once the fonts were in, so the arc got shorter and the headline, lede and buttons jumped up 17 to 36px.",
+        "Minor: below 480px Fast-Track lost its three hops, the section's one moment and the echo of the hero's arc.",
+        "Minor: the close's underline was a straight bar, outside the arc family.",
+        "Minor: link styles drifted: 'See the programmes' in slate, the link on the orange field not written down, one underline 3px from its words instead of 4px.",
+        "Minor: at 1024px the firsts heading broke at a hyphen ('first-of-their- / kind').",
+        "Minor: the Fast-Track lede stated a proposed reason as fact ('structures we have already approved'), with its note 450px lower.",
+        "Minor: the chip said 'P2P or crowdfunding' and the sentence 'crowdfunding or P2P platform'.",
+        "Minor, outside this page: the About close uses the same line, 'Let's talk about what you're building.'",
+        "Outside this page: the language links (/ar/, /uz/, /ru/) gave 404 on a plain file server; on the site and the preview they redirect to the English page, as About's do."
+      ],
+      "changed": [
+        "Only the firsts keep the split head. Services and How we work stack theirs, the heading and then the lede; How we work's heading is one line, so the path is the first thing seen. Below 1200px the firsts' head stacks too, so its heading keeps two lines.",
+        "Fast-Track has one label, 'Fast-Track, in 3 days', in the page's one link style: the hero's button, one pointer under the endorsement in How we work, and the close's way in, which now opens the Fast-Track page. The Services pointer is gone.",
+        "Below 1024px the hero's headline is set in two lines by the layout itself, 'From concept' over 'to certificate.', so the arc takes its final size on first draw. Nothing is measured after load; layout shift is 0 at 1440, 1024, 768, 390 and 360px, with motion, with ?still and with reduced motion.",
+        "Below 480px the three hops run across the field over the days set two by two, and land on the light blue point.",
+        "The close's blank stands on a sunrise lens, thick in the middle and pointed at both ends, the logo's arc laid flat. It draws again from left to right as a white cover slides away.",
+        "One link style: every text link is ink, the orange field's variant (16px, ink underline) is written into the page's shared styles, and every underline sits 4px below its words. An arrow means the link opens a page or a section; the email link has none.",
+        "Compound words never break at their hyphen at a line end: 'first-of-their-kind', 'Shariah-compliant', 'Shariah-ready', 'Ar-Rahnu'.",
+        "The Fast-Track lede gives only the plain reason: standard products follow common structures, so the review is quick. The foot note now covers the day plan and the pack.",
+        "The chip reads 'Crowdfunding or P2P', in the sentence's order (the other order made the sentence a line taller). Below 1024px the sentence keeps room for three lines, so it holds one height for every choice at 1440, 1024, 768, 390, 360 and 320px.",
+        "Also fixed: two places where words were split only by a visual gap, with no space in the text (the close's ways in, and 'You get' on phones), which screen readers read as one word.",
+        "Kept on purpose: the About close's line (the brief's own line, and the About page is outside this change) and the language links (they redirect on the site)."
+      ]
+    }
   },
   "sections": [
     {
@@ -147,7 +177,7 @@
       ],
       "design": {
         "name": "Under one arc",
-        "summary": "The headline is set like the logo's wordmark, and the logo's own arc spans it the way it spans the name: a crisp sunrise crescent with the logo's proportions, about a fifth as tall as it is wide, thick in the middle and pointed at both ends, centred over the words. It stands on two points: orange at its left foot, where the work starts (the business side), and light blue at its right, where the certificate lands (the Shariah side). The lede and two buttons sit centred under it: Let's talk, and a way straight to Fast-Track. The hero is short, so the firsts begin inside the first screen. The moment: as the page opens, the arc is drawn like a pen stroke from its orange foot to its light blue one, and the light blue point lands last.",
+        "summary": "The headline is set like the logo's wordmark, and the logo's own arc spans it the way it spans the name: a crisp sunrise crescent with the logo's proportions, about a fifth as tall as it is wide, thick in the middle and pointed at both ends, centred over the words. It stands on two points: orange at its left foot, where the work starts (the business side), and light blue at its right, where the certificate lands (the Shariah side). The lede and two buttons sit centred under it: Let's talk, and a way straight to Fast-Track. Below 1024px the headline is set in two lines, 'From concept' over 'to certificate.', and the arc spans the longer one. The hero is short, so the firsts begin inside the first screen. The moment: as the page opens, the arc is drawn like a pen stroke from its orange foot to its light blue one, and the light blue point lands last.",
         "recipe": [
           [
             "Both ends named in the headline: From concept to certificate.",
@@ -439,7 +469,7 @@
       ],
       "design": {
         "name": "Business savvy, Shariah ready",
-        "summary": "The four services stand in four columns in the order a product needs them, under the two halves of the brand line: 'Business savvy' on an orange rule over strategy and building, 'Shariah ready' on a light blue rule over the certificate and the audit. Each column starts with when you need it, in plain words and in its side's colour, then the service's name (the link to its page), one line, and what you get on hairlines. Every part lines up with its neighbours', so the four compare side by side. The certificate column points to Fast-Track, and one quiet line under the columns sends training to Masryef Academy. On phones the name comes first and what you get runs as wrapped items. The moment: each half's rule draws from left to right as it comes into view.",
+        "summary": "The four services stand in four columns in the order a product needs them, under the two halves of the brand line: 'Business savvy' on an orange rule over strategy and building, 'Shariah ready' on a light blue rule over the certificate and the audit. Each column starts with when you need it, in plain words and in its side's colour, then the service's name (the link to its page), one line, and what you get on hairlines. Every part lines up with its neighbours', so the four compare side by side. The heading and its lede stand stacked over the two halves, and one quiet line under the columns sends training to Masryef Academy. On phones the name comes first and what you get runs as wrapped items. The moment: each half's rule draws from left to right as it comes into view.",
         "recipe": [
           [
             "Four columns in the order of a product's life",
@@ -647,7 +677,7 @@
       "today": "One card in the services grid with a '3 days' tag. The newest offer looks like the smallest.",
       "must_info": [
         "From the brief: Fast-Track, for Islamic financing and Ar-Rahnu, from product to certificate in 3 days.",
-        "Proposed, and marked so: it is fast because it starts from structures Masryef has already approved; on day 0 you send a complete pack, day 1 is review, day 2 questions and fixes, day 3 the certificate.",
+        "Proposed, and marked so: on day 0 you send a complete pack, day 1 is review, day 2 questions and fixes, day 3 the certificate. Why it is quick is given only in plain terms until Masryef confirms the mechanism.",
         "Who it is for: Islamic financing providers (money lenders, credit companies, cooperatives) and Ar-Rahnu operators. Who it is not for: new or complex products, which go to a standard engagement.",
         "Two ways on: Let's talk on the Fast-Track path, and the Fast-Track page."
       ],
@@ -729,7 +759,7 @@
       ],
       "design": {
         "name": "Three hops",
-        "summary": "Fast-Track is the page's one orange field, the sunrise running from light gold at the top to deep orange at the foot. '3 days' is the largest thing on it, set at figure size as the first words of the heading, 'to your Shariah certificate.', with the offer's name beside it in a small white tag. One line says who it is for and why it is quick, then Let's talk on the Fast-Track path and a link to the Fast-Track page. Beside the promise (under it below 1100px), a white panel sorts the fit with ticks and a cross and sends new or complex products to a standard engagement. Along the foot, the hero's one long arc becomes three short white hops, one per day, over a countdown of large numerals with a small 'Day' tag, from 0 (you send a complete pack) to 3, where the last hop lands on the same light blue point as the hero: the certificate. One plain line names what is still being confirmed. The moment: the hops draw one after another, day by day, then the light blue point lands.",
+        "summary": "Fast-Track is the page's one orange field, the sunrise running from light gold at the top to deep orange at the foot. '3 days' is the largest thing on it, set at figure size as the first words of the heading, 'to your Shariah certificate.', with the offer's name beside it in a small white tag. One line says who it is for and why it is quick, in plain terms (standard products follow common structures), then Let's talk on the Fast-Track path and a link to the Fast-Track page. Beside the promise (under it below 1100px), a white panel sorts the fit with ticks and a cross and sends new or complex products to a standard engagement. Along the foot, the hero's one long arc becomes three short white hops, one per day, over a countdown of large numerals with a small 'Day' tag, from 0 (you send a complete pack) to 3, where the last hop lands on the same light blue point as the hero: the certificate. One plain line names what is still being confirmed. The moment: the hops draw one after another, day by day, then the light blue point lands. On the narrowest phones the hops run across the field over the days set two by two.",
         "recipe": [
           [
             "'3 days' as the heading's first words, at figure size, with the name beside it",
@@ -758,7 +788,7 @@
         ],
         "page_tie": "The hops answer the hero: the same arc and the same light blue landing point, but three short hops instead of one long span. It is the page's only orange field, so the speed offer is the page's strongest colour moment, and the white sections around it stay quiet.",
         "confirm": [
-          "From the brief: Fast-Track, 3 days, Islamic financing and Ar-Rahnu. Proposed: why it is quick (structures already approved), the four days, the pack, and the examples murabahah and tawarruq.",
+          "From the brief: Fast-Track, 3 days, Islamic financing and Ar-Rahnu. Proposed: the four days, the pack, and the examples murabahah and tawarruq. The lede gives only the plain reason, that standard products follow common structures; if Masryef confirms that Fast-Track starts from structures it has already approved, the lede can say so.",
           "When the three days start, which products qualify, and whether to show a price."
         ]
       },
@@ -873,7 +903,7 @@
       ],
       "design": {
         "name": "Fill in the blank",
-        "summary": "The close is the brief's own line, centred as the page's bookend to the hero (without its arc): 'Let's talk about' on one line and, on the next, the blank, 'what you're building.', standing on a sunrise underline. Under it, 'What are you building?' and the product types from the brief's call to action as one row of chips. Picking one rewrites the blank ('your crowdfunding or P2P platform.') and the underline draws itself again under the new words; the sentence keeps its height for every choice. Let's talk is the one primary action: it opens the working form on the home page with the advisory path and the product already set. Under it, three quiet ways in: Fast-Track, Masryef Academy and email. It is a real form, so the choice travels even without JavaScript.",
+        "summary": "The close is the brief's own line, centred as the page's bookend to the hero (without its arc): 'Let's talk about' on one line and, on the next, the blank, 'what you're building.', standing on a sunrise lens, the logo's arc laid flat. Under it, 'What are you building?' and the product types from the brief's call to action as one row of chips. Picking one rewrites the blank ('your crowdfunding or P2P platform.') and the lens draws itself again under the new words; the sentence keeps its height for every choice. Let's talk is the one primary action: it opens the working form on the home page with the advisory path and the product already set. Under it, three quiet ways in, in the page's one link style: the Fast-Track page, Masryef Academy and email. It is a real form, so the choice travels even without JavaScript.",
         "recipe": [
           [
             "The brief's line as the sentence, the visitor's product as its last words",
@@ -892,13 +922,13 @@
             "Fiasco (band)"
           ],
           [
-            "The sunrise as the blank's underline, drawn again on each choice",
+            "The sunrise as the blank's underline, a lens laid flat, drawn again on each choice",
             "The page's one gradient, the arc that draws itself"
           ]
         ],
         "page_tie": "It closes where the hero opened: a centred, typographic statement with the sunrise as its only colour, but no arc. It is white, with no tile, no form fields and no clocks, so it repeats neither the About close nor the home page's contact field, and the choice made here is the first answer the home page's form needs.",
         "confirm": [
-          "The product types are the brief's, as the site plan's form lists them.",
+          "The product types are the brief's, as the site plan's form lists them; 'P2P or crowdfunding' reads 'Crowdfunding or P2P', in the sentence's order.",
           "No reply time is promised; Masryef has not confirmed one."
         ]
       },

@@ -102,7 +102,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **The joining shape is an arc.** beehiiv hops arcs between its stages, and an arc reads as travelling from one place to the next.
 - **The finish is lit, and the hero is short.** Giga's end point is the brightest thing on screen, and Daylight's stages sit in the first screen, so the destination and what follows are both in view.
 
-**The design: Under one arc.** The headline is set like the logo's wordmark, and the logo's own arc spans it the way it spans the name: a crisp sunrise crescent with the logo's proportions, about a fifth as tall as it is wide, thick in the middle and pointed at both ends, centred over the words. It stands on two points: orange at its left foot, where the work starts (the business side), and light blue at its right, where the certificate lands (the Shariah side). The lede and two buttons sit centred under it: Let's talk, and a way straight to Fast-Track. The hero is short, so the firsts begin inside the first screen. The moment: as the page opens, the arc is drawn like a pen stroke from its orange foot to its light blue one, and the light blue point lands last.
+**The design: Under one arc.** The headline is set like the logo's wordmark, and the logo's own arc spans it the way it spans the name: a crisp sunrise crescent with the logo's proportions, about a fifth as tall as it is wide, thick in the middle and pointed at both ends, centred over the words. It stands on two points: orange at its left foot, where the work starts (the business side), and light blue at its right, where the certificate lands (the Shariah side). The lede and two buttons sit centred under it: Let's talk, and a way straight to Fast-Track. Below 1024px the headline is set in two lines, 'From concept' over 'to certificate.', and the arc spans the longer one. The hero is short, so the firsts begin inside the first screen. The moment: as the page opens, the arc is drawn like a pen stroke from its orange foot to its light blue one, and the light blue point lands last.
 
 | Part of the design | From |
 |---|---|
@@ -266,7 +266,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Order and sides before details.** Daydream colours four phases in the order they happen, and Garden groups its services into two named sides, so the structure is seen first.
 - **Plain words for when.** Trawelt adds a plain gloss to each phase's name, so visitors find their place without learning the names.
 
-**The design: Business savvy, Shariah ready.** The four services stand in four columns in the order a product needs them, under the two halves of the brand line: 'Business savvy' on an orange rule over strategy and building, 'Shariah ready' on a light blue rule over the certificate and the audit. Each column starts with when you need it, in plain words and in its side's colour, then the service's name (the link to its page), one line, and what you get on hairlines. Every part lines up with its neighbours', so the four compare side by side. The certificate column points to Fast-Track, and one quiet line under the columns sends training to Masryef Academy. On phones the name comes first and what you get runs as wrapped items. The moment: each half's rule draws from left to right as it comes into view.
+**The design: Business savvy, Shariah ready.** The four services stand in four columns in the order a product needs them, under the two halves of the brand line: 'Business savvy' on an orange rule over strategy and building, 'Shariah ready' on a light blue rule over the certificate and the audit. Each column starts with when you need it, in plain words and in its side's colour, then the service's name (the link to its page), one line, and what you get on hairlines. Every part lines up with its neighbours', so the four compare side by side. The heading and its lede stand stacked over the two halves, and one quiet line under the columns sends training to Masryef Academy. On phones the name comes first and what you get runs as wrapped items. The moment: each half's rule draws from left to right as it comes into view.
 
 | Part of the design | From |
 |---|---|
@@ -399,7 +399,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 **What must be true: information**
 
 - From the brief: Fast-Track, for Islamic financing and Ar-Rahnu, from product to certificate in 3 days.
-- Proposed, and marked so: it is fast because it starts from structures Masryef has already approved; on day 0 you send a complete pack, day 1 is review, day 2 questions and fixes, day 3 the certificate.
+- Proposed, and marked so: on day 0 you send a complete pack, day 1 is review, day 2 questions and fixes, day 3 the certificate. Why it is quick is given only in plain terms until Masryef confirms the mechanism.
 - Who it is for: Islamic financing providers (money lenders, credit companies, cooperatives) and Ar-Rahnu operators. Who it is not for: new or complex products, which go to a standard engagement.
 - Two ways on: Let's talk on the Fast-Track path, and the Fast-Track page.
 
@@ -428,7 +428,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Short and certain.** Cloudstudio keeps to a blunt promise, three moves and one plain closing line.
 - **Who it fits, at a glance.** Zaro sets the quick way in beside the full engagement, and Front sorts its lines with ticks and crosses.
 
-**The design: Three hops.** Fast-Track is the page's one orange field, the sunrise running from light gold at the top to deep orange at the foot. '3 days' is the largest thing on it, set at figure size as the first words of the heading, 'to your Shariah certificate.', with the offer's name beside it in a small white tag. One line says who it is for and why it is quick, then Let's talk on the Fast-Track path and a link to the Fast-Track page. Beside the promise (under it below 1100px), a white panel sorts the fit with ticks and a cross and sends new or complex products to a standard engagement. Along the foot, the hero's one long arc becomes three short white hops, one per day, over a countdown of large numerals with a small 'Day' tag, from 0 (you send a complete pack) to 3, where the last hop lands on the same light blue point as the hero: the certificate. One plain line names what is still being confirmed. The moment: the hops draw one after another, day by day, then the light blue point lands.
+**The design: Three hops.** Fast-Track is the page's one orange field, the sunrise running from light gold at the top to deep orange at the foot. '3 days' is the largest thing on it, set at figure size as the first words of the heading, 'to your Shariah certificate.', with the offer's name beside it in a small white tag. One line says who it is for and why it is quick, in plain terms (standard products follow common structures), then Let's talk on the Fast-Track path and a link to the Fast-Track page. Beside the promise (under it below 1100px), a white panel sorts the fit with ticks and a cross and sends new or complex products to a standard engagement. Along the foot, the hero's one long arc becomes three short white hops, one per day, over a countdown of large numerals with a small 'Day' tag, from 0 (you send a complete pack) to 3, where the last hop lands on the same light blue point as the hero: the certificate. One plain line names what is still being confirmed. The moment: the hops draw one after another, day by day, then the light blue point lands. On the narrowest phones the hops run across the field over the days set two by two.
 
 | Part of the design | From |
 |---|---|
@@ -443,7 +443,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **To confirm with Masryef:**
 
-- From the brief: Fast-Track, 3 days, Islamic financing and Ar-Rahnu. Proposed: why it is quick (structures already approved), the four days, the pack, and the examples murabahah and tawarruq.
+- From the brief: Fast-Track, 3 days, Islamic financing and Ar-Rahnu. Proposed: the four days, the pack, and the examples murabahah and tawarruq. The lede gives only the plain reason, that standard products follow common structures; if Masryef confirms that Fast-Track starts from structures it has already approved, the lede can say so.
 - When the three days start, which products qualify, and whether to show a price.
 
 **Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1024, 768, 480, 479, 390 and 360px, measured the hops against the day points and the text, sampled the colours, and traced the drawing frame by frame.)
@@ -508,7 +508,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Choices you tap, not type.** Fiasco and Samara ask the facts that route a request as chips or buttons.
 - **One action at the end.** Fiasco's band ends with one line and one button.
 
-**The design: Fill in the blank.** The close is the brief's own line, 'Let's talk about what you're building.', set as the section's one sentence, its last words standing on a sunrise underline: the blank. Under it, 'What are you building?' and the product types from the brief's call to action as chips. Picking one rewrites the sentence ('Let's talk about your P2P or crowdfunding platform.') and the underline draws itself again under the new words. Let's talk is the one primary action: it opens the working form on the home page with the advisory path and the product already set. Beside it, three quiet ways in: Fast-Track, Masryef Academy and email. It is a real form, so the choice travels even without JavaScript.
+**The design: Fill in the blank.** The close is the brief's own line, centred as the page's bookend to the hero (without its arc): 'Let's talk about' on one line and, on the next, the blank, 'what you're building.', standing on a sunrise lens, the logo's arc laid flat. Under it, 'What are you building?' and the product types from the brief's call to action as one row of chips. Picking one rewrites the blank ('your crowdfunding or P2P platform.') and the lens draws itself again under the new words; the sentence keeps its height for every choice. Let's talk is the one primary action: it opens the working form on the home page with the advisory path and the product already set. Under it, three quiet ways in, in the page's one link style: the Fast-Track page, Masryef Academy and email. It is a real form, so the choice travels even without JavaScript.
 
 | Part of the design | From |
 |---|---|
@@ -516,14 +516,65 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | One question first: what are you building? | Ploy, Relume |
 | The product types as chips, tapped not typed | Fiasco (form), Samara |
 | One primary action, Let's talk; the other ways in as quiet links | Fiasco (band) |
-| The sunrise as the blank's underline, drawn again on each choice | The page's one gradient, the arc that draws itself |
+| The sunrise as the blank's underline, a lens laid flat, drawn again on each choice | The page's one gradient, the arc that draws itself |
 
-**How it fits the page:** It closes where the hero opened: a typographic statement, with the sunrise as its only colour. It is white, with no tile, no form fields and no clocks, so it repeats neither the About close nor the home page's contact field, and the choice the visitor makes here is the first answer the home page's form needs.
+**How it fits the page:** It closes where the hero opened: a centred, typographic statement with the sunrise as its only colour, but no arc. It is white, with no tile, no form fields and no clocks, so it repeats neither the About close nor the home page's contact field, and the choice made here is the first answer the home page's form needs.
 
 **To confirm with Masryef:**
 
-- The product types are the brief's, as the site plan's form lists them.
+- The product types are the brief's, as the site plan's form lists them; 'P2P or crowdfunding' reads 'Crowdfunding or P2P', in the sentence's order.
 - No reply time is promised; Masryef has not confirmed one.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1024, 768, 390 and 360px, chose every product type, used the keyboard, submitted with and without a choice and without JavaScript, and read the home form's About line after each.)
+
+- The close does its job: it uses the brief's line, the choice is a real radio group, submitting works with and without JavaScript, the live text reads the whole sentence, and it repeats neither the About close nor the home contact.
+- Major: the section jumped under the pointer: a longer phrase added a line (524 to 576px at 1440), so the chips and Let's talk moved, and on a phone a different chip ended up under the finger.
+- Major: the sentence wrapped badly: 'your P2P / or crowdfunding platform.' on desktop, a line ending on 'or' at 390, and 'what' left alone with a stub of underline at 768 and 390.
+- Major: left-aligned at heading size with a ragged chip row and about 40% of the width empty, it read as the top of the footer rather than the page's ending.
+- Minor: hover stuck on touch; the chip edge is light (about 1.5:1); 'your digital asset' read as one token; the descenders touched the underline.
+
+**What changed after it**
+
+- The close is centred, the page's bookend to the hero without the arc; the chips use the rules' 14px, so all nine sit on one row at desktop.
+- 'Let's talk about' has its own line and the blank starts the next, so the sentence keeps one height for every choice at 1440, 1024, 390 and 360px; on phones it keeps room for three lines, and below 375px it steps down to the next type size.
+- No line ends on 'or' (a no-break space keeps 'or' with the next word), and the P2P phrase reads 'your crowdfunding or P2P platform'.
+- Hover applies only on devices that hover; 'digital asset platform'; 10px between the words and the underline.
+- Kept on purpose: the chip edge is the site's own chip edge (as on the firsts' filter and the home page's chips).
+
+---
+
+## The whole page, reviewed
+
+*An independent reviewer (Opus, high effort) read the whole page against the brief, the polish rules, the home page and the About page, at 1440, 1024, 768 and 390px, with and without motion, with ?still and without JavaScript, and checked every link, the heading order, the ids and layout shift.*
+
+**What the review found**
+
+- The page tells one story: the focal points alone (the arc over 'From concept to certificate.', the rust 'First' column, the two halves, the path, '3 days' and the sentence the visitor completes) carry the message. No blockers; the technical checks were clean.
+- Major: Firsts, Services and How we work opened the same way (heading left, lede right, white with hairlines), about 3,300px in a row at 1440px before the first bold section, and the home page uses that head three times too.
+- Major: four links to Fast-Track, in three styles and four wordings. The Services one sat a screen above How we work's and pointed to the same place; the close's sent visitors back up the page.
+- Major: below 1024px the hero moved after loading (layout shift 0.064 at 768px, 0.034 at 390px): the script narrowed the arc once the fonts were in, so the arc got shorter and the headline, lede and buttons jumped up 17 to 36px.
+- Minor: below 480px Fast-Track lost its three hops, the section's one moment and the echo of the hero's arc.
+- Minor: the close's underline was a straight bar, outside the arc family.
+- Minor: link styles drifted: 'See the programmes' in slate, the link on the orange field not written down, one underline 3px from its words instead of 4px.
+- Minor: at 1024px the firsts heading broke at a hyphen ('first-of-their- / kind').
+- Minor: the Fast-Track lede stated a proposed reason as fact ('structures we have already approved'), with its note 450px lower.
+- Minor: the chip said 'P2P or crowdfunding' and the sentence 'crowdfunding or P2P platform'.
+- Minor, outside this page: the About close uses the same line, 'Let's talk about what you're building.'
+- Outside this page: the language links (/ar/, /uz/, /ru/) gave 404 on a plain file server; on the site and the preview they redirect to the English page, as About's do.
+
+**What changed after it**
+
+- Only the firsts keep the split head. Services and How we work stack theirs, the heading and then the lede; How we work's heading is one line, so the path is the first thing seen. Below 1200px the firsts' head stacks too, so its heading keeps two lines.
+- Fast-Track has one label, 'Fast-Track, in 3 days', in the page's one link style: the hero's button, one pointer under the endorsement in How we work, and the close's way in, which now opens the Fast-Track page. The Services pointer is gone.
+- Below 1024px the hero's headline is set in two lines by the layout itself, 'From concept' over 'to certificate.', so the arc takes its final size on first draw. Nothing is measured after load; layout shift is 0 at 1440, 1024, 768, 390 and 360px, with motion, with ?still and with reduced motion.
+- Below 480px the three hops run across the field over the days set two by two, and land on the light blue point.
+- The close's blank stands on a sunrise lens, thick in the middle and pointed at both ends, the logo's arc laid flat. It draws again from left to right as a white cover slides away.
+- One link style: every text link is ink, the orange field's variant (16px, ink underline) is written into the page's shared styles, and every underline sits 4px below its words. An arrow means the link opens a page or a section; the email link has none.
+- Compound words never break at their hyphen at a line end: 'first-of-their-kind', 'Shariah-compliant', 'Shariah-ready', 'Ar-Rahnu'.
+- The Fast-Track lede gives only the plain reason: standard products follow common structures, so the review is quick. The foot note now covers the day plan and the pack.
+- The chip reads 'Crowdfunding or P2P', in the sentence's order (the other order made the sentence a line taller). Below 1024px the sentence keeps room for three lines, so it holds one height for every choice at 1440, 1024, 768, 390, 360 and 320px.
+- Also fixed: two places where words were split only by a visual gap, with no space in the text (the close's ways in, and 'You get' on phones), which screen readers read as one word.
+- Kept on purpose: the About close's line (the brief's own line, and the About page is outside this change) and the language links (they redirect on the site).
 
 ---
 
