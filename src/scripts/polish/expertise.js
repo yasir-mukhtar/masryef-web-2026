@@ -35,23 +35,39 @@ if (hero) {
   });
 }
 
-/* 2 · Our firsts. The filter works on its own (radio buttons and :has() in Firsts.astro); this
-   only keeps the count line true and says it to screen readers. */
+/* 2 · Our firsts. The filter and its count line work without the script (radio buttons and :has()
+   in Firsts.astro); this only announces the count to screen readers. */
 const firsts = document.querySelector('[data-firsts]');
 if (firsts) {
   const form = firsts.querySelector('[data-firsts-filter]');
-  const count = firsts.querySelector('[data-firsts-count]');
-  const rows = [...firsts.querySelectorAll('.first')];
+  const live = firsts.querySelector('[data-firsts-live]');
   form.addEventListener('submit', (e) => e.preventDefault());
   form.addEventListener('change', () => {
-    const input = form.querySelector('input:checked');
-    const field = input.value;
-    if (field === 'all') {
-      count.textContent = `Showing all ${rows.length}`;
-      return;
-    }
-    const n = rows.filter((r) => r.dataset.field === field).length;
-    const name = input.nextElementSibling.firstChild.textContent.trim();
-    count.textContent = `${n} of ${rows.length} in ${name.toLowerCase()}, in dark type`;
+    const value = form.querySelector('input:checked').value;
+    const line = firsts.querySelector(`[data-count="${value}"]`);
+    if (line) live.textContent = line.textContent;
   });
 }
+
+/* Arm a section's one moment only when it starts below the fold and motion is allowed, then play
+   it once as it comes into view; a section already on screen simply shows its final state. */
+function onArrive(section, play, margin = '0px 0px -20% 0px') {
+  if (!section || still || !('IntersectionObserver' in window)) return;
+  if (section.getBoundingClientRect().top < innerHeight * 0.9) return;
+  section.classList.add('is-armed');
+  const io = new IntersectionObserver(
+    (es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      play(section);
+    },
+    { rootMargin: margin },
+  );
+  io.observe(section.querySelector('[data-arrive]') || section);
+}
+
+/* 3 · Services: each half's rule, under "Business savvy" and "Shariah ready", draws from left to
+   right as that rule comes into view (the CSS in Services.astro). */
+document
+  .querySelectorAll('[data-services-half]')
+  .forEach((half) => onArrive(half, (h) => requestAnimationFrame(() => h.classList.add('is-in')), '0px 0px -12% 0px'));

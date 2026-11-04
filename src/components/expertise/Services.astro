@@ -1,0 +1,348 @@
+---
+/* Services (docs/13, section 3): the four advisory services in the order a product needs them,
+   grouped under the two halves of the brand line. "Business savvy" spans the two that shape and
+   build the business, on an orange rule; "Shariah ready" spans the two that certify it and keep it
+   compliant, on a light blue rule (the About page's colour code). Each service is a column: when
+   you need it, its name (the link to its page), one line, and what you get on hairlines, so the
+   four can be compared side by side without opening anything. Fast-Track is pointed to from the
+   certificate column; training points to Masryef Academy. Not the home page's tiles: no
+   illustrations, no sample certificate. The moment: as the section arrives, the two rules draw
+   from left to right, business first, then Shariah (src/scripts/polish/expertise.js). */
+import Icon from '../Icon.astro';
+import { services } from '../../data/site';
+
+const ORDER = ['strategy', 'product-system-development', 'shariah-endorsement', 'shariah-review-audit'];
+const life = ORDER.map((slug) => services.find((s) => s.slug === slug)!);
+// the name without its last word, so the last word and the arrow never part
+const lastWord = (name: string) => {
+  const i = name.lastIndexOf(' ');
+  return { head: name.slice(0, i + 1), last: name.slice(i + 1) };
+};
+const sides = [
+  { id: 'business', name: 'Business savvy', items: life.filter((s) => s.side === 'business') },
+  { id: 'shariah', name: 'Shariah ready', items: life.filter((s) => s.side === 'shariah') },
+] as const;
+---
+
+<section class="xsec services" id="services" aria-labelledby="services-title" data-services>
+  <div class="container">
+    <div class="xhead xhead--split">
+      <h2 class="t-heading" id="services-title">Four services, in the order your product needs them.</h2>
+      <p class="t-lede">
+        Two shape and build the business. Two make it Shariah-ready and keep it that way. Start with the one you need
+        now.
+      </p>
+    </div>
+
+    <div class="sides">
+      {
+        sides.map((side) => (
+          <div class:list={['side', `side--${side.id}`]}>
+            <p class="side__name" data-services-half>
+              <span>{side.name}</span>
+              <i class="side__rule" aria-hidden="true" />
+            </p>
+            <ul class="side__list">
+              {side.items.map((s) => (
+                <li class="svc">
+                  <p class="svc__stage">{s.stage}</p>
+                  <h3 class="svc__name">
+                    <a href={`/expertise/${s.slug}/`}>
+                      {lastWord(s.name).head}
+                      <span class="svc__last">
+                        {lastWord(s.name).last}
+                        <Icon name="arrow" size={20} />
+                      </span>
+                    </a>
+                  </h3>
+                  <p class="svc__short">{s.short}</p>
+                  <p class="svc__gets-label">What you get</p>
+                  <div class="svc__body">
+                    <ul class="svc__gets">
+                      {s.gets.map((g) => (
+                        <li>{g}</li>
+                      ))}
+                    </ul>
+                    {s.slug === 'shariah-endorsement' && (
+                      <a class="xlink svc__also" href="#fast-track">
+                        A standard financing or Ar-Rahnu product?{' '}
+                        <span class="svc__nowrap">
+                          Fast-Track, in 3 days <Icon name="arrow" size={16} />
+                        </span>
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="services__academy">
+      Training is now part of Masryef Academy.
+      <a class="xlink" href="/academy/">See the programmes <Icon name="arrow" size={16} /></a>
+    </p>
+  </div>
+</section>
+
+<style>
+  /* one grid for all four columns, so each part of a service lines up with its neighbours' (the
+     halves and their lists step aside with display: contents; each service spans five shared rows) */
+  .sides {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--sp-48);
+  }
+  .side,
+  .side__list {
+    display: contents;
+  }
+  .side--business .side__name {
+    grid-column: 1 / span 2;
+    grid-row: 1;
+  }
+  .side--shariah .side__name {
+    grid-column: 3 / span 2;
+    grid-row: 1;
+  }
+  .svc {
+    grid-row: 2 / span 5;
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
+  }
+  /* each half of the brand line names its two services, on a rule in its colour */
+  .side__name {
+    position: relative;
+    margin: 0 0 var(--sp-24);
+    padding-bottom: var(--sp-16);
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .side__rule {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: var(--r-pill);
+    background: var(--logo);
+    transform-origin: left center;
+  }
+  .side--shariah .side__rule {
+    background: var(--sky);
+  }
+  .side__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* a service: when, name, one line, what you get. The name's link covers the column */
+  .svc {
+    position: relative;
+    padding: var(--sp-24);
+    margin: calc(-1 * var(--sp-24));
+    margin-top: 0;
+    border-radius: var(--r-24);
+    transition: background var(--t-hover) ease;
+  }
+  .side--business .svc:hover {
+    background: var(--sand);
+  }
+  .side--shariah .svc:hover {
+    background: var(--sky-tint);
+  }
+  .svc__stage {
+    margin: 0 0 var(--sp-12);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--rust);
+  }
+  .side--shariah .svc__stage {
+    color: var(--sky-ink);
+  }
+  .svc__name {
+    margin: 0;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .svc__name a {
+    text-wrap: balance;
+  }
+  .svc__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-24);
+  }
+  .svc__name a:focus-visible {
+    outline: none;
+  }
+  .svc__name a:focus-visible::after {
+    outline: 2px solid var(--tangerine);
+    outline-offset: -2px;
+  }
+  .svc__last,
+  .svc__nowrap {
+    white-space: nowrap;
+  }
+  .svc__name :global(svg) {
+    display: inline-block;
+    margin-left: 6px;
+    vertical-align: -3px;
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .svc:hover .svc__name :global(svg) {
+    transform: translateX(3px);
+  }
+  .svc__short {
+    margin: var(--sp-12) 0 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+  .svc__gets-label {
+    margin: var(--sp-24) 0 0;
+    padding-bottom: var(--sp-8);
+    border-bottom: 1px solid var(--hairline-strong);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  .svc__gets {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .svc__gets li {
+    display: flex;
+    gap: var(--sp-12);
+    padding: var(--sp-12) 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: var(--fs-body);
+    line-height: 24px;
+  }
+  .svc__gets li::before {
+    content: '';
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-top: 9px;
+    border-radius: 50%;
+    background: var(--logo);
+  }
+  .side--shariah .svc__gets li::before {
+    background: var(--sky);
+  }
+  /* the one link inside a column is a normal text link, and sits above the column's own link */
+  .svc__also {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    margin-top: var(--sp-8);
+    padding: 12px 0;
+  }
+  .svc__also :global(svg) {
+    display: inline-block;
+    margin-left: 4px;
+    vertical-align: -3px;
+  }
+  .svc__also:hover :global(svg) {
+    transform: translateX(3px);
+  }
+
+  .services__academy {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--sp-16);
+    margin: var(--sp-48) 0 0;
+    padding-top: var(--sp-16);
+    border-top: 1px solid var(--hairline);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+
+  /* the moment: each half's rule draws left to right as that rule comes into view (only when the
+     script arms it) */
+  .side__name.is-armed .side__rule {
+    transform: scaleX(0);
+  }
+  .side__name.is-armed.is-in .side__rule {
+    transform: scaleX(1);
+    transition: transform var(--t-draw) var(--ease-draw);
+  }
+
+  /* below 1200px the two halves stack, each still two columns lined up with each other */
+  @media (max-width: 1199px) {
+    .sides {
+      display: block;
+    }
+    .side {
+      display: block;
+    }
+    .side + .side {
+      margin-top: var(--sp-64);
+    }
+    .side__list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: var(--sp-48);
+    }
+  }
+  @media (max-width: 767px) {
+    .side__name {
+      margin-bottom: var(--sp-16);
+    }
+    .side__list {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-16);
+    }
+    .svc {
+      grid-row: auto;
+      display: flex;
+      flex-direction: column;
+      margin: 0 calc(-1 * var(--sp-16));
+      padding: var(--sp-16);
+    }
+    /* the name first, then when you need it */
+    .svc__name {
+      order: -1;
+    }
+    .svc__stage {
+      margin: var(--sp-4) 0 0;
+    }
+    /* what you get runs as one wrapped line of items, so nothing is hidden and the list stays short */
+    .svc__gets-label {
+      margin-top: var(--sp-16);
+      border-bottom: 0;
+      padding-bottom: var(--sp-4);
+    }
+    .svc__gets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-4) var(--sp-16);
+    }
+    .svc__gets li {
+      padding: 0;
+      border: 0;
+      font-size: var(--fs-small);
+      line-height: 22px;
+      gap: var(--sp-8);
+    }
+    .svc__gets li::before {
+      margin-top: 8px;
+    }
+  }
+</style>
