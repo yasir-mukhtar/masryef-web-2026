@@ -78,7 +78,7 @@ body{margin:0;background:#F2EEEA;font-family:"Inter Tight","Readex Pro",system-u
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 ul,ol{list-style:none}
 a{color:inherit;text-decoration:none}
-.wall{display:flex;align-items:flex-start;gap:80px;padding:80px}
+.wall{display:flex;align-items:flex-start;gap:80px;padding:80px;width:max-content}
 .board{width:1440px;background:#FFFFFF;padding:96px 120px 120px}
 .crumb{display:flex;align-items:center;gap:10px;font-size:14px;line-height:20px;font-weight:500;color:#5F6880}
 .crumb b{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:999px;background:#0B1838;color:#FFFFFF;font-size:12px;font-weight:500}

@@ -1,13 +1,16 @@
 ---
-/* About hero on the polish rules. One typographic composition across the width, not a picture
-   beside copy: each half of the line "Business savvy, Shariah ready." sits on the same baseline as
-   the Arabic word it comes from. Masryef's name joins مصرف (masraf, bank) and مشرف (mushrif,
-   principal), two words one letter apart; the letter that differs is coloured, rust for the
-   business word and sky ink for the Shariah word. The logo's arc rises from the hero's bottom line
-   at the right, on the sun it belongs to. The opening (src/scripts/polish/about.js): the headline
-   rises line by line, then the two letters settle in. */
+/* About hero, "One letter apart" (docs/12, section 1). The name is the only large thing on the
+   screen: each half of "Business savvy, Shariah ready." shares a row and a baseline with the
+   Arabic word it comes from, مصرف (masraf, bank) and مشرف (mushrif, principal), and the two
+   words are set one above the other so their shared letters line up and the one letter that
+   differs stands out. That letter is marked twice: in its side's colour (rust for business, sky
+   ink for Shariah) and on a tinted tile (sand, sky tint), so the difference is seen before any
+   caption is read (Zendesk, Linear). Everything else is small and sits in fixed places: the
+   gloss beside each word, one note on the difference, and the definition and two actions on the
+   bottom line (TinyWins, Typesafe AI). The opening (src/scripts/polish/about.js): the headline
+   rises line by line, then the two tiles grow behind their letters and the letters take their
+   colour. Reduced motion and ?still show the final state. */
 import Button from '../Button.astro';
-import Arcs from '../polish/Arcs.astro';
 ---
 
 <script is:inline>
@@ -24,23 +27,10 @@ import Arcs from '../polish/Arcs.astro';
 </script>
 
 <section class="ahero" aria-labelledby="about-title" data-about-hero>
-  <Arcs
-    class="ahero__sun"
-    w={1000}
-    h={300}
-    circle={{ cx: 560, cy: 690, r: 520 }}
-    arcs={[
-      { gap: 0.035, t: 0.15, span: 46, paint: 'sunrise' },
-      { gap: 0.05, t: 0.036, span: 38, paint: '#FFC999' },
-      { gap: 0.04, t: 0.02, span: 30, paint: '#FFE3C8' },
-    ]}
-    fill="#FFF6EE"
-  />
-
   <div class="container ahero__inner">
     <div class="name">
-      <h1 class="name__h1 t-display" id="about-title">
-        <span class="name__line"><span>Business savvy,</span></span>
+      <h1 class="name__h1" id="about-title">
+        <span class="name__line"><span>Business savvy,</span></span>{" "}
         <span class="name__line"><span>Shariah ready.</span></span>
       </h1>
       <p class="sr-only">
@@ -48,18 +38,20 @@ import Arcs from '../polish/Arcs.astro';
         Shariah, in one name.
       </p>
       <div class="name__ar" lang="ar" dir="rtl" aria-hidden="true">
-        <span class="ar">م<b class="ar__b">ص</b>رف</span>
-        <span class="ar">م<b class="ar__s">ش</b>رف</span>
+        <span class="ar">م<b class="ar__x ar__x--b">ص</b>رف</span>
+        <span class="ar">م<b class="ar__x ar__x--s">ش</b>رف</span>
       </div>
       <div class="name__gloss" aria-hidden="true">
-        <span><b>maṣraf</b> <span>bank</span></span>
-        <span><b>mushrif</b> <span>principal</span></span>
+        <span class="gl"><b>ma<i class="gl__b">ṣ</i>raf</b><span>bank</span></span>
+        <span class="gl"><b>mu<i class="gl__s">sh</i>rif</b><span>principal</span></span>
       </div>
-      <p class="name__note" aria-hidden="true">One letter apart: business and Shariah, in one name.</p>
+      <p class="name__note" aria-hidden="true">
+        One letter apart: <span class="name__b">business</span> and <span class="name__s">Shariah</span>, in one name.
+      </p>
     </div>
 
     <div class="ahero__foot">
-      <p class="ahero__lede t-lede">
+      <p class="ahero__lede">
         A global, agile Shariah advisory firm, native to both business and Shariah. We help banks, fintechs and funds
         design, certify and run Shariah-compliant products, many of them the first of their kind.
       </p>
@@ -74,20 +66,18 @@ import Arcs from '../polish/Arcs.astro';
 <style>
   .ahero {
     position: relative;
-    overflow: hidden;
     background: var(--white);
     color: var(--ink);
-    border-bottom: 1px solid var(--hairline);
   }
   .ahero__inner {
-    position: relative;
-    padding-top: calc(88px + var(--sp-64));
-    padding-bottom: var(--section-y);
+    padding-top: calc(88px + var(--sp-96));
+    padding-bottom: var(--sp-64);
   }
 
-  /* the name: three columns, two shared rows, so each half of the headline shares a baseline with
-     its Arabic word and gloss (subgrid) */
+  /* the name: English | Arabic | gloss, on two shared rows (subgrid), so each half of the headline
+     sits on the baseline of its word, and the two words stack with their shared letters aligned */
   .name {
+    --ar: 150px;
     display: grid;
     grid-template-columns: max-content max-content minmax(0, 1fr);
     grid-template-rows: auto auto auto;
@@ -104,6 +94,11 @@ import Arcs from '../polish/Arcs.astro';
   }
   .name__h1 {
     grid-column: 1;
+    margin: 0;
+    font-size: var(--fs-display);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
   }
   .name__line {
     display: block;
@@ -111,69 +106,115 @@ import Arcs from '../polish/Arcs.astro';
   .name__ar {
     grid-column: 2;
     font-family: var(--font-arabic);
-    font-size: 120px;
-    line-height: 1.1;
+    font-size: var(--ar);
+    line-height: 1;
     font-weight: 500;
     color: var(--ink);
   }
   .ar {
     display: block;
   }
-  .ar b {
+  /* the letter that differs, in its side's colour */
+  .ar__x {
     font-weight: inherit;
   }
-  .ar__b {
+  .ar__x--b {
     color: var(--rust);
   }
-  .ar__s {
+  .ar__x--s {
     color: var(--sky-ink);
   }
+  /* one column behind the two letters that differ: sand behind the business letter, sky tint
+     behind the Shariah letter. Both words end on the same edge (right to left), and the initial
+     meem is 0.61em wide in Readex Pro, so both letters start 0.61em from that edge; the column is
+     as wide as the wider letter (sad, 1.07em) plus 0.08em each side. Each row is 1em tall, so the
+     two tints meet at the rows' seam. Peach and sky tint weigh about the same against white. */
+  .name__ar {
+    position: relative;
+    isolation: isolate;
+  }
+  .name__ar::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0.02em;
+    bottom: -0.04em;
+    right: 0.53em;
+    width: 1.226em;
+    border-radius: var(--r-24);
+    background: linear-gradient(var(--peach) 0 48.5%, var(--sky-tint) 48.5% 100%);
+  }
+
   .name__gloss {
     grid-column: 3;
+  }
+  .gl {
+    display: flex;
+    flex-direction: column;
     font-size: var(--fs-title);
     line-height: 1.25;
     letter-spacing: -0.01em;
-    color: var(--slate);
   }
-  .name__gloss b {
+  .gl b {
     font-weight: 500;
     color: var(--ink);
-    margin-right: var(--sp-8);
   }
+  .gl > span {
+    color: var(--slate);
+  }
+
   .name__note {
     grid-column: 2 / 4;
     grid-row: 3;
-    max-width: 440px;
-    margin-top: var(--sp-24);
-    color: var(--slate);
+    margin: var(--sp-24) 0 0;
     font-size: var(--fs-small);
     line-height: 20px;
+    color: var(--slate);
+    text-wrap: balance;
+  }
+  .name__b,
+  .gl__b {
+    color: var(--rust);
+  }
+  .name__s,
+  .gl__s {
+    color: var(--sky-ink);
+  }
+  .name__b,
+  .name__s {
+    font-weight: 500;
+  }
+  .gl i {
+    font-style: normal;
   }
 
+  /* the bottom line: the definition and the two actions, under one hairline */
   .ahero__foot {
-    max-width: 560px;
-    margin-top: var(--sp-48);
+    display: grid;
+    grid-template-columns: minmax(0, 600px) auto;
+    justify-content: space-between;
+    align-items: end;
+    column-gap: var(--sp-48);
+    margin-top: var(--sp-96);
+    padding-top: var(--sp-32);
+    border-top: 1px solid var(--hairline);
+  }
+  .ahero__lede {
+    margin: 0;
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: var(--slate);
   }
   .ahero__ctas {
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-12);
-    margin-top: var(--lede-to-actions);
-  }
-
-  /* the sun at the bottom right, cut by the hero's bottom line and the page edge. Its size and
-     offset change with the width so its arcs always stay at least 48px clear of the copy. */
-  .ahero :global(.ahero__sun) {
-    position: absolute;
-    right: -120px;
-    bottom: 0;
-    width: 760px;
-    height: auto;
-    pointer-events: none;
   }
 
   /* the opening: everything shows without the script; with it (html.js-motion) each headline line
-     rises from behind its own edge, then the two letters settle in and the rest follows */
+     rises from behind its own edge, then the tiles grow behind the two letters, which take their
+     colour, and the rest follows */
   .name__line {
     overflow: clip;
     overflow-clip-margin: 0.14em;
@@ -200,71 +241,64 @@ import Arcs from '../polish/Arcs.astro';
       transform var(--t-enter) var(--ease-arrive);
   }
   :global(.js-motion) .ahero:global(.is-open) .name__ar {
-    transition-delay: 220ms;
+    transition-delay: 180ms;
   }
-  :global(.js-motion) .ahero:global(.is-open) .name__gloss {
+  :global(.js-motion) .ahero:global(.is-open) :is(.name__gloss, .name__note) {
     transition-delay: 300ms;
   }
-  :global(.js-motion) .ahero:global(.is-open) :is(.name__note, .ahero__foot) {
-    transition-delay: 380ms;
+  :global(.js-motion) .ahero:global(.is-open) .ahero__foot {
+    transition-delay: 420ms;
   }
-  /* the two letters that differ settle in last, a beat after their words */
-  :global(.js-motion) .ahero:not(:global(.is-open)) .ar b {
-    opacity: 0;
+  :global(.js-motion) .ahero:not(:global(.is-open)) .ar__x {
+    color: var(--ink);
   }
-  :global(.js-motion) .ahero:global(.is-open) .ar b {
-    transition: opacity var(--t-enter) var(--ease-arrive) 720ms;
+  :global(.js-motion) .ahero:not(:global(.is-open)) .name__ar::before {
+    clip-path: inset(50% 0 50% 0 round var(--r-24));
+  }
+  :global(.js-motion) .ahero:global(.is-open) .name__ar::before {
+    clip-path: inset(0 0 0 0 round var(--r-24));
+    transition: clip-path var(--t-enter) var(--ease-arrive) 450ms;
+  }
+  :global(.js-motion) .ahero:global(.is-open) .ar__x {
+    transition: color var(--t-enter) var(--ease-arrive) 550ms;
   }
 
-  /* the gloss stays beside its word at every width, so each row keeps its height and the two
-     headline lines stay one headline (docs/11, section 1). From 1440px it is one line; from 1180px
-     to 1439px it is the word over its meaning at Body size, in a narrow third column. Measured:
-     "Business savvy," at 76px is about 505px, the Arabic about 384px at 120px and 282px at 88px,
-     the stacked gloss about 62px; that fits the content column down to 1280px with 48px gaps and
-     the 120px Arabic, and down to 1180px with 32px gaps and the 88px Arabic. */
+  /* widths, measured: "Business savvy," at 76px is 505px; each Arabic word is 3.264em; the gloss
+     is about 95px at Title size and 64px at Body size. 1440: 505 + 48 + 490 + 48 + 95 = 1186 of
+     1200. 1280: 505 + 32 + 418 + 32 + 64 = 1051 of 1066. 1180: 505 + 32 + 339 + 32 + 64 = 972 of
+     984. Below 1180 the headline stacks. */
   @media (max-width: 1439px) {
-    .name__gloss {
+    .name {
+      --ar: 128px;
+      column-gap: var(--sp-32);
+    }
+    .gl {
       font-size: var(--fs-body);
       line-height: 26px;
-    }
-    .name__gloss > span {
-      display: flex;
-      flex-direction: column;
-    }
-    .name__gloss b {
-      margin-right: 0;
     }
   }
   @media (max-width: 1279px) {
     .name {
-      column-gap: var(--sp-32);
-    }
-    .ahero :global(.ahero__sun) {
-      right: -220px;
-      width: 600px;
-    }
-    .name__ar {
-      font-size: 88px;
+      --ar: 104px;
     }
   }
   /* below 1180px the headline stacks above the two words, each with its gloss beside it */
   @media (max-width: 1179px) {
     .name {
+      --ar: 128px;
       grid-template-columns: max-content minmax(0, 1fr);
       grid-template-rows: auto auto auto auto;
-      column-gap: var(--sp-24);
+      column-gap: var(--sp-32);
     }
     .name__h1 {
       display: block;
       grid-column: 1 / 3;
       grid-row: 1;
-      margin-bottom: var(--sp-24);
+      margin-bottom: var(--sp-32);
     }
     .name__ar {
       grid-column: 1;
       grid-row: 2 / 4;
-      justify-self: left;
-      font-size: 72px;
     }
     .name__gloss {
       grid-column: 2;
@@ -273,28 +307,32 @@ import Arcs from '../polish/Arcs.astro';
     .name__note {
       grid-column: 1 / 3;
       grid-row: 4;
-      margin-top: var(--sp-16);
     }
-    /* the sun gets its own room under the buttons */
-    .ahero__inner {
-      padding-bottom: 216px;
-    }
-    .ahero :global(.ahero__sun) {
-      right: -140px;
-      width: 560px;
+    .ahero__foot {
+      grid-template-columns: minmax(0, 600px);
+      row-gap: var(--sp-32);
+      margin-top: var(--sp-64);
     }
   }
   @media (max-width: 767px) {
     .ahero__inner {
       padding-top: calc(72px + var(--sp-48));
-      padding-bottom: 176px;
+      padding-bottom: var(--sp-48);
     }
-    .name__ar {
-      font-size: 60px;
+    .name {
+      --ar: 72px;
+      column-gap: var(--sp-24);
     }
-    .ahero :global(.ahero__sun) {
-      right: -100px;
-      width: 420px;
+    .name__h1 {
+      font-size: var(--fs-display);
+      margin-bottom: var(--sp-24);
+    }
+    .name__ar::before {
+      border-radius: var(--r-12);
+    }
+    .ahero__foot {
+      margin-top: var(--sp-48);
+      padding-top: var(--sp-24);
     }
   }
 </style>

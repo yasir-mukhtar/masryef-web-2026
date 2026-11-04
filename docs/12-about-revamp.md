@@ -88,6 +88,58 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Arabic is set right to left in Readex Pro, and screen readers hear the full meaning.
 - On a phone the two words still read as a pair.
 
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Zendesk | A made-up word, "Humblident", set very large and centred on a warm grey band, with "Humbl" in mustard gold and "ident" in terracotta, a navy circle above it reading "#1 made up word", and one line under it: "Yes, it's confident and humble smashed together." | Two colours split one word into the two words it was made from, so the join is seen before the line under it is read. The explanation is one sentence at a fraction of the word's size, so nothing competes with the word. | The name is the picture: colour splits it into its two roots, and one plain line explains it. | [Open on Mobbin](https://mobbin.com/sites/sections/c81a6f32-ef68-4cd1-a477-eead0050300a) |
+| 2 | Linear | On a dark page, a five-line statement in large bold type ("Designed in California. And Buenos Aires. And New York. And Paris.") where only "And Buenos Aires." is bright white and the other lines are dark grey, close to the background, followed by a grey paragraph and a footnote. | Brightness, not size, picks out the words that matter: the lit phrase is read first, while the dim lines keep the whole sentence in view around it. | Light the one part that matters inside a stack the eye can compare line by line. | [Open on Mobbin](https://mobbin.com/sites/sections/359f4b4d-3d8e-439c-9b5e-9b6d0df97993) |
+| 3 | Ada | A centred two-line headline, "a letter from our CEO", with a small pill-shaped portrait set inside the second line between "our" and "CEO" at the height of the letters, then a letter in body text, a larger pull line and a signature. | The picture sits in the line of type, so it is read as part of the sentence and needs no caption to say what it refers to. | Each Arabic word sits in the line of its English half, so no caption has to connect them. | [Open on Mobbin](https://mobbin.com/sites/sections/3eb52aa7-420a-4211-ba9b-5793316410d6) |
+| 4 | TinyWins | A full-width blue band with a two-sentence line in a serif at the top left ("Independent by nature. Backed by Shipyard."), a three-line description and one text link at the top right, and the name "SHIPYARD" in large condensed capitals at the bottom left. | Three parts in three corners: the line, the explanation and the name each have a fixed place, and the open space between them makes the band read as one calm statement rather than a stack. | Fixed places: the definition and the two actions share one bottom line. | [Open on Mobbin](https://mobbin.com/sites/sections/5a918c4a-32ee-4833-944a-513aae6683f1) |
+| 5 | Typesafe AI | A three-line statement ("We Took The Opposite Research Direction") set so large it fills the content width, framed by four small corner marks, with the explanation below in short columns, each under a small monospace label and a thin vertical rule. | The statement is the only large thing; everything else is small, labelled and lined up on one grid, so there is one clear place to start and an orderly second level. | One large thing, and everything else small and lined up on one grid. | [Open on Mobbin](https://mobbin.com/sites/sections/d4099f10-4742-4a2c-871f-b342ff8943b6) |
+| 6 | Tines | On a dark page, a two-half line in a light serif ("Born in security, used by everyone."), a paragraph with the founders' names in colour, and two round portraits with name pills (purple "EOIN", pink "THOMAS") at the edges of the text, beside a lilac mission card. | The same name, in colour, links a word in the text to the picture beside it, so the reader connects the two without a caption. | Colour ties a word to its side: rust for business, sky ink for Shariah. | [Open on Mobbin](https://mobbin.com/sites/sections/594414de-bf4d-4dab-871a-4e536d858922) |
+
+**What makes them good**
+
+- **One big thing.** Zendesk, Typesafe AI and Oatly let one element hold the screen and keep everything else small, so there is one place to start.
+- **Colour does the explaining.** Zendesk splits a word by colour and Linear lights one phrase in a stack, so the point is seen before anything is read.
+- **Picture and words share a line.** Ada sets the portrait inside the headline and Tines matches a name's colour to its pill, so no caption is needed to connect them.
+- **Fixed places, open space.** TinyWins and Typesafe AI give every part a set place on one grid, which makes a calm, confident opening.
+
+**The design: One letter apart.** The two Arabic words sit one above the other, at the size of a picture, each beside the half of the headline it comes from. Their shared letters line up, and one column runs behind the only letter that differs: sand behind the business letter in rust, sky tint behind the Shariah letter in sky ink. Each word has its transliteration and meaning beside it, and one short line names the idea. The definition and the two actions share the bottom line, under a hairline. The opening: the headline rises line by line, the column grows behind the two letters, and they take their colours.
+
+| Part of the design | From |
+|---|---|
+| The two words as the hero's picture; everything else small | Zendesk, Typesafe AI |
+| Shared letters aligned, the one that differs singled out by colour | Linear, Zendesk |
+| One column behind the two letters that differ, in the two sides' tints | New: the page's two-sides rule |
+| Each Arabic word on the row of its English half | Ada |
+| Rust for the business letter, sky ink for the Shariah letter | Tines |
+| Definition and actions on one bottom line under a hairline | TinyWins |
+
+**How it fits the page:** The hero sets the page's colour code: orange marks the business side and light blue the Shariah side, and every later section keeps those meanings. It is typographic on purpose, so it can't be mistaken for the home hero's globe and sunrise.
+
+**To confirm with Masryef:**
+
+- Keep "principal" as the meaning of mushrif (today's site), or use "supervisor".
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1180, 1024, 768, 390 and 360px, with and without motion.)
+
+- Strong at 1440 and 1280: the two words are the picture, and the coloured letters on their column show the difference before anything is read. Nothing reads as the home hero.
+- Major: between 768 and 1179px the stacked headline outweighed the words, and the definition ran past 65 characters a line.
+- Major: the sand half of the column was almost invisible (1.07:1 on white), so the two sides did not weigh the same.
+- Minor: the small two-tone pill beside the note read as an empty checkbox, and pills as ornaments are retired.
+- Minor: the gloss ignored the colour code, the colour moment landed late (about 1.6s), and growing the tile with scaleY squashed its corners.
+- Minor: no space between the two headline lines in the page's text, rows a little loose, and one orphan word at 360px.
+
+**What changed after it**
+
+- The words are 128px in the stacked layout, so they outweigh the headline, and the definition stays at 600px.
+- The business half of the column is peach (#FFE3C8): rust on peach is 4.64:1, and the two halves now weigh the same.
+- The pill is gone; in the note, "business" is rust and "Shariah" sky ink.
+- The gloss colours the sound that differs: the ṣ of maṣraf in rust, the sh of mushrif in sky ink.
+- The column opens from its seam (a clip path, so the corners stay round), and the letters have their colour by about 1.2s.
+- A space between the headline lines, rows at line height 1.0, and the note balances its lines.
+- Kept on purpose: "Let's talk" still opens the contact form on the home page; the About page's close is a second invitation, not a form.
+
 ---
 
 ## 2 · Our story
