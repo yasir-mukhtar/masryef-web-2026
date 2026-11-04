@@ -10,7 +10,7 @@ One family, Inter Tight. Two weights: 400 for reading, 500 for everything else. 
 
 | Name | Desktop | Phone | Line height | Tracking | Used for |
 |---|---|---|---|---|---|
-| Figure | 96px | 56px | 1.0 | -0.025em | One big number per section at most (RM 15bn+) |
+| Figure | 96px | 56px | 1.0 | -0.025em | One big number per section at most (RM 15bn+), or one stacked block of up to three figure rows on hairlines (About, Our story) |
 | Display | 76px | 44px | 1.0 | -0.02em | The hero headline only |
 | Heading | 48px | 34px | 1.08 | -0.015em | One per section |
 | Title L | 32px | 26px | 1.15 | -0.01em | Panel titles, statements, closing lines |

@@ -167,6 +167,61 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Different from the home page's Impact section: no number tiles, no dot pictures.
 - On a phone the milestones stay in order and readable.
 
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Instrument | Four full-width rows of very large serif type on a blue field ("20 Years", "300+ Employees", "02 Offices", "Our Leaders:"), split by thin rules, each with a short paragraph in small type at the far right; each row is fainter than the one above. | Each figure is joined to its noun and set as large as a headline, so the numbers are the section and read in one look without tiles or boxes. The small note at the end of each row explains the figure without competing with it. | The figures are the section: number and noun on one huge row, split by hairlines, a small note at the end. | [Open on Mobbin](https://mobbin.com/sites/sections/10b3f9ff-98d3-4526-b4e3-bc5efeb5724c) |
+| 2 | Hims | On the left, the heading "Company milestones" and one sentence of record; on the right, a vertical purple line with six steps, each a small year pill, a large step title ("Hims launch", "U.S expansion"), a short paragraph and a small logo tile. | The step title carries each step and the year is only a small tag above it, so every step reads complete whatever its date. One long column keeps the order and needs no change on a phone. | Every step has a name; the year is only a small tag, so a step without a confirmed year still reads complete. | [Open on Mobbin](https://mobbin.com/sites/sections/7c8a38c3-254e-4c0f-9aa9-b3bb8daf9ff7) |
+| 3 | AngelList | Under the heading "Our evolution", the years run in one horizontal row at very large size, the current year in purple and the rest dim and cut off at the right edge, with a track of dot markers below and one short paragraph of that year's figures under it. | The very large row reads left to right as time and makes the current step the one focal point, while the dim years show that more steps follow. The figures sit in a single short paragraph under the track, so the big row stays uncluttered. | Time read left to right as one row, with the current step marked in colour. | [Open on Mobbin](https://mobbin.com/sites/sections/33919649-f1f9-4bf2-becc-f74a1c453876) |
+| 4 | V7 | A thin horizontal ruler of grey tick marks, with orange ticks for events and for each new year, small grey dates under the orange ticks and serif titles ("Raises $33M in series A", "Celebrates its 5th birthday"), moved with arrow buttons. | Time is drawn as an even scale of hairlines, so the gaps between events can be seen, and a single accent colour marks only what matters. It is light enough to sit under a block of large numbers. | An even track of hairlines with one accent colour for what matters. | [Open on Mobbin](https://mobbin.com/sites/sections/a5b3c6c0-dd04-4ca2-b06b-4ee1c673c2a5) |
+| 5 | fal | A very large bold heading ("Built by fal to run fal") over a thin vertical line with small boxed years, each next to a bold step title and two lines of text; one title is a figure ("100+ models deployed") and the last year box is filled in blue. | The steps are named in bold so they read without the years, a figure can be a step title, and the filled box marks where the company is now. | A figure can be a step, and a filled mark shows where the company is now. | [Open on Mobbin](https://mobbin.com/sites/sections/aaa421f8-753c-49d5-a74e-04f6c60a1f9b) |
+| 6 | Customer.io | A narrow left column of large figures with labels ("224 Team members", "36 Countries", "6 Continents", "4700+ Businesses") runs beside a wide right column of story text under three headings ("Who we are", "How we got started", "What you can achieve"). | The figures are pulled out of the story into their own column, so they can be scanned on their own while the story is read beside them. | The figures pulled out of the story, so they can be scanned on their own. | [Open on Mobbin](https://mobbin.com/sites/sections/3aff6842-783b-481d-bed9-09c36efcf692) |
+
+**What makes them good**
+
+- **Numbers as type, not tiles.** Instrument sets each figure with its noun as large as a headline on its own row, so the record reads in one look with no boxes.
+- **Names carry the steps.** Hims and fal title every step and keep the year as a small tag, so the order reads even where a date is missing.
+- **Time has a direction.** AngelList and V7 run the steps along one line, left to right, with colour only on the step that matters.
+- **Figures apart from the story.** Customer.io keeps the figures in their own column beside the text, so they can be scanned without reading.
+
+**The design: The record.** The figures are the section: three full-width rows, each a number at figure size with its noun beside it and a short note at the far end, split by hairlines; the plus signs are the only colour. Under them, the growth: six named steps on one track, each with a small tag for its year, and above each step the places Masryef had reached by then, the new one filled with the sunrise. The stacks rise from one city to six countries like a bar chart, so the growth is seen without reading a date. The moment: the stacks rise one step after another as the section arrives.
+
+| Part of the design | From |
+|---|---|
+| Three figure rows on hairlines, number and noun at one glance | Instrument |
+| A short note at the end of each row | Instrument, Customer.io |
+| Named steps with a small year tag, 'Year to confirm' where unknown | Hims, fal |
+| One track through the steps, the last mark filled | V7, fal |
+| Places stacked above each step, rising from one city to six countries | New: AngelList's row read as growth |
+| Rust plus signs, sunrise chips for the place each step adds | The page's colour code |
+
+**How it fits the page:** Orange marks growth and business (the plus signs and the new places); there are no tiles or dot pictures, so it does not repeat the home page's Impact section. It is the only section built on numbers.
+
+**To confirm with Masryef:**
+
+- One set of figures: 10+ or 13 countries, and '200+ deals and projects' (docs/10, section 9).
+- The years of the registration, the first first-of-its-kind product, Dubai and Perth.
+- The order of the middle steps.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1199, 1024 and 390px, and traced the rise moment while scrolling.)
+
+- The right idea, mostly well built: the three figure rows answer "how much" in about two seconds, and the growth strip works at 1440px.
+- Three figure-size numbers are justified: the rows work as one block on hairlines, and this is the only section built on numbers.
+- Blocker: the rise played while the strip was still 400 to 800px below the fold, because the whole 1300px section was the trigger.
+- Major: between 1024 and 1199px the strip broke into two rows of three, and the first row was flat.
+- Major: the repeated place names (Kuala Lumpur six times) and pills of different widths made the stacks look like noise, not bars.
+- Major: "Year to confirm" four times in a row read like a to-do list.
+- Minor: the heading repeated the third row, two notes over-reached their sources, and two step lines repeated their titles.
+
+**What changed after it**
+
+- The strip is its own trigger, so the stacks rise when it comes into view.
+- Six columns down to 1024px (16px gaps); below that, the phone's vertical track.
+- Equal blocks: earlier places are plain hairline blocks, and only the place a step adds is named on the sunrise, so each stack reads as a bar. On a phone, each step shows its new place and a count.
+- One caption replaces the four tags: "Dates between 2018 and today to be confirmed."
+- Heading: "Since 2018, from one office in Kuala Lumpur." Notes now quote only the sources: "Many of them the first of their kind.", "Banks, fintechs and funds among them.", "Served by a team in six countries."
+- Tighter rows (16px) and 64px above the strip; the last step is named "Six countries".
+- The polish rules now allow one figure, or one stacked block of up to three figure rows (docs/09).
+
 ---
 
 ## 3 · Our approach: Beyond
