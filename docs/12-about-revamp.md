@@ -55,7 +55,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | 2 | Our story | How long have you been doing this, and how much? | The record in one look: the numbers, and the path from one city to six countries. |
 | 3 | Our approach: Beyond | What do you do that other Shariah advisers don't? | Going further, made visible: four steps outward from the usual adviser's role. |
 | 4 | Leadership | Who leads Masryef, and are they credible? | The leaders themselves: large, named and senior. |
-| 5 | Global presence | Are you where I am? | The six places, set large enough to be the picture, with the person in each. |
+| 5 | Global presence | Are you where I am? | The six place names as one block of type, and one card for the open place: who leads it and how to reach them. |
 | 6 | Shariah governance | Can I trust your Shariah opinion? Who checks it? | The chain of checks an opinion passes through, in the Shariah side's light blue. |
 | 7 | Registered and recognised | Who vouches for you? | Proof you can verify: the three regulators, each with a way to check, and the awards as a record over the years. |
 | 8 | Close | What should I do now? | One clear next step, Let's talk, with three quick routes beside it. |
@@ -382,7 +382,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **Job:** Show one team spread across six countries, and how to reach each.
 
-**Focal point:** The six places, set large enough to be the picture, with the person in each.
+**Focal point:** The six place names as one block of type, and one card for the open place: who leads it and how to reach them.
 
 **Before this round:** The interactive globe works and is the page's strongest picture, but it repeats the home hero's globe, and the country list beside it is a plain table.
 

@@ -670,7 +670,7 @@
    "name": "Global presence",
    "question": "Are you where I am?",
    "job": "Show one team spread across six countries, and how to reach each.",
-   "focal": "The six places, set large enough to be the picture, with the person in each.",
+   "focal": "The six place names as one block of type, and one card for the open place: who leads it and how to reach them.",
    "messages": [
     "Reach"
    ],
