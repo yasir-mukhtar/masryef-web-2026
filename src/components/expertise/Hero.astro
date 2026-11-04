@@ -86,6 +86,7 @@ const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W
     background: var(--white);
     color: var(--ink);
     text-align: center;
+    overflow-x: clip; /* a wider stand-in font, before Inter Tight arrives, never makes the page scroll sideways */
   }
   .xhero__inner {
     display: flex;
@@ -98,11 +99,16 @@ const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W
     display: inline-block;
     max-width: 100%;
   }
+  /* the arc's width is set in the headline's own type size, from the words' width in Inter Tight
+     (one line: 11.58em; two lines: 5.87em, "From concept"), at 97% of it, centred. It never follows
+     the measured text, so it keeps its size while a stand-in font shows and nothing moves when
+     Inter Tight arrives. If the words change, measure them again. */
   .xhero__arc {
     position: relative;
-    width: 97%;
+    width: calc(0.97 * 11.58em);
+    max-width: 100%;
     margin: 0 auto var(--sp-48);
-    contain: inline-size; /* the arc takes the lockup's width and never widens it (an SVG's default 300px would) */
+    font-size: var(--fs-display);
   }
   .xhero__arc svg {
     display: block;
@@ -131,13 +137,17 @@ const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W
   }
   .xhero__title {
     margin: 0;
+    white-space: nowrap;
   }
-  /* below 1024px the headline no longer fits on one line, so it is set in two by the layout itself:
-     "From concept" over "to certificate.". The lockup is then as wide as the longer line and the arc
-     takes its final size on first draw, with nothing measured after load (so nothing moves) */
-  @media (max-width: 1023px) {
+  /* below 1200px the headline is set in two lines by the layout itself, "From concept" over
+     "to certificate.", so it never wraps on its own: the line count is the same in any font, and
+     nothing is measured after load */
+  @media (max-width: 1199px) {
     .xhero__line {
       display: block;
+    }
+    .xhero__arc {
+      width: calc(0.97 * 5.87em);
     }
   }
   .xhero__lede {

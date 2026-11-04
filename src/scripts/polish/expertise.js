@@ -4,7 +4,7 @@
 const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* 1 · Hero. The arc spans the headline the way the logo's arc spans the name, sized by the layout
-   alone (two set lines below 1024px, Hero.astro). Once the fonts are in, the arc draws from its left
+   alone (two set lines below 1200px, Hero.astro). Once the fonts are in, the arc draws from its left
    foot to its right and the light blue point lands (the CSS in Hero.astro). */
 const hero = document.querySelector('[data-xhero]');
 if (hero && !still) {

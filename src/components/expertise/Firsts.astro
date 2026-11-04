@@ -50,7 +50,7 @@ const css = fields
   <div class="container">
     <div class="xhead xhead--split firsts__head">
       <h2 class="t-heading" id="firsts-title">
-        {total} <span class="nobr">first-of-their-kind</span> products, and counting.
+        {total} first-of-their-kind products, and counting.
       </h2>
       <p class="t-lede">
         Each was a product nobody had made <span class="nobr">Shariah-compliant</span> before, and Masryef advised
@@ -126,6 +126,14 @@ const css = fields
 </section>
 
 <style>
+  /* the heading is one run of text, balanced into two even lines from 390px up, the same in any
+     font. On phones balancing would rather break "first-of-their-kind" at a hyphen, so plain
+     wrapping keeps the word whole (down to 340px) */
+  @media (max-width: 767px) {
+    .firsts__head .t-heading {
+      text-wrap: wrap;
+    }
+  }
   /* the filter: pills with a count each (radio buttons, so arrows move between them), and the count
      line at the right */
   .firsts__filter {
