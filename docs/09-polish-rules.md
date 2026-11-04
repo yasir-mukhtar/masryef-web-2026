@@ -49,7 +49,7 @@ The page is white, always. Orange is for shapes, small markers and focus, never 
 | White | #FFFFFF | The page |
 | Ink | #0B1838 | Headings, body, the primary button |
 | Slate | #3C4560 | Ledes and descriptions (9.9:1 on white) |
-| Mist | #5F6880 | Captions only (5.6:1 on white) |
+| Mist | #5F6880 | Captions, and the quieter second line of a two-tone heading (About: Registered) (5.6:1 on white) |
 | Hairline | #ECE5DE | Card edges and rules at rest |
 | Hairline strong | #D9CEC3 | Input edges, hover edges |
 | Sand | #FFF6EE | The one tint: behind artefacts, the form box, hover washes |

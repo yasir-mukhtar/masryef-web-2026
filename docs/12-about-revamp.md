@@ -555,6 +555,56 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The awards read as a record over time, not a flat list.
 - Different from the home page's credentials band and awards list.
 
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Public | A two-line serif statement ('Secure by design. Transparent by choice.') over six claims in a 3 by 2 grid on hairlines; 'Regulated in the US' names the registration in one sentence with the FINRA mark under it as a small chip, and the next claim carries FDIC and SIPC chips. | Each registration is a plain sentence and the regulator's mark sits under it as proof, not as decoration. The second line of the statement is a lighter tint of the first, so one heading carries two tones. | Two facts in one heading, the second a tone quieter; each registration said in plain words. | [Open on Mobbin](https://mobbin.com/sites/sections/a68d588f-1d33-489d-9e65-920c5df68e2f) |
+| 2 | Wise | A legal appendix table with four columns: country or region, entity, registered office with registration numbers, and the data protection authority with its web address as an underlined link. | It reads like a register: each authority is named and linked to its own site, next to the details that identify the registration. | A register: each authority named and linked to its own site, next to the details that identify the entry. | [Open on Mobbin](https://mobbin.com/sites/sections/472d240c-cd17-48f2-90ba-c8d46bf0f0ef) |
+| 3 | Grain | A centred heading and lede, then one credential at poster size: the SOC 2 seal fills the left half, and the right half has its title, a short paragraph and a text link to the body that issued it (AICPA). | At this size the seal reads as a credential, not a logo, and the link inside the text points to the issuing body, so the claim can be checked where it is made. | A credential at full size reads as a credential, and its link points to the body that issued it. | [Open on Mobbin](https://mobbin.com/sites/sections/52bb7d07-1312-4e4c-8831-4731d2279c83) |
+| 4 | Legora | A small 'Certified & compliant' label and a centred two-line serif statement, then four tall outlined cells joined in one row; each cell has the standard's name and two lines of text at the top and its seal, drawn in one thin line style, at the bottom left. | The tall cells give every credential its own space and equal weight, and seals drawn in one line style read as a set of official marks instead of a strip of mixed logos. | Every credential gets its own space and equal weight, so the marks read as a set of official entries. | [Open on Mobbin](https://mobbin.com/sites/sections/dd5cc0ce-63a0-4215-b25b-4828e6e385d6) |
+| 5 | Aurora | A large heading at top left, then five square award tiles in a stepped grid (two at top right, three below); under each tile the year in small mono type and the award name, newest first from 2025 to 2023. | The year sits in the same place above every name, so the grid reads as a record over time, and the step from the top row to the bottom row leaves room for the heading without a gap. | Awards by year, the year above each name, newest first, so they read as a record over time. | [Open on Mobbin](https://mobbin.com/sites/sections/b6fd770a-b813-4cdd-9f89-50ac299c67ac) |
+| 6 | Customer.io | A dark card with the heading and a short lede on the left and, on the right, five seal tiles in a stepped two-over-three cluster; each tile has a line emblem on top and the name with a status word under it (Compliant, SOC 2 Type 2, Pending). | Every mark carries a status word, so the tiles read as checked credentials, and an unfinished one ('Pending') still looks like part of the set rather than a gap. | A status word under each mark, so each one reads as checked. | [Open on Mobbin](https://mobbin.com/sites/sections/4d7ccf09-e699-46f8-b59c-a0b8ac745dec) |
+
+**What makes them good**
+
+- **Checkable, not decorative.** Wise and Grain link every credential to the body that issued it, so trust comes from being able to check.
+- **Status in words.** Customer.io and Public put the status under each mark (registered, compliant), so a logo is never left to explain itself.
+- **Each credential its own space.** Legora gives every credential an equal cell, so the marks read as a set of official entries.
+- **A record over time.** Aurora sets the year above each award, newest first, so the awards read as a history, not a pile.
+
+**The design: On the record.** The heading says both facts in two tones: registered with three regulators, recognised six times since 2024. The registrations are a register extract: one card, a row per regulator with its mark at full size, its name, the status "Registered Shariah adviser" with a tick, and a link to check the entry on the regulator's own site; the MDEC panel and the FinTech Association close the card. Beside it, the awards are a record by year, 2026 to 2024, and the award won two years running is marked in both years. The register is wider than the awards, so the regulators weigh more. The moment: the ticks draw in one after another as the card arrives.
+
+| Part of the design | From |
+|---|---|
+| Two facts in one heading, the second a tone quieter | Public |
+| A register extract: one row per regulator, linked to its own site | Wise, Grain |
+| The status in words with a tick under each name | Customer.io, Public |
+| Each regulator its own row and full-size mark | Legora, Grain |
+| Awards by year, newest first, the repeat win marked in both years | Aurora |
+
+**How it fits the page:** White and exact, with sand as the extract's header and orange only in the ticks. Its layout is a register and a yearly record, so it does not repeat the home page's credentials band or award list.
+
+**To confirm with Masryef:**
+
+- Links to Masryef's own entry on each regulator's register, rather than the regulator's home page.
+- The registration years, if the registers show them.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1199, 1023 and 390px, with keyboard focus and the tick moment played once.)
+
+- It mostly works: the heading says both facts and the register card is clearly the heavier half, so the answer lands in about five seconds.
+- Major: the repeat win appeared twice, against the brief (shown once with both years), and the two identical pills read as noise.
+- Major: "Check each entry on the regulator's own register" promised more than the links, which open the regulators' home pages.
+- Major: at 1199px the card's name column was about 200px, so names wrapped to four lines.
+- Minor: "Registered Shariah adviser" four times in one card, a tick moment too small to notice, the awards list too wide at 1023px, and sections 6 and 7 both centred on one bordered card.
+
+**What changed after it**
+
+- Best Islamic Finance Consultancy is listed once, under 2025, "Won in 2024 and 2025"; five entries carry the six awards.
+- Honest wording: "Links open each regulator's own website." Screen readers hear "the Securities Commission Malaysia website (opens in a new tab)".
+- Below 1280px the website link moves under the status, so the names keep their width.
+- The sand header names the columns like a register extract (Regulator and status, Website), which also sets it apart from the governance card; on phones it reads "Registered Shariah adviser with".
+- Ticks at 24px, 200ms apart, and each status settles from mist to slate as its tick lands.
+- The awards are capped at 640px when stacked; mist for the heading's second line is recorded as an exception in docs/09.
+
 ---
 
 ## 8 · Close
@@ -579,6 +629,38 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The three routes are quick to scan and clearly secondary.
 - A warm ending in brand colour: the page's second orange moment.
 - Different from the home page's contact section: no form, no clocks.
+
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Stripe | A pale band with the heading "Ready to get started?", two lines of text, a filled "Start now" button and an outlined "Contact sales" button on the left, and two narrow columns on the right, each a small icon, a bold title, one sentence and a text link with a chevron. | The two buttons carry the main choice and the side columns offer other ways in at one sentence and one link each, so the order of importance reads at a glance. The routes sit beside the action instead of under it. | The routes sit beside the action, one sentence and one link each, a clear step below the buttons. | [Open on Mobbin](https://mobbin.com/sites/sections/708e5bdd-0c88-4278-ab8b-5f285ab062ea) |
+| 2 | Apple | A dark section led by a very large "Take the next step.", a two-line subhead and one outlined "Get in touch" pill, with a row of three columns below, each a line icon, a two-line bold title and blue text links. | One huge statement and one button make the next step obvious, and the three titled columns read as a clear second tier: easy to scan and far smaller than the headline. | One large line and one button make the next step obvious; the routes read as a second tier. | [Open on Mobbin](https://mobbin.com/sites/sections/5e61e2ac-f141-4d94-8302-d2d68e9cee92) |
+| 3 | Dropbox | A full-width orange band whose main action is the headline itself, "Get started with Dropbox Business" in large display type with a thin rule under it and an arrow at the end, a small line above and an underlined text link below. | The action is the biggest thing in the band, so nothing competes with it, and the second path is a plain text link, clearly lower. | The action is the biggest thing in the orange; the second path is a plain link. | [Open on Mobbin](https://mobbin.com/sites/sections/aa1cd847-3ab5-48aa-8ca8-abf0192800e0) |
+| 4 | Ada | A single orange square, with a short lower-case headline at the top and a pink "Book a demo" pill with a black arrow at the bottom, set in the middle of a wide grid of small grey squares with a few coloured ones. | The orange is one contained object on a light page, so it reads as the one thing to act on without colouring the whole band. | The orange as one contained object on a light page, so it reads as the one thing to act on. | [Open on Mobbin](https://mobbin.com/sites/sections/186b725a-f5e2-44bf-9920-cd3531f629ae) |
+| 5 | TravelPerk | Three dark cards in a row, the middle one taller with a bigger heading and the only bright filled button, "Book a demo", above a lime strip with "How can we help?" and three text links. | The main action is marked twice, by the bigger card and the only filled button, while the side options stay visible but quieter. The lime strip holds quick links in a slim band of brand colour. | The main action marked by size and the only filled button; quick links stay visible but quieter. | [Open on Mobbin](https://mobbin.com/sites/sections/767703d7-5d20-40ff-9861-2300ccdd1783) |
+| 6 | Altitude | A large headline, "Reach the right team at Altitude.", over a full-width rule, then a short "Get in touch." intro and three route columns, each a short paragraph, underlined links and a label with a small icon on a bottom hairline. | Type and thin rules do all the work with no boxes, and each route starts with what it is for, so a visitor finds their team by reading one sentence. | Each route starts with what it is for, on thin rules, no boxes. | [Open on Mobbin](https://mobbin.com/sites/sections/8a056de7-20c2-4a0f-ae06-bcaa124512dd) |
+
+**What makes them good**
+
+- **One obvious next step.** Apple and Dropbox make the action the largest thing in the band, so nothing competes with it.
+- **Routes as a second tier.** Stripe and TravelPerk keep the other ways in visible beside the action, one line each, clearly quieter.
+- **Contained colour.** Ada keeps the orange to one object on a light page, so it reads as the thing to act on rather than a background.
+- **Say what each route is for.** Altitude starts each route with its purpose, so a visitor picks their team by reading one line.
+
+**The design: The next step.** The page's second orange moment is one contained tile, not a band: the closing line, Let's talk (the one primary button) and the request for the company profile, with the logo's arc cut by the tile's corner. Beside it, on white, the three ways in are rows a visitor can scan in one look (Shariah advisory, Fast-Track certification, Masryef Academy), each saying what it is for, with a round arrow that fills with the sunrise on hover. The moment: the arc draws itself into the corner when the tile arrives.
+
+| Part of the design | From |
+|---|---|
+| The orange as one contained tile beside white | Ada |
+| One primary button, the profile as the second action | Apple, Dropbox |
+| Three routes beside the tile, one line each | Stripe, TravelPerk |
+| Each route says what it is for, on hairlines | Altitude |
+| The logo's arc drawn into the tile's corner | The page's one shape |
+
+**How it fits the page:** It bookends the page with the hero's colour code: orange for the action, ink for the words. It has no form and no clocks, so it does not repeat the home page's contact section, and its orange is a tile, so it does not repeat the Beyond field.
+
+**To confirm with Masryef:**
+
+- The company profile PDF, so the button can download it instead of asking by email.
 
 ---
 
