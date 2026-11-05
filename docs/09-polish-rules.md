@@ -65,7 +65,7 @@ The page is white, always. Orange is for shapes, small markers and focus, never 
 
 - One gradient, the sunrise (gold, logo orange, tangerine), and only inside a crisp shape or a field. No radial glows, no blurred blobs, no gradient text.
 - Type on an orange field is ink.
-- Orange marks the business side and where the work starts; light blue the Shariah side and where the work lands (the certificate, the endorsement, recognition). Together they are the logo's two colours, an orange arc over a blue name, and a page carries both. Light blue never fills a field, and the sunrise stays the only gradient.
+- Orange is the focal point colour and blue the softer accent (designer's decision, 5 November): what a section is about takes orange (the hero's arc, the firsts' "First", the path's endorsement, the Fast-Track field) and blue supports it (the headline's "certificate.", the recognition tags, the steps that lead up, the ticks). Where a section pairs the brand line's two halves, orange takes "Business savvy" and blue "Shariah ready", the way the logo pairs an orange arc with a blue name. A page carries both. Light blue never fills a field, and the sunrise stays the only gradient.
 - At most two full orange fields on the whole page, never in neighbouring sections.
 - Only things that float cast a shadow, and it is warm: `0 12px 32px rgba(120, 60, 10, 0.12)`. Cards at rest are flat with a hairline.
 

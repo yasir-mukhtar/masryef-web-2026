@@ -2,9 +2,10 @@
 /* How we work (docs/13, section 4): one path, three ways in. From 1180px the path is one straight
    line: five narrow steps that shape and build the product (number, name, what you get), then the
    endorsement as a wide terminus in larger type, the line's largest station, then after launch,
-   past the end of the solid line, where the review and audit repeat. The line carries the page's
-   colour code: orange through the five build steps, light blue from the hand-over to the
-   endorsement, dashed light blue after launch. Three pins named by where the buyer is ("I have an
+   past the end of the solid line, where the review and audit repeat. Orange is the focal point and
+   blue the softer accent: the line is light blue through the five build steps that lead up, orange
+   from the hand-over to the endorsement, dashed orange after launch, and the endorsement and "After
+   launch" are named in rust. Three pins named by where the buyer is ("I have an
    idea", "I have a product", "I am already live") stand on the stations where each one starts, on
    stems, and open the service that starts there; under the endorsement, the page's one pointer to
    Fast-Track. The head is one line with the lede under it, so the path is the first thing seen.
@@ -99,6 +100,16 @@ const ways: Record<number, { label: string; href: string }> = {
 
 <style>
   /* ---------- from 1180px: one straight line ---------- */
+  /* orange is the focal point, blue the softer accent (designer's decision, 5 November): the five
+     steps that lead up to the endorsement are blue; the hand-over, the endorsement where the path
+     arrives and after launch are orange, their names in rust */
+  .how {
+    --lead: var(--sky);
+    --lead-tint: var(--sky-tint);
+    --focus: var(--logo);
+    --focus-tint: var(--sand);
+    --focus-ink: var(--rust);
+  }
   .path {
     --gap: var(--sp-24);
     /* five build steps at 1 part each, the endorsement at 2.2, after launch at 1.6 */
@@ -121,22 +132,22 @@ const ways: Record<number, { label: string; href: string }> = {
     height: 2px;
     border-radius: var(--r-pill);
   }
-  /* orange through the five build steps, light blue from the hand-over (05) to the endorsement,
-     dashed light blue after launch */
+  /* light blue through the five build steps, orange from the hand-over (05) to the endorsement,
+     dashed orange after launch */
   .seg--build {
     left: 0;
     width: calc(4 * (var(--part) + var(--gap)));
-    background: var(--logo);
+    background: var(--lead);
   }
   .seg--hand {
     left: calc(4 * (var(--part) + var(--gap)));
     width: calc(var(--x5) - 4 * (var(--part) + var(--gap)));
-    background: var(--sky);
+    background: var(--focus);
   }
   .seg--after {
     left: var(--x5);
     width: calc(var(--x6) - var(--x5));
-    background: repeating-linear-gradient(90deg, var(--sky) 0 6px, transparent 6px 12px);
+    background: repeating-linear-gradient(90deg, var(--focus) 0 6px, transparent 6px 12px);
   }
   .path__steps {
     display: grid;
@@ -159,12 +170,12 @@ const ways: Record<number, { label: string; href: string }> = {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: var(--logo);
+    background: var(--lead);
     box-shadow: 0 0 0 4px var(--white);
     transform: translate(-50%, -50%);
   }
   .step--shariah .step__dot {
-    background: var(--sky);
+    background: var(--focus);
   }
   /* the endorsement is where the line arrives: the largest station (16px); after launch, a small
      open one */
@@ -174,7 +185,7 @@ const ways: Record<number, { label: string; href: string }> = {
   }
   .step--after .step__dot {
     background: var(--white);
-    border: 2px solid var(--sky);
+    border: 2px solid var(--focus);
   }
   .step__n {
     display: inline-flex;
@@ -187,7 +198,7 @@ const ways: Record<number, { label: string; href: string }> = {
     color: var(--mist);
   }
   .step--after .step__n {
-    color: var(--sky-ink);
+    color: var(--focus-ink);
   }
   .step__name {
     margin: var(--sp-8) 0 0;
@@ -215,7 +226,7 @@ const ways: Record<number, { label: string; href: string }> = {
     font-size: var(--fs-title-l);
     line-height: 1.15;
     letter-spacing: -0.01em;
-    color: var(--sky-ink); /* where the path lands, in blue: the darker blue, so it holds its weight beside the ink names */
+    color: var(--focus-ink); /* where the path arrives: the focal point, in the orange for words */
   }
   .step__text {
     margin: var(--sp-8) 0 0;
@@ -284,20 +295,20 @@ const ways: Record<number, { label: string; href: string }> = {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--logo);
+    background: var(--lead);
   }
   .way--shariah .way__pill b {
-    background: var(--sky);
+    background: var(--focus);
   }
   .way__pill :global(svg) {
     transition: transform var(--t-hover) var(--ease-arrive);
   }
   .way:hover .way__pill {
     border-color: var(--ink);
-    background: var(--sand);
+    background: var(--lead-tint);
   }
   .way--shariah:hover .way__pill {
-    background: var(--sky-tint);
+    background: var(--focus-tint);
   }
   .way:hover .way__pill :global(svg) {
     transform: translateX(3px);
@@ -343,9 +354,9 @@ const ways: Record<number, { label: string; href: string }> = {
     }
     .step {
       --dot-y: calc(var(--sp-16) + 15px);
-      --up: var(--logo);
-      --down: var(--logo);
-      --dash: repeating-linear-gradient(180deg, var(--sky) 0 6px, transparent 6px 12px);
+      --up: var(--lead);
+      --down: var(--lead);
+      --dash: repeating-linear-gradient(180deg, var(--focus) 0 6px, transparent 6px 12px);
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
       grid-template-areas: 'body get' 'also .';
@@ -397,10 +408,10 @@ const ways: Record<number, { label: string; href: string }> = {
       display: none;
     }
     .step:nth-child(5) {
-      --down: var(--sky);
+      --down: var(--focus);
     }
     .step--end {
-      --up: var(--sky);
+      --up: var(--focus);
       --down: var(--dash);
     }
     .step--after {

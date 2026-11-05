@@ -348,7 +348,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Labels point at their exact place.** Circle hangs labels on stems at two heights and Function pins one label onto one tick, so a label belongs to a point on the line.
 - **Doors named by the visitor's situation.** Patreon names its ways in by where the visitor is, and Gumroad draws the last stage as a loop that keeps going.
 
-**The design: One path, three ways in.** From 1180px the path is one straight line, built in unequal parts: five narrow steps that shape and build the product, each with its number, its name and what you get; then the endorsement as a wide terminus in larger type, on the line's largest station, with the way to Fast-Track under it; then after launch, past the end of the solid line, where the review and audit repeat. The line carries the page's colour code: orange through the five build steps, light blue from the hand-over to the endorsement, dashed light blue after launch. Three pins named by where the buyer is stand on their stations on stems: 'I have an idea' on step 01, 'I have a product' on the endorsement, 'I am already live' on review and audit, each a link to the service that starts there. Below 1180px the line runs down the left side, each step is one row with what you get beside it, and each pin sits on its step. The moment: as the path arrives, the pins' stems draw down onto their stations, one after another.
+**The design: One path, three ways in.** From 1180px the path is one straight line, built in unequal parts: five narrow steps that shape and build the product, each with its number, its name and what you get; then the endorsement as a wide terminus in larger type, on the line's largest station, with the way to Fast-Track under it; then after launch, past the end of the solid line, where the review and audit repeat. Orange is the focal point and blue the softer accent: the line is light blue through the five build steps that lead up, orange from the hand-over to the endorsement, dashed orange after launch, and the endorsement and 'After launch' are named in rust. Three pins named by where the buyer is stand on their stations on stems: 'I have an idea' on step 01, 'I have a product' on the endorsement, 'I am already live' on review and audit, each a link to the service that starts there. Below 1180px the line runs down the left side, each step is one row with what you get beside it, and each pin sits on its step. The moment: as the path arrives, the pins' stems draw down onto their stations, one after another.
 
 | Part of the design | From |
 |---|---|
@@ -357,9 +357,9 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | After launch past the end of the solid line, dashed, with the loop | Gumroad |
 | Pins on stems, each landing on its exact station | Circle, Function |
 | The ways in named by where the buyer is | Patreon |
-| Orange line for the build steps, light blue from the hand-over | The page's two-sides code |
+| Light blue line for the steps that lead up, orange from the hand-over to the endorsement | The designer's rule: orange for the focal point, blue for the softer accent |
 
-**How it fits the page:** The line repeats the services' two rules end to end: orange for shaping and building, light blue for the certificate and the audit. It is straight and on white, so it does not repeat the home page's climbing sun path on an orange field, and the pins answer the plan's 'Which service do I need?' on the path itself.
+**How it fits the page:** It follows the page's colours: the steps that lead up are the softer blue and the endorsement, where the path arrives, is the focal orange, named in rust like the firsts' "First". It is straight and on white, so it does not repeat the home page's climbing sun path on an orange field, and the pins answer the plan's 'Which service do I need?' on the path itself.
 
 **To confirm with Masryef:**
 
@@ -586,12 +586,11 @@ The designer approved the design and asked for the logo's blue, the light blue o
 
 **What changed**
 
-- One meaning, kept everywhere: orange marks where the work starts and the business side; the logo's blue marks where it lands, the certificate, the endorsement, the Shariah side and recognition. Together they are the logo's two colours, an orange arc over a blue name.
-- Hero: "certificate." is set in the logo's blue, under the light blue point where every engraved route lands.
+- Hero: "certificate." is set in the logo's blue, under the light blue point where every engraved route lands: an orange arc over a blue name, like the logo.
 - Our firsts: the recognition tags ("World first", "First in Malaysia") are light blue with blue text, beside the rust "First" that opens every title.
-- How we work: the endorsement, where the path lands, is named in blue; the line already runs light blue from the hand-over.
 - Fast-Track: the ticks of who qualifies are blue; the certificate's light blue point was already there.
 - A new colour, sky word (#6A96CB): the logo's blue a touch deeper so one large word passes 3:1 on white, used once, for "certificate.". Every other blue word is sky ink (#3D6AA3); light blue still never fills a field.
+- After seeing it, the designer set the rule for the two colours: orange is the focal point, blue the softer accent. On the path the five steps that lead up turned light blue; the hand-over, the endorsement and after launch turned orange, the endorsement and 'After launch' named in rust, and the pins follow.
 
 **Reviewed** (An independent reviewer (Opus, high effort) at 1440, 1024, 768 and 390px, with close-ups, contrast ratios and a forced-colours pass.)
 
