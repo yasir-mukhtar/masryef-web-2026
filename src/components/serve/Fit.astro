@@ -5,12 +5,13 @@
    small logo's arc marks it in its side's colour (orange for the business side, light blue for the
    Shariah side), so the table reads at a glance as a field of marks before any word is read
    (Vizcom's ticks, read as a pattern). The firsts are the proof, each a link to its case study
-   (Retool, ElevenLabs). The last row stands out on sand: one team across all six (Zaro). On
+   (Retool, ElevenLabs). The last row answers the grid on sand: every service marked, one team
+   across all six (Zaro). On
    phones each row becomes a card that lists only what fits. The moment: as the table arrives,
    its marks draw in row by row. */
 import Icon from '../Icon.astro';
 import { serveSectors, firstShort } from '../../data/serve';
-import { serviceBy } from '../../data/site';
+import { serviceBy, firsts } from '../../data/site';
 
 const cols = [
   { slug: 'strategy', label: 'Strategy', side: 'business' },
@@ -23,7 +24,10 @@ const fits = (s: (typeof serveSectors)[number], col: string) =>
   col === 'fast-track' ? s.slug === 'financing-ar-rahnu' : s.services.includes(col);
 const fullName = (col: string) => (col === 'fast-track' ? 'Fast-Track Certification' : serviceBy(col).name);
 const href = (col: string) => (col === 'fast-track' ? '/expertise/fast-track/' : `/expertise/${col}/`);
+/* the firsts filed under each sector in the record of firsts, so a new first shows here on its own */
+const firstsOf = (slug: string) => firsts.filter((f) => f.sector === slug).map((f) => f.slug);
 const reg = (r: string) => {
+  r = r.replace('advisor', 'adviser');
   const m = r.match(/^(.*?)\s*\((.*)\)$/);
   return m ? { name: m[1], note: m[2] } : { name: r, note: '' };
 };
@@ -74,6 +78,9 @@ const reg = (r: string) => {
                       <path d="M0 16C7 -4 33 -4 40 16C33 5 7 5 0 16Z" />
                     </svg>
                     <span class="grid__mark-label">{fullName(c.slug)}</span>
+                    <a class="grid__mark-link" href={href(c.slug)}>
+                      {fullName(c.slug)}
+                    </a>
                   </td>
                 ) : (
                   <td class="grid__mark grid__mark--none" data-fit="0">
@@ -82,16 +89,16 @@ const reg = (r: string) => {
                 ),
               )}
               <td class="grid__firsts" data-label="Firsts">
-                {s.firsts.length ? (
+                {firstsOf(s.slug).length ? (
                   <ul role="list">
-                    {s.firsts.map((f) => (
+                    {firstsOf(s.slug).map((f) => (
                       <li>
                         <a href={`/expertise/firsts/${f}/`}>{firstShort[f]}</a>
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <span class="grid__none">{s.slug === 'financing-ar-rahnu' ? 'Fast-Track is the way in' : 'Being added'}</span>
+                  <span class="grid__none">None yet</span>
                 )}
               </td>
               <td class="grid__regs" data-label="Regulators">
@@ -112,9 +119,23 @@ const reg = (r: string) => {
         }
       </tbody>
       <tfoot>
-        <tr>
+        <tr class="grid__all-row">
           <th scope="row" class="grid__name grid__all">All six</th>
-          <td colspan={cols.length + 2} class="grid__all-text">
+          {
+            cols.map((c) => (
+              <td class:list={['grid__mark', `grid__mark--${c.side}`]}>
+                <svg viewBox="0 0 40 16" width="40" height="16" aria-hidden="true" focusable="false">
+                  <path d="M0 16C7 -4 33 -4 40 16C33 5 7 5 0 16Z" />
+                </svg>
+                <span class="grid__mark-label">{fullName(c.slug)}</span>
+              </td>
+            ))
+          }
+          <td class="grid__all-count">{firsts.length} firsts</td>
+          <td class="grid__all-count">Six countries</td>
+        </tr>
+        <tr class="grid__all-line">
+          <td colspan={cols.length + 3}>
             One team in Kuala Lumpur, Dubai and four more countries, so a product that sits between two sectors keeps one
             adviser from the first idea to the audit.
             <a class="slink" href="/about/">Who we are <Icon name="arrow" size={16} /></a>
@@ -166,17 +187,29 @@ const reg = (r: string) => {
     width: 16%;
   }
   /* a service's heading carries its side: a short rule in orange or light blue above it */
+  /* one short rule, the same width over every service, in its side's colour */
   .grid__svc a {
+    position: relative;
     display: inline-block;
     padding-top: var(--sp-12);
-    border-top: 2px solid var(--logo);
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 4px;
     transition: text-decoration-color var(--t-hover) ease;
   }
-  .grid__svc--shariah a {
-    border-top-color: var(--sky);
+  .grid__svc a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 32px;
+    height: 2px;
+    margin-left: -16px;
+    border-radius: 2px;
+    background: var(--logo);
+  }
+  .grid__svc--shariah a::before {
+    background: var(--sky);
   }
   .grid__svc a:hover {
     text-decoration-color: var(--tangerine);
@@ -184,10 +217,6 @@ const reg = (r: string) => {
 
   .grid tbody tr {
     border-bottom: 1px solid var(--hairline);
-    transition: background var(--t-hover) ease;
-  }
-  .grid tbody tr:hover {
-    background: var(--sand);
   }
   .grid__name {
     font-size: var(--fs-body);
@@ -220,6 +249,9 @@ const reg = (r: string) => {
   }
   .grid__mark--shariah svg {
     fill: var(--sky);
+  }
+  .grid__mark-link {
+    display: none;
   }
   .grid__mark-label {
     position: absolute;
@@ -280,26 +312,36 @@ const reg = (r: string) => {
     color: var(--mist);
   }
 
-  /* the last row: one team across all six, on sand */
+  /* the last row answers the grid: every service marked, on sand, with one line under it */
   .grid tfoot tr {
     background: var(--sand);
   }
-  .grid tfoot th,
-  .grid tfoot td {
+  .grid__all-row th,
+  .grid__all-row td {
     padding-top: var(--sp-24);
-    padding-bottom: var(--sp-24);
-    vertical-align: middle;
   }
-  .grid tfoot th {
-    border-radius: var(--r-12) 0 0 var(--r-12);
+  .grid__all-row th {
+    border-radius: var(--r-12) 0 0 0;
   }
-  .grid tfoot td {
-    border-radius: 0 var(--r-12) var(--r-12) 0;
+  .grid__all-row td:last-child {
+    border-radius: 0 var(--r-12) 0 0;
+  }
+  .grid__all-row .grid__mark {
+    padding-top: 28px !important;
+  }
+  .grid__all-count {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .grid__all-line td {
+    padding: var(--sp-8) var(--sp-12) var(--sp-24);
+    border-radius: 0 0 var(--r-12) var(--r-12);
     font-size: var(--fs-body);
     line-height: 26px;
     color: var(--slate);
   }
-  .grid__all-text .slink {
+  .grid__all-line .slink {
     min-height: 0;
     margin-left: var(--sp-12);
     color: var(--ink);
@@ -318,7 +360,7 @@ const reg = (r: string) => {
   }
 
   /* below 1024px each row becomes a card that lists only what fits */
-  @media (max-width: 1023px) {
+  @media (max-width: 1199px) {
     .grid,
     .grid tbody,
     .grid tfoot,
@@ -376,15 +418,51 @@ const reg = (r: string) => {
       height: 10px;
       vertical-align: middle;
     }
-    .grid__mark-label {
-      position: static;
-      width: auto;
-      height: auto;
-      overflow: visible;
-      clip: auto;
+    .grid tbody .grid__mark-link {
+      display: inline;
       font-size: var(--fs-small);
       line-height: 20px;
       font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: var(--hairline-strong);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+    }
+    .grid__regs ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 var(--sp-12);
+    }
+    .grid__regs li + li {
+      margin-top: 0;
+    }
+    /* the closing row in cards: the marks in a line, then the sentence */
+    .grid__all-row {
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--sp-12);
+      padding: var(--sp-24) var(--sp-24) var(--sp-8) !important;
+      border-radius: var(--r-24) var(--r-24) 0 0;
+    }
+    .grid__all-row th,
+    .grid__all-row td {
+      padding: 0 !important;
+      border-radius: 0 !important;
+    }
+    .grid__all-row .grid__name {
+      flex-basis: auto;
+      margin: 0 var(--sp-8) 0 0;
+    }
+    .grid__all-count {
+      display: none !important;
+    }
+    .grid__all-line {
+      padding: 0 var(--sp-24) var(--sp-24);
+      border-radius: 0 0 var(--r-24) var(--r-24);
+    }
+    .grid__all-line td {
+      padding: 0;
     }
     .grid__firsts,
     .grid__regs {
@@ -407,18 +485,7 @@ const reg = (r: string) => {
     .grid tfoot {
       margin-top: var(--card-gap);
     }
-    .grid tfoot tr {
-      padding: var(--sp-24);
-      border-radius: var(--r-24);
-    }
-    .grid tfoot th,
-    .grid tfoot td {
-      padding: 0;
-    }
-    .grid tfoot th {
-      margin-bottom: var(--sp-8);
-    }
-    .grid__all-text .slink {
+    .grid__all-line .slink {
       display: flex;
       margin: var(--sp-12) 0 0;
     }

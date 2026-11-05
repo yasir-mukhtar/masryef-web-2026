@@ -341,6 +341,23 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **How it fits the page:** After the orange field it is the quiet, factual section: the hero said "you're here", the doors "go in here", the field "we know your problem", and the table "here is what we'd do, and what we've done".
 
+**Design critique** (An independent reviewer (Opus, high effort) checked the table at 1440 to 360px, hovering rows, by keyboard, scrolling in, with reduced motion, and read what a screen reader hears; every fact was checked against the data.)
+
+- Works: the table reads as a pattern before any words (Endorsement almost everywhere, Fast‑Track in one row); the logo's arc as the mark ties it to the brand; services, regulators and "four more countries" match the data; screen readers get a real table with a caption, row and column headings and "No" in empty cells.
+- Major: between about 1024 and 1250px the column headings collided ("EndorsemenReview") and cells ran to five to seven lines.
+- Major: corporates disagreed between this table and "Sound familiar?" (fixed by the copy changes in section 3: corporates' answers now name only services the data lists for them).
+- Major: in the tablet and phone cards the service names were plain text, not links.
+- Minor: the empty firsts cells weren't plain ("Fast‑Track is the way in", "Being added"); one first (asset-based P2P, filed under fintech) was missing; row hover used the closing row's sand; the coloured rules over the headings had different widths; the "All six" row was one sentence instead of answering the grid; "advisor" against "adviser" elsewhere; the section was long on phones.
+
+**What changed after it**
+
+- The table becomes cards below 1200px, so no heading collides.
+- In the cards every service is a link to its page, and the regulators sit on one line.
+- The firsts column takes each sector's firsts from the record of firsts itself, so all 11 show and a new one appears on its own; empty cells say "None yet".
+- Rows no longer change colour on hover (only the sector name is a link); the rules over the headings are all 32px, centred.
+- The "All six" row marks every service, counts the firsts (11) and the countries (six), with the sentence under it.
+- "adviser" throughout.
+
 ---
 
 ## 5 · Close
