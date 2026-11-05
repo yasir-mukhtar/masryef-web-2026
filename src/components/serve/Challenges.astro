@@ -1,0 +1,295 @@
+---
+/* Your challenges, "Sound familiar?" (docs/14, section 3), the page's first orange field. A row of
+   pills names the six kinds of client the way the hero does (Intercom, HubSpot); choosing one shows
+   that sector's three Shariah problems, each set large in the plan's own words, so the problem is
+   read before anything else (Ease, Front). Under each problem, one line on how Masryef answers it
+   and the service that does, marked in the page's colour code: orange for the business side
+   (strategy, building the product), light blue for the Shariah side (the certificate, Fast-Track,
+   review and audit) (Speakeasy, Vizcom). The three are rows on hairlines straight on the orange
+   field, problem on the left and answer on the right, so it is neither the doors' cards above it
+   nor the home page's two cards of rows. A sector the visitor pointed at in the hero is chosen here too, until
+   they choose one themselves. The moment: on a new choice the three problems rise in one after
+   another. Without the script every sector's problems show, one block under another. */
+import Icon from '../Icon.astro';
+import { serveSectors } from '../../data/serve';
+import { serviceBy } from '../../data/site';
+
+/* the certificate, review and audit (and Fast-Track, a quick certificate) are the Shariah side */
+const SHARIAH = new Set(['shariah-endorsement', 'shariah-review-audit']);
+const serviceOf = (by: string) =>
+  by === 'fast-track'
+    ? { name: 'Fast-Track Certification', href: '/expertise/fast-track/', side: 'shariah' }
+    : by === 'firsts'
+      ? { name: 'Our firsts', href: '/expertise/firsts/', side: 'proof' }
+      : { name: serviceBy(by).name, href: `/expertise/${by}/`, side: SHARIAH.has(by) ? 'shariah' : 'business' };
+---
+
+<section class="ssec ssec--field pains" aria-labelledby="pains-title" data-pains>
+  <div class="container">
+    <div class="field">
+      <div class="field__head">
+        <h2 class="t-heading" id="pains-title">Sound familiar?</h2>
+        <p class="field__lede">
+          Every kind of client meets its own Shariah problems. Choose yours to see three of them, and how we answer
+          each.
+        </p>
+      </div>
+
+      <div class="pills" role="tablist" aria-label="Choose your kind of business" data-pills hidden>
+        {
+          serveSectors.map((s, i) => (
+            <button
+              class="pill"
+              type="button"
+              role="tab"
+              id={`pain-tab-${s.slug}`}
+              aria-controls={`pain-${s.slug}`}
+              aria-selected={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-slug={s.slug}
+            >
+              {s.short}
+            </button>
+          ))
+        }
+      </div>
+
+      {
+        serveSectors.map((s, i) => (
+          <div class="pane" id={`pain-${s.slug}`} role="tabpanel" aria-labelledby={`pain-tab-${s.slug}`} data-pane={s.slug} data-active={i === 0 ? '' : undefined}>
+            <h3 class="pane__name">{s.name}</h3>
+            <ol class="pane__list" role="list">
+              {s.challenges.map((c, j) => {
+                const a = s.answers[j];
+                const svc = serviceOf(a.by);
+                return (
+                  <li class="pain" style={`--j:${j}`}>
+                    <p class="pain__q">{c}</p>
+                    <p class="pain__a">{a.text}</p>
+                    <a class:list={['pain__by', `pain__by--${svc.side}`]} href={svc.href}>
+                      <span class="pain__dot" aria-hidden="true" />
+                      {svc.name}
+                      <Icon name="arrow" size={16} />
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  /* the field: the sunrise from light gold at the top left to deep orange at the bottom right */
+  .field {
+    position: relative;
+    overflow: hidden;
+    padding: var(--sp-64);
+    border-radius: var(--r-24);
+    background: linear-gradient(160deg, #ffc46b 0%, #f49830 52%, #f47b20 100%);
+    color: var(--ink);
+  }
+  .field__head {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--sp-64);
+    align-items: end;
+  }
+  .field__head .t-heading {
+    margin: 0;
+  }
+  .field__lede {
+    max-width: 520px;
+    margin: 0;
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+
+  /* the six kinds of client as pills: white on the field, ink when chosen */
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-8);
+    margin-top: var(--sp-48);
+  }
+  .pills[hidden] {
+    display: none;
+  }
+  .pill {
+    min-height: 44px;
+    padding: 0 var(--sp-16);
+    border: 0;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.72);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition:
+      background var(--t-hover) ease,
+      color var(--t-hover) ease;
+  }
+  .pill:hover {
+    background: var(--white);
+  }
+  .pill[aria-selected='true'] {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .field :focus-visible {
+    outline-color: var(--ink);
+  }
+
+  /* a sector's three problems: rows on hairlines on the field, the problem large on the left and
+     the answer with its service on the right */
+  .pane {
+    margin-top: var(--sp-48);
+  }
+  .pane__name {
+    margin: 0 0 var(--sp-16);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .pane__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid rgba(11, 24, 56, 0.24);
+  }
+  .pain {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    grid-template-areas: 'q a' 'q by';
+    column-gap: var(--sp-64);
+    align-items: start;
+    padding: var(--sp-32) 0;
+    border-bottom: 1px solid rgba(11, 24, 56, 0.24);
+  }
+  .pain__q {
+    grid-area: q;
+    margin: 0;
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .pain__a {
+    grid-area: a;
+    margin: 4px 0 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+  /* the service that answers it, on a white pill marked by its side: logo orange for business,
+     sky for Shariah, ink for the record of firsts */
+  .pain__by {
+    grid-area: by;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    justify-self: start;
+    min-height: 40px;
+    margin-top: var(--sp-16);
+    padding: 0 var(--sp-16);
+    border-radius: var(--r-pill);
+    background: var(--white);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    transition: box-shadow var(--t-hover) ease;
+  }
+  .pain__by:hover {
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  .pain__by :global(svg) {
+    flex: none;
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .pain__by:hover :global(svg) {
+    transform: translateX(3px);
+  }
+  .pain__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--logo);
+  }
+  .pain__by--shariah .pain__dot {
+    background: var(--sky);
+  }
+  .pain__by--proof .pain__dot {
+    background: var(--ink);
+  }
+
+  /* with the script: one sector at a time, its name said by the chosen pill */
+  :global(.pains--ready) .pane:not([data-active]) {
+    display: none;
+  }
+  :global(.pains--ready) .pane__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  :global(.pains--ready) .pane {
+    margin-top: var(--sp-32);
+    min-height: var(--pane-h, 0);
+  }
+  /* the moment: the chosen sector's problems rise in one after another */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.pains--ready) .pane.is-new .pain > * {
+      animation: pain-in var(--t-enter) var(--ease-arrive) both;
+      animation-delay: calc(var(--j) * 90ms);
+    }
+  }
+  @keyframes pain-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .pain {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'q' 'a' 'by';
+    }
+    .pain__a {
+      margin-top: var(--sp-16);
+    }
+  }
+  @media (max-width: 1023px) {
+    .field {
+      padding: var(--sp-48);
+    }
+    .field__head {
+      grid-template-columns: 1fr;
+      row-gap: var(--head-gap);
+    }
+  }
+  @media (max-width: 767px) {
+    .field {
+      padding: var(--sp-32) var(--sp-24);
+    }
+    .field__lede {
+      font-size: var(--fs-body);
+      line-height: 26px;
+    }
+    .pills {
+      margin-top: var(--sp-32);
+    }
+    .pain {
+      padding: var(--sp-24) 0;
+    }
+  }
+</style>

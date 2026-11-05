@@ -1,0 +1,238 @@
+---
+/* Six sectors, "Six doors" (docs/14, section 2, round 2). The six kinds of client as six equal
+   cards on one grid, because no client matters more than another (Canva, Spade). Each door leads
+   with the visitor's own word for their business, large, the same word the hero's sentence uses
+   ("Fintechs", "Funds"), so the six read at a glance; then its "for you if" line, in the plan's
+   words (Giga). At its foot, one fact that proves this is real work for that kind of client: its
+   firsts, Fast-Track for financing and Ar-Rahnu, or its registration (Square's one fact per door),
+   marked ink for proof and light blue for the Shariah side. The whole door opens the sector page;
+   pointing at it washes it in sand and fills its arrow with the sunrise. Each door also carries a
+   small line drawing of its kind of business on a sand tile (a bank, a phone, a chart, a token,
+   gold bars, an office), so the six are told apart at a glance (Canva's directory icons), drawn in
+   the site's icon style. The moment: as the doors arrive, they rise in one after another. */
+import Icon from '../Icon.astro';
+import { serveSectors, proofOf } from '../../data/serve';
+
+/* 24px line drawings in the site's icon style (src/components/Icon.astro): 1.6 stroke, round ends */
+const glyphs: Record<string, string> = {
+  banks: '<path d="M3.5 9.5L12 4.5l8.5 5"/><path d="M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 19.5h17"/>',
+  fintech: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 18h3"/><path d="M12 7.5v5M10 9.5h4"/>',
+  funds: '<path d="M11 4.5a7.5 7.5 0 1 0 8.5 8.5H11z"/><path d="M14 3a7 7 0 0 1 7 7h-7z"/>',
+  'digital-assets': '<path d="M12 3l7.5 4.3v8.6L12 20.2l-7.5-4.3V7.3z"/><path d="M12 8.2l3.4 2v3.9L12 16l-3.4-1.9v-3.9z"/>',
+  'financing-ar-rahnu': '<path d="M3.5 19.5h17"/><path d="M5 19.5l1.6-5h5.2l1.6 5"/><path d="M11 19.5l1.6-5h5.2l1.6 5"/><path d="M8 14.5l1.6-5h5.2l1.6 5"/>',
+  corporates: '<path d="M4.5 20.5V6l7.5-2.5v17"/><path d="M12 9h7.5v11.5"/><path d="M8 8.5h1M8 12h1M8 15.5h1M15.5 12.5h1M15.5 16h1M3 20.5h18"/>',
+};
+---
+
+<section class="ssec doors" id="sectors" aria-labelledby="sectors-title">
+  <div class="container">
+    <div class="doors__head">
+      <h2 class="t-heading" id="sectors-title">Pick the one closest to you.</h2>
+      <p class="t-lede">
+        Each has a page of its own: the problems we solve there, the services that fit, the firsts and the regulators.
+      </p>
+    </div>
+
+    <ul class="doors__grid" role="list" data-doors>
+      {
+        serveSectors.map((s, i) => {
+          const proof = proofOf(s);
+          return (
+            <li style={`--i:${i}`}>
+              <a class="door" href={`/who-we-serve/${s.slug}/`}>
+                <span class="door__glyph" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={glyphs[s.slug]} />
+                </span>
+                <span class="door__word">{s.short}</span>
+                <span class="sr-only">: {s.name}.</span>
+                <span class="door__for">{s.forYou}</span>
+                <span class="door__foot">
+                  <span class:list={['door__proof', `door__proof--${proof.side}`]}>
+                    <span class="door__dot" aria-hidden="true" />
+                    {proof.text}
+                  </span>
+                  <span class="door__go" aria-hidden="true">
+                    <Icon name="arrow" size={18} />
+                  </span>
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* the head: the heading on the left, the lede on the right, on one bottom line */
+  .doors__head {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--sp-64);
+    align-items: end;
+    margin-bottom: var(--head-to-content);
+  }
+  .doors__head .t-heading,
+  .doors__head .t-lede {
+    margin: 0;
+  }
+
+  .doors__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--card-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .doors__grid > li {
+    display: flex;
+  }
+
+  .door {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 296px;
+    padding: var(--card-pad);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-24);
+    background: var(--white);
+    transition:
+      border-color var(--t-hover) ease,
+      background var(--t-hover) ease;
+  }
+  .door:hover {
+    border-color: var(--hairline-strong);
+    background: var(--sand);
+  }
+  .door:focus-visible {
+    outline-color: var(--ink);
+    outline-offset: 4px;
+  }
+  /* the line drawing of the business, on a sand tile that turns white when the door is washed sand */
+  .door__glyph {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: var(--sp-24);
+    border-radius: var(--r-12);
+    background: var(--sand);
+    color: var(--ink);
+    transition: background var(--t-hover) ease;
+  }
+  .door:hover .door__glyph {
+    background: var(--white);
+  }
+  /* the visitor's own word for their business, large */
+  .door__word {
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .door__for {
+    margin: var(--sp-12) 0 var(--sp-32);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  /* the foot: one proof and the way in, on a hairline, so the six line up */
+  .door__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-16);
+    margin-top: auto;
+    padding-top: var(--sp-24);
+    border-top: 1px solid var(--hairline);
+  }
+  .door__proof {
+    display: flex;
+    align-items: baseline;
+    gap: var(--sp-8);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .door__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--ink);
+    transform: translateY(-1px);
+  }
+  .door__proof--shariah {
+    color: var(--sky-ink);
+  }
+  .door__proof--shariah .door__dot {
+    background: var(--sky);
+  }
+  .door__go {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-pill);
+    background: var(--white);
+    transition:
+      background var(--t-hover) ease,
+      border-color var(--t-hover) ease;
+  }
+  .door__go :global(svg) {
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .door:hover .door__go,
+  .door:focus-visible .door__go {
+    border-color: transparent;
+    background: var(--sunrise);
+  }
+  .door:hover .door__go :global(svg),
+  .door:focus-visible .door__go :global(svg) {
+    transform: translateX(3px);
+  }
+
+  /* the moment: the doors rise in one after another as they arrive */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js-doors) .door {
+      opacity: 0;
+      transform: translateY(16px);
+      transition:
+        opacity var(--t-enter) ease calc(var(--i) * 90ms),
+        transform var(--t-enter) var(--ease-arrive) calc(var(--i) * 90ms),
+        border-color var(--t-hover) ease,
+        background var(--t-hover) ease;
+    }
+    :global(.js-doors.is-in) .door {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .doors__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 1023px) {
+    .doors__head {
+      grid-template-columns: 1fr;
+      row-gap: var(--head-gap);
+      max-width: 720px;
+    }
+  }
+  @media (max-width: 599px) {
+    .doors__grid {
+      grid-template-columns: 1fr;
+    }
+    .door {
+      min-height: 0;
+    }
+  }
+</style>
