@@ -58,13 +58,14 @@ The page is white, always. Orange is for shapes, small markers and focus, never 
 | Logo orange | #F49830 | The logo's arc, the main shape |
 | Tangerine | #F47B20 | Focus rings, pins, the deep end of the sunrise |
 | Rust | #B3410E | The only orange for words (5.7:1 on white) |
-| Sky | #709CD0 | Light blue, the logo wordmark's blue: shapes and markers on the Shariah side (designer's decision, 1 November) |
+| Sky | #709CD0 | Light blue, the logo wordmark's blue: shapes and markers on the Shariah side (designer's decision, 1 November), and the letters of anything set like the logo, an orange arc over letters, such as the About page's monograms (designer's decision, 5 November) |
 | Sky ink | #3D6AA3 | The only blue for words (5.5:1 on white) |
 | Sky tint | #EEF4FB | Behind Shariah artefacts, the way Sand sits behind the rest |
 
 - One gradient, the sunrise (gold, logo orange, tangerine), and only inside a crisp shape or a field. No radial glows, no blurred blobs, no gradient text.
 - Type on an orange field is ink.
 - Orange marks the business side, light blue the Shariah side. Light blue never fills a field, and the sunrise stays the only gradient.
+- Light blue is the page's second accent, as it is the logo's second colour: every Shariah moment carries it (a credential, a milestone, a check), and a monogram set like the logo takes it for its letters under the orange arc.
 - At most two full orange fields on the whole page, never in neighbouring sections.
 - Only things that float cast a shadow, and it is warm: `0 12px 32px rgba(120, 60, 10, 0.12)`. Cards at rest are flat with a hairline.
 

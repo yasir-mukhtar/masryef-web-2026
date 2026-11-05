@@ -183,7 +183,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Time has a direction.** AngelList and V7 run the steps along one line, left to right, with colour only on the step that matters.
 - **Figures apart from the story.** Customer.io keeps the figures in their own column beside the text, so they can be scanned without reading.
 
-**The design: The record.** The figures are the section: three full-width rows, each a number at figure size with its noun beside it and a short note at the far end, split by hairlines; the plus signs are the only colour. Under them, the growth: six named steps on one track, each with a small tag for its year, and above each step the places Masryef had reached by then, every one named: the earliest at the foot in quiet pills, the places that step adds on top on the sunrise. The stacks rise from one city to six countries like a bar chart, so the growth is seen without reading a date. The moment: the stacks rise one step after another as the section arrives.
+**The design: The record.** The figures are the section: three full-width rows, each a number at figure size with its noun beside it and a short note at the far end, split by hairlines; the plus signs are the only colour there. Under them, the growth: six named steps on one track, each with a small tag for its year, and above each step the places Masryef had reached by then, every one named: the earliest at the foot in quiet pills, the places that step adds on top on the sunrise. The stacks rise from one city to six countries like a bar chart, so the growth is seen without reading a date. The step where Masryef became a registered Shariah adviser is marked in the logo's blue. The moment: the stacks rise one step after another as the section arrives.
 
 | Part of the design | From |
 |---|---|
@@ -194,7 +194,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | Places stacked above each step, rising from one city to six countries | New: AngelList's row read as growth |
 | Rust plus signs; the places each step adds on the sunrise, earlier places in quiet named pills | The page's colour code |
 
-**How it fits the page:** Orange marks growth and business (the plus signs and the new places); there are no tiles or dot pictures, so it does not repeat the home page's Impact section. It is the only section built on numbers.
+**How it fits the page:** Orange marks growth and business (the plus signs and the new places), and the logo's blue marks the one Shariah milestone, registration as a Shariah adviser; there are no tiles or dot pictures, so it does not repeat the home page's Impact section. It is the only section built on numbers.
 
 **To confirm with Masryef:**
 
@@ -339,17 +339,17 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Stand-ins that look finished.** Creative Intelligence Company replaces photos with a consistent, designed image, so nothing looks missing.
 - **Size shows order.** Pitch makes the founder's tile the largest, so seniority reads without a label.
 
-**The design: Names first.** The claim belongs to the two principals, so it is the section's lede, set like every other lede, and it rests on an orange bracket over both their cards: more than five decades of combined senior experience. Each principal is a wide split card: a portrait frame on one side (the monogram set like the logo, the arc over the initials, on sand, until a photo takes its place) and on the other the name in heading size over two lines, the role in rust, and LinkedIn. The Academy's director follows on one full-width strip outside the bracket; under it, one note on what is being added and the link to all our people.
+**The design: Names first.** The claim belongs to the two principals, so it is the section's lede, set like every other lede, and it rests on an orange bracket over both their cards: more than five decades of combined senior experience. Each principal is a wide split card: a portrait frame on one side (the monogram set like the logo, the orange arc over initials in the logo's blue, on sand, until a photo takes its place) and on the other the name in heading size over two lines, the role in rust, and LinkedIn. The Academy's director follows on one full-width strip outside the bracket; under it, one note on what is being added and the link to all our people.
 
 | Part of the design | From |
 |---|---|
 | The five-decades claim as the lede, resting on a bracket over the two principals | IntegratedBio, TinyWins |
 | Split cards: frame and name at the same weight | Siena Film Foundation |
 | Names at heading size, over two lines | Studio Freight |
-| Monograms set like the logo, ready to swap for photos | Creative Intelligence Company |
+| Monograms set like the logo (orange arc, blue initials), ready to swap for photos | Creative Intelligence Company |
 | The Academy's director smaller and outside the bracket | Pitch |
 
-**How it fits the page:** White and calm after the orange Beyond field. Business people sit on sand with the sunrise arc; the Shariah officers further down take the blue side, in a layout of their own.
+**How it fits the page:** White and calm after the orange Beyond field. Business people sit on sand under the sunrise arc, their initials in the logo's blue, so each monogram reads as the logo does; the Shariah officers further down take the blue side, in a layout of their own.
 
 **To confirm with Masryef:**
 
@@ -571,7 +571,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Each credential its own space.** Legora gives every credential an equal cell, so the marks read as a set of official entries.
 - **A record over time.** Aurora sets the year above each award, newest first, so the awards read as a history, not a pile.
 
-**The design: On the record.** The heading says both facts in two tones: registered with three regulators, recognised six times since 2024. The registrations are a register extract: one card, a row per regulator with its mark at full size, its name, the status "Registered Shariah adviser" with a tick, and a link to check the entry on the regulator's own site; the MDEC panel and the FinTech Association close the card. Beside it, the awards are a record by year, 2026 to 2024, and the award won two years running is marked in both years. The register is wider than the awards, so the regulators weigh more. The moment: the ticks draw in one after another as the card arrives.
+**The design: On the record.** The heading says both facts in two tones: registered with three regulators, recognised six times since 2024. The registrations are a register extract: one card, a row per regulator with its mark at full size, its name, the status "Registered Shariah adviser" with a tick, and a link to check the entry on the regulator's own site; the MDEC panel and the FinTech Association close the card. Beside it, the awards are a record by year, 2026 to 2024, and the award won two years running is marked in both years. The register is wider than the awards, so the regulators weigh more. The registrations are the Shariah side, so the extract wears the logo's blue: a sky-tint header, sky ticks and the status in sky ink; the repeat-win note keeps the business side's orange. The moment: the ticks draw in one after another as the card arrives.
 
 | Part of the design | From |
 |---|---|
@@ -581,7 +581,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | Each regulator its own row and full-size mark | Legora, Grain |
 | Awards by year, newest first, the repeat win marked in both years | Aurora |
 
-**How it fits the page:** White and exact, with sand as the extract's header and orange only in the ticks. Its layout is a register and a yearly record, so it does not repeat the home page's credentials band or award list.
+**How it fits the page:** White and exact, with sky tint as the extract's header and the logo's blue in the ticks and status, as Shariah governance uses it just above; orange stays with the awards. Its layout is a register and a yearly record, so it does not repeat the home page's credentials band or award list.
 
 **To confirm with Masryef:**
 

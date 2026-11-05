@@ -5,6 +5,8 @@
    with a small tag for its year (Hims, fal), and above each step a stack of the places Masryef had
    reached by then, each one named: the earliest at the foot, the places that step adds on top on
    the sunrise, so the track rises from one city to six countries like a bar chart (V7, AngelList).
+   The step where Masryef became a registered Shariah adviser is marked in the logo's blue, the
+   page's colour for the Shariah side.
    The moment (src/scripts/motion.js arms it): the stacks rise one step after another when the
    track arrives; reduced motion shows them in place.
 
@@ -20,7 +22,7 @@ const rows = [
 ];
 const steps = [
   { when: '2018', name: 'Founded', text: 'In Kuala Lumpur, and incorporated as Masryef Advisory Sdn Bhd in 2019.', add: ['Kuala Lumpur'] },
-  { name: 'Registered', text: 'As a Shariah adviser with the Securities Commission Malaysia.', add: [] },
+  { name: 'Registered', text: 'As a Shariah adviser with the Securities Commission Malaysia.', add: [], shariah: true },
   { name: 'A first of its kind', text: 'The first product of its kind Masryef advised on. Many more followed.', add: [] },
   { name: 'Dubai', text: 'A hub in Dubai, United Arab Emirates.', add: ['Dubai'] },
   { name: 'Perth', text: 'A representative in Perth, Australia.', add: ['Perth'] },
@@ -63,7 +65,7 @@ const path = steps.map((s) => {
     <ol class="path" aria-label="How Masryef grew" data-motion>
       {
         path.map((s, i) => (
-          <li class:list={['path__step', { 'path__step--now': s.when === 'Today' }]} style={`--i: ${i}`}>
+          <li class:list={['path__step', { 'path__step--now': s.when === 'Today', 'path__step--shariah': s.shariah }]} style={`--i: ${i}`}>
             <div class="path__stack" aria-hidden="true">
               {s.before.map((p) => (
                 <span class="path__place">{p}</span>
@@ -217,6 +219,11 @@ const path = steps.map((s) => {
   }
   .path__step--now .path__mark::after {
     background: var(--tangerine);
+    box-shadow: none;
+  }
+  /* the Shariah milestone takes the logo's blue */
+  .path__step--shariah .path__mark::after {
+    background: var(--sky);
     box-shadow: none;
   }
   .path__when {

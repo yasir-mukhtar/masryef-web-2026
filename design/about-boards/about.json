@@ -326,7 +326,7 @@
    ],
    "design": {
     "name": "The record",
-    "summary": "The figures are the section: three full-width rows, each a number at figure size with its noun beside it and a short note at the far end, split by hairlines; the plus signs are the only colour. Under them, the growth: six named steps on one track, each with a small tag for its year, and above each step the places Masryef had reached by then, every one named: the earliest at the foot in quiet pills, the places that step adds on top on the sunrise. The stacks rise from one city to six countries like a bar chart, so the growth is seen without reading a date. The moment: the stacks rise one step after another as the section arrives.",
+    "summary": "The figures are the section: three full-width rows, each a number at figure size with its noun beside it and a short note at the far end, split by hairlines; the plus signs are the only colour there. Under them, the growth: six named steps on one track, each with a small tag for its year, and above each step the places Masryef had reached by then, every one named: the earliest at the foot in quiet pills, the places that step adds on top on the sunrise. The stacks rise from one city to six countries like a bar chart, so the growth is seen without reading a date. The step where Masryef became a registered Shariah adviser is marked in the logo's blue. The moment: the stacks rise one step after another as the section arrives.",
     "recipe": [
      [
       "Three figure rows on hairlines, number and noun at one glance",
@@ -353,7 +353,7 @@
       "The page's colour code"
      ]
     ],
-    "page_tie": "Orange marks growth and business (the plus signs and the new places); there are no tiles or dot pictures, so it does not repeat the home page's Impact section. It is the only section built on numbers.",
+    "page_tie": "Orange marks growth and business (the plus signs and the new places), and the logo's blue marks the one Shariah milestone, registration as a Shariah adviser; there are no tiles or dot pictures, so it does not repeat the home page's Impact section. It is the only section built on numbers.",
     "confirm": [
      "One set of figures: 10+ or 13 countries, and '200+ deals and projects' (docs/10, section 9).",
      "The years of the registration, the first first-of-its-kind product, Dubai and Perth.",
@@ -616,7 +616,7 @@
    ],
    "design": {
     "name": "Names first",
-    "summary": "The claim belongs to the two principals, so it is the section's lede, set like every other lede, and it rests on an orange bracket over both their cards: more than five decades of combined senior experience. Each principal is a wide split card: a portrait frame on one side (the monogram set like the logo, the arc over the initials, on sand, until a photo takes its place) and on the other the name in heading size over two lines, the role in rust, and LinkedIn. The Academy's director follows on one full-width strip outside the bracket; under it, one note on what is being added and the link to all our people.",
+    "summary": "The claim belongs to the two principals, so it is the section's lede, set like every other lede, and it rests on an orange bracket over both their cards: more than five decades of combined senior experience. Each principal is a wide split card: a portrait frame on one side (the monogram set like the logo, the orange arc over initials in the logo's blue, on sand, until a photo takes its place) and on the other the name in heading size over two lines, the role in rust, and LinkedIn. The Academy's director follows on one full-width strip outside the bracket; under it, one note on what is being added and the link to all our people.",
     "recipe": [
      [
       "The five-decades claim as the lede, resting on a bracket over the two principals",
@@ -631,7 +631,7 @@
       "Studio Freight"
      ],
      [
-      "Monograms set like the logo, ready to swap for photos",
+      "Monograms set like the logo (orange arc, blue initials), ready to swap for photos",
       "Creative Intelligence Company"
      ],
      [
@@ -639,7 +639,7 @@
       "Pitch"
      ]
     ],
-    "page_tie": "White and calm after the orange Beyond field. Business people sit on sand with the sunrise arc; the Shariah officers further down take the blue side, in a layout of their own.",
+    "page_tie": "White and calm after the orange Beyond field. Business people sit on sand under the sunrise arc, their initials in the logo's blue, so each monogram reads as the logo does; the Shariah officers further down take the blue side, in a layout of their own.",
     "confirm": [
      "Bios, photos and qualifications for all three.",
      "The spelling of Noor Maliana Mansor's name and her country."
@@ -1043,7 +1043,7 @@
    ],
    "design": {
     "name": "On the record",
-    "summary": "The heading says both facts in two tones: registered with three regulators, recognised six times since 2024. The registrations are a register extract: one card, a row per regulator with its mark at full size, its name, the status \"Registered Shariah adviser\" with a tick, and a link to check the entry on the regulator's own site; the MDEC panel and the FinTech Association close the card. Beside it, the awards are a record by year, 2026 to 2024, and the award won two years running is marked in both years. The register is wider than the awards, so the regulators weigh more. The moment: the ticks draw in one after another as the card arrives.",
+    "summary": "The heading says both facts in two tones: registered with three regulators, recognised six times since 2024. The registrations are a register extract: one card, a row per regulator with its mark at full size, its name, the status \"Registered Shariah adviser\" with a tick, and a link to check the entry on the regulator's own site; the MDEC panel and the FinTech Association close the card. Beside it, the awards are a record by year, 2026 to 2024, and the award won two years running is marked in both years. The register is wider than the awards, so the regulators weigh more. The registrations are the Shariah side, so the extract wears the logo's blue: a sky-tint header, sky ticks and the status in sky ink; the repeat-win note keeps the business side's orange. The moment: the ticks draw in one after another as the card arrives.",
     "recipe": [
      [
       "Two facts in one heading, the second a tone quieter",
@@ -1066,7 +1066,7 @@
       "Aurora"
      ]
     ],
-    "page_tie": "White and exact, with sand as the extract's header and orange only in the ticks. Its layout is a register and a yearly record, so it does not repeat the home page's credentials band or award list.",
+    "page_tie": "White and exact, with sky tint as the extract's header and the logo's blue in the ticks and status, as Shariah governance uses it just above; orange stays with the awards. Its layout is a register and a yearly record, so it does not repeat the home page's credentials band or award list.",
     "confirm": [
      "Links to Masryef's own entry on each regulator's register, rather than the regulator's home page.",
      "The registration years, if the registers show them."
