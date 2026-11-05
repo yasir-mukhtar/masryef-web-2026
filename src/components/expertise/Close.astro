@@ -1,0 +1,252 @@
+---
+/* The close (docs/13, section 6): the brief's own line, "Let's talk about what you're building",
+   with the blank filled in by the visitor. The sentence is the section; its last words stand on a
+   sunrise lens, the logo's arc laid flat, the blank. Under it, the product types from the brief's
+   call to action as chips: picking one rewrites the sentence ("Let's talk about your P2P or
+   crowdfunding platform.") and the underline draws itself again under the new words. Let's talk
+   opens the working form on the home page with the advisory path and the product already set
+   (src/scripts/home.js reads ?path= and ?product=). It is a real form, so without JavaScript the
+   choice still travels with Let's talk. Fast-Track (its own page), Masryef Academy and email sit
+   under the button as quiet ways in, in the page's one link style. White, typographic and centred,
+   the page's bookend to the hero (without its arc): not the About close's orange tile, not the
+   home page's contact field. */
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { productTypes } from '../../data/products.js';
+---
+
+<section class="xsec close" id="talk" aria-labelledby="close-title" data-close>
+  <div class="container">
+    <form class="close__form" action="/#contact" method="get" data-close-form>
+      <input type="hidden" name="path" value="advisory" />
+      <h2 class="close__line" id="close-title">
+        Let’s talk about
+        <span class="close__slot"><span class="close__blank" data-close-blank><span data-close-words>what you’re building</span></span>.</span>
+      </h2>
+
+      <fieldset class="close__types">
+        <legend>What are you building?</legend>
+        <div class="close__chips">
+          {
+            productTypes.map((t) => (
+              <label class="chip">
+                <input type="radio" name="product" value={t.id} data-phrase={t.phrase} />
+                <span>{t.label}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="close__actions">
+        <Button type="submit">Let’s talk</Button>
+        <ul class="close__ways">
+          <li>
+            Need a certificate fast?{' '}
+            <a class="xlink" href="/expertise/fast-track/">Fast-Track, in 3 days <Icon name="arrow" size={16} /></a>
+          </li>
+          <li>
+            Training for your team?{' '}
+            <a class="xlink" href="/academy/">Masryef Academy <Icon name="arrow" size={16} /></a>
+          </li>
+          <li>
+            Prefer to write?{' '}
+            <a class="xlink" href="mailto:info@masryef.com">info@masryef.com</a>
+          </li>
+        </ul>
+      </div>
+      <p class="sr-only" aria-live="polite" data-close-live></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  /* the page's ending, centred as a bookend to the hero (without its arc): the sentence, the choice,
+     one action and the quiet ways in, on one axis */
+  .close__form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  /* the sentence: "Let's talk about" on its own line and the blank on the next, so every phrase
+     opens a fresh line and the sentence never changes height when the choice changes */
+  .close__line {
+    margin: 0;
+    font-size: var(--fs-heading);
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .close__slot {
+    display: block;
+    text-wrap: balance;
+  }
+  /* the blank: a sunrise lens under the words, thick in the middle and pointed at both ends (the
+     logo's arc laid flat), one per line when the words wrap. To draw it again, a white cover over it
+     slides away to the right, so it appears from left to right at its full shape */
+  .close__blank {
+    --line: 6px;
+    background-image:
+      linear-gradient(var(--white), var(--white)),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3ClinearGradient id='s'%3E%3Cstop offset='0' stop-color='%23ffc46b'/%3E%3Cstop offset='.5' stop-color='%23f49830'/%3E%3Cstop offset='1' stop-color='%23f47b20'/%3E%3C/linearGradient%3E%3Cpath d='M0 3Q50-3 100 3Q50 9 0 3Z' fill='url(%23s)'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position:
+      100% 100%,
+      0 100%;
+    background-size:
+      0% var(--line),
+      100% var(--line);
+    padding-bottom: 10px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .close__blank.is-redrawn {
+    animation: close-draw var(--t-enter) var(--ease-draw);
+  }
+  @keyframes close-draw {
+    from {
+      background-size:
+        100% var(--line),
+        100% var(--line);
+    }
+    to {
+      background-size:
+        0% var(--line),
+        100% var(--line);
+    }
+  }
+
+  /* the product types, as chips: a real choice (radio buttons), so a keyboard and a screen reader
+     can make it, and it travels with Let's talk even without JavaScript */
+  .close__types {
+    width: 100%;
+    margin: var(--sp-48) 0 0;
+    padding: 0;
+    border: 0;
+    min-inline-size: 0;
+  }
+  .close__types legend {
+    float: left;
+    width: 100%;
+    margin: 0 0 var(--sp-16);
+    padding: 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .close__chips {
+    clear: both;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-8);
+  }
+  .chip {
+    position: relative;
+    cursor: pointer;
+  }
+  .chip input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .chip span {
+    display: inline-flex;
+    align-items: center;
+    height: 44px;
+    padding: 0 var(--sp-16);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-pill);
+    background: var(--white);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background var(--t-hover) ease,
+      border-color var(--t-hover) ease,
+      color var(--t-hover) ease;
+  }
+  @media (hover: hover) {
+    .chip:hover span {
+      border-color: var(--ink);
+      background: var(--sand);
+    }
+  }
+  .chip input:checked + span {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--white);
+  }
+  .chip input:focus-visible + span {
+    outline: 2px solid var(--tangerine);
+    outline-offset: 3px;
+  }
+
+  /* one primary action, and the other ways in under it */
+  .close__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-16);
+    margin-top: var(--sp-48);
+  }
+  .close__ways {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 var(--sp-32);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+  }
+
+  /* below 1024px a phrase may take two lines: the sentence keeps room for three, so it never jumps */
+  @media (max-width: 1023px) {
+    .close__line {
+      min-height: calc(3 * 1.08em);
+    }
+  }
+  @media (max-width: 767px) {
+    .close__blank {
+      --line: 4px;
+    }
+    .close__types {
+      margin-top: var(--sp-32);
+    }
+    .close__actions {
+      align-self: stretch;
+      margin-top: var(--sp-32);
+    }
+    .close__actions :global(.btn) {
+      width: 100%;
+    }
+    .close__ways {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+  /* the narrowest phones: one size down the scale, so even the longest phrase takes two lines */
+  @media (max-width: 374px) {
+    .close__line {
+      font-size: var(--fs-title-l);
+      line-height: 1.15;
+      min-height: calc(3 * 1.15em);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .close__blank.is-redrawn {
+      animation: none;
+    }
+    .chip span {
+      transition: none;
+    }
+  }
+</style>

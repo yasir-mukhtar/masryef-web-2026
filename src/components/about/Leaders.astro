@@ -5,7 +5,8 @@
    same weight (Siena Film Foundation), so the people are named before they are seen and a photo can
    later take the frame without a redesign. Until photos arrive the frame holds the monogram set like
    the logo, the arc over the initials, on sand (Creative Intelligence Company: stand-ins that look
-   finished). The Academy's director follows on one full-width strip, a deliberate two-then-one
+   finished); the initials take the logo's blue (sky word, sky ink below 24px) under the sunrise arc,
+   so each monogram reads as the logo does. The Academy's director follows on one full-width strip, a deliberate two-then-one
    order (Pitch), then the note on what is being added and the link to all our people. The moment: the bracket draws outwards
    from its middle to both hooks when it comes into view (src/scripts/motion.js arms it).
 
@@ -152,7 +153,9 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
     aspect-ratio: 4 / 5;
     background: var(--sand);
   }
-  /* the monogram: the logo's lockup, the arc over the letters, a step under the name */
+  /* the monogram: the logo's lockup, the orange arc over letters in the logo's blue (sky word, the
+     echo of the logo's name, at 24px and up; sky ink when smaller), a step under the name (it is
+     aria-hidden; the name is said in full beside it) */
   .lead__mono {
     display: grid;
     justify-items: center;
@@ -161,7 +164,7 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
     line-height: 1;
     font-weight: 500;
     letter-spacing: -0.015em;
-    color: var(--ink);
+    color: var(--sky-word);
   }
   .lead__arc {
     display: block;
@@ -288,6 +291,12 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
       margin-top: var(--sp-8);
     }
   }
+  /* the small monogram drops to 20px under 768px, so its initials take sky ink */
+  @media (max-width: 767px) {
+    .lead__mono--small {
+      color: var(--sky-ink);
+    }
+  }
   /* below 600px: one column; the bracket turns into a rule down the left of the two principals */
   @media (max-width: 599px) {
     .principals {
@@ -333,6 +342,7 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
     .lead__mono {
       font-size: var(--fs-title);
       gap: 6px;
+      color: var(--sky-ink);
     }
     .lead__arc {
       width: 36px;

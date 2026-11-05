@@ -13,6 +13,10 @@ export type Service = {
   slug: string;
   name: string;
   short: string;
+  /** when in a product's life you need it (Expertise page, docs/13), and which half of
+      "Business savvy, Shariah ready" it belongs to */
+  stage: string;
+  side: 'business' | 'shariah';
   intro: string;
   forWho: string;
   gets: string[];
@@ -27,6 +31,8 @@ export const services: Service[] = [
     slug: 'shariah-endorsement',
     name: 'Shariah Endorsement & Certification',
     short: 'Review that ends in the Shariah certificate your product needs to launch.',
+    stage: 'Before you launch',
+    side: 'shariah',
     intro: 'We review your product, its contracts and your business model, and issue the Shariah endorsement regulators, partners and customers ask for.',
     forWho: 'Fintechs, banks, funds and platforms with a product ready for review.',
     gets: [
@@ -43,6 +49,8 @@ export const services: Service[] = [
     slug: 'strategy',
     name: 'Business & Operational Strategy',
     short: 'From idea to a Shariah-ready business model, governance and market entry.',
+    stage: 'When it is an idea',
+    side: 'business',
     intro: 'We shape the business before the product: the model, the governance and the route into a regulated market.',
     forWho: 'Founders and institutions planning a new Islamic finance business or entering a new market.',
     gets: ['Business model roadmap', 'Governance and compliance alignment', 'Board-level advice', 'Regulatory and market entry'],
@@ -55,6 +63,8 @@ export const services: Service[] = [
     slug: 'product-system-development',
     name: 'Product & System Development',
     short: 'Shariah structuring, workflows, systems and the contracts behind them.',
+    stage: 'While you build it',
+    side: 'business',
     intro: 'We design the product and help build the system that runs it, so Shariah compliance is part of how it works, not a document on the side.',
     forWho: 'Teams building a new Islamic finance product or adapting a conventional one.',
     gets: ['Shariah product structuring', 'Workflow and system development', 'System integration', 'Contracts, term sheets and transaction guides'],
@@ -67,6 +77,8 @@ export const services: Service[] = [
     slug: 'shariah-review-audit',
     name: 'Shariah Review & Audit',
     short: 'Independent review and audit, so a live product stays compliant.',
+    stage: 'Once you are live',
+    side: 'shariah',
     intro: 'Once you are live, we check that the product still runs the way it was approved, and help your team apply the guidelines day to day.',
     forWho: 'Live products and institutions that need independent Shariah review or audit.',
     gets: ['Independent Shariah review', 'Shariah audit', 'Help applying the guidelines in daily operations'],

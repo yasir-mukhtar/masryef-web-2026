@@ -5,8 +5,10 @@
    the status in words with a tick, and a link to check the register on the regulator's own site
    (Wise, Grain, Legora); the memberships close the card. The awards sit beside it as a record by
    year, newest first, the year beside its awards (Aurora); the award won two years running is listed
-   once, under 2025, with both years. The moment: when the card arrives the ticks draw in one after
-   another and each status settles from mist to slate, like entries being checked (motion.js).
+   once, under 2025, with both years. The registrations are the Shariah side, so the extract wears
+   the logo's blue (a sky-tint header and sky ticks, as Shariah governance does); the awards keep the
+   business side's orange. The moment: when the card arrives the ticks draw in one after
+   another and each status settles from mist to sky ink, like entries being checked (motion.js).
 
    Registrations and memberships from today's site and FAQ (question 11); awards as today's site
    names them. The registers open on the regulators' own sites. */
@@ -142,7 +144,7 @@ const years = [
     column-gap: var(--sp-24);
     margin: 0;
     padding: var(--sp-12) var(--sp-32);
-    background: var(--sand);
+    background: var(--sky-tint);
     border-bottom: 1px solid var(--hairline);
     font-size: var(--fs-micro);
     line-height: 16px;
@@ -197,20 +199,20 @@ const years = [
     font-size: var(--fs-small);
     line-height: 20px;
     font-weight: 500;
-    color: var(--slate);
+    color: var(--sky-ink);
     transition: color var(--t-enter) var(--ease-arrive);
   }
   .entry__tick {
     flex: none;
   }
   .entry__tick circle {
-    fill: var(--sand);
-    stroke: var(--logo);
+    fill: var(--sky-tint);
+    stroke: var(--sky);
     stroke-width: 1.5;
   }
   .entry__tick path {
     fill: none;
-    stroke: var(--rust);
+    stroke: var(--sky-ink);
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -375,6 +377,7 @@ const years = [
   @media (max-width: 599px) {
     .extract__head,
     .entries,
+    .extract__note,
     .extract__also {
       padding-left: var(--sp-16);
       padding-right: var(--sp-16);

@@ -1,0 +1,264 @@
+---
+/* Expertise hero (docs/13, section 1): "From concept to certificate." under the logo's arc,
+   engraved. The arc spans the headline the way the logo's arc spans the name, in the logo's
+   proportion, and it is drawn as every route between its two ends: fine arcs of circles that all
+   leave the same orange point (the concept, where the work starts, the business side) and land on
+   the same light blue point (the certificate, the Shariah side). They fill the logo's crescent,
+   one strong outer route and hairlines inside, each a step lighter, over a faint flat tint of the
+   crescent itself. One picture: many products, one start and one finish, drawn like the fine
+   engraving on a certificate. The hero is short on purpose, so the firsts begin inside the first
+   screen. The moment: every route is drawn at once from the concept to the certificate as the page
+   opens, then the light blue point lands (src/scripts/polish/expertise.js). Without the script,
+   with ?still or with reduced motion it shows its final state. */
+import Button from '../Button.astro';
+
+// the engraving: arcs of circles through the two tips, W apart on the baseline, from IN (the inner
+// edge) to OUT (the logo's outer curve, 4.9 times as wide as tall). The crescent between them is 12%
+// of the width at the middle, a little fuller than the logo's 8% so the engraving has room. Routes
+// stop TRIM short of the tips and run into the points' white rings, so the lines never pile up there. Counted from
+// the outer route, every other one is minor, left out below 1200px where the figure is half the size.
+const W = 1000;
+const N = 15;
+const OUT = 204;
+const IN = OUT - 120;
+const PAD = 4;
+const H = OUT + PAD;
+const TRIM = 8;
+const f = (n: number) => n.toFixed(2);
+const radius = (rise: number) => ((W / 2) ** 2 + rise ** 2) / (2 * rise);
+const route = (rise: number, trim: number) => {
+  const r = radius(rise);
+  const cy = H - rise + r;
+  const a = Math.asin(W / 2 / r) - trim / r;
+  const at = (t: number) => [W / 2 + r * Math.sin(t), cy - r * Math.cos(t)];
+  const [x1, y1] = at(-a);
+  const [x2, y2] = at(a);
+  return `M${f(x1)} ${f(y1)}A${f(r)} ${f(r)} 0 0 1 ${f(x2)} ${f(y2)}`;
+};
+const routes = Array.from({ length: N }, (_, i) => {
+  const u = i / (N - 1);
+  const outer = i === N - 1;
+  return {
+    d: route(IN + (OUT - IN) * u, TRIM),
+    outer,
+    width: outer ? '2.6' : '1',
+    opacity: outer ? '1' : f(0.5 + 0.45 * u),
+    minor: (N - 1 - i) % 2 === 1,
+  };
+});
+// the tint: the crescent itself, between the inner and the outer curve, tip to tip
+const tint = `M0 ${H}A${f(radius(OUT))} ${f(radius(OUT))} 0 0 1 ${W} ${H}A${f(radius(IN))} ${f(radius(IN))} 0 0 0 0 ${H}Z`;
+---
+
+<script is:inline>
+  // hold the arc until the script draws it (never with ?still or reduced motion); if the script
+  // never runs, show it after 3s
+  (function () {
+    if (/[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js-motion');
+    setTimeout(function () {
+      var h = document.querySelector('[data-xhero]');
+      if (h) h.classList.add('is-open', 'is-drawn');
+    }, 3000);
+  })();
+</script>
+
+<section class="xhero" aria-labelledby="xhero-title" data-xhero>
+  <div class="container xhero__inner">
+    <div class="xhero__lockup">
+      <div class="xhero__arc" aria-hidden="true">
+        <svg viewBox={`0 0 ${W} ${H}`} fill="none" focusable="false" data-xhero-arc>
+          <defs>
+            <linearGradient id="xhero-sunrise" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="0">
+              <stop offset="0" stop-color="#FFC46B"></stop>
+              <stop offset="0.5" stop-color="#F49830"></stop>
+              <stop offset="1" stop-color="#F47B20"></stop>
+            </linearGradient>
+            <!-- the hairlines end in the logo's orange, not the deep end of the sunrise, so the many
+                 routes meeting at the certificate stay as light as they leave the concept -->
+            <linearGradient id="xhero-fine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="0">
+              <stop offset="0" stop-color="#FFC46B"></stop>
+              <stop offset="1" stop-color="#F49830"></stop>
+            </linearGradient>
+          </defs>
+          <path class="xhero__tint" d={tint} fill="url(#xhero-sunrise)" fill-opacity="0.1"></path>
+          <g>
+            {
+              routes.map((r) => (
+                <path
+                  class:list={['xhero__route', { 'xhero__route--minor': r.minor, 'xhero__route--outer': r.outer }]}
+                  d={r.d}
+                  stroke={r.outer ? 'url(#xhero-sunrise)' : 'url(#xhero-fine)'}
+                  stroke-width={r.width}
+                  stroke-opacity={r.opacity}
+                  vector-effect="non-scaling-stroke"
+                  pathLength="1"
+                />
+              ))
+            }
+          </g>
+        </svg>
+        <i class="xhero__point xhero__point--start"></i>
+        <i class="xhero__point xhero__point--end"></i>
+      </div>
+      <h1 class="t-display xhero__title" id="xhero-title">
+        <span class="xhero__line">From concept</span>{' '}
+        <span class="xhero__line">to <span class="xhero__cert">certificate.</span></span>
+      </h1>
+    </div>
+    <p class="t-lede xhero__lede">
+      End-to-end Shariah advisory: we shape the business, structure the product, certify it and keep it compliant after
+      launch.
+    </p>
+    <div class="xhero__actions">
+      <Button href="/?path=advisory#contact">Let’s talk</Button>
+      <Button href="#fast-track" variant="ghost">Fast-Track, in 3 days</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .xhero {
+    padding-top: calc(88px + var(--sp-64));
+    padding-bottom: var(--sp-64);
+    background: var(--white);
+    color: var(--ink);
+    text-align: center;
+    overflow-x: clip; /* a wider stand-in font, before Inter Tight arrives, never makes the page scroll sideways */
+  }
+  .xhero__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  /* the lockup is as wide as the headline, so the arc spans the words the way the logo's arc spans
+     the name (97% of the width, centred) */
+  .xhero__lockup {
+    display: inline-block;
+    max-width: 100%;
+  }
+  /* the arc's width is set in the headline's own type size, from the words' width in Inter Tight
+     (one line: 11.58em; two lines: 5.87em, "From concept"), at 97% of it, centred. It never follows
+     the measured text, so it keeps its size while a stand-in font shows and nothing moves when
+     Inter Tight arrives. If the words change, measure them again. */
+  .xhero__arc {
+    position: relative;
+    width: calc(0.97 * 11.58em);
+    max-width: 100%;
+    margin: 0 auto var(--sp-48);
+    font-size: var(--fs-display);
+    forced-color-adjust: none; /* a picture: keep its colours in high-contrast modes */
+  }
+  .xhero__arc svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  /* the two points the arc stands on: orange where the work starts, light blue where the
+     certificate lands */
+  .xhero__point {
+    position: absolute;
+    bottom: 0;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--white); /* a white gap, so each point reads as its own landing */
+    transform: translate(-50%, 50%);
+  }
+  .xhero__point--start {
+    left: 0;
+    background: var(--logo);
+  }
+  .xhero__point--end {
+    left: 100%;
+    background: var(--sky);
+  }
+  .xhero__title {
+    margin: 0;
+    white-space: nowrap;
+  }
+  /* the logo's two colours: the orange arc over a blue name. Here the blue is the destination,
+     "certificate.", set under the point where every route lands */
+  .xhero__cert {
+    color: var(--sky-word);
+  }
+  /* below 1200px the headline is set in two lines by the layout itself, "From concept" over
+     "to certificate.", so it never wraps on its own: the line count is the same in any font, and
+     nothing is measured after load */
+  @media (max-width: 1199px) {
+    .xhero__line {
+      display: block;
+    }
+    .xhero__arc {
+      width: calc(0.97 * 5.87em);
+    }
+    /* the figure is half the size here: half the inner routes, so each one still reads as a line */
+    .xhero__route--minor {
+      display: none;
+    }
+  }
+  .xhero__lede {
+    max-width: 640px;
+    margin: var(--head-gap) 0 0;
+  }
+  .xhero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--sp-12);
+    margin-top: var(--lede-to-actions);
+  }
+
+  /* the opening, only when the script plays it: every route is drawn at once from the concept to the
+     certificate, then the tint and the light blue point land. Once drawn (is-drawn), the dashes are
+     dropped, so the final state never depends on them */
+  :global(.js-motion) [data-xhero]:not(.is-drawn) .xhero__route {
+    stroke-dasharray: 1 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset var(--t-draw) var(--ease-draw) 200ms;
+  }
+  :global(.js-motion) [data-xhero]:not(.is-open) .xhero__route {
+    stroke-dashoffset: 1;
+  }
+  :global(.js-motion) [data-xhero] .xhero__tint {
+    transition: opacity var(--t-state) ease 1150ms;
+  }
+  :global(.js-motion) [data-xhero]:not(.is-open) .xhero__tint {
+    opacity: 0;
+  }
+  :global(.js-motion) [data-xhero]:not(.is-open) .xhero__point--end {
+    transform: translate(-50%, 50%) scale(0);
+  }
+  :global(.js-motion) [data-xhero] .xhero__point--end {
+    transition: transform var(--t-state) var(--ease-arrive) 1300ms;
+  }
+
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .xhero__inner {
+      padding-inline: var(--sp-64);
+    }
+  }
+  @media (max-width: 767px) {
+    .xhero {
+      padding-top: calc(72px + var(--sp-48));
+      padding-bottom: var(--sp-48);
+    }
+    .xhero__arc {
+      margin-bottom: var(--sp-32);
+    }
+    .xhero__point {
+      width: 12px;
+      height: 12px;
+    }
+    /* the figure is a quarter of its desktop size: a lighter outer route */
+    .xhero__route--outer {
+      stroke-width: 2px;
+    }
+
+    .xhero__actions {
+      flex-direction: column;
+      align-self: stretch;
+    }
+  }
+</style>
