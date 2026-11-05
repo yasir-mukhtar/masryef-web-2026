@@ -104,7 +104,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **The figure is the span the headline names.** Linear's stack is the road from roadmap to release, so the picture explains the words instead of decorating them.
 - **One object, placed, with calm around it.** Altitude's card sits on a line under centred, quiet type, so the one object is unmistakably the focus.
 
-**The design: Every route.** The headline is set like the logo's wordmark and the logo's arc spans it, in the logo's proportion, now engraved: fifteen fine routes, arcs of circles that all leave the same orange point (where the work starts, the business side) and land on the same light blue point (where the certificate lands, the Shariah side). They fill the logo's crescent over a faint flat tint of the crescent itself: one strong outer route, hairlines inside, each a step lighter. One picture: many products, one start and one finish, drawn like the fine engraving on a certificate. It is still the short, centred lockup, so the firsts begin in the first screen, and it shares nothing with the home's globe, its concentric rings or the About page's letters. The moment: every route is drawn at once from the concept to the certificate, then the light blue point lands.
+**The design: Every route.** The headline is set like the logo's wordmark and the logo's arc spans it, in the logo's proportion, now engraved: fifteen fine routes, arcs of circles that all leave the same orange point (where the work starts, the business side) and land on the same light blue point (where the certificate lands, the Shariah side). They fill the logo's crescent over a faint flat tint of the crescent itself: one strong outer route, hairlines inside, each a step lighter. One picture: many products, one start and one finish, drawn like the fine engraving on a certificate. It is still the short, centred lockup, so the firsts begin in the first screen, and it shares nothing with the home's globe, its concentric rings or the About page's letters. Under the arc, "certificate." is set in the logo's blue: the logo's two colours, an orange arc over a blue name. The moment: every route is drawn at once from the concept to the certificate, then the light blue point lands.
 
 | Part of the design | From |
 |---|---|
@@ -577,6 +577,33 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The chip reads 'Crowdfunding or P2P', in the sentence's order (the other order made the sentence a line taller). Below 1024px the sentence keeps room for three lines, so it holds one height for every choice at 1440, 1024, 768, 390, 360 and 320px.
 - Also fixed: two places where words were split only by a visual gap, with no space in the text (the close's ways in, and 'You get' on phones), which screen readers read as one word.
 - Kept on purpose: the About close's line (the brief's own line, and the About page is outside this change) and the language links (they redirect on the site).
+
+---
+
+## Later round: The logo's blue as an accent
+
+The designer approved the design and asked for the logo's blue, the light blue of the name under the orange arc, as an accent across the page. The page had used it only for small markers and was carried by orange.
+
+**What changed**
+
+- One meaning, kept everywhere: orange marks where the work starts and the business side; the logo's blue marks where it lands, the certificate, the endorsement, the Shariah side and recognition. Together they are the logo's two colours, an orange arc over a blue name.
+- Hero: "certificate." is set in the logo's blue, under the light blue point where every engraved route lands.
+- Our firsts: the recognition tags ("World first", "First in Malaysia") are light blue with blue text, beside the rust "First" that opens every title.
+- How we work: the endorsement, where the path lands, is named in blue; the line already runs light blue from the hand-over.
+- Fast-Track: the ticks of who qualifies are blue; the certificate's light blue point was already there.
+- A new colour, sky word (#6A96CB): the logo's blue a touch deeper so one large word passes 3:1 on white, used once, for "certificate.". Every other blue word is sky ink (#3D6AA3); light blue still never fills a field.
+
+**Reviewed** (An independent reviewer (Opus, high effort) at 1440, 1024, 768 and 390px, with close-ups, contrast ratios and a forced-colours pass.)
+
+- The blue is now a real, meaningful accent in balance with the orange: the hero's word and point, the recognition tags, the Shariah half of the services, the path's blue part and the certificate's point. Orange still leads by mass, as the brand rules want; the close is right to stay orange, since it is about where the work starts.
+- "certificate." works: the blue point lands right above it at every width and it reads as an orange arc over a blue name; at 3.07:1 it passes the large-text rule, so it must never be lightened to the logo's exact #709CD0 (2.86:1).
+- The endorsement in the lighter blue was the palest name in its section and changed shade on phones.
+- The site's header logo sets the name in navy, not the logo's blue, so the echo is not seen in the header.
+
+**What changed after it**
+
+- The endorsement is named in sky ink at every size, so the lighter blue is the headline's one word.
+- The header logo is a site-wide choice, put to the designer rather than changed here.
 
 ---
 

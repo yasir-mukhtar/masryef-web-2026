@@ -197,6 +197,12 @@ def brief_board():
         review = (f'<div class="h"><h2>The whole page, reviewed</h2><p>{esc(rv.get("by", "An independent reviewer"))}</p></div>'
                   f'<div class="crit"><div><h3>What the review found</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in rv.get("found", []))}</ul></div>'
                   f'<div><h3>What changed</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in rv.get("changed", []))}</ul></div></div>')
+    rounds = ""
+    for rd in p.get("rounds", []):
+        rv2 = rd.get("review", {})
+        rounds += (f'<div class="h"><h2>{esc(rd["title"])}</h2><p>{esc(rd.get("ask", ""))}</p></div>'
+                   f'<div class="crit"><div><h3>What changed</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in rd.get("changed", []))}</ul></div>'
+                   f'<div><h3>{esc(rv2.get("label", "Reviewed"))}</h3><ul>{"".join(f"<li>{esc(x)}</li>" for x in rv2.get("found", []) + rv2.get("changed", []))}</ul></div></div>')
     return f'''<div class="board" data-frame="brief">
   <p class="crumb"><b>10.00</b>Expertise page revamp · the brief</p>
   <h1 class="big">What the Expertise page<br>has to do.</h1>
@@ -213,6 +219,7 @@ def brief_board():
   <ul class="table">{rows}</ul>
   <p class="note-y"><b>Before this round.</b> {esc(p["yesterday"])}</p>
   {review}
+  {rounds}
   {full}
 </div>'''
 
@@ -323,6 +330,14 @@ def write_doc(path):
         L += ["", "---", "", "## The whole page, reviewed", "", f"*{rv.get('by', 'An independent reviewer')}*", "", "**What the review found**", ""]
         L += [f"- {x}" for x in rv.get("found", [])]
         L += ["", "**What changed after it**", ""] + [f"- {x}" for x in rv.get("changed", [])]
+    for rd in p.get("rounds", []):
+        L += ["", "---", "", f"## Later round: {rd['title']}", "", rd.get("ask", ""), "", "**What changed**", ""]
+        L += [f"- {x}" for x in rd.get("changed", [])]
+        rv2 = rd.get("review")
+        if rv2:
+            L += ["", f"**Reviewed** ({rv2.get('by', 'independent reviewer')})", ""] + [f"- {x}" for x in rv2.get("found", [])]
+            if rv2.get("changed"):
+                L += ["", "**What changed after it**", ""] + [f"- {x}" for x in rv2["changed"]]
     L += ["", "---", "", "## Rebuilding the boards", "", "```bash",
           "python3 -I tools/build_expertise_boards.py <work_dir> out/expertise-boards   # boards for Figma, and this document",
           "```", "", "`<work_dir>` holds the reference images, the before crops and the screenshots of the new sections (see the script's header).", ""]

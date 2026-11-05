@@ -103,7 +103,7 @@ const tint = `M0 ${H}A${f(radius(OUT))} ${f(radius(OUT))} 0 0 1 ${W} ${H}A${f(ra
       </div>
       <h1 class="t-display xhero__title" id="xhero-title">
         <span class="xhero__line">From concept</span>{' '}
-        <span class="xhero__line">to certificate.</span>
+        <span class="xhero__line">to <span class="xhero__cert">certificate.</span></span>
       </h1>
     </div>
     <p class="t-lede xhero__lede">
@@ -177,6 +177,11 @@ const tint = `M0 ${H}A${f(radius(OUT))} ${f(radius(OUT))} 0 0 1 ${W} ${H}A${f(ra
   .xhero__title {
     margin: 0;
     white-space: nowrap;
+  }
+  /* the logo's two colours: the orange arc over a blue name. Here the blue is the destination,
+     "certificate.", set under the point where every route lands */
+  .xhero__cert {
+    color: var(--sky-word);
   }
   /* below 1200px the headline is set in two lines by the layout itself, "From concept" over
      "to certificate.", so it never wraps on its own: the line count is the same in any font, and
