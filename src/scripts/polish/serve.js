@@ -3,29 +3,17 @@
 
 const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* the hero: one kind of client is lit at a time (its name in the sentence, its products in the
-   orange panel, its "for you if" line at the panel's foot), every 3.2s, for one full round, then
-   the first rests lit (content never changes on its own for long: WCAG 2.2.2). Pointing at a name
-   or a product lights its sector once the pointer has rested for 180ms, so crossing the sentence
-   does not change the line at the panel's foot; tabbing to a name lights it at once. The round
+/* the hero: one kind of client is lit at a time (its name in the sentence and its group of words
+   in the panel), every 3.2s, for one full round, then the first rests lit (content never changes on
+   its own for long: WCAG 2.2.2). Pointing at a name or a group lights it once the pointer has rested
+   for 180ms, so crossing the panel doesn't flicker; tabbing to a name lights it at once. The round
    pauses while the visitor is on the sentence or the panel, stops when the hero is off screen, and
-   never runs with reduced motion or ?still (pointing still works). The panel's foot keeps the
-   height of its tallest version, so nothing moves. */
+   never runs with reduced motion or ?still (pointing still works). */
 function hero() {
   const root = document.querySelector('[data-who]');
   if (!root) return;
   const names = [...root.querySelectorAll('.who__name')];
-  const chips = [...root.querySelectorAll('.chip')];
-  const caption = root.querySelector('[data-who-for]');
-  const swap = caption.querySelector('[data-who-swap]');
-  const nameEl = caption.querySelector('[data-who-name]');
-  const text = caption.querySelector('[data-who-text]');
-  const link = caption.querySelector('[data-who-link]');
-  const fill = (n) => {
-    nameEl.textContent = n.dataset.sector;
-    text.textContent = n.dataset.for;
-    link.href = n.getAttribute('href');
-  };
+  const groups = [...root.querySelectorAll('.finder__group')];
   const slugs = names.map((n) => n.dataset.slug);
   let lit = 0;
   let timer = 0;
@@ -34,32 +22,12 @@ function hero() {
   let visible = true;
   let intent = 0;
 
-  const measure = () => {
-    caption.style.removeProperty('--for-h');
-    let h = 0;
-    names.forEach((n) => {
-      fill(n);
-      h = Math.max(h, caption.getBoundingClientRect().height);
-    });
-    fill(names[lit]);
-    caption.style.setProperty('--for-h', `${Math.ceil(h)}px`);
-  };
-
   const light = (i) => {
     if (i === lit) return;
     names[lit].classList.remove('is-lit');
     names[i].classList.add('is-lit');
-    chips.forEach((c) => c.classList.toggle('is-lit', c.dataset.slug === slugs[i]));
+    groups.forEach((g) => g.classList.toggle('is-lit', g.dataset.slug === slugs[i]));
     lit = i;
-    if (still) {
-      fill(names[i]);
-      return;
-    }
-    swap.classList.add('is-swapping');
-    setTimeout(() => {
-      fill(names[i]);
-      swap.classList.remove('is-swapping');
-    }, 180);
   };
 
   const stop = () => clearInterval(timer);
@@ -92,9 +60,10 @@ function hero() {
     rest(n, i);
     n.addEventListener('focus', () => choose(i, false));
   });
-  chips.forEach((c) => rest(c, slugs.indexOf(c.dataset.slug)));
+  groups.forEach((g) => rest(g, slugs.indexOf(g.dataset.slug)));
 
-  [root.querySelector('.who__h1'), root.querySelector('[data-finder]')].forEach((el) => {
+  const sentence = root.querySelector('.who__h1');
+  [sentence, root.querySelector('[data-finder]')].forEach((el) => {
     el.addEventListener('pointerenter', () => {
       paused = true;
       stop();
@@ -104,7 +73,6 @@ function hero() {
       run();
     });
   });
-  const sentence = root.querySelector('.who__h1');
   sentence.addEventListener('focusin', () => {
     paused = true;
     stop();
@@ -112,14 +80,6 @@ function hero() {
   sentence.addEventListener('focusout', () => {
     paused = false;
     run();
-  });
-
-  measure();
-  if (document.fonts) document.fonts.ready.then(measure);
-  let rz = 0;
-  addEventListener('resize', () => {
-    cancelAnimationFrame(rz);
-    rz = requestAnimationFrame(measure);
   });
 
   if ('IntersectionObserver' in window) {

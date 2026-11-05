@@ -1,27 +1,22 @@
 ---
 /* Who we serve hero, "Find your business" (docs/14, section 1, round 2). The headline is one
    sentence that names everyone Masryef serves, "Shariah advice for Islamic banks, fintechs, funds,
-   digital assets, Ar‑Rahnu & co‑ops and corporates.", at the page's heading size (48px, the same
-   as the other pages' heroes, so it never competes with the home page), each kind of client named
-   the way the visitor would name their own business (Amperos). One name is lit at a time: ink, with
-   a gold marker under it, while the others rest in mist (Aurora). Beside the sentence, the
-   page's one orange panel holds every product the six cover, in the buyer's own words (P2P, BNPL,
-   takaful, private credit, Ar‑Rahnu operators…), so a visitor finds the word for their own
-   business, not only a sector (Maze, Square). The lit sector's products light in ink across the
-   panel, and its "for you if" line and its page sit at the panel's foot (Lovart). Each name opens
-   its sector page. The moment (src/scripts/polish/serve.js): the six take their turn once, every
-   3.2 seconds, then the first rests lit; pointing at a name or a product lights its sector, and
-   tabbing to a name does too. Without the script, with reduced motion or ?still, the first is lit. */
+   digital assets, Ar‑Rahnu & co‑ops and corporates.", at the page's heading size (48px, as on the
+   other pages' heroes, so it never competes with the home page), each kind of client named the way
+   the visitor would name their own business (Amperos). One name is lit at a time: ink, with a gold
+   marker under it, while the others rest in mist (Aurora). Beside it, a sand panel lists what each
+   kind of client runs and builds, in the buyer's own words, one group per kind in the sentence's
+   order (P2P, BNPL, takaful, private credit, Ar‑Rahnu operators…), so a visitor finds the word for
+   their own business, not only a sector (Maze, Square). The lit name's group lights in orange, so
+   the sentence and the panel point at the same client; each group opens its sector page (Lovart).
+   The moment (src/scripts/polish/serve.js): the six take their turn once, every 3.2 seconds, then
+   the first rests lit; pointing at a name or a group lights it, and tabbing to a name does too.
+   Without the script, with reduced motion or ?still, the first is lit. */
 import Button from '../Button.astro';
-import Icon from '../Icon.astro';
-import { serveSectors, productWall } from '../../data/serve';
+import { serveSectors } from '../../data/serve';
 
 const last = serveSectors.length - 1;
 const joiner = (i: number) => (i === last ? '.' : i === last - 1 ? ' and ' : ', ');
-const first = serveSectors[0];
-/* each product's place within its own sector, so a sector's products light one after another */
-const order: Record<string, number> = {};
-const wall = productWall.map((p) => ({ ...p, k: (order[p.slug] = (order[p.slug] ?? -1) + 1) }));
 ---
 
 <section class="who" aria-labelledby="who-title" data-who>
@@ -36,8 +31,6 @@ const wall = productWall.map((p) => ({ ...p, k: (order[p.slug] = (order[p.slug] 
                 class:list={['who__name', { 'is-lit': i === 0 }]}
                 href={`/who-we-serve/${s.slug}/`}
                 aria-describedby={`who-d-${s.slug}`}
-                data-for={s.forYou}
-                data-sector={s.name}
                 data-slug={s.slug}
               >
                 {s.inline}
@@ -66,24 +59,21 @@ const wall = productWall.map((p) => ({ ...p, k: (order[p.slug] = (order[p.slug] 
 
     <figure class="finder" aria-hidden="true" data-finder>
       <p class="finder__title">What our clients run and build</p>
-      <ul class="finder__wall" role="list">
+      <ul class="finder__groups" role="list">
         {
-          wall.map((p) => (
-            <li class:list={['chip', { 'is-lit': p.slug === first.slug }]} data-slug={p.slug} style={`--k:${p.k}`}>
-              {p.label}
+          serveSectors.map((s, i) => (
+            <li class:list={['finder__group', { 'is-lit': i === 0 }]} data-slug={s.slug}>
+              <a class="finder__link" href={`/who-we-serve/${s.slug}/`} tabindex="-1">
+                {s.chips.map((c, k) => (
+                  <span class="chip" style={`--k:${k}`}>
+                    {c}
+                  </span>
+                ))}
+              </a>
             </li>
           ))
         }
       </ul>
-      <figcaption class="finder__cap" data-who-for>
-        <span class="finder__swap" data-who-swap>
-          <b class="finder__name" data-who-name>{first.name}</b>
-          <span class="finder__for" data-who-text>{first.forYou}</span>
-          <a class="finder__go" href={`/who-we-serve/${first.slug}/`} tabindex="-1" data-who-link>
-            See the page <Icon name="arrow" size={16} />
-          </a>
-        </span>
-      </figcaption>
     </figure>
   </div>
 </section>
@@ -98,9 +88,12 @@ const wall = productWall.map((p) => ({ ...p, k: (order[p.slug] = (order[p.slug] 
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: var(--sp-64);
-    align-items: center;
+    align-items: start;
     padding-top: calc(88px + var(--sp-64));
     padding-bottom: var(--section-y);
+  }
+  .who__text {
+    padding-top: var(--sp-16);
   }
 
   /* the sentence: the heading size every other page's hero uses; names in mist, the lit one in ink */
@@ -154,100 +147,72 @@ const wall = productWall.map((p) => ({ ...p, k: (order[p.slug] = (order[p.slug] 
     margin-top: var(--lede-to-actions);
   }
 
-  /* the finder: the page's one orange panel, every product the six cover, in the buyer's words */
+  /* the finder: a sand panel, one group of words per kind of client, in the sentence's order */
   .finder {
-    display: flex;
-    flex-direction: column;
     margin: 0;
     padding: var(--sp-32);
     border-radius: var(--r-24);
-    background: linear-gradient(160deg, #ffc46b 0%, #f49830 52%, #f47b20 100%);
-    color: var(--ink);
+    background: var(--sand);
   }
   .finder__title {
-    margin: 0 0 var(--sp-16);
+    margin: 0 0 var(--sp-24);
     font-size: var(--fs-small);
     line-height: 20px;
     font-weight: 500;
+    color: var(--slate);
   }
-  .finder__wall {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-8);
+  .finder__groups {
+    display: grid;
+    row-gap: var(--sp-12);
     margin: 0;
     padding: 0;
     list-style: none;
   }
+  .finder__link {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-8);
+  }
   .chip {
-    padding: 8px 14px;
+    padding: 7px 13px;
+    border: 1px solid var(--hairline-strong);
     border-radius: var(--r-pill);
-    background: rgba(255, 255, 255, 0.66);
+    background: var(--white);
     font-size: var(--fs-small);
     line-height: 20px;
     font-weight: 500;
     white-space: nowrap;
-    cursor: default;
+    color: var(--slate);
     transition:
       background var(--t-state) ease,
+      border-color var(--t-state) ease,
       color var(--t-state) ease;
-    transition-delay: calc(var(--k) * 50ms);
+    transition-delay: calc(var(--k) * 45ms);
   }
-  .chip.is-lit {
-    background: var(--ink);
-    color: var(--white);
-  }
-  .finder__cap {
-    min-height: var(--for-h, 0);
-    margin-top: var(--sp-32);
-    padding-top: var(--sp-24);
-    border-top: 1px solid rgba(11, 24, 56, 0.2);
-  }
-  .finder__swap {
-    display: block;
-    transition:
-      opacity var(--t-state) ease,
-      transform var(--t-state) var(--ease-arrive);
-  }
-  .finder__swap.is-swapping {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  .finder__name {
-    display: block;
-    font-size: var(--fs-title);
-    line-height: 1.25;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-  .finder__for {
-    display: block;
-    margin-top: var(--sp-8);
-    font-size: var(--fs-body);
-    line-height: 26px;
-  }
-  .finder__go {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    margin-top: var(--sp-12);
-    font-size: var(--fs-small);
-    line-height: 20px;
-    font-weight: 500;
-    text-decoration: underline;
-    text-decoration-color: rgba(11, 24, 56, 0.35);
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 4px;
+  /* the lit group: the logo's orange, ink type (7.8:1) */
+  .finder__group.is-lit .chip {
+    border-color: var(--logo);
+    background: var(--logo);
+    color: var(--ink);
   }
 
-  @media (max-width: 1023px) {
+  /* below 1280px the panel moves under the sentence, so both keep their width */
+  @media (max-width: 1279px) {
     .who__inner {
       grid-template-columns: 1fr;
       row-gap: var(--sp-48);
-      padding-top: calc(72px + var(--sp-48));
-      padding-bottom: var(--section-y);
     }
     .who__text {
-      max-width: 680px;
+      max-width: 760px;
+      padding-top: 0;
+    }
+    .finder {
+      max-width: 760px;
+    }
+  }
+  @media (max-width: 1023px) {
+    .who__inner {
+      padding-top: calc(72px + var(--sp-48));
     }
   }
   @media (max-width: 599px) {
@@ -258,7 +223,7 @@ const wall = productWall.map((p) => ({ ...p, k: (order[p.slug] = (order[p.slug] 
     .finder {
       padding: var(--sp-24);
     }
-    .finder__wall {
+    .finder__link {
       gap: 6px;
     }
     .chip {
@@ -269,8 +234,7 @@ const wall = productWall.map((p) => ({ ...p, k: (order[p.slug] = (order[p.slug] 
   }
   @media (prefers-reduced-motion: reduce) {
     .who__name,
-    .chip,
-    .finder__swap {
+    .chip {
       transition: none;
     }
   }

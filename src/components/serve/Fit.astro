@@ -27,6 +27,9 @@ const fullName = (col: string) => (col === 'fast-track' ? 'Fast-Track Certificat
 const href = (col: string) => (col === 'fast-track' ? '/expertise/fast-track/' : `/expertise/${col}/`);
 /* the firsts filed under each sector in the record of firsts, so a new first shows here on its own */
 const firstsOf = (slug: string) => firsts.filter((f) => f.sector === slug).map((f) => f.slug);
+/* a cell shows three firsts at most, so no row runs three times taller than the rest; the others
+   are a link away, on the sector's page */
+const SHOW = 3;
 const reg = (r: string) => {
   r = r.replace('advisor', 'adviser');
   const m = r.match(/^(.*?)\s*\((.*)\)$/);
@@ -94,11 +97,20 @@ const reg = (r: string) => {
               <td class="grid__firsts" data-label="Firsts">
                 {firstsOf(s.slug).length ? (
                   <ul role="list">
-                    {firstsOf(s.slug).map((f) => (
+                    {firstsOf(s.slug)
+                      .slice(0, SHOW)
+                      .map((f) => (
+                        <li>
+                          <a href={`/expertise/firsts/${f}/`}>{firstShort[f]}</a>
+                        </li>
+                      ))}
+                    {firstsOf(s.slug).length > SHOW && (
                       <li>
-                        <a href={`/expertise/firsts/${f}/`}>{firstShort[f]}</a>
+                        <a class="grid__more" href={`/who-we-serve/${s.slug}/`}>
+                          and {firstsOf(s.slug).length - SHOW} more
+                        </a>
                       </li>
-                    ))}
+                    )}
                   </ul>
                 ) : (
                   <span class="grid__none">None yet</span>
@@ -306,6 +318,10 @@ const reg = (r: string) => {
   }
   .grid__firsts a:hover {
     text-decoration-color: var(--tangerine);
+  }
+  .grid__firsts .grid__more {
+    color: var(--slate);
+    font-weight: 400;
   }
   .grid__regs,
   .grid__none {

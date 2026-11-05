@@ -118,11 +118,13 @@ const REST = 2; // the gap in the middle: between funds and digital assets
   }
 
   /* the dome: the logo's arc drawn large, standing on a hairline horizon */
+  /* the outer names stand outside the rim, so the dome keeps 56px in from each side of its column
+     and none of them passes the content's edge */
   .dome {
     position: relative;
-    margin: 0;
-    width: 100%;
-    max-width: 620px;
+    margin: 0 56px;
+    width: calc(100% - 112px);
+    max-width: 560px;
     justify-self: end;
   }
   .dome svg {
@@ -157,7 +159,7 @@ const REST = 2; // the gap in the middle: between funds and digital assets
     line-height: 20px;
     font-weight: 500;
     white-space: nowrap;
-    color: #8a91a6;
+    color: var(--mist);
     transition: color var(--t-state) ease;
   }
   .dome__name.is-lit {
@@ -211,7 +213,8 @@ const REST = 2; // the gap in the middle: between funds and digital assets
   }
   @media (max-width: 767px) {
     .dome {
-      margin-top: 0;
+      width: 100%;
+      margin: 0;
     }
     .dome__name {
       left: var(--mx);

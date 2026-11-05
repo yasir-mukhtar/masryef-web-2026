@@ -9,6 +9,9 @@ type ServeExtra = {
   short: string;
   /** the same, as it reads in the middle of the hero's sentence */
   inline: string;
+  /** what the sector's clients run and build, for the hero's panel: the plan's "includes" words,
+      without the ones that only restate the sector's name */
+  chips: string[];
   /** how Masryef answers each of the sector's challenges (site.ts, in the same order): one line,
       and the service (a slug in site.ts, 'fast-track', or 'firsts' for the record of firsts) that does it. Proposed copy, drawn from
       the services' own descriptions and the registrations; for Masryef to review. */
@@ -17,6 +20,7 @@ type ServeExtra = {
 
 const extra: Record<string, ServeExtra> = {
   banks: { short: 'Islamic banks', inline: 'Islamic banks',
+    chips: ['Islamic windows', 'Digital banks', 'Takaful'],
     answers: [
       { text: 'We review the new product on its own terms, its contracts and its model, and issue the endorsement it needs to launch.', by: 'shariah-endorsement' },
       { text: 'We align your governance with Bank Negara Malaysia’s Shariah Governance Framework, with advice up to board level.', by: 'strategy' },
@@ -24,6 +28,7 @@ const extra: Record<string, ServeExtra> = {
     ],
   },
   fintech: { short: 'Fintechs', inline: 'fintechs',
+    chips: ['P2P', 'Crowdfunding', 'BNPL', 'EWA', 'E\u2011wallets', 'Payments', 'Embedded finance', 'Robo\u2011advisers'],
     answers: [
       { text: 'We design the Shariah structure and help build it into the product. We did it first for commission-based and revenue-based financing.', by: 'product-system-development' },
       { text: 'A roadmap from idea to launch with the business model, governance and the regulatory route in it from the start.', by: 'strategy' },
@@ -31,6 +36,7 @@ const extra: Record<string, ServeExtra> = {
     ],
   },
   funds: { short: 'Funds', inline: 'funds',
+    chips: ['Asset managers', 'Private credit', 'Private equity'],
     answers: [
       { text: 'We shape the fund’s model and governance with you, so its Shariah rules are set before the first investment.', by: 'strategy' },
       { text: 'Review of the fund’s contracts and documents, ending in the endorsement investors ask for.', by: 'shariah-endorsement' },
@@ -38,6 +44,7 @@ const extra: Record<string, ServeExtra> = {
     ],
   },
   'digital-assets': { short: 'Digital assets', inline: 'digital assets',
+    chips: ['Exchanges', 'IEO platforms', 'Tokenised real\u2011world assets'],
     answers: [
       { text: 'We structure each token or offering under Shariah before it lists, and help build the rules into the platform.', by: 'product-system-development' },
       { text: 'We have done it where nobody had: a tokenised share on art and antique assets, and an IEO platform.', by: 'firsts' },
@@ -45,6 +52,7 @@ const extra: Record<string, ServeExtra> = {
     ],
   },
   'financing-ar-rahnu': { short: 'Ar‑Rahnu & co‑ops', inline: 'Ar‑Rahnu & co‑ops',
+    chips: ['Credit companies', 'Money lenders', 'Ar\u2011Rahnu operators', 'Cooperatives'],
     answers: [
       { text: 'Fast-Track: a Shariah certificate in 3\xa0days for standard Islamic financing and Ar‑Rahnu products.', by: 'fast-track' },
       { text: 'Our review service also helps your team apply the guidelines day to day, without a large Shariah function of its own.', by: 'shariah-review-audit' },
@@ -52,6 +60,7 @@ const extra: Record<string, ServeExtra> = {
     ],
   },
   corporates: { short: 'Corporates', inline: 'corporates',
+    chips: ['Core\u2011banking vendors', 'Software vendors'],
     answers: [
       { text: 'Regulatory and market entry, with a business model roadmap for your first Islamic product.', by: 'strategy' },
       { text: 'Workflow, system development and integration, so the Shariah rules live inside your software.', by: 'product-system-development' },
@@ -100,20 +109,6 @@ const firstInline: Record<string, string> = {
 
 /* the firsts filed under a sector in the record of firsts (site.ts), so a new first counts on its own */
 export const firstsOf = (slug: string) => firsts.filter((f) => f.sector === slug);
-
-/* what a sector covers, as the words a buyer uses for their own business: the plan's "includes" */
-export const productsOf = (s: Sector) =>
-  s.includes.split(/,\s*/).map((t) => {
-    const x = t.replace(/\s*\(SKM\)/, '').replace('Ar-Rahnu', 'Ar\u2011Rahnu');
-    return x.charAt(0).toUpperCase() + x.slice(1);
-  });
-
-/* every product, spread evenly so each sector's words are scattered through the hero's panel rather
-   than bunched together: each word's place is its position within its own sector, as a fraction */
-export const productWall = serveSectors
-  .flatMap((s, si) => productsOf(s).map((label, j, all) => ({ slug: s.slug, label, key: (j + 0.5) / all.length + si * 0.013 })))
-  .sort((a, b) => a.key - b.key)
-  .map(({ slug, label }) => ({ slug, label }));
 
 /* one fact for each door, the one that proves this sector is real work (Square's one fact per door):
    its firsts where it has them, Fast-Track for financing and Ar-Rahnu, otherwise its registration.

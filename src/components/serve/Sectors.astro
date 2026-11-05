@@ -6,10 +6,22 @@
    words (Giga). At its foot, one fact that proves this is real work for that kind of client: its
    firsts, Fast-Track for financing and Ar-Rahnu, or its registration (Square's one fact per door),
    marked ink for proof and light blue for the Shariah side. The whole door opens the sector page;
-   pointing at it washes it in sand and fills its arrow with the sunrise. The moment: as the doors
-   arrive, they rise in one after another. */
+   pointing at it washes it in sand and fills its arrow with the sunrise. Each door also carries a
+   small line drawing of its kind of business on a sand tile (a bank, a phone, a chart, a token,
+   gold bars, an office), so the six are told apart at a glance (Canva's directory icons), drawn in
+   the site's icon style. The moment: as the doors arrive, they rise in one after another. */
 import Icon from '../Icon.astro';
 import { serveSectors, proofOf } from '../../data/serve';
+
+/* 24px line drawings in the site's icon style (src/components/Icon.astro): 1.6 stroke, round ends */
+const glyphs: Record<string, string> = {
+  banks: '<path d="M3.5 9.5L12 4.5l8.5 5"/><path d="M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 19.5h17"/>',
+  fintech: '<rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M10.5 18h3"/><path d="M12 7.5v5M10 9.5h4"/>',
+  funds: '<path d="M11 4.5a7.5 7.5 0 1 0 8.5 8.5H11z"/><path d="M14 3a7 7 0 0 1 7 7h-7z"/>',
+  'digital-assets': '<path d="M12 3l7.5 4.3v8.6L12 20.2l-7.5-4.3V7.3z"/><path d="M12 8.2l3.4 2v3.9L12 16l-3.4-1.9v-3.9z"/>',
+  'financing-ar-rahnu': '<path d="M3.5 19.5h17"/><path d="M5 19.5l1.6-5h5.2l1.6 5"/><path d="M11 19.5l1.6-5h5.2l1.6 5"/><path d="M8 14.5l1.6-5h5.2l1.6 5"/>',
+  corporates: '<path d="M4.5 20.5V6l7.5-2.5v17"/><path d="M12 9h7.5v11.5"/><path d="M8 8.5h1M8 12h1M8 15.5h1M15.5 12.5h1M15.5 16h1M3 20.5h18"/>',
+};
 ---
 
 <section class="ssec doors" id="sectors" aria-labelledby="sectors-title">
@@ -28,6 +40,9 @@ import { serveSectors, proofOf } from '../../data/serve';
           return (
             <li style={`--i:${i}`}>
               <a class="door" href={`/who-we-serve/${s.slug}/`}>
+                <span class="door__glyph" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={glyphs[s.slug]} />
+                </span>
                 <span class="door__word">{s.short}</span>
                 <span class="sr-only">: {s.name}.</span>
                 <span class="door__for">{s.forYou}</span>
@@ -95,6 +110,21 @@ import { serveSectors, proofOf } from '../../data/serve';
   .door:focus-visible {
     outline-color: var(--ink);
     outline-offset: 4px;
+  }
+  /* the line drawing of the business, on a sand tile that turns white when the door is washed sand */
+  .door__glyph {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: var(--sp-24);
+    border-radius: var(--r-12);
+    background: var(--sand);
+    color: var(--ink);
+    transition: background var(--t-hover) ease;
+  }
+  .door:hover .door__glyph {
+    background: var(--white);
   }
   /* the visitor's own word for their business, large */
   .door__word {
