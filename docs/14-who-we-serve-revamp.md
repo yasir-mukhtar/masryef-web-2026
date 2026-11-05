@@ -425,3 +425,26 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The moment moves only through the three middle gaps and comes back to rest in the middle.
 - At 1024 to 1279px the two halves are equal; on tablets the dome is narrower so its names keep room; on phones the four lower names sit just inside the rim and the top two above it, at 12px.
 
+---
+
+## The whole page, reviewed
+
+*An independent reviewer (Opus, high effort) read the whole page at 1440, 1024, 768 and on an iPhone 13, with and without motion: console, failed requests, sideways scrolling, layout shift, every link target, and keyboard focus.*
+
+**What the review found**
+
+- Nothing is broken: no console errors or failed requests, no sideways scrolling, layout shift close to zero, all 34 links on the page open real pages, keyboard order follows the reading order. (The footer's language links, /ar/, /uz/ and /ru/, are missing on every page of the site, not only this one.)
+- The skim test holds, relevance is clear within a second at every width, each section has its own shape on desktop, the six sectors keep one order and a consistent two-level naming (short in the hero, pills and dome; full in the doors and table), and the copy matches the data.
+- Major: the hero was not the page's strongest moment: white with grey type and one thin arc, outweighed by the orange field, and the palest hero in the site's family.
+- Major: below 1200px the table turned into six white rounded cards, which looked like the doors again and lost the field of marks.
+- Major: "one team" was said three times (the table's lede, its last row, and the close), so the close landed as a repeat.
+- Minor: Fast‑Track's note in the doors was business orange while the rest of the page marks it light blue; "six" meant both sectors and countries; "the three we hear most" claimed a ranking the data doesn't hold; on phones "Digital assets" touched the sunrise piece and the close had a large gap; two firsts shared a line in the table; Let's talk went to the plain form rather than the advisory path, unlike the About page.
+
+**What changed after it**
+
+- The hero has its picture: from 1200px the sentence keeps to eight columns and the logo's arc stands large at the right edge of the screen, in three steps (sunrise, gold, peach), facing the sentence. The arc over the lit name reads as a piece of it. It stays more than 48px clear of the words and ends above the bottom line.
+- The table stays a table down to 900px (smaller headings, and each sector's regulators under its name). Below 900px each sector stands on a hairline, with no box, and its five marks in one labelled row, so the pattern still reads; the section is about 900px shorter on phones.
+- The table keeps to proof: its lede no longer makes the cross-sector point and its last row is the marks, "11 firsts" and "A team in six countries". "Somewhere in between?" makes the point once.
+- Fast‑Track's note in its door is sky ink on sky tint; the close says "from all six sectors"; "Sound familiar?" says "three of them"; each first has its own line; both Let's talk buttons open the form on the advisory path; on phones the top names stand clear of the sunrise piece and the gap is closed.
+- Kept on purpose: the doors and the "Sound familiar?" pills both name the six, because one leads to a page and the other changes what the section shows.
+

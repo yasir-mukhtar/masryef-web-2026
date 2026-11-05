@@ -13,6 +13,7 @@
    the script, with reduced motion or ?still, the first name is lit; pointing still moves it. */
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
+import Arcs from '../polish/Arcs.astro';
 import { serveSectors } from '../../data/serve';
 
 const last = serveSectors.length - 1;
@@ -20,6 +21,18 @@ const joiner = (i: number) => (i === last ? '.' : i === last - 1 ? ' and ' : ', 
 ---
 
 <section class="who" aria-labelledby="who-title" data-who>
+  <Arcs
+    class="who__sun"
+    w={440}
+    h={600}
+    circle={{ cx: 600, cy: 300, r: 250 }}
+    light={270}
+    arcs={[
+      { gap: 0.06, t: 0.2, span: 62, paint: 'sunrise' },
+      { gap: 0.08, t: 0.14, span: 56, paint: '#FFC46B' },
+      { gap: 0.08, t: 0.1, span: 50, paint: '#FFE3C8' },
+    ]}
+  />
   <div class="container who__inner">
     <h1 class="who__h1" id="who-title">
       Shariah advice for{' '}
@@ -75,7 +88,7 @@ const joiner = (i: number) => (i === last ? '.' : i === last - 1 ? ' and ' : ', 
         six, and each has a page of its own.
       </p>
       <div class="who__ctas">
-        <Button href="/#contact">Let’s talk</Button>
+        <Button href="/?path=advisory#contact">Let’s talk</Button>
         <Button href="#sectors" variant="ghost">Find your sector</Button>
       </div>
     </div>
@@ -85,8 +98,25 @@ const joiner = (i: number) => (i === last ? '.' : i === last - 1 ? ' and ' : ', 
 <style>
   .who {
     position: relative;
+    overflow: hidden;
     background: var(--white);
     color: var(--ink);
+  }
+  /* the logo's arc, large, rising from the right edge of the screen and facing the sentence: the
+     arc that sits over the lit name is a piece of it. From 1200px only, where the sentence keeps
+     to eight columns and the group stays 48px or more clear of it */
+  .who :global(.who__sun) {
+    position: absolute;
+    right: 0;
+    top: calc(88px + var(--sp-32));
+    width: auto;
+    height: min(600px, 70%);
+    pointer-events: none;
+  }
+  @media (max-width: 1199px) {
+    .who :global(.who__sun) {
+      display: none;
+    }
   }
   .who__inner {
     padding-top: calc(88px + var(--sp-64));
@@ -97,6 +127,7 @@ const joiner = (i: number) => (i === last ? '.' : i === last - 1 ? ' and ' : ', 
   .who__h1 {
     --mist-soft: #8a91a6;
     max-width: 1140px;
+    position: relative;
     margin: 0;
     font-size: var(--fs-display);
     line-height: 1.3;
@@ -198,6 +229,11 @@ const joiner = (i: number) => (i === last ? '.' : i === last - 1 ? ' and ' : ', 
     gap: var(--sp-12);
   }
 
+  @media (min-width: 1200px) {
+    .who__h1 {
+      max-width: calc(var(--content-max) * 8 / 12);
+    }
+  }
   @media (max-width: 1023px) {
     .who__inner {
       padding-top: calc(72px + var(--sp-48));

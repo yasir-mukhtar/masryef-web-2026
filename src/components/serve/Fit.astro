@@ -38,8 +38,7 @@ const reg = (r: string) => {
     <div class="shead fit__head">
       <h2 class="t-heading" id="fit-title">One team, all six.</h2>
       <p class="t-lede">
-        Where each service fits, the firsts we have done in each sector and the regulator that matters there. A bank
-        launching a digital product, or a vendor selling to banks, works with one team.
+        Where each service fits, the firsts we have done in each sector and the regulators that matter there.
       </p>
     </div>
 
@@ -70,6 +69,7 @@ const reg = (r: string) => {
             <tr style={`--r:${i}`}>
               <th scope="row" class="grid__name">
                 <a href={`/who-we-serve/${s.slug}/`}>{s.name}</a>
+                <span class="grid__name-regs" aria-hidden="true">{s.regulators.map((r) => reg(r).name).join(' · ')}</span>
               </th>
               {cols.map((c) =>
                 fits(s, c.slug) ? (
@@ -78,13 +78,14 @@ const reg = (r: string) => {
                       <path d="M0 16C7 -4 33 -4 40 16C33 5 7 5 0 16Z" />
                     </svg>
                     <span class="grid__mark-label">{fullName(c.slug)}</span>
-                    <a class="grid__mark-link" href={href(c.slug)}>
-                      {fullName(c.slug)}
+                    <a class="grid__short" href={href(c.slug)}>
+                      {c.label}
                     </a>
                   </td>
                 ) : (
                   <td class="grid__mark grid__mark--none" data-fit="0">
                     <span class="sr-only">No</span>
+                    <span class="grid__short" aria-hidden="true">{c.label}</span>
                   </td>
                 ),
               )}
@@ -128,17 +129,13 @@ const reg = (r: string) => {
                   <path d="M0 16C7 -4 33 -4 40 16C33 5 7 5 0 16Z" />
                 </svg>
                 <span class="grid__mark-label">{fullName(c.slug)}</span>
+                <span class="grid__short" aria-hidden="true">{c.label}</span>
               </td>
             ))
           }
           <td class="grid__all-count">{firsts.length} firsts</td>
-          <td class="grid__all-count">Six countries</td>
-        </tr>
-        <tr class="grid__all-line">
-          <td colspan={cols.length + 3}>
-            One team in Kuala Lumpur, Dubai and four more countries, so a product that sits between two sectors keeps one
-            adviser from the first idea to the audit.
-            <a class="slink" href="/about/">Who we are <Icon name="arrow" size={16} /></a>
+          <td class="grid__all-count">
+            <a class="slink" href="/about/">A team in six countries <Icon name="arrow" size={16} /></a>
           </td>
         </tr>
       </tfoot>
@@ -250,7 +247,8 @@ const reg = (r: string) => {
   .grid__mark--shariah svg {
     fill: var(--sky);
   }
-  .grid__mark-link {
+  .grid__short,
+  .grid__name-regs {
     display: none;
   }
   .grid__mark-label {
@@ -278,11 +276,7 @@ const reg = (r: string) => {
     padding: 0;
     list-style: none;
   }
-  .grid__firsts ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-4) var(--sp-12);
-  }
+  .grid__firsts li + li,
   .grid__regs li + li {
     margin-top: var(--sp-4);
   }
@@ -320,12 +314,6 @@ const reg = (r: string) => {
   .grid__all-row td {
     padding-top: var(--sp-24);
   }
-  .grid__all-row th {
-    border-radius: var(--r-12) 0 0 0;
-  }
-  .grid__all-row td:last-child {
-    border-radius: 0 var(--r-12) 0 0;
-  }
   .grid__all-row .grid__mark {
     padding-top: 28px !important;
   }
@@ -334,16 +322,18 @@ const reg = (r: string) => {
     line-height: 20px;
     font-weight: 500;
   }
-  .grid__all-line td {
-    padding: var(--sp-8) var(--sp-12) var(--sp-24);
-    border-radius: 0 0 var(--r-12) var(--r-12);
-    font-size: var(--fs-body);
-    line-height: 26px;
-    color: var(--slate);
+  .grid__all-row th,
+  .grid__all-row td {
+    padding-bottom: var(--sp-24);
   }
-  .grid__all-line .slink {
+  .grid__all-row th {
+    border-radius: var(--r-12) 0 0 var(--r-12);
+  }
+  .grid__all-row td:last-child {
+    border-radius: 0 var(--r-12) var(--r-12) 0;
+  }
+  .grid__all-count .slink {
     min-height: 0;
-    margin-left: var(--sp-12);
     color: var(--ink);
   }
 
@@ -359,8 +349,48 @@ const reg = (r: string) => {
     }
   }
 
-  /* below 1024px each row becomes a card that lists only what fits */
+  /* 900 to 1199px: the same table, tighter: smaller headings, and each sector's regulators under its
+     name instead of a column of their own */
   @media (max-width: 1199px) {
+    .grid th,
+    .grid td {
+      padding-left: var(--sp-8);
+      padding-right: var(--sp-8);
+    }
+    .grid thead th {
+      font-size: var(--fs-micro);
+      line-height: 16px;
+    }
+    .grid thead th:last-child,
+    .grid__regs,
+    .grid tfoot td:last-child {
+      display: none;
+    }
+    .grid__corner {
+      width: 26%;
+    }
+    .grid__svc {
+      width: 10.4%;
+    }
+    .grid__text:nth-last-child(2) {
+      width: 22%;
+    }
+    .grid__name-regs {
+      display: block;
+      margin-top: var(--sp-4);
+      font-size: var(--fs-micro);
+      line-height: 16px;
+      font-weight: 400;
+      color: var(--mist);
+    }
+    .grid__all-row .grid__all-count:nth-last-child(2) {
+      border-radius: 0 var(--r-12) var(--r-12) 0;
+    }
+  }
+
+  /* below 900px: no boxes. Each sector stands on a hairline with its five marks in one labelled
+     row, so the table's pattern still reads, then its firsts */
+  @media (max-width: 899px) {
     .grid,
     .grid tbody,
     .grid tfoot,
@@ -373,126 +403,113 @@ const reg = (r: string) => {
     .grid thead {
       display: none;
     }
-    .grid tbody {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--card-gap);
+    .grid tr {
+      display: grid !important;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      column-gap: var(--sp-4);
+      padding: var(--sp-24) 0;
     }
     .grid tbody tr {
-      display: flex;
-      flex-wrap: wrap;
-      align-content: flex-start;
-      column-gap: var(--sp-16);
-      padding: var(--sp-24);
-      border: 1px solid var(--hairline);
-      border-radius: var(--r-24);
+      border-bottom: 1px solid var(--hairline);
     }
-    .grid tbody tr:hover {
-      background: none;
+    .grid tbody tr:first-child {
+      border-top: 1px solid var(--hairline-strong);
     }
     .grid tbody th,
-    .grid tbody td {
-      padding: 0;
+    .grid tbody td,
+    .grid tfoot th,
+    .grid tfoot td {
+      padding: 0 !important;
     }
     .grid__name {
-      flex-basis: 100%;
+      grid-column: 1 / -1;
       margin-bottom: var(--sp-16);
       font-size: var(--fs-title) !important;
       line-height: 1.25 !important;
       letter-spacing: -0.01em;
     }
-    .grid__mark.grid__mark--none {
-      display: none !important;
-    }
-    .grid__mark {
-      display: inline-flex !important;
-      align-items: center;
-      gap: var(--sp-8);
-      margin-bottom: var(--sp-8);
-    }
-    .grid__mark {
-      padding-top: 0 !important;
-    }
-    .grid__mark svg {
-      width: 24px;
-      height: 10px;
-      vertical-align: middle;
-    }
-    .grid tbody .grid__mark-link {
-      display: inline;
+    .grid__name-regs {
       font-size: var(--fs-small);
       line-height: 20px;
+      letter-spacing: 0;
+    }
+    .grid__mark {
+      display: flex !important;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--sp-8);
+    }
+    .grid__mark svg {
+      width: 32px;
+      height: 13px;
+    }
+    .grid__mark--none::after {
+      order: -1;
+      margin: 4px 0 5px;
+    }
+    .grid__short {
+      display: block;
+      font-size: var(--fs-micro);
+      line-height: 16px;
       font-weight: 500;
+      letter-spacing: 0.01em;
+      text-align: center;
+      color: var(--slate);
+    }
+    a.grid__short {
+      color: var(--ink);
       text-decoration: underline;
       text-decoration-color: var(--hairline-strong);
-      text-decoration-thickness: 1.5px;
       text-underline-offset: 3px;
     }
-    .grid__regs ul {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 var(--sp-12);
+    .grid__mark--none .grid__short {
+      color: #8a91a6;
     }
-    .grid__regs li + li {
-      margin-top: 0;
-    }
-    /* the closing row in cards: the marks in a line, then the sentence */
-    .grid__all-row {
-      display: flex !important;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--sp-12);
-      padding: var(--sp-24) var(--sp-24) var(--sp-8) !important;
-      border-radius: var(--r-24) var(--r-24) 0 0;
-    }
-    .grid__all-row th,
-    .grid__all-row td {
-      padding: 0 !important;
-      border-radius: 0 !important;
-    }
-    .grid__all-row .grid__name {
-      flex-basis: auto;
-      margin: 0 var(--sp-8) 0 0;
-    }
-    .grid__all-count {
-      display: none !important;
-    }
-    .grid__all-line {
-      padding: 0 var(--sp-24) var(--sp-24);
-      border-radius: 0 0 var(--r-24) var(--r-24);
-    }
-    .grid__all-line td {
-      padding: 0;
-    }
-    .grid__firsts,
-    .grid__regs {
-      flex-basis: 100%;
+    .grid__firsts {
+      grid-column: 1 / -1;
       margin-top: var(--sp-16);
-      padding-top: var(--sp-16) !important;
-      border-top: 1px solid var(--hairline);
     }
-    .grid__firsts::before,
-    .grid__regs::before {
-      content: attr(data-label);
+    .grid__firsts::before {
+      content: 'Firsts';
       display: block;
-      margin-bottom: var(--sp-8);
+      margin-bottom: var(--sp-4);
       font-size: var(--fs-micro);
       line-height: 16px;
       font-weight: 500;
       letter-spacing: 0.01em;
       color: var(--mist);
     }
-    .grid tfoot {
-      margin-top: var(--card-gap);
-    }
-    .grid__all-line .slink {
+    .grid__firsts ul {
       display: flex;
-      margin: var(--sp-12) 0 0;
+      flex-wrap: wrap;
+      gap: var(--sp-4) var(--sp-16);
     }
-  }
-  @media (max-width: 767px) {
-    .grid tbody {
-      grid-template-columns: 1fr;
+    .grid__firsts li + li {
+      margin-top: 0;
+    }
+    .grid__regs,
+    .grid thead th:last-child {
+      display: none !important;
+    }
+    .grid tfoot tr {
+      margin-top: var(--sp-24);
+      padding: var(--sp-24) var(--sp-16);
+      border-radius: var(--r-24);
+    }
+    .grid tfoot th {
+      grid-column: 1 / -1;
+      margin-bottom: var(--sp-16);
+    }
+    .grid__all-count {
+      grid-column: 1 / -1;
+      margin-top: var(--sp-16);
+      border-radius: 0 !important;
+    }
+    .grid__all-count:nth-last-child(2) {
+      display: none !important;
+    }
+    .grid tfoot td:last-child {
+      display: block !important;
     }
   }
 </style>

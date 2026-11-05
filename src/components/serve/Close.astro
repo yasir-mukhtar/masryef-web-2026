@@ -31,7 +31,7 @@ const names = serveSectors.map((s, i) => {
   // on phones the four lower names sit just inside the rim, so none leaves the screen; the top two
   // stay outside it, where there is room above the dome
   const pin = Math.abs(phone[i]) > 30 ? 1 : -1;
-  const m = at(phone[i], pin > 0 ? r - 30 : r + 24);
+  const m = at(phone[i], pin > 0 ? r - 30 : r + 30);
   return {
     short: s.short,
     inline: s.inline,
@@ -56,10 +56,10 @@ const REST = 2; // the gap in the middle: between funds and digital assets
       <h2 class="t-heading" id="bridge-title">Somewhere in between?</h2>
       <p class="t-lede">
         Many products cross the lines: a digital bank, a tokenised fund, software sold to Islamic banks. Tell us what you
-        are building and we will bring the right people from all six.
+        are building and we will bring the right people from all six sectors.
       </p>
       <div class="bridge__ctas">
-        <Button href="/#contact">Let’s talk</Button>
+        <Button href="/?path=advisory#contact">Let’s talk</Button>
         <Button href="mailto:info@masryef.com" variant="ghost">Email info@masryef.com</Button>
       </div>
     </div>
@@ -196,7 +196,7 @@ const REST = 2; // the gap in the middle: between funds and digital assets
   @media (max-width: 1023px) {
     .bridge__grid {
       grid-template-columns: 1fr;
-      row-gap: var(--sp-64);
+      row-gap: var(--sp-48);
     }
     .dome {
       justify-self: center;
@@ -211,7 +211,7 @@ const REST = 2; // the gap in the middle: between funds and digital assets
   }
   @media (max-width: 767px) {
     .dome {
-      margin-top: var(--sp-32);
+      margin-top: 0;
     }
     .dome__name {
       left: var(--mx);
