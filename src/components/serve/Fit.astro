@@ -1,0 +1,431 @@
+---
+/* Fit and proof, "One team, all six" (docs/14, section 4). One table: the six kinds of client down
+   the side, and across them the four advisory services and Fast-Track, then the firsts done in
+   that sector and the regulator that matters there (Figma, 1Password). Where a service fits, a
+   small logo's arc marks it in its side's colour (orange for the business side, light blue for the
+   Shariah side), so the table reads at a glance as a field of marks before any word is read
+   (Vizcom's ticks, read as a pattern). The firsts are the proof, each a link to its case study
+   (Retool, ElevenLabs). The last row stands out on sand: one team across all six (Zaro). On
+   phones each row becomes a card that lists only what fits. The moment: as the table arrives,
+   its marks draw in row by row. */
+import Icon from '../Icon.astro';
+import { serveSectors, firstShort } from '../../data/serve';
+import { serviceBy } from '../../data/site';
+
+const cols = [
+  { slug: 'strategy', label: 'Strategy', side: 'business' },
+  { slug: 'product-system-development', label: 'Product & system', side: 'business' },
+  { slug: 'shariah-endorsement', label: 'Endorsement', side: 'shariah' },
+  { slug: 'shariah-review-audit', label: 'Review & audit', side: 'shariah' },
+  { slug: 'fast-track', label: 'Fast-Track', side: 'shariah' },
+];
+const fits = (s: (typeof serveSectors)[number], col: string) =>
+  col === 'fast-track' ? s.slug === 'financing-ar-rahnu' : s.services.includes(col);
+const fullName = (col: string) => (col === 'fast-track' ? 'Fast-Track Certification' : serviceBy(col).name);
+const href = (col: string) => (col === 'fast-track' ? '/expertise/fast-track/' : `/expertise/${col}/`);
+const reg = (r: string) => {
+  const m = r.match(/^(.*?)\s*\((.*)\)$/);
+  return m ? { name: m[1], note: m[2] } : { name: r, note: '' };
+};
+---
+
+<section class="ssec fit" aria-labelledby="fit-title">
+  <div class="container">
+    <div class="shead fit__head">
+      <h2 class="t-heading" id="fit-title">One team, all six.</h2>
+      <p class="t-lede">
+        Where each service fits, the firsts we have done in each sector and the regulator that matters there. A bank
+        launching a digital product, or a vendor selling to banks, works with one team.
+      </p>
+    </div>
+
+    <table class="grid" data-fit>
+      <caption class="sr-only">
+        Which services fit each kind of client, the firsts Masryef has done in each, and the regulators that matter
+        there
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col" class="grid__corner"><span class="sr-only">Kind of client</span></th>
+          {
+            cols.map((c) => (
+              <th scope="col" class:list={['grid__svc', `grid__svc--${c.side}`]}>
+                <a href={href(c.slug)} title={fullName(c.slug)}>
+                  {c.label}
+                </a>
+              </th>
+            ))
+          }
+          <th scope="col" class="grid__text">Firsts in this sector</th>
+          <th scope="col" class="grid__text">Regulators</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          serveSectors.map((s, i) => (
+            <tr style={`--r:${i}`}>
+              <th scope="row" class="grid__name">
+                <a href={`/who-we-serve/${s.slug}/`}>{s.name}</a>
+              </th>
+              {cols.map((c) =>
+                fits(s, c.slug) ? (
+                  <td class:list={['grid__mark', `grid__mark--${c.side}`]} data-fit="1">
+                    <svg viewBox="0 0 40 16" width="40" height="16" aria-hidden="true" focusable="false">
+                      <path d="M0 16C7 -4 33 -4 40 16C33 5 7 5 0 16Z" />
+                    </svg>
+                    <span class="grid__mark-label">{fullName(c.slug)}</span>
+                  </td>
+                ) : (
+                  <td class="grid__mark grid__mark--none" data-fit="0">
+                    <span class="sr-only">No</span>
+                  </td>
+                ),
+              )}
+              <td class="grid__firsts" data-label="Firsts">
+                {s.firsts.length ? (
+                  <ul role="list">
+                    {s.firsts.map((f) => (
+                      <li>
+                        <a href={`/expertise/firsts/${f}/`}>{firstShort[f]}</a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <span class="grid__none">{s.slug === 'financing-ar-rahnu' ? 'Fast-Track is the way in' : 'Being added'}</span>
+                )}
+              </td>
+              <td class="grid__regs" data-label="Regulators">
+                <ul role="list">
+                  {s.regulators.map((r) => {
+                    const x = reg(r);
+                    return (
+                      <li>
+                        {x.name}
+                        {x.note && <span class="grid__note"> · {x.note}</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </td>
+            </tr>
+          ))
+        }
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" class="grid__name grid__all">All six</th>
+          <td colspan={cols.length + 2} class="grid__all-text">
+            One team in Kuala Lumpur, Dubai and four more countries, so a product that sits between two sectors keeps one
+            adviser from the first idea to the audit.
+            <a class="slink" href="/about/">Who we are <Icon name="arrow" size={16} /></a>
+          </td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<style>
+  .fit__head .t-heading {
+    margin: 0;
+  }
+
+  .grid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  .grid th,
+  .grid td {
+    padding: var(--sp-16) var(--sp-12);
+    text-align: left;
+    vertical-align: top;
+    font-weight: 400;
+  }
+  .grid thead th {
+    padding-top: 0;
+    padding-bottom: var(--sp-16);
+    border-bottom: 1px solid var(--hairline-strong);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+    vertical-align: top;
+  }
+  .grid__corner {
+    width: 23%;
+  }
+  .grid__svc {
+    width: 8.6%;
+    text-align: center !important;
+  }
+  .grid__text:nth-last-child(2) {
+    width: 18%;
+  }
+  .grid__text:last-child {
+    width: 16%;
+  }
+  /* a service's heading carries its side: a short rule in orange or light blue above it */
+  .grid__svc a {
+    display: inline-block;
+    padding-top: var(--sp-12);
+    border-top: 2px solid var(--logo);
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .grid__svc--shariah a {
+    border-top-color: var(--sky);
+  }
+  .grid__svc a:hover {
+    text-decoration-color: var(--tangerine);
+  }
+
+  .grid tbody tr {
+    border-bottom: 1px solid var(--hairline);
+    transition: background var(--t-hover) ease;
+  }
+  .grid tbody tr:hover {
+    background: var(--sand);
+  }
+  .grid__name {
+    font-size: var(--fs-body);
+    line-height: 24px;
+    font-weight: 500 !important;
+  }
+  .grid__name a {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .grid__name a:hover {
+    text-decoration-color: var(--tangerine);
+  }
+
+  /* the mark: the logo's arc, in the service's side colour */
+  /* marks sit on the row's first line, level with the sector's name */
+  .grid__mark {
+    text-align: center !important;
+    padding-top: 20px !important;
+  }
+  .grid__mark svg {
+    display: inline-block;
+    vertical-align: top;
+    transform-origin: 50% 100%;
+  }
+  .grid__mark--business svg {
+    fill: var(--logo);
+  }
+  .grid__mark--shariah svg {
+    fill: var(--sky);
+  }
+  .grid__mark-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .grid__mark--none::after {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 4px;
+    margin-top: 6px;
+    border-radius: 50%;
+    background: var(--hairline-strong);
+    vertical-align: top;
+  }
+
+  .grid__firsts ul,
+  .grid__regs ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .grid__firsts ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-4) var(--sp-12);
+  }
+  .grid__regs li + li {
+    margin-top: var(--sp-4);
+  }
+  .grid__firsts a {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .grid__firsts a:hover {
+    text-decoration-color: var(--tangerine);
+  }
+  .grid__regs,
+  .grid__none {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+  }
+  .grid__none {
+    color: var(--mist);
+  }
+  .grid__note {
+    color: var(--mist);
+  }
+
+  /* the last row: one team across all six, on sand */
+  .grid tfoot tr {
+    background: var(--sand);
+  }
+  .grid tfoot th,
+  .grid tfoot td {
+    padding-top: var(--sp-24);
+    padding-bottom: var(--sp-24);
+    vertical-align: middle;
+  }
+  .grid tfoot th {
+    border-radius: var(--r-12) 0 0 var(--r-12);
+  }
+  .grid tfoot td {
+    border-radius: 0 var(--r-12) var(--r-12) 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+  .grid__all-text .slink {
+    min-height: 0;
+    margin-left: var(--sp-12);
+    color: var(--ink);
+  }
+
+  /* the moment: the marks draw in row by row */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js-fit) .grid__mark svg {
+      transform: scaleX(0);
+      transition: transform var(--t-enter) var(--ease-draw);
+      transition-delay: calc(var(--r) * 90ms);
+    }
+    :global(.js-fit.is-in) .grid__mark svg {
+      transform: scaleX(1);
+    }
+  }
+
+  /* below 1024px each row becomes a card that lists only what fits */
+  @media (max-width: 1023px) {
+    .grid,
+    .grid tbody,
+    .grid tfoot,
+    .grid tr,
+    .grid th,
+    .grid td {
+      display: block;
+      width: auto !important;
+    }
+    .grid thead {
+      display: none;
+    }
+    .grid tbody {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--card-gap);
+    }
+    .grid tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      column-gap: var(--sp-16);
+      padding: var(--sp-24);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-24);
+    }
+    .grid tbody tr:hover {
+      background: none;
+    }
+    .grid tbody th,
+    .grid tbody td {
+      padding: 0;
+    }
+    .grid__name {
+      flex-basis: 100%;
+      margin-bottom: var(--sp-16);
+      font-size: var(--fs-title) !important;
+      line-height: 1.25 !important;
+      letter-spacing: -0.01em;
+    }
+    .grid__mark.grid__mark--none {
+      display: none !important;
+    }
+    .grid__mark {
+      display: inline-flex !important;
+      align-items: center;
+      gap: var(--sp-8);
+      margin-bottom: var(--sp-8);
+    }
+    .grid__mark {
+      padding-top: 0 !important;
+    }
+    .grid__mark svg {
+      width: 24px;
+      height: 10px;
+      vertical-align: middle;
+    }
+    .grid__mark-label {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+      font-size: var(--fs-small);
+      line-height: 20px;
+      font-weight: 500;
+    }
+    .grid__firsts,
+    .grid__regs {
+      flex-basis: 100%;
+      margin-top: var(--sp-16);
+      padding-top: var(--sp-16) !important;
+      border-top: 1px solid var(--hairline);
+    }
+    .grid__firsts::before,
+    .grid__regs::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: var(--sp-8);
+      font-size: var(--fs-micro);
+      line-height: 16px;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--mist);
+    }
+    .grid tfoot {
+      margin-top: var(--card-gap);
+    }
+    .grid tfoot tr {
+      padding: var(--sp-24);
+      border-radius: var(--r-24);
+    }
+    .grid tfoot th,
+    .grid tfoot td {
+      padding: 0;
+    }
+    .grid tfoot th {
+      margin-bottom: var(--sp-8);
+    }
+    .grid__all-text .slink {
+      display: flex;
+      margin: var(--sp-12) 0 0;
+    }
+  }
+  @media (max-width: 767px) {
+    .grid tbody {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

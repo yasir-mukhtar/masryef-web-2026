@@ -1,0 +1,241 @@
+---
+/* Who we serve hero, "Under the arc" (docs/14, section 1). The headline is one sentence that names
+   everyone Masryef serves, "Shariah advice for Islamic banks, fintechs, funds, digital assets,
+   Ar-Rahnu & co-ops and corporates.", at the hero's display size, each kind of client named the way
+   the visitor would name their own business, so they find it before they read anything else
+   (Amperos, Maze). One name is lit at a time and the others rest in mist, so the eye has one place
+   to land (Linear, Aurora). Over the lit name sits the logo's arc, the way it sits over "Masryef"
+   in the logo: the visitor's business, under Masryef's arc. Each name opens its sector page, and
+   the lit one's "for you if" line sits right under the sentence (Lovart). The definition and the
+   two actions share the bottom line. The moment (src/scripts/polish/serve.js): the arc draws itself
+   over each name in turn, every 3.2 seconds, and goes to whichever name the visitor points at or
+   tabs to; it stops while the visitor is on the sentence and when the hero is off screen. Without
+   the script, with reduced motion or ?still, the first name is lit; pointing still moves it. */
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { serveSectors } from '../../data/serve';
+
+const last = serveSectors.length - 1;
+const joiner = (i: number) => (i === last ? '.' : i === last - 1 ? ' and ' : ', ');
+---
+
+<section class="who" aria-labelledby="who-title" data-who>
+  <div class="container who__inner">
+    <h1 class="who__h1" id="who-title">
+      Shariah advice for{' '}
+      {
+        serveSectors.map((s, i) => (
+          <Fragment>
+            <a
+              class:list={['who__name', { 'is-lit': i === 0 }]}
+              href={`/who-we-serve/${s.slug}/`}
+              aria-describedby={`who-d-${s.slug}`}
+              data-for={s.forYou}
+              data-sector={s.name}
+              data-slug={s.slug}
+            >
+              <span class="who__w">
+                <svg class="who__arc" viewBox="0 0 200 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id={`who-sun-${i}`} x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#FFC46B" />
+                      <stop offset="0.5" stop-color="#F49830" />
+                      <stop offset="1" stop-color="#F47B20" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 24C40 -7 160 -7 200 24C160 9 40 9 0 24Z" fill={`url(#who-sun-${i})`} />
+                </svg>{s.lead ?? s.inline}
+              </span>{s.lead ? s.inline.slice(s.lead.length) : ''}
+            </a><span class="who__join">{joiner(i)}</span>
+          </Fragment>
+        ))
+      }
+    </h1>
+    {
+      serveSectors.map((s) => (
+        <span id={`who-d-${s.slug}`} hidden>
+          {s.name}. {s.forYou}
+        </span>
+      ))
+    }
+
+    <p class="who__for" aria-hidden="true">
+      <span class="who__for-text" data-who-for>
+        <span data-who-text>{serveSectors[0].forYou}</span>
+        <a class="slink" href={`/who-we-serve/${serveSectors[0].slug}/`} tabindex="-1" data-who-link>
+          <span data-who-link-text>{serveSectors[0].name}</span>
+          <Icon name="arrow" size={16} />
+        </a>
+      </span>
+    </p>
+
+    <div class="who__foot">
+      <p class="who__lede">
+        Six kinds of clients in more than ten countries, each with its own products, regulators and pace. We work in all
+        six, and each has a page of its own.
+      </p>
+      <div class="who__ctas">
+        <Button href="/#contact">Let’s talk</Button>
+        <Button href="#sectors" variant="ghost">Find your sector</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .who {
+    position: relative;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .who__inner {
+    padding-top: calc(88px + var(--sp-64));
+    padding-bottom: var(--sp-64);
+  }
+
+  /* the sentence: display size, with room between the lines for the arc to sit over a name */
+  .who__h1 {
+    --mist-soft: #8a91a6;
+    max-width: 1140px;
+    margin: 0;
+    font-size: var(--fs-display);
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    text-wrap: pretty;
+  }
+  /* the names that are not lit rest in a light mist, so the lit one stands clear of them: 3.1:1 on
+     white, enough for type this large (WCAG large text), and used only at display size */
+  .who__join {
+    color: var(--mist-soft);
+  }
+  .who__name {
+    position: relative;
+    color: var(--mist-soft);
+    white-space: nowrap;
+    transition: color var(--t-state) ease;
+  }
+  .who__name.is-lit {
+    color: var(--ink);
+  }
+  /* keyboard focus is a tangerine line under the name, so it never cuts through the arc above it */
+  .who__name:focus-visible {
+    outline: none;
+    text-decoration: underline;
+    text-decoration-color: var(--tangerine);
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.16em;
+  }
+  /* the logo's arc: as wide as the name, and as tall as the logo's own proportion allows between the
+     lines (--aw is the name's width, measured by the script) */
+  .who__arc {
+    position: absolute;
+    left: -2%;
+    bottom: 1em;
+    width: 104%;
+    height: clamp(0.2em, calc(var(--aw, 600px) * 0.065), 0.36em);
+    overflow: visible;
+    transform: scaleX(0);
+    opacity: 0;
+    transition:
+      transform var(--t-draw) var(--ease-draw),
+      opacity var(--t-state) ease;
+  }
+  .who__name.is-lit .who__arc {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  /* the lit name's "for you if", right under the sentence */
+  .who__for {
+    min-height: var(--for-h, 26px);
+    margin: var(--sp-24) 0 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+  .who__for-text {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--sp-12);
+    transition:
+      opacity var(--t-state) ease,
+      transform var(--t-state) var(--ease-arrive);
+  }
+  .who__for-text.is-swapping {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .who__for .slink {
+    min-height: 0;
+    color: var(--ink);
+  }
+
+  /* the definition and the two actions on one bottom line, under a hairline */
+  .who__foot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--sp-64);
+    align-items: center;
+    margin-top: var(--sp-64);
+    padding-top: var(--sp-32);
+    border-top: 1px solid var(--hairline);
+  }
+  .who__lede {
+    max-width: 600px;
+    margin: 0;
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .who__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-12);
+  }
+
+  @media (max-width: 1023px) {
+    .who__inner {
+      padding-top: calc(72px + var(--sp-48));
+    }
+    .who__foot {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-32);
+    }
+  }
+  @media (max-width: 767px) {
+    .who__h1 {
+      line-height: 1.36;
+    }
+    /* a name that breaks on a phone (Ar-Rahnu & co-ops) carries the arc over its first line */
+    .who__name {
+      position: static;
+      white-space: normal;
+    }
+    .who__w {
+      position: relative;
+      white-space: nowrap;
+    }
+    .who__foot {
+      margin-top: var(--sp-48);
+      padding-top: var(--sp-24);
+    }
+  }
+  @media (max-width: 599px) {
+    .who__ctas :global(.btn) {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .who__arc,
+    .who__name,
+    .who__for-text {
+      transition: none;
+    }
+  }
+</style>

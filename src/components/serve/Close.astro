@@ -1,0 +1,210 @@
+---
+/* The close, "Somewhere in between?" (docs/14, section 5), the page's bookend to the hero. On the
+   left, the question a buyer who fits no one door asks, one line saying that many products cross
+   sector lines, and the one primary action, Let's talk (Homerun, Mailchimp); email beside it for
+   those who would rather write (Biograph). On the right, the logo's arc drawn large as a dome, with
+   the six kinds of client named round its rim as the hero names them. In the hero the arc sat over
+   one name; here its sunrise piece sits in the gaps between them, the visitor between two sectors
+   (Intercom's "Need more than one solution?", made a picture). The moment (serve.js): the sunrise
+   piece steps from gap to gap once, then rests in the middle. White, not an orange field, so it is
+   not the About page's close; two-sided, not the Expertise page's centred sentence. */
+import Button from '../Button.astro';
+import { serveSectors } from '../../data/serve';
+import { lens } from '../../scripts/polish/lens.js';
+
+/* the dome: a circle whose centre sits on the horizon; names round the rim, gaps between them */
+const W = 520,
+  H = 300,
+  cx = 260,
+  cy = 292,
+  r = 210;
+const D = Math.PI / 180;
+const angles = [-72, -43, -14.5, 14.5, 43, 72];
+const phone = [-76, -50, -19, 19, 50, 76]; // spread wider on phones, where the pills are relatively larger
+const at = (deg: number, rr: number) => ({ x: cx + rr * Math.sin(deg * D), y: cy - rr * Math.cos(deg * D) });
+const rim = lens(cx, cy, r, 12, 0, 89 * D).d;
+const gaps = angles.slice(0, -1).map((a, i) => lens(cx, cy, r, 22, ((a + angles[i + 1]) / 2) * D, 11 * D).d);
+const names = serveSectors.map((s, i) => {
+  const p = at(angles[i], r + 38);
+  const m = at(phone[i], r + (Math.abs(phone[i]) < 30 ? 58 : 46));
+  return { short: s.short, inline: s.inline, x: (p.x / W) * 100, y: (p.y / H) * 100, mx: (m.x / W) * 100, my: (m.y / H) * 100 };
+});
+const between = (i: number) => `Between ${names[i].inline} and ${names[i + 1].inline}`;
+const REST = 2; // the gap in the middle: between funds and digital assets
+---
+
+<section class="ssec bridge" aria-labelledby="bridge-title">
+  <div class="container bridge__grid">
+    <div class="bridge__text">
+      <h2 class="t-heading" id="bridge-title">Somewhere in between?</h2>
+      <p class="t-lede">
+        Many products cross the lines: a digital bank, a tokenised fund, software sold to Islamic banks. Tell us what you
+        are building and we will bring the right people from all six.
+      </p>
+      <div class="bridge__ctas">
+        <Button href="/#contact">Let’s talk</Button>
+        <Button href="mailto:info@masryef.com" variant="ghost">Email info@masryef.com</Button>
+      </div>
+    </div>
+
+    <figure class="dome" aria-hidden="true" data-dome>
+      <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} focusable="false">
+        <defs>
+          <linearGradient id="dome-sun" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#FFC46B" />
+            <stop offset="0.5" stop-color="#F49830" />
+            <stop offset="1" stop-color="#F47B20" />
+          </linearGradient>
+        </defs>
+        <path class="dome__rim" d={rim} />
+        {gaps.map((d, i) => <path class:list={['dome__gap', { 'is-on': i === REST }]} d={d} data-gap={i} data-between={between(i)} />)}
+        <line class="dome__horizon" x1="0" y1={cy} x2={W} y2={cy} />
+      </svg>
+      {
+        names.map((n) => (
+          <span class="dome__name" style={`--x:${n.x.toFixed(2)}%;--y:${n.y.toFixed(2)}%;--mx:${n.mx.toFixed(2)}%;--my:${n.my.toFixed(2)}%`}>
+            {n.short}
+          </span>
+        ))
+      }
+      <p class="dome__you" data-dome-you>
+        <span class="dome__you-mark" />
+        {between(REST)}
+      </p>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .bridge__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--sp-64);
+    align-items: end;
+  }
+  .bridge__text .t-heading {
+    margin: 0;
+  }
+  .bridge__text .t-lede {
+    max-width: 480px;
+    margin: var(--head-gap) 0 0;
+  }
+  .bridge__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-12);
+    margin-top: var(--lede-to-actions);
+  }
+
+  /* the dome: the logo's arc drawn large, standing on a hairline horizon */
+  .dome {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    max-width: 620px;
+    justify-self: end;
+  }
+  .dome svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .dome__rim {
+    fill: var(--gold);
+  }
+  .dome__horizon {
+    stroke: var(--hairline-strong);
+    stroke-width: 1;
+  }
+  .dome__gap {
+    fill: url(#dome-sun);
+    opacity: 0;
+    transition: opacity var(--t-enter) var(--ease-arrive);
+  }
+  .dome__gap.is-on {
+    opacity: 1;
+  }
+  /* the names round the rim, as pills, centred on their point */
+  .dome__name {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    transform: translate(-50%, -50%);
+    padding: 6px 12px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-pill);
+    background: var(--white);
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    color: var(--slate);
+  }
+
+  /* inside the dome, under the lit gap: which two it sits between */
+  .dome__you {
+    position: absolute;
+    left: 50%;
+    top: 52%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    margin: 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--rust);
+    transition: opacity var(--t-state) ease;
+  }
+  .dome__you-mark {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--sunrise);
+  }
+  .dome__you.is-swapping {
+    opacity: 0;
+  }
+
+  @media (max-width: 1023px) {
+    .bridge__grid {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-64);
+    }
+    .dome {
+      justify-self: center;
+    }
+  }
+  @media (max-width: 599px) {
+    .bridge__ctas :global(.btn) {
+      width: 100%;
+      justify-content: center;
+    }
+    .dome {
+      width: calc(100% - 64px);
+      margin-inline: auto;
+    }
+    .dome__you {
+      top: 56%;
+      font-size: var(--fs-micro);
+      white-space: normal;
+      width: 70%;
+      justify-content: center;
+      text-align: center;
+    }
+    .dome {
+      margin-top: var(--sp-32);
+    }
+    .dome__name {
+      left: var(--mx);
+      top: var(--my);
+      padding: 4px 8px;
+      font-size: 11px;
+      line-height: 14px;
+    }
+  }
+</style>
