@@ -84,7 +84,7 @@ Retired: loose rings, arcs with round ends, quarter discs, pills and striped dis
 4. **Big or small, nothing in between.** A shape is either large (at least 40% of the section's height) or a small marker.
 5. **Flat.** One colour or the sunrise gradient, crisp edges, no blur and no glow.
 
-**One exception, the logo lockup** (Expertise hero, docs/13): the logo's arc over a line of type, in the logo's own proportions (about five times as wide as it is tall, spanning the words). It belongs to the type it stands over, the way the logo's arc belongs to the name, so it may float above that type and sit between the size steps. On the Expertise hero it is engraved: the lens drawn as fine arcs of circles that all pass through its two tips, the outer one heaviest and each inner one a step lighter, in the sunrise. A hero only, and once per page.
+**One exception, the logo lockup** (Expertise hero, docs/13): the logo's arc over a line of type, in the logo's own proportions (about five times as wide as it is tall, spanning the words). It belongs to the type it stands over, the way the logo's arc belongs to the name, so it may float above that type and sit between the size steps. On the Expertise hero it is engraved: the crescent drawn as fine arcs of circles that all pass through its two tips (one strong outer route, hairlines inside, each a step lighter, in the sunrise) over a faint flat tint of the crescent, 12% of its width thick in the middle so the engraving has room. A hero only, and once per page.
 
 ## Motion
 

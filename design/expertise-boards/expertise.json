@@ -177,10 +177,10 @@
       ],
       "design": {
         "name": "Every route",
-        "summary": "The headline is set like the logo's wordmark and the logo's arc spans it, now engraved: twenty fine routes, arcs of circles that all leave the same orange point (where the work starts, the business side) and land on the same light blue point (where the certificate lands, the Shariah side). Together they fill the lens between the flattest route and the logo's own curve; the outer route is the heaviest and brightest, each inner one a step lighter, the way the arc repeats in lighter steps. One picture: many products, one start and one finish, drawn like the fine engraving on a certificate. It is still the short, centred lockup, so the firsts begin in the first screen, and it shares nothing with the home's globe or the About page's letters. The moment: the routes are drawn from the concept to the certificate, then the light blue point lands.",
+        "summary": "The headline is set like the logo's wordmark and the logo's arc spans it, in the logo's proportion, now engraved: fifteen fine routes, arcs of circles that all leave the same orange point (where the work starts, the business side) and land on the same light blue point (where the certificate lands, the Shariah side). They fill the logo's crescent over a faint flat tint of the crescent itself: one strong outer route, hairlines inside, each a step lighter. One picture: many products, one start and one finish, drawn like the fine engraving on a certificate. It is still the short, centred lockup, so the firsts begin in the first screen, and it shares nothing with the home's globe, its concentric rings or the About page's letters. The moment: every route is drawn at once from the concept to the certificate, then the light blue point lands.",
         "recipe": [
           [
-            "The lens between two circles, drawn in fine lines",
+            "The logo's crescent engraved: fine arcs inside the lens, not under it",
             "Linear (Method page)"
           ],
           [
@@ -192,7 +192,7 @@
             "Linear (product page)"
           ],
           [
-            "Many fine lines, the outer heaviest and each inner one lighter, like an engraving",
+            "One strong outer route and hairlines inside, each a step lighter, like an engraving",
             "Spade, the arc's lighter steps"
           ],
           [
@@ -210,23 +210,21 @@
         ]
       },
       "critique": {
-        "by": "On the first design (the critique of the new one follows): An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1024, 768, 390 and 360px, with and without motion and without JavaScript, and traced the opening frame by frame.",
+        "by": "An independent reviewer (Opus, high effort) checked the live page at 1440, 1199, 1024, 768, 390 and 320px, with motion and with ?still, with zoomed crops of both ends, against the six references and the home and About heroes.",
         "found": [
-          "The hero meets the brief: short, tied to the logo, clear of the home and About heroes, one primary action. Points sit exactly 48px above the headline (32px on phones), nothing overflows, and both buttons fit the first screen on phones.",
-          "Blocker: the arc never drew. Its clip went from a value to 'none', which can't be animated, so the arc appeared at once and only the light blue point moved.",
-          "Major: at desktop widths the arc stood on 'concept' and 'certificate' and so sat 80px right of centre, reading as a misplaced logo; the link between point and word was too subtle to see. Without JavaScript, centred over the whole headline, it looked better.",
-          "Major: between about 1000 and 1100px the 76px headline wrapped, and the light blue point landed over 'concept'.",
-          "Minor: as written, the shape rules forbid an arc that floats and sits between the size steps; the logo lockup needs a named exception.",
-          "Minor: the light blue destination point was the weakest mark (2.9:1 on white) and touched the arc's tangerine tip.",
-          "Minor, sitewide: the menu's Let's talk and the hero's make two primary buttons in the first screen, as on About."
+          "The figure is now the first thing seen at 1440, but the first version was the same idea with more lines: twenty routes rising from almost flat to the logo's curve filled a dome, not the logo's crescent, and at a glance it read as a striped dome or a rainbow.",
+          "Major: the dome had lost the logo's lens (about 20% of its width thick) and looked like the home page's striped concentric half-rings; Linear's Method page hatches inside the lens, not under it.",
+          "Major: twenty round-capped strokes piled up at the two points; the right end became a dark orange blob and the left a pale loose wedge.",
+          "Major: the thinning below 1200px kept the top two routes, so the top line looked doubled.",
+          "Major: the opening was one mask sliding across with a straight slanted front, a sweep rather than drawing.",
+          "Minor: at 1440x900 the next heading ended at 904px, cut by the fold; the faintest routes almost vanished; the points disappeared in high-contrast modes."
         ],
         "changed": [
-          "The arc is drawn: a pen stroke along its own circle reveals it from the orange foot to the light blue one in 1.2s, so the drawing front stays square to the curve; the light blue point lands at 1.5s.",
-          "The arc spans the whole headline again, centred like the logo's arc over the name; when the headline wraps, the script narrows it to the lines of type.",
-          "Between 768 and 1199px the centred hero has 64px side margins, so the headline stays on one line down to about 1010px.",
-          "Both points have a thin white ring, so each reads as its own landing.",
-          "docs/09 now names the logo lockup as the one exception to the shape rules: an arc over a line of type, in the logo's proportions, in a hero only.",
-          "Kept on purpose: the menu's Let's talk stays; it is the same on every page."
+          "The routes fill only the logo's crescent (4.9 times as wide as tall, 12% of its width thick in the middle, a little fuller than the logo's 8% so the engraving has room), over a faint flat tint of the crescent, so the logo's silhouette reads at a glance.",
+          "Fifteen routes: one strong outer route (2.6px) and 1px hairlines inside at 0.5 to 0.95 opacity; flat ends, every route stopping just short of the points, and a 3px white ring around each point.",
+          "Below 1200px every other route, counted from the outer one, is left out, so eight evenly spaced routes remain.",
+          "Every route is drawn at once on its own stroke, leaving the orange point together and arriving together; then the tint and the light blue point land, and the dashes are dropped.",
+          "The figure is back to 854 by 178px at 1440, so the firsts heading ends at 893px, inside the first screen; the figure keeps its colours in high-contrast modes."
         ]
       },
       "history": "First design (replaced at the designer's request, who found its focal point too plain): one solid sunrise arc over the headline, on an orange and a light blue point; its references were Linear, Giga, beehiiv, Intercom, Daylight, TheyDo.",

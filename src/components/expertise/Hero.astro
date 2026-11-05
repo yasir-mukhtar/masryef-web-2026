@@ -1,43 +1,52 @@
 ---
-/* Expertise hero (docs/13, section 1): "From concept to certificate." under the logo's arc, drawn
-   as every route between its two ends. The figure spans the headline the way the logo's arc spans
-   the name, and it is engraved: twenty fine routes, all leaving the same orange point (the concept,
-   where the work starts, the business side) and landing on the same light blue point (the
-   certificate, the Shariah side). Together they fill the lens between the flattest route and the
-   logo's own curve, the outer route heaviest and brightest and each one inside a step lighter, the
-   way the arc repeats in lighter steps. One picture: many products, one start and one finish, drawn
-   like the fine engraving on a certificate. The hero is short on purpose, so the firsts begin inside
-   the first screen. The moment: the routes draw from the concept to the certificate as the page
-   opens, then the light blue point lands (src/scripts/polish/expertise.js). Without the script, with
-   ?still or with reduced motion it shows its final state. */
+/* Expertise hero (docs/13, section 1): "From concept to certificate." under the logo's arc,
+   engraved. The arc spans the headline the way the logo's arc spans the name, in the logo's
+   proportion, and it is drawn as every route between its two ends: fine arcs of circles that all
+   leave the same orange point (the concept, where the work starts, the business side) and land on
+   the same light blue point (the certificate, the Shariah side). They fill the logo's crescent,
+   one strong outer route and hairlines inside, each a step lighter, over a faint flat tint of the
+   crescent itself. One picture: many products, one start and one finish, drawn like the fine
+   engraving on a certificate. The hero is short on purpose, so the firsts begin inside the first
+   screen. The moment: every route is drawn at once from the concept to the certificate as the page
+   opens, then the light blue point lands (src/scripts/polish/expertise.js). Without the script,
+   with ?still or with reduced motion it shows its final state. */
 import Button from '../Button.astro';
 
-// the routes: arcs of circles through the two tips, W apart on the baseline, rising from IN (the
-// flattest) to OUT (the logo's proportion, about 4.6 times as wide as tall), a little closer
-// together near the ground; the outer ones heavier and brighter. Every other inner route is minor,
-// left out on phones where the figure is small.
+// the engraving: arcs of circles through the two tips, W apart on the baseline, from IN (the inner
+// edge) to OUT (the logo's outer curve, 4.9 times as wide as tall). The crescent between them is 12%
+// of the width at the middle, a little fuller than the logo's 8% so the engraving has room. Routes
+// stop TRIM short of the tips, where the points sit, so the lines never pile up there. Counted from
+// the outer route, every other one is minor, left out below 1200px where the figure is half the size.
 const W = 1000;
-const N = 20;
-const IN = 18;
-const OUT = 217;
+const N = 15;
+const OUT = 204;
+const IN = OUT - 120;
 const PAD = 4;
 const H = OUT + PAD;
+const TRIM = 16;
 const f = (n: number) => n.toFixed(2);
+const radius = (rise: number) => ((W / 2) ** 2 + rise ** 2) / (2 * rise);
+const route = (rise: number, trim: number) => {
+  const r = radius(rise);
+  const cy = H - rise + r;
+  const a = Math.asin(W / 2 / r) - trim / r;
+  const at = (t: number) => [W / 2 + r * Math.sin(t), cy - r * Math.cos(t)];
+  const [x1, y1] = at(-a);
+  const [x2, y2] = at(a);
+  return `M${f(x1)} ${f(y1)}A${f(r)} ${f(r)} 0 0 1 ${f(x2)} ${f(y2)}`;
+};
 const routes = Array.from({ length: N }, (_, i) => {
   const u = i / (N - 1);
-  const rise = IN + (OUT - IN) * Math.pow(u, 1.1);
-  const r = ((W / 2) ** 2 + rise ** 2) / (2 * rise);
+  const outer = i === N - 1;
   return {
-    d: `M0 ${H}A${f(r)} ${f(r)} 0 0 1 ${W} ${H}`,
-    width: f(0.9 + 1.3 * u * u),
-    opacity: f(0.35 + 0.65 * Math.pow(u, 1.2)),
-    minor: i % 2 === 1 && i !== N - 1,
+    d: route(IN + (OUT - IN) * u, TRIM),
+    width: outer ? '2.6' : '1',
+    opacity: outer ? '1' : f(0.5 + 0.45 * u),
+    minor: (N - 1 - i) % 2 === 1,
   };
 });
-// the pen that draws them: one wide stroke along the outer route, from the concept to the
-// certificate, so the drawing front stays square to the curve and covers every route beneath it
-const pen = routes[N - 1].d;
-const PEN = 2 * (OUT - IN + 24);
+// the tint: the crescent itself, between the inner and the outer curve, tip to tip
+const tint = `M0 ${H}A${f(radius(OUT))} ${f(radius(OUT))} 0 0 1 ${W} ${H}A${f(radius(IN))} ${f(radius(IN))} 0 0 0 0 ${H}Z`;
 ---
 
 <script is:inline>
@@ -48,7 +57,7 @@ const PEN = 2 * (OUT - IN + 24);
     document.documentElement.classList.add('js-motion');
     setTimeout(function () {
       var h = document.querySelector('[data-xhero]');
-      if (h) h.classList.add('is-open');
+      if (h) h.classList.add('is-open', 'is-drawn');
     }, 3000);
   })();
 </script>
@@ -64,18 +73,9 @@ const PEN = 2 * (OUT - IN + 24);
               <stop offset="0.5" stop-color="#F49830"></stop>
               <stop offset="1" stop-color="#F47B20"></stop>
             </linearGradient>
-            <mask
-              id="xhero-pen"
-              maskUnits="userSpaceOnUse"
-              x={-PEN}
-              y={-PEN}
-              width={W + 2 * PEN}
-              height={H + 2 * PEN}
-            >
-              <path class="xhero__pen" d={pen} stroke="#fff" stroke-width={PEN} fill="none" pathLength="1"></path>
-            </mask>
           </defs>
-          <g class="xhero__routes" mask="url(#xhero-pen)" stroke="url(#xhero-sunrise)" stroke-linecap="round">
+          <path class="xhero__tint" d={tint} fill="url(#xhero-sunrise)" fill-opacity="0.1"></path>
+          <g stroke="url(#xhero-sunrise)">
             {
               routes.map((r) => (
                 <path
@@ -84,6 +84,7 @@ const PEN = 2 * (OUT - IN + 24);
                   stroke-width={r.width}
                   stroke-opacity={r.opacity}
                   vector-effect="non-scaling-stroke"
+                  pathLength="1"
                 />
               ))
             }
@@ -138,6 +139,7 @@ const PEN = 2 * (OUT - IN + 24);
     max-width: 100%;
     margin: 0 auto var(--sp-48);
     font-size: var(--fs-display);
+    forced-color-adjust: none; /* a picture: keep its colours in high-contrast modes */
   }
   .xhero__arc svg {
     display: block;
@@ -153,7 +155,7 @@ const PEN = 2 * (OUT - IN + 24);
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    box-shadow: 0 0 0 2px var(--white); /* a thin white gap, so each point reads as its own landing */
+    box-shadow: 0 0 0 3px var(--white); /* a white gap, so each point reads as its own landing */
     transform: translate(-50%, 50%);
   }
   .xhero__point--start {
@@ -195,15 +197,22 @@ const PEN = 2 * (OUT - IN + 24);
     margin-top: var(--lede-to-actions);
   }
 
-  /* the opening, only when the script plays it: the arc draws from its left foot to its right,
-     then the light blue point lands */
-  :global(.js-motion) [data-xhero] .xhero__pen {
+  /* the opening, only when the script plays it: every route is drawn at once from the concept to the
+     certificate, then the tint and the light blue point land. Once drawn (is-drawn), the dashes are
+     dropped, so the final state never depends on them */
+  :global(.js-motion) [data-xhero]:not(.is-drawn) .xhero__route {
     stroke-dasharray: 1 1;
     stroke-dashoffset: 0;
     transition: stroke-dashoffset var(--t-draw) var(--ease-draw) 200ms;
   }
-  :global(.js-motion) [data-xhero]:not(.is-open) .xhero__pen {
+  :global(.js-motion) [data-xhero]:not(.is-open) .xhero__route {
     stroke-dashoffset: 1;
+  }
+  :global(.js-motion) [data-xhero] .xhero__tint {
+    transition: opacity var(--t-state) ease 1150ms;
+  }
+  :global(.js-motion) [data-xhero]:not(.is-open) .xhero__tint {
+    opacity: 0;
   }
   :global(.js-motion) [data-xhero]:not(.is-open) .xhero__point--end {
     transform: translate(-50%, 50%) scale(0);

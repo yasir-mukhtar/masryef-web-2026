@@ -3,13 +3,21 @@
 
 const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* 1 · Hero. The arc spans the headline the way the logo's arc spans the name, sized by the layout
-   alone (two set lines below 1200px, Hero.astro). Once the fonts are in, the arc draws from its left
-   foot to its right and the light blue point lands (the CSS in Hero.astro). */
+/* 1 · Hero. The engraved arc spans the headline the way the logo's arc spans the name, sized by the
+   layout alone (two set lines below 1200px, Hero.astro). Once the fonts are in, every route is drawn
+   at once from the concept to the certificate and the light blue point lands; then the drawing's
+   dashes are dropped (is-drawn), so the final state never depends on them (the CSS in Hero.astro). */
 const hero = document.querySelector('[data-xhero]');
 if (hero && !still) {
   const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  ready.then(() => requestAnimationFrame(() => requestAnimationFrame(() => hero.classList.add('is-open'))));
+  ready.then(() =>
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        hero.classList.add('is-open');
+        setTimeout(() => hero.classList.add('is-drawn'), 1700);
+      }),
+    ),
+  );
 }
 
 /* 2 · Our firsts. The filter and its count line work without the script (radio buttons and :has()
