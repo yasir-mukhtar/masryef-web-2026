@@ -2,6 +2,10 @@
 
 The Who we serve page at [b-masryef.luncur.in/who-we-serve/](https://b-masryef.luncur.in/who-we-serve/) is the hub of the six sector pages (site plan, [10](10-site-ia-v2.md), section 6.4). Before this round it was a low-fidelity wireframe: a heading ("Pick the one closest to you."), six grey cards and a grey call to action. This round keeps the plan's content and gives the page a job, a story and a design of its own, section by section, the same way the About page ([12](12-about-revamp.md)) and the Expertise page ([13](13-expertise-revamp.md)) were done.
 
+After the first preview the client asked for a second round: the logo's arc only once (in the close), a hero headline the size of the other pages' heroes, ticks in the table, and a review of the whole design against the benchmark. Each section below describes the design as it is now, then what round 1 was and what changed; [Round 2](#round-2-the-clients-review) sums it up.
+
+**In Figma** (the Masryef file): page **11.00** holds this brief; pages **11.01** to **11.05** hold one section each: the brief, the references, what makes them good, the design, the client's review and the critiques on the left, and the section from the code (desktop, round 1 where it changed, and phone) on the right.
+
 The Mobbin images are third-party, so they are not committed; every reference keeps its Mobbin link.
 
 ## The page
@@ -36,9 +40,10 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 **What must be true for the whole page: delivery.**
 
 - **Relevance in the first screen.** A visitor sees their own kind of business, by name, before they read a sentence. The hero is the most compelling moment on the page.
+- The hero's headline is the heading size the other pages' heroes use (48px), so it never competes with the home page's.
 - **Skim test.** Reading only each section's focal point tells the whole story: you're here → pick yours → we know your problem → we've done it, and we know your regulator → talk to us.
 - Every section has its own layout and its own focal point. None repeats another section's composition, or a home, About or Expertise section's layout (in particular, not the home page's six orange accordion panels, the About page's list-of-names-with-a-card, or Expertise's rows of firsts).
-- It belongs to skin B on the polish rules ([09](09-polish-rules.md)): a white page, ink type in Inter Tight, the orange family, the logo's arc as the one shape family, hairlines and pills, the polish type sizes, spacing and corners.
+- It belongs to skin B on the polish rules ([09](09-polish-rules.md)): a white page, ink type in Inter Tight, the orange family, hairlines and pills, the polish type sizes, spacing and corners. The logo's arc appears once, as the close's picture; everywhere else the page speaks with type, colour and plain marks.
 - The colour code holds: orange for the business side (strategy, building the product), light blue for the Shariah side (the certificate, review and audit).
 - Rhythm: quiet and bold sections take turns. At most two orange fields, never next to each other.
 - One primary action on every screen: Let's talk. Every sector links to its own page.
@@ -48,10 +53,10 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 | # | Section | The visitor asks | Focal point |
 |---|---|---|---|
-| 1 | Hero | Is Masryef for someone like me? | The visitor's own business, named, in the page's one big picture. |
-| 2 | Six sectors | Which one am I, and where do I go? | Six doors, each one recognisable at a glance. |
+| 1 | Hero | Is Masryef for someone like me? | The visitor's own business, named: the lit name in the sentence, and its words lit in the panel beside it. |
+| 2 | Six sectors | Which one am I, and where do I go? | Six doors, each one recognisable at a glance: the visitor's own word, a small drawing, one proof. |
 | 3 | Your challenges | Do you understand my problem? | The problem, stated in the buyer's own words, large. |
-| 4 | Fit and proof | What would you do for me, and have you done it before? | One table of six sectors, read as a field of marks: where each service fits, and where the firsts are. |
+| 4 | Fit and proof | What would you do for me, and have you done it before? | One table of six sectors, read as a pattern of ticks: where each service fits, and where the firsts are. |
 | 5 | Close | I don't fit neatly. What now? | One clear next step, Let's talk, for the in-between buyer. |
 
 ---
@@ -61,7 +66,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **Job:** Make every kind of buyer find their own business on the page before they read a sentence, and set up the rest of the page: you're here, and there's a page for you.
 
-**Focal point:** The visitor's own business, named, in the page's one big picture.
+**Focal point:** The visitor's own business, named: the lit name in the sentence, and its words lit in the panel beside it.
 
 **Before this round:** "Pick the one closest to you." over a one-line lede. It asks the visitor to do the work, names no one, and the six sectors only appear below the first screen, in grey cards.
 
@@ -76,7 +81,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 - The names are the biggest thing on the screen, and a visitor finds theirs in about three seconds.
 - One name stands out at a time, so the eye has a place to land and the six don't blur into a list.
-- It is unmistakably Masryef: the logo's arc is part of the picture.
+- It is unmistakably Masryef: the brand's orange marks the lit client, in the brand's type (round 1 used the logo's arc; round 2 keeps the arc for the close).
 - It is not the home hero (no globe, no sky), not the About hero (no Arabic letters) and not the Expertise hero (no engraved routes over a centred wordmark).
 - Every name is a link to its sector page, and a keyboard or screen reader gets the whole sentence.
 - On a phone the sentence still reads first, and no name breaks in the middle.
@@ -87,10 +92,10 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 |---|---|---|---|---|---|
 | 1 | Amperos | A centred serif headline, "Built for your specialty", and one line under it: "We know the payors, denial patterns, and collections complexity that define your world." | It speaks to the reader as one of a kind, and proves it with the reader's own words for their problems, not the seller's words for its product. | Name the visitor's world in their words. | [Open on Mobbin](https://mobbin.com/sites/sections/482dc765-0fbb-4212-8b79-83bdd1930a2b) |
 | 2 | Maze | A field of large white pills on lime, each naming one thing the product does ("Interview clips", "AI moderator", "Prototype testing"), in two rows that run sideways. | The reader scans a vocabulary and stops at the word they use; the words do the persuading, at a size that can be read across a room. | The names of the clients' businesses are the picture. | [Open on Mobbin](https://mobbin.com/sites/sections/fe0015a5-5f19-4189-a3cb-fb499bf3031e) |
-| 3 | Linear | "Meet our customers", centred on a dark page, over a faint arc of light like a horizon, with "From next-gen startups … to established greats" as the line under it. | The arc gives the whole range of customers one shape, and the line names the two ends of the range. | One arc over the whole range of clients. | [Open on Mobbin](https://mobbin.com/sites/sections/be38879c-76c1-4eac-891f-61f1bb330704) |
+| 3 | Linear | "Meet our customers", centred on a dark page, over a faint arc of light like a horizon, with "From next-gen startups … to established greats" as the line under it. | The arc gives the whole range of customers one shape, and the line names the two ends of the range. | One shape holds the whole range: one panel holds every client's words. | [Open on Mobbin](https://mobbin.com/sites/sections/be38879c-76c1-4eac-891f-61f1bb330704) |
 | 4 | Aurora | "Coming together across" in navy and the next word, "engineering", in bright blue, with small photos round it. The blue word changes. | Colour lifts the one word that changes, so the eye reads the constant part once and then follows the word. | One name lit at a time inside a sentence that stays. | [Open on Mobbin](https://mobbin.com/sites/sections/67805fd8-a745-4bd0-a9c4-f27f2b3730c7) |
 | 5 | Lovart | "Built for various professionals", a stack of photos, and under it one profession, "Marketers ↗", as a link with one line on what they get. | The audience is named as a link and given one sentence of its own, so naming it is also the way in. | Every name is a link; the lit one gets its own line. | [Open on Mobbin](https://mobbin.com/sites/sections/ed5de920-551e-4cbf-a82c-1e1c960c540e) |
-| 6 | TinyWins | Six light grey words ("Radiant", "Happy", "Committed", "Immersed", "Elevated", "Restored") set on a circle, in the middle of a white screen. | A few words placed on one curve read as one idea, not a list; the shape holds them together. | Words and the arc belong together. | [Open on Mobbin](https://mobbin.com/sites/sections/faea2177-48c8-4af1-9acb-7853910ea9bf) |
+| 6 | TinyWins | Six light grey words ("Radiant", "Happy", "Committed", "Immersed", "Elevated", "Restored") set on a circle, in the middle of a white screen. | A few words placed on one curve read as one idea, not a list; the shape holds them together. | A few words gathered in one place read as one idea, not a list. | [Open on Mobbin](https://mobbin.com/sites/sections/faea2177-48c8-4af1-9acb-7853910ea9bf) |
 
 **What makes them good**
 
@@ -99,21 +104,38 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Naming is the way in.** Lovart turns the named audience into the link.
 - **A shape holds the range.** Linear's horizon and TinyWins' circle make a range of people read as one group.
 
-**The design: Under the arc.** The headline is one sentence that names everyone Masryef serves, at the hero's display size: "Shariah advice for Islamic banks, fintechs, funds, digital assets, Ar‑Rahnu & co‑ops and corporates." The first words are ink; the six names rest in mist, and one at a time is lit in ink with the logo's arc over it, the way the arc sits over "Masryef" in the logo. Under the sentence, the lit name's "for you if" line and a link to its page. Under a hairline, the definition and the two actions share the bottom line. The moment: every 3.2 seconds the arc draws itself over the next name and the line under the sentence changes with it; pointing at a name or tabbing to it moves the arc there at once and pauses the round.
+**The design: Find your business.** The headline is one sentence that names everyone Masryef serves, at the page's heading size (48px, the size of the Academy page's hero heading): "Shariah advice for Islamic banks, fintechs, funds, digital assets, Ar‑Rahnu & co‑ops and corporates." The six names rest in mist; one at a time is lit in ink, with a gold marker drawn under it. Beside the sentence, a sand panel, "What our clients run and build", lists the words each kind of client uses for its own business, one group per kind, in the sentence's order (Islamic windows, digital banks, takaful; P2P, crowdfunding, BNPL…; asset managers, private credit…; exchanges, IEO platforms…; credit companies, Ar‑Rahnu operators…; core-banking and software vendors). The lit name's group turns the logo's orange, so the sentence and the panel point at the same client, and each group opens its sector page. Below 1280px the panel moves under the sentence. The moment: every 3.2 seconds the next name and its group light, once through the six, then the first rests lit; pointing at a name or a group lights it at once.
 
 | Part of the design | From |
 |---|---|
-| The clients' own names as the headline | Amperos, Maze |
-| One name lit in ink, the rest in mist | Aurora |
-| The logo's arc over the lit name | Linear, TinyWins; the logo itself |
-| Each name a link, the lit one with its "for you if" line | Lovart |
-| Definition and actions on one bottom line under a hairline | The About hero's bottom line, kept as a small pattern |
+| The clients' own names as the headline | Amperos |
+| One name lit in ink, the rest in mist, a marker under it | Aurora |
+| What each kind of client runs and builds, as a field of their own words | Maze, Square |
+| One panel holds every client's words, grouped in the sentence's order | Linear, TinyWins |
+| Each name, and each group of words, a link to its page | Lovart |
 
-**How it fits the page:** The hero turns the logo into a pointer: the arc over "Masryef" becomes the arc over the visitor's business. It is typographic like the About hero, but a sentence, not a name; and it shares nothing with the home globe or the Expertise routes.
+**How it fits the page:** The hero lights one name and its words; the close lights the two names either side of a gap. It is typographic like the About hero, but a sentence and a field of words, not a name; and it shares nothing with the home page's globe or the Expertise page's routes.
 
 **To confirm with Masryef:**
 
 - The short names: "Islamic banks" stands for banks and Islamic financial institutions, takaful included; "corporates" includes technology providers; "digital assets" stands for exchanges, IEO platforms and tokenisation.
+
+**Round 1 was:** Under the arc: the sentence at the hero's display size (76px), with the logo's arc drawn over the lit name and, from 1200px, a large group of the logo's arcs at the right edge of the screen.
+
+**Round 2: what the client asked**
+
+- The arcs are overused and annoying: keep the arc only in the close, and find another solution here.
+- The headline feels too big and competes with the home page: make it about the size of the Academy page's hero heading.
+- Review the whole design against the benchmark and improve it.
+
+**What changed in round 2**
+
+- The headline is 48px (34px on phones), the Academy hero heading's size and every section heading's.
+- No arc: the lit name is ink with a gold marker drawn under it.
+- With a smaller headline the hero needed a picture, and the strongest hero reference was Maze's field of the buyer's own words: so a panel beside the sentence lists what each kind of client runs and builds, and the lit name's words light with it.
+- The round 2 review found that the panel's first version (an orange field with each sector's words scattered, and dark pills like the tabs in "Sound familiar?") took the focus from the sentence, read as a tag cloud and repeated "Sound familiar?"'s look. The panel is now sand, with one group per kind of client in the sentence's order and only the lit group in orange; words that restated a sector's name ("Islamic banks and windows", "Fund and asset managers", "Corporates entering Islamic finance") became the words that add something ("Islamic windows", "Asset managers") or were left out; each group opens its sector page.
+- Below 1280px the panel moves under the sentence, where two columns had made it a narrow tower; the sentence and the panel start on one line.
+- The "for you if" line under the sentence is gone (the doors carry it for all six); each name still carries it for screen readers.
 
 **Design critique** (An independent reviewer (Opus, high effort) checked the code and the page at 1440, 1280, 1024, 768, 390 and 360px, by pointer, keyboard, with reduced motion and with `?still`.)
 
@@ -144,7 +166,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **Job:** Give each of the six kinds of client a clear way in to its own page, and let a buyer recognise themselves by their product, not only by a sector name.
 
-**Focal point:** Six doors, each one recognisable at a glance.
+**Focal point:** Six doors, each one recognisable at a glance: the visitor's own word, a small drawing, one proof.
 
 **Before this round:** Six grey cards with a name and a "for you if" sentence, in a plain grid. They worked as links but looked like a placeholder, and the buyer had to read a sentence to recognise themselves.
 
@@ -169,10 +191,10 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 |---|---|---|---|---|---|
 | 1 | Spade | "Built for every layer of modern finance" on the left, and two tall cards on the right, "[FINTECHS]" and "[BANKS]", each with a one-line promise, a "Learn more" link and its own engraved drawing. | A finance brand gives each kind of client the same card and one drawing in one style, so the set looks deliberate and each card is still its own. | One shape, repeated, for every kind of client. | [Open on Mobbin](https://mobbin.com/sites/sections/24be4dcb-f6d5-4d86-96fb-eac6eb912911) |
 | 2 | Giga | "Support that speaks every vertical" over a row of dark cards (Fintech, Banking, Technology, Retail, Telecom), each with one short line in that industry's own terms; the pointed card brightens and gains an arrow. | Each card speaks in its industry's words, and pointing at one lights it, so the row feels alive without moving. | Each door in the buyer's own vocabulary; pointing lights it. | [Open on Mobbin](https://mobbin.com/sites/sections/3d319855-f6a3-4f40-ab76-cf4cc860b765) |
-| 3 | Square | "Created for all types of community staples": five photo cards (Clothing, Home & gift, Wine & liquor…) and, under them, a running line of more kinds of shop (Arts & crafts, Pet shops, Book stores…). | The big categories are doors, and the long tail of sub-types is shown as plain words, so a shop that isn't a category still finds itself. | The products each sector covers, as small words under its name. | [Open on Mobbin](https://mobbin.com/sites/sections/d2ad9c26-9acf-4f2a-b735-fe3652bff0f7) |
-| 4 | Square | "Keep your business growing": one wide card for Food + Beverage with "450,000+ food and beverage sellers using Square globally", and narrow cards for Retail, Beauty and Services. | One fact inside the door tells the reader this category is real business, not a marketing label. | One door carries the fact that matters most to its buyer: Fast-Track's 3 days. | [Open on Mobbin](https://mobbin.com/sites/sections/fbd8d166-72c5-4f4b-8838-b690309c6aee) |
+| 3 | Square | "Created for all types of community staples": five photo cards (Clothing, Home & gift, Wine & liquor…) and, under them, a running line of more kinds of shop (Arts & crafts, Pet shops, Book stores…). | The big categories are doors, and the long tail of sub-types is shown as plain words, so a shop that isn't a category still finds itself. | The long tail of products as plain words: in the hero's panel. | [Open on Mobbin](https://mobbin.com/sites/sections/d2ad9c26-9acf-4f2a-b735-fe3652bff0f7) |
+| 4 | Square | "Keep your business growing": one wide card for Food + Beverage with "450,000+ food and beverage sellers using Square globally", and narrow cards for Retail, Beauty and Services. | One fact inside the door tells the reader this category is real business, not a marketing label. | One fact in every door, the one that proves the work. | [Open on Mobbin](https://mobbin.com/sites/sections/fbd8d166-72c5-4f4b-8838-b690309c6aee) |
 | 5 | Canva | "Industries": eleven white cards in a grid, each with a small icon, a name and one line, all the same size. | Equal cards on one grid make a directory you can scan in seconds; nothing competes. | Six equal doors on one grid. | [Open on Mobbin](https://mobbin.com/sites/sections/b327a861-bba9-43fb-afdc-b0b7cc063088) |
-| 6 | Deel | Industry cards (Marketing and Advertising, E-Sports, Computer Software, Crypto, Consumer Goods), each topped by its own illustration on a coloured field, with "Read more". | The top of each card is a picture that sets it apart, while the text below follows one pattern. | The top of each door is the brand's shape; the text below follows one pattern. | [Open on Mobbin](https://mobbin.com/sites/sections/6b61f809-2362-4009-9fec-a87b443ebf06) |
+| 6 | Deel | Industry cards (Marketing and Advertising, E-Sports, Computer Software, Crypto, Consumer Goods), each topped by its own illustration on a coloured field, with "Read more". | The top of each card is a picture that sets it apart, while the text below follows one pattern. | A small drawing at the top of each door; the text below follows one pattern. | [Open on Mobbin](https://mobbin.com/sites/sections/6b61f809-2362-4009-9fec-a87b443ebf06) |
 
 **What makes them good**
 
@@ -181,17 +203,31 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **One fact where it matters.** Square puts one number in one door, the one that proves that category is real.
 - **Pointing lights it.** Giga's row comes alive under the pointer without anything moving on its own.
 
-**The design: Six doors.** Six equal cards on a grid of three, each with its top cut to the logo's arc, so the index reads as a row of arched doorways. The logo's arc lies along the top of each door in peach. Inside: the sector's full name, then what it covers as small tags (the businesses and products, word for word from the plan), and the way in, "See the page", on the door's foot so all six line up. The financing and Ar-Rahnu door also holds Fast-Track: a Shariah certificate in 3 days. Pointing at a door turns its arc into the sunrise and fills its arrow. The moment: as the doors arrive, their arcs draw one after another.
+**The design: Six doors.** Six equal cards on a grid of three. Each door has a small line drawing of its kind of business on a sand tile (a bank, a phone, a chart, a token, gold bars, an office), then the visitor's own word for their business at 32px, the same word the hero's sentence uses ("Fintechs", "Funds"), then its "for you if" line in the plan's words. At its foot, under a hairline, one fact that proves this is real work for that kind of client, worked out from the data: its firsts ("6 firsts, among them earned wage access and BNPL"), Fast-Track for financing and Ar‑Rahnu ("a Shariah certificate in 3 days") or its registration ("On MDEC's Shariah adviser panel"), proof in ink and the Shariah side in light blue. The whole door opens the sector page; pointing washes it in sand and fills its arrow with the sunrise. The moment: the doors rise in one after another as they arrive.
 
 | Part of the design | From |
 |---|---|
 | Six equal doors on one grid | Canva, Spade |
-| The top of each card as the brand's shape: the logo's arc | Deel, Spade; the logo |
-| Products as small tags under the name | Square, Giga |
-| Fast-Track's fact inside its door | Square |
-| Pointing lights the arc and the arrow | Giga; the hero's arc |
+| A small drawing to tell them apart at a glance | Canva, Deel |
+| The visitor's own word, large, then the "for you if" line in the buyer's terms | Giga |
+| One fact per door that proves the work | Square |
+| Pointing washes the door and fills its arrow | Giga |
 
-**How it fits the page:** The hero's arc over a name becomes an arc over a door, so the way from "that's me" to "go in here" is the same gesture. The hero already gives each sector's "for you if" line, so the doors carry the products instead and don't repeat it.
+**How it fits the page:** The doors repeat the hero's words (Fintechs, Funds), so the way from "that's me" to "go in here" uses the same word. The hero's panel carries the products; the doors carry who each one is for, and one proof.
+
+**Round 1 was:** six cards with their tops cut to the logo's arc (arched doorways), a gold arc over each that turned to the sunrise on pointing, and the products as small tags.
+
+**Round 2: what the client asked**
+
+- The arcs are overused: find another solution.
+- Review the design against the benchmark and improve it.
+
+**What changed in round 2**
+
+- The arched tops and their arcs are gone: the doors are plain equal cards with the site's 24px corners.
+- Each door leads with the visitor's own word, large, then the "for you if" line; the product tags moved to the hero's panel, where a visitor finds them by product rather than by sector.
+- Each door ends on one fact that proves the work (Square's one fact per door), worked out from the record of firsts, Fast-Track and the registrations, so a new first updates it without an edit.
+- The round 2 review found the six identical without the arches, so each has a small line drawing of its kind of business, drawn in the site's icon style (Canva's directory).
 
 **Design critique** (An independent reviewer (Opus, high effort) checked the section at 1440, 1280, 1024, 768, 390 and 360px, by pointer and keyboard, scrolling in, with reduced motion and loading straight to it.)
 
@@ -254,7 +290,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Each answer beside its problem.** Speakeasy and Vizcom pair them, so nothing has to be matched up.
 - **One panel, many audiences.** Intercom's pills make one section serve everyone without repeating itself.
 
-**The design: Sound familiar?** The page's first orange field, the sunrise from light gold to deep orange. The heading asks "Sound familiar?", and a row of pills names the six kinds of client as the hero does. Choosing one shows its three problems on three white cards: the problem at Title L size, then, under a hairline, one line on how Masryef answers it, then the service that does it, as a link marked with a dot in its side's colour (rust and logo orange for the business side, sky ink and sky for the Shariah side). A name the visitor pointed at in the hero is chosen here too, until they choose one here. The moment: on a new choice the three cards rise in one after another.
+**The design: Sound familiar?** The page's first orange field, the sunrise from light gold to deep orange. The heading asks "Sound familiar?", and a row of pills names the six kinds of client as the hero does. Choosing one shows its three problems as rows on hairlines straight on the field: the problem at Title L size on the left, and on the right one line on how Masryef answers it and the service that does it, on a white pill marked with a dot in its side's colour (logo orange for the business side, sky for the Shariah side, ink for the record of firsts). A name the visitor pointed at in the hero is chosen here too, until they choose one here. The moment: on a new choice the three rows rise in one after another.
 
 | Part of the design | From |
 |---|---|
@@ -284,6 +320,14 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Every sector's panel keeps the height of the tallest, so nothing below moves.
 - To confirm with Masryef: whether "Independent Shariah review" and "Disclosure for Muslim investors" (the plan's words) can be phrased as problems.
 
+**Round 2: what the client asked**
+
+- Review the whole design against the benchmark and improve it.
+
+**What changed in round 2**
+
+- Nothing in the section itself. Its look is its own again: in the first round-2 version the hero's panel was an orange field with pale pills and a dark active pill, the same recipe as this section; the panel is now sand, so "Sound familiar?" is the page's one orange field.
+
 ---
 
 ## 4 · Fit and proof
@@ -292,7 +336,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **Job:** Show, for all six at once, which services fit each kind of client, the firsts already done there and the regulator that matters, and that one team covers them all, so a buyer between two sectors isn't split between advisers.
 
-**Focal point:** One table of six sectors, read as a field of marks: where each service fits, and where the firsts are.
+**Focal point:** One table of six sectors, read as a pattern of ticks: where each service fits, and where the firsts are.
 
 **Before this round:** Not on the hub. The sector pages list services, firsts and regulators one sector at a time, so a buyer could not compare or see the whole range.
 
@@ -316,7 +360,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | # | Site | What it shows | What makes it good | We take | Link |
 |---|---|---|---|---|---|
 | 1 | Zaro | A grid of five kinds of tool down the side and five qualities across, with small ticks and crosses; the last two rows, "All three together" and "Zaro: One product", are shaded and the last one is lit in lilac. | The grid makes a fragmented market visible, and the shaded last row answers it: one product covers every column. | The last row: one team across all six. | [Open on Mobbin](https://mobbin.com/sites/sections/362c2b0a-fe43-4351-9b65-959b2c91a0ac) |
-| 2 | Figma | "Compare all features": plan names across the top, features down the side in groups, and a green tick or a grey dash in each cell, on thin rules. | Two kinds of mark, strong and faint, so the eye sees where the ticks are without reading a row. | A strong mark where a service fits, a faint dot where it doesn't. | [Open on Mobbin](https://mobbin.com/sites/sections/4bd2639f-6606-4ccc-be23-b8bfe524e453) |
+| 2 | Figma | "Compare all features": plan names across the top, features down the side in groups, and a green tick or a grey dash in each cell, on thin rules. | Two kinds of mark, strong and faint, so the eye sees where the ticks are without reading a row. | A strong mark where a service fits, a faint dash where it doesn't. | [Open on Mobbin](https://mobbin.com/sites/sections/4bd2639f-6606-4ccc-be23-b8bfe524e453) |
 | 3 | 1Password | A comparison of two plans, with one column framed in orange and topped with a tag, "Best value for up to 10 users". | One coloured line on a column tells the reader how to read it before the rows begin. | A short coloured rule over each service's column for its side. | [Open on Mobbin](https://mobbin.com/sites/sections/134bb37a-7cf0-46f3-8f06-0668e83eb5d5) |
 | 4 | Dollar Shave Club | Three products side by side, each with a column of "Good for…" lines marked with a green tick or a red cross. | Colour-coded marks make a fit table readable as a pattern. | The mark's colour says which side the service is on. | [Open on Mobbin](https://mobbin.com/sites/sections/593c88fa-0cee-477f-8e08-b8223f34e3f7) |
 | 5 | Retool | "Built for—and proven by—businesses of all sizes": a grid of cells, each a result ("$6M and 36,000+ hours saved") over a client's logo. | Proof sits in the grid as named work, not as a claim beside it. | The firsts sit in the table as named work, each a link. | [Open on Mobbin](https://mobbin.com/sites/sections/5f2851eb-7ce8-449e-bbc1-440c7925ce1f) |
@@ -329,15 +373,15 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **The proof is in the grid.** Retool and ElevenLabs file named work by the reader's kind of business.
 - **The last row answers the grid.** Zaro lights the one row that covers every column.
 
-**The design: One team, all six.** One table. Down the side, the six sectors (each a link to its page). Across, the four advisory services and Fast-Track, each heading under a short rule in its side's colour; where a service fits, the logo's arc marks it in orange (business side) or light blue (Shariah side), and a faint dot marks where it doesn't. Then the firsts done in that sector, each a link to its case study, and the regulators that matter there. The last row is on sand: "All six", one team in Kuala Lumpur, Dubai and four more countries, so a product between two sectors keeps one adviser. Below 1024px each sector becomes a card that lists only the services that fit, its firsts and its regulators. The moment: as the table arrives, its marks draw in row by row.
+**The design: One team, all six.** One table. Down the side, the six sectors, each a link to its page. Across, the four advisory services and Fast-Track, each heading under a short rule in its side's colour. Where a service fits, a tick in a tinted circle: peach with a rust tick for the business side, light blue with a blue tick for the Shariah side; a faint dash where it doesn't. Then the firsts done in that sector (three at most, then "and N more"; each a link to its case study) and the regulators that matter there. The last row is on sand and answers the grid: every service ticked, 11 firsts, a team in six countries. From 900px down each sector stands on a hairline with its five ticks in one labelled row. The moment: as the table arrives, its ticks draw themselves row by row.
 
 | Part of the design | From |
 |---|---|
 | The table, strong and faint marks | Figma |
-| Marks coloured by side | Dollar Shave Club; the page's colour code |
+| Ticks coloured by side | Dollar Shave Club, Vizcom; the page's colour code |
 | A coloured rule over each column | 1Password |
 | Firsts as named work, filed by sector | Retool, ElevenLabs |
-| The last row: one team across all six | Zaro |
+| The last row: every service ticked, one team across all six | Zaro |
 
 **How it fits the page:** After the orange field it is the quiet, factual section: the hero said "you're here", the doors "go in here", the field "we know your problem", and the table "here is what we'd do, and what we've done".
 
@@ -357,6 +401,18 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Rows no longer change colour on hover (only the sector name is a link); the rules over the headings are all 32px, centred.
 - The "All six" row marks every service, counts the firsts (11) and the countries (six), with the sentence under it.
 - "adviser" throughout.
+
+**Round 1 was:** the logo's arc as the mark where a service fits, a faint dot where it doesn't.
+
+**Round 2: what the client asked**
+
+- The arcs are overused: would checkmarks be enough here? If yes, change it.
+
+**What changed in round 2**
+
+- Yes: a tick is the mark every comparison table in the benchmark uses (Figma, 1Password, Dollar Shave Club), so it is read without being learned, and its tinted circle still carries the side's colour. Empty cells have a faint dash, as in Figma's table.
+- The ticks draw themselves row by row as the table arrives.
+- The round 2 review found the fintech row three times taller than the others (six firsts on six lines), so a cell shows three firsts, then "and 3 more", which opens the sector's page.
 
 ---
 
@@ -398,7 +454,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **One thing to do.** Every one has a single primary action; Biograph adds a quieter second way.
 - **A picture of the idea.** Complex Law draws the promise beside the ask.
 
-**The design: Somewhere in between?** On the left, the question, one line ("Many products cross the lines: a digital bank, a tokenised fund, software sold to Islamic banks. Tell us what you are building and we will bring the right people from all six.") and Let's talk, with email beside it. On the right, the logo's arc drawn large as a dome standing on a hairline, with the six kinds of client named round its rim as the hero names them. In the hero the arc sat over one name; here its sunrise piece sits in the gap between two, and a line inside the dome names them ("Between funds and digital assets"). The moment: when the dome arrives the sunrise piece steps once through the five gaps, left to right, and rests in the middle.
+**The design: Somewhere in between?** On the left, the question, one line ("Many products cross the lines: a digital bank, a tokenised fund, software sold to Islamic banks. Tell us what you are building and we will bring the right people from all six sectors.") and Let's talk, with email beside it. On the right, the logo's arc drawn large as a dome standing on a hairline, with the six kinds of client named round its rim as the hero names them. It is the page's only arc. Its sunrise piece sits in the gap between two names, those two light in ink while the other four rest in mist, and a line under the horizon names them ("Between funds and digital assets"). The moment: when the dome arrives the sunrise piece moves through the three middle gaps and comes back to rest in the middle.
 
 | Part of the design | From |
 |---|---|
@@ -406,9 +462,9 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | Email beside Let's talk | Biograph |
 | Naming the in-between buyer | Intercom |
 | Text on the left, the idea drawn on the right | Complex Law |
-| The arc between two names, not over one | The hero, turned round |
+| The two names either side of the gap lit, as the hero lights one | The hero |
 
-**How it fits the page:** The page opens with the arc over one name and closes with it between two: you're one of these, or somewhere in between, and either way the next step is the same.
+**How it fits the page:** The page opens by lighting one name and closes by lighting the two either side of a gap: you're one of these, or somewhere in between, and either way the next step is the same. The dome is the page's one arc, so it lands as the close's own picture.
 
 **Design critique** (An independent reviewer (Opus, high effort) checked the close at 1440 to 360px, scrolling in, with reduced motion and `?still`, and by keyboard.)
 
@@ -425,7 +481,51 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The moment moves only through the three middle gaps and comes back to rest in the middle.
 - At 1024 to 1279px the two halves are equal; on tablets the dome is narrower so its names keep room; on phones the four lower names sit just inside the rim and the top two above it, at 12px.
 
+**Round 2: what the client asked**
+
+- Keep the arc here, and only here.
+
+**What changed in round 2**
+
+- The dome is now the page's only arc; the hero, the doors and the table have none.
+- The round 2 review found the quiet names in a grey below the palette (3.1:1) and "Corporates" passing the content's edge at 1440px: the names use mist (5.6:1), and the dome keeps 56px in from its column's sides.
+
 ---
+
+## Round 2: the client's review
+
+**What the client asked**
+
+- Add the benchmark and design boards to Figma.
+- The arcs are overused and annoying: keep the arc only in "Somewhere in between", and find another solution for the other sections.
+- For "One team, all six": would checkmarks be enough? If yes, change it.
+- The hero's headline feels too big and competes with the home page: make it about the size of the Academy page's hero heading.
+- Review the overall design against the benchmark and improve it.
+
+**What changed**
+
+- The hero headline is 48px, the Academy hero heading's size, and the hero's picture is a panel of what each kind of client runs and builds, with the lit name's words in orange.
+- The logo's arc appears once, as the close's dome. The hero marks the lit name with a gold marker, the doors are plain cards with a small drawing each, and the table uses ticks.
+- Ticks were enough, and better: they are the mark every comparison table in the benchmark uses.
+- From the benchmark: the hero's words come from Maze's field of the buyer's vocabulary and Square's long tail; the doors lead with the buyer's own word (Giga, Canva) and end on one fact that proves the work (Square).
+- The boards are on Figma pages 11.00 to 11.05.
+
+**What the round 2 review found**
+
+- Every ask landed: the dome is the only arc, the headline is 48px (34px on phones), the ticks read as a pattern at a glance. The lit name is easy to see, the round runs once and rests, a screen reader hears one sentence with six links, and nothing scrolls sideways.
+- Major: the hero's focus had moved to its orange panel, brighter than anything else on the screen; at 1024px two columns made the panel a 945px tower and pushed the buttons below the first screen, and at 1280px its foot was cut off.
+- Major: the panel read as a tag cloud: each sector's words were scattered on purpose, some restated the sector names, and its dark pills looked like the tabs in "Sound familiar?" but did nothing when clicked.
+- Minor: the hero's panel and "Sound familiar?" shared one recipe (a sunrise field, pale pills, a dark active pill).
+- Minor: without the arched tops the six doors were identical.
+- Minor: the dome's quiet names were a grey outside the palette (3.1:1), and "Corporates" passed the content's edge at 1440px.
+- Minor: the fintech row in the table was three times taller than the others.
+
+**What changed after the round 2 review**
+
+- The panel is sand, with one group per kind of client in the sentence's order and only the lit group in orange; words that restated a sector were cut or left out; each group opens its sector page; the line at its foot was dropped, so it is shorter; below 1280px it moves under the sentence, and the sentence and the panel start on one line.
+- Each door has a small line drawing of its kind of business.
+- The dome's names use mist (5.6:1) and stay inside the column.
+- The table shows three firsts a cell, then "and N more".
 
 ## The whole page, reviewed
 
@@ -448,3 +548,12 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Fast‑Track's note in its door is sky ink on sky tint; the close says "from all six sectors"; "Sound familiar?" says "three of them"; each first has its own line; both Let's talk buttons open the form on the advisory path; on phones the top names stand clear of the sunrise piece and the gap is closed.
 - Kept on purpose: the doors and the "Sound familiar?" pills both name the six, because one leads to a page and the other changes what the section shows.
 
+---
+
+## Rebuilding the boards
+
+```bash
+python3 -I tools/build_serve_boards.py <work_dir> out/serve-boards   # the Figma boards, from this document
+```
+
+`<work_dir>` holds the Mobbin images, the wireframe's sections, round 1's sections and the screenshots of the page now (see the script's header). The boards are imported into Figma with `html_to_figma`, one page each (11.00 to 11.05).
