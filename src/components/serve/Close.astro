@@ -20,14 +20,31 @@ const W = 520,
   r = 210;
 const D = Math.PI / 180;
 const angles = [-72, -43, -14.5, 14.5, 43, 72];
-const phone = [-76, -50, -19, 19, 50, 76]; // spread wider on phones, where the pills are relatively larger
+const phone = [-70, -46, -17, 17, 46, 70];
 const at = (deg: number, rr: number) => ({ x: cx + rr * Math.sin(deg * D), y: cy - rr * Math.cos(deg * D) });
-const rim = lens(cx, cy, r, 12, 0, 89 * D).d;
+const rim = lens(cx, cy, r, 18, 0, 89 * D).d;
 const gaps = angles.slice(0, -1).map((a, i) => lens(cx, cy, r, 22, ((a + angles[i + 1]) / 2) * D, 11 * D).d);
+/* each name stands just outside the rim at its angle; it is shifted outwards by its own size
+   (--sx, --sy), so its nearest edge keeps the same gap from the rim whatever its length */
 const names = serveSectors.map((s, i) => {
-  const p = at(angles[i], r + 38);
-  const m = at(phone[i], r + (Math.abs(phone[i]) < 30 ? 58 : 46));
-  return { short: s.short, inline: s.inline, x: (p.x / W) * 100, y: (p.y / H) * 100, mx: (m.x / W) * 100, my: (m.y / H) * 100 };
+  const p = at(angles[i], r + 26);
+  // on phones the four lower names sit just inside the rim, so none leaves the screen; the top two
+  // stay outside it, where there is room above the dome
+  const pin = Math.abs(phone[i]) > 30 ? 1 : -1;
+  const m = at(phone[i], pin > 0 ? r - 30 : r + 24);
+  return {
+    short: s.short,
+    inline: s.inline,
+    x: (p.x / W) * 100,
+    y: (p.y / H) * 100,
+    mx: (m.x / W) * 100,
+    my: (m.y / H) * 100,
+    sx: Math.sin(angles[i] * D).toFixed(3),
+    sy: Math.cos(angles[i] * D).toFixed(3),
+    msx: Math.sin(phone[i] * D).toFixed(3),
+    msy: Math.cos(phone[i] * D).toFixed(3),
+    pin,
+  };
 });
 const between = (i: number) => `Between ${names[i].inline} and ${names[i + 1].inline}`;
 const REST = 2; // the gap in the middle: between funds and digital assets
@@ -61,8 +78,12 @@ const REST = 2; // the gap in the middle: between funds and digital assets
         <line class="dome__horizon" x1="0" y1={cy} x2={W} y2={cy} />
       </svg>
       {
-        names.map((n) => (
-          <span class="dome__name" style={`--x:${n.x.toFixed(2)}%;--y:${n.y.toFixed(2)}%;--mx:${n.mx.toFixed(2)}%;--my:${n.my.toFixed(2)}%`}>
+        names.map((n, i) => (
+          <span
+            class:list={['dome__name', { 'is-lit': i === REST || i === REST + 1 }]}
+            data-name={i}
+            style={`--x:${n.x.toFixed(2)}%;--y:${n.y.toFixed(2)}%;--mx:${n.mx.toFixed(2)}%;--my:${n.my.toFixed(2)}%;--sx:${n.sx};--sy:${n.sy};--msx:${n.msx};--msy:${n.msy};--pin:${n.pin}`}
+          >
             {n.short}
           </span>
         ))
@@ -125,42 +146,39 @@ const REST = 2; // the gap in the middle: between funds and digital assets
   .dome__gap.is-on {
     opacity: 1;
   }
-  /* the names round the rim, as pills, centred on their point */
+  /* the names round the rim, as plain words: the two either side of the sunrise piece in ink, the
+     others in mist, the way the hero lights the visitor's name */
   .dome__name {
     position: absolute;
     left: var(--x);
     top: var(--y);
-    transform: translate(-50%, -50%);
-    padding: 6px 12px;
-    border: 1px solid var(--hairline-strong);
-    border-radius: var(--r-pill);
-    background: var(--white);
-    font-size: var(--fs-micro);
-    line-height: 16px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-    color: var(--slate);
-  }
-
-  /* inside the dome, under the lit gap: which two it sits between */
-  .dome__you {
-    position: absolute;
-    left: 50%;
-    top: 52%;
-    transform: translateX(-50%);
-    display: inline-flex;
-    align-items: center;
-    gap: var(--sp-8);
-    margin: 0;
+    transform: translate(calc(-50% + var(--sx) * 50%), calc(-50% - var(--sy) * 50%));
     font-size: var(--fs-small);
     line-height: 20px;
     font-weight: 500;
     white-space: nowrap;
+    color: #8a91a6;
+    transition: color var(--t-state) ease;
+  }
+  .dome__name.is-lit {
+    color: var(--ink);
+  }
+
+  /* under the horizon: which two the sunrise piece sits between */
+  .dome__you {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-8);
+    margin: var(--sp-16) 0 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
     color: var(--rust);
     transition: opacity var(--t-state) ease;
   }
   .dome__you-mark {
+    flex: none;
     width: 8px;
     height: 8px;
     border-radius: 50%;
@@ -170,6 +188,11 @@ const REST = 2; // the gap in the middle: between funds and digital assets
     opacity: 0;
   }
 
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    .bridge__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
   @media (max-width: 1023px) {
     .bridge__grid {
       grid-template-columns: 1fr;
@@ -177,6 +200,7 @@ const REST = 2; // the gap in the middle: between funds and digital assets
     }
     .dome {
       justify-self: center;
+      max-width: 480px;
     }
   }
   @media (max-width: 599px) {
@@ -184,27 +208,17 @@ const REST = 2; // the gap in the middle: between funds and digital assets
       width: 100%;
       justify-content: center;
     }
-    .dome {
-      width: calc(100% - 64px);
-      margin-inline: auto;
-    }
-    .dome__you {
-      top: 56%;
-      font-size: var(--fs-micro);
-      white-space: normal;
-      width: 70%;
-      justify-content: center;
-      text-align: center;
-    }
+  }
+  @media (max-width: 767px) {
     .dome {
       margin-top: var(--sp-32);
     }
     .dome__name {
       left: var(--mx);
       top: var(--my);
-      padding: 4px 8px;
-      font-size: 11px;
-      line-height: 14px;
+      transform: translate(calc(-50% - var(--msx) * var(--pin) * 50%), calc(-50% + var(--msy) * var(--pin) * 50%));
+      font-size: var(--fs-micro);
+      line-height: 16px;
     }
   }
 </style>

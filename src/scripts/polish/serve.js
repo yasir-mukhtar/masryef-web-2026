@@ -215,41 +215,40 @@ reveal(document.querySelector('[data-doors]'), 'js-doors', 0.2);
 /* one team, all six: the marks draw in row by row */
 reveal(document.querySelector('[data-fit]'), 'js-fit', 0.25);
 
-/* somewhere in between: when the dome arrives, the sunrise piece steps through the gaps between the
-   six names once, left to right, then rests in the middle gap (where the page draws it without the
-   script). Reduced motion, ?still and a dome already on screen keep it resting. */
+/* somewhere in between: when the dome arrives, the sunrise piece moves through the three middle
+   gaps, left to right, then comes back to rest in the middle (where the page draws it without the
+   script); the two names either side of it light in ink as it goes, and the line under the dome
+   names them. Reduced motion, ?still and a dome already on screen keep it resting. */
 function dome() {
   const el = document.querySelector('[data-dome]');
   if (!el || still || !('IntersectionObserver' in window)) return;
   if (el.getBoundingClientRect().top < innerHeight * 0.85) return;
   const gaps = [...el.querySelectorAll('[data-gap]')];
+  const names = [...el.querySelectorAll('[data-name]')];
   const you = el.querySelector('[data-dome-you]');
   const label = you.lastChild;
   const rest = gaps.findIndex((g) => g.classList.contains('is-on'));
   const show = (i) => {
     gaps.forEach((g, j) => g.classList.toggle('is-on', j === i));
-    if (i < 0) return;
+    names.forEach((n, j) => n.classList.toggle('is-lit', j === i || j === i + 1));
     you.classList.add('is-swapping');
     setTimeout(() => {
       label.textContent = gaps[i].dataset.between;
       you.classList.remove('is-swapping');
     }, 150);
   };
-  show(-1);
   const io = new IntersectionObserver(
     (es) => {
       if (!es.some((e) => e.isIntersecting)) return;
       io.disconnect();
-      let i = 0;
-      show(i);
+      const steps = [rest - 1, rest, rest + 1, rest];
+      let k = 0;
+      show(steps[k]);
       const t = setInterval(() => {
-        i += 1;
-        if (i < gaps.length) show(i);
-        else {
-          clearInterval(t);
-          show(rest);
-        }
-      }, 900);
+        k += 1;
+        show(steps[k]);
+        if (k === steps.length - 1) clearInterval(t);
+      }, 1100);
     },
     { threshold: 0.5 },
   );

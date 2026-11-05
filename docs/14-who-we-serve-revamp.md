@@ -410,3 +410,18 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **How it fits the page:** The page opens with the arc over one name and closes with it between two: you're one of these, or somewhere in between, and either way the next step is the same.
 
+**Design critique** (An independent reviewer (Opus, high effort) checked the close at 1440 to 360px, scrolling in, with reduced motion and `?still`, and by keyboard.)
+
+- Works: the heading puts the reader's doubt into words and the line under it gives examples a buyer recognises; one dark Let's talk with a quieter email beside it; it is neither the About close nor the Expertise close; the dome keeps 48px from the text and buttons at every width; the moment plays once and rests.
+- Major: the picture didn't explain itself: a thin pale dome read like a protractor, and the two names either side of the sunrise piece looked like the other four, so only the small caption said "between these two".
+- Major: on phones the picture was cramped: the caption filled the dome, wrapped at 360px, and two names sat on the rim.
+- Minor: the names were drawn as pills like the clickable tabs above but weren't links; they stood at uneven distances from the rim; the moment swung out to the far ends like a gauge needle; at 1024px the buttons stacked and the dome sat low; the 11px phone label isn't one of the nine sizes.
+
+**What changed after it**
+
+- The hero's own move: the two names either side of the sunrise piece are lit in ink, the other four rest in the hero's light mist, and they change as the piece moves. The rim has more body.
+- The names are plain words, not pills, each standing the same distance from the rim.
+- The caption sits under the horizon, centred.
+- The moment moves only through the three middle gaps and comes back to rest in the middle.
+- At 1024 to 1279px the two halves are equal; on tablets the dome is narrower so its names keep room; on phones the four lower names sit just inside the rim and the top two above it, at 12px.
+
