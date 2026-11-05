@@ -58,14 +58,15 @@ The page is white, always. Orange is for shapes, small markers and focus, never 
 | Logo orange | #F49830 | The logo's arc, the main shape |
 | Tangerine | #F47B20 | Focus rings, pins, the deep end of the sunrise |
 | Rust | #B3410E | The only orange for words (5.7:1 on white) |
-| Sky | #709CD0 | Light blue, the logo wordmark's blue: shapes and markers on the Shariah side (designer's decision, 1 November) |
+| Sky | #709CD0 | Light blue, the logo wordmark's blue: shapes and markers on the Shariah side (designer's decision, 1 November), and the logo's own name (designer's decision, 5 November) |
 | Sky ink | #3D6AA3 | Blue for words (5.5:1 on white) |
-| Sky word | #6A96CB | The logo's blue for one large word, 24px and up, a touch deeper than Sky so it passes 3:1 on white (3.07:1); never lighter. On the Expertise page it is the headline's "certificate." (designer's decision, 5 November: the page carries the logo's blue as an accent) |
+| Sky word | #6A96CB | The logo's blue for one large word, 24px and up, a touch deeper than Sky so it passes 3:1 on white (3.07:1); never lighter. On the Expertise page it is the headline's "certificate.", and on the About page the leaders' monogram initials under the orange arc (designer's decision, 5 November: the pages carry the logo's blue as an accent) |
 | Sky tint | #EEF4FB | Behind Shariah artefacts, the way Sand sits behind the rest |
 
 - One gradient, the sunrise (gold, logo orange, tangerine), and only inside a crisp shape or a field. No radial glows, no blurred blobs, no gradient text.
 - Type on an orange field is ink.
 - Orange is the focal point colour and blue the softer accent (designer's decision, 5 November): what a section is about takes orange (the hero's arc, the firsts' "First", the path's endorsement, the Fast-Track field) and blue supports it (the headline's "certificate.", the recognition tags, the steps that lead up, the ticks). Where a section pairs the brand line's two halves, orange takes "Business savvy" and blue "Shariah ready", the way the logo pairs an orange arc with a blue name. A page carries both. Light blue never fills a field, and the sunrise stays the only gradient.
+- The logo itself shows its own two colours on every page: the orange arc over the name in light blue (`public/icons/masryef-logo.svg`; designer's decision, 5 November, replacing the navy name).
 - At most two full orange fields on the whole page, never in neighbouring sections.
 - Only things that float cast a shadow, and it is warm: `0 12px 32px rgba(120, 60, 10, 0.12)`. Cards at rest are flat with a hairline.
 
