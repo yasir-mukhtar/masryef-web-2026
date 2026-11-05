@@ -129,6 +129,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Major: the thinning below 1200px kept the top two routes, so the top line looked doubled.
 - Major: the opening was one mask sliding across with a straight slanted front, a sweep rather than drawing.
 - Minor: at 1440x900 the next heading ended at 904px, cut by the fold; the faintest routes almost vanished; the points disappeared in high-contrast modes.
+- Re-check after the changes: all eight fixes work, and it reads as the logo's crescent, engraved, no longer a dome or an echo of the home page's rings; no blockers or majors left. Minor: the routes stopped a few pixels short of the points, the right end was still heavy, the outer route was heavy on phones, and the rules had to record the 12%.
 
 **What changed after it**
 
@@ -137,6 +138,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Below 1200px every other route, counted from the outer one, is left out, so eight evenly spaced routes remain.
 - Every route is drawn at once on its own stroke, leaving the orange point together and arriving together; then the tint and the light blue point land, and the dashes are dropped.
 - The figure is back to 854 by 178px at 1440, so the firsts heading ends at 893px, inside the first screen; the figure keeps its colours in high-contrast modes.
+- After the re-check: the routes run into the points' white rings; the hairlines end in the logo's orange rather than the deep end of the sunrise, so the certificate's end is as light as the concept's; the outer route is 2px on phones; the shape rules record the 12%.
 
 ---
 

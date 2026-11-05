@@ -15,7 +15,7 @@ import Button from '../Button.astro';
 // the engraving: arcs of circles through the two tips, W apart on the baseline, from IN (the inner
 // edge) to OUT (the logo's outer curve, 4.9 times as wide as tall). The crescent between them is 12%
 // of the width at the middle, a little fuller than the logo's 8% so the engraving has room. Routes
-// stop TRIM short of the tips, where the points sit, so the lines never pile up there. Counted from
+// stop TRIM short of the tips and run into the points' white rings, so the lines never pile up there. Counted from
 // the outer route, every other one is minor, left out below 1200px where the figure is half the size.
 const W = 1000;
 const N = 15;
@@ -23,7 +23,7 @@ const OUT = 204;
 const IN = OUT - 120;
 const PAD = 4;
 const H = OUT + PAD;
-const TRIM = 16;
+const TRIM = 8;
 const f = (n: number) => n.toFixed(2);
 const radius = (rise: number) => ((W / 2) ** 2 + rise ** 2) / (2 * rise);
 const route = (rise: number, trim: number) => {
@@ -40,6 +40,7 @@ const routes = Array.from({ length: N }, (_, i) => {
   const outer = i === N - 1;
   return {
     d: route(IN + (OUT - IN) * u, TRIM),
+    outer,
     width: outer ? '2.6' : '1',
     opacity: outer ? '1' : f(0.5 + 0.45 * u),
     minor: (N - 1 - i) % 2 === 1,
@@ -73,14 +74,21 @@ const tint = `M0 ${H}A${f(radius(OUT))} ${f(radius(OUT))} 0 0 1 ${W} ${H}A${f(ra
               <stop offset="0.5" stop-color="#F49830"></stop>
               <stop offset="1" stop-color="#F47B20"></stop>
             </linearGradient>
+            <!-- the hairlines end in the logo's orange, not the deep end of the sunrise, so the many
+                 routes meeting at the certificate stay as light as they leave the concept -->
+            <linearGradient id="xhero-fine" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={W} y2="0">
+              <stop offset="0" stop-color="#FFC46B"></stop>
+              <stop offset="1" stop-color="#F49830"></stop>
+            </linearGradient>
           </defs>
           <path class="xhero__tint" d={tint} fill="url(#xhero-sunrise)" fill-opacity="0.1"></path>
-          <g stroke="url(#xhero-sunrise)">
+          <g>
             {
               routes.map((r) => (
                 <path
-                  class:list={['xhero__route', { 'xhero__route--minor': r.minor }]}
+                  class:list={['xhero__route', { 'xhero__route--minor': r.minor, 'xhero__route--outer': r.outer }]}
                   d={r.d}
+                  stroke={r.outer ? 'url(#xhero-sunrise)' : 'url(#xhero-fine)'}
                   stroke-width={r.width}
                   stroke-opacity={r.opacity}
                   vector-effect="non-scaling-stroke"
@@ -237,6 +245,10 @@ const tint = `M0 ${H}A${f(radius(OUT))} ${f(radius(OUT))} 0 0 1 ${W} ${H}A${f(ra
     .xhero__point {
       width: 12px;
       height: 12px;
+    }
+    /* the figure is a quarter of its desktop size: a lighter outer route */
+    .xhero__route--outer {
+      stroke-width: 2px;
     }
 
     .xhero__actions {

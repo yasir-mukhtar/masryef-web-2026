@@ -217,14 +217,16 @@
           "Major: twenty round-capped strokes piled up at the two points; the right end became a dark orange blob and the left a pale loose wedge.",
           "Major: the thinning below 1200px kept the top two routes, so the top line looked doubled.",
           "Major: the opening was one mask sliding across with a straight slanted front, a sweep rather than drawing.",
-          "Minor: at 1440x900 the next heading ended at 904px, cut by the fold; the faintest routes almost vanished; the points disappeared in high-contrast modes."
+          "Minor: at 1440x900 the next heading ended at 904px, cut by the fold; the faintest routes almost vanished; the points disappeared in high-contrast modes.",
+          "Re-check after the changes: all eight fixes work, and it reads as the logo's crescent, engraved, no longer a dome or an echo of the home page's rings; no blockers or majors left. Minor: the routes stopped a few pixels short of the points, the right end was still heavy, the outer route was heavy on phones, and the rules had to record the 12%."
         ],
         "changed": [
           "The routes fill only the logo's crescent (4.9 times as wide as tall, 12% of its width thick in the middle, a little fuller than the logo's 8% so the engraving has room), over a faint flat tint of the crescent, so the logo's silhouette reads at a glance.",
           "Fifteen routes: one strong outer route (2.6px) and 1px hairlines inside at 0.5 to 0.95 opacity; flat ends, every route stopping just short of the points, and a 3px white ring around each point.",
           "Below 1200px every other route, counted from the outer one, is left out, so eight evenly spaced routes remain.",
           "Every route is drawn at once on its own stroke, leaving the orange point together and arriving together; then the tint and the light blue point land, and the dashes are dropped.",
-          "The figure is back to 854 by 178px at 1440, so the firsts heading ends at 893px, inside the first screen; the figure keeps its colours in high-contrast modes."
+          "The figure is back to 854 by 178px at 1440, so the firsts heading ends at 893px, inside the first screen; the figure keeps its colours in high-contrast modes.",
+          "After the re-check: the routes run into the points' white rings; the hairlines end in the logo's orange rather than the deep end of the sunrise, so the certificate's end is as light as the concept's; the outer route is 2px on phones; the shape rules record the 12%."
         ]
       },
       "history": "First design (replaced at the designer's request, who found its focal point too plain): one solid sunrise arc over the headline, on an orange and a light blue point; its references were Linear, Giga, beehiiv, Intercom, Daylight, TheyDo.",
