@@ -253,7 +253,7 @@ def section_board(i, s):
       <p class="job">{esc(s["job"])}</p>
       <div class="focal"><span>Focal point</span><b>{esc(s["focal"])}</b></div>
     </div>
-    <div class="today">{f'<img src="{tsrc}" width="586" height="{th}" alt="Before">' if tsrc else ""}<div class="cap"><span>Before: the wireframe</span><p>{esc(s["today"])}</p></div></div>
+    <div class="today">{f'<img src="{tsrc}" width="586" height="{th}" alt="Before">' if tsrc else ""}<div class="cap"><span>{esc(s.get("today_label", "Before: the wireframe"))}</span><p>{esc(s["today"])}</p></div></div>
   </div>
   <div class="h"><h2>What must be true</h2><p>Information: what the section says. Delivery: how it comes across.</p></div>
   <div class="must"><div><h3>Information</h3><ul>{lis(s["must_info"])}</ul></div><div class="del"><h3>Delivery</h3><ul>{lis(s["must_delivery"])}</ul></div></div>
@@ -293,7 +293,10 @@ def write_doc(path):
     L += [f"| {i} | {s['name']} | {s['question']} | {s['focal']} |" for i, s in enumerate(DATA["sections"], 1)]
     for i, s in enumerate(DATA["sections"], 1):
         L += ["", "---", "", f"## {i} · {s['name']}", "", f"**The visitor asks:** {s['question']}", "", f"**Job:** {s['job']}", "",
-              f"**Focal point:** {s['focal']}", "", f"**Before this round:** {s['today']}", "", "**What must be true: information**", ""]
+              f"**Focal point:** {s['focal']}", "", f"**Before this round:** {s['today']}", ""]
+        if s.get("history"):
+            L += [f"**Earlier round:** {s['history']}", ""]
+        L += ["**What must be true: information**", ""]
         L += [f"- {x}" for x in s["must_info"]]
         L += ["", "**What must be true: delivery**", ""] + [f"- {x}" for x in s["must_delivery"]]
         if s.get("refs"):

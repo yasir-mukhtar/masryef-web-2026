@@ -1,33 +1,43 @@
 ---
-/* Expertise hero (docs/13, section 1): "From concept to certificate." under the logo's own arc.
-   The headline is set like the logo's wordmark, and the arc spans it the way the logo's arc spans
-   the name: as wide as the words, about a fifth as tall as it is wide, thick in the middle and
-   pointed at both ends (measured from public/icons/masryef-logo.svg). The arc is the span itself,
-   from the first idea at its left foot to the certificate at its right, and it carries the page's
-   colour code: an orange point where the work starts (the business side) and a light blue point
-   where the certificate lands (the Shariah side). The hero is short on purpose, so the firsts begin
-   inside the first screen (the brief asks the page to open with them). The moment: the arc draws
-   itself once from left to right as the page opens, then the light blue point lands
-   (src/scripts/polish/expertise.js). Without the script, with ?still or with reduced motion it
-   shows its final state. */
+/* Expertise hero (docs/13, section 1): "From concept to certificate." under the logo's arc, drawn
+   as every route between its two ends. The figure spans the headline the way the logo's arc spans
+   the name, and it is engraved: twenty fine routes, all leaving the same orange point (the concept,
+   where the work starts, the business side) and landing on the same light blue point (the
+   certificate, the Shariah side). Together they fill the lens between the flattest route and the
+   logo's own curve, the outer route heaviest and brightest and each one inside a step lighter, the
+   way the arc repeats in lighter steps. One picture: many products, one start and one finish, drawn
+   like the fine engraving on a certificate. The hero is short on purpose, so the firsts begin inside
+   the first screen. The moment: the routes draw from the concept to the certificate as the page
+   opens, then the light blue point lands (src/scripts/polish/expertise.js). Without the script, with
+   ?still or with reduced motion it shows its final state. */
 import Button from '../Button.astro';
-import { lens } from '../../scripts/polish/lens.js';
 
-// the arc as true geometry: a lens on the edge of a circle, its tips W apart, rising RISE to the
-// inner edge and T thicker in the middle (the logo: 4.9 times as wide as tall, 8% of its width thick)
+// the routes: arcs of circles through the two tips, W apart on the baseline, rising from IN (the
+// flattest) to OUT (the logo's proportion, about 4.6 times as wide as tall), a little closer
+// together near the ground; the outer ones heavier and brighter. Every other inner route is minor,
+// left out on phones where the figure is small.
 const W = 1000;
-const RISE = 132;
-const T = 72;
-const PAD = 2;
-const rho = ((W / 2) ** 2 + RISE ** 2) / (2 * RISE);
-const half = Math.asin(W / 2 / rho);
-const cy = PAD + T + rho;
-const arc = lens(W / 2, cy, rho, T, 0, half);
-const H = Math.ceil(PAD + T + RISE + PAD);
-// the pen that draws it: a wide stroke along the arc's inner circle, from the left tip to the right,
-// so the drawing front stays square to the curve
-const tipY = cy - rho * Math.cos(half);
-const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W} ${tipY.toFixed(2)}`;
+const N = 20;
+const IN = 18;
+const OUT = 217;
+const PAD = 4;
+const H = OUT + PAD;
+const f = (n: number) => n.toFixed(2);
+const routes = Array.from({ length: N }, (_, i) => {
+  const u = i / (N - 1);
+  const rise = IN + (OUT - IN) * Math.pow(u, 1.1);
+  const r = ((W / 2) ** 2 + rise ** 2) / (2 * rise);
+  return {
+    d: `M0 ${H}A${f(r)} ${f(r)} 0 0 1 ${W} ${H}`,
+    width: f(0.9 + 1.3 * u * u),
+    opacity: f(0.35 + 0.65 * Math.pow(u, 1.2)),
+    minor: i % 2 === 1 && i !== N - 1,
+  };
+});
+// the pen that draws them: one wide stroke along the outer route, from the concept to the
+// certificate, so the drawing front stays square to the curve and covers every route beneath it
+const pen = routes[N - 1].d;
+const PEN = 2 * (OUT - IN + 24);
 ---
 
 <script is:inline>
@@ -54,11 +64,30 @@ const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W
               <stop offset="0.5" stop-color="#F49830"></stop>
               <stop offset="1" stop-color="#F47B20"></stop>
             </linearGradient>
-            <mask id="xhero-pen" maskUnits="userSpaceOnUse" x="-20" y="-20" width={W + 40} height={H + 40}>
-              <path class="xhero__pen" d={pen} stroke="#fff" stroke-width={T * 2.4} fill="none" pathLength="1"></path>
+            <mask
+              id="xhero-pen"
+              maskUnits="userSpaceOnUse"
+              x={-PEN}
+              y={-PEN}
+              width={W + 2 * PEN}
+              height={H + 2 * PEN}
+            >
+              <path class="xhero__pen" d={pen} stroke="#fff" stroke-width={PEN} fill="none" pathLength="1"></path>
             </mask>
           </defs>
-          <path d={arc.d} fill="url(#xhero-sunrise)" mask="url(#xhero-pen)"></path>
+          <g class="xhero__routes" mask="url(#xhero-pen)" stroke="url(#xhero-sunrise)" stroke-linecap="round">
+            {
+              routes.map((r) => (
+                <path
+                  class:list={['xhero__route', { 'xhero__route--minor': r.minor }]}
+                  d={r.d}
+                  stroke-width={r.width}
+                  stroke-opacity={r.opacity}
+                  vector-effect="non-scaling-stroke"
+                />
+              ))
+            }
+          </g>
         </svg>
         <i class="xhero__point xhero__point--start"></i>
         <i class="xhero__point xhero__point--end"></i>
@@ -149,6 +178,10 @@ const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W
     .xhero__arc {
       width: calc(0.97 * 5.87em);
     }
+    /* the figure is half the size here: half the inner routes, so each one still reads as a line */
+    .xhero__route--minor {
+      display: none;
+    }
   }
   .xhero__lede {
     max-width: 640px;
@@ -196,6 +229,7 @@ const pen = `M0 ${tipY.toFixed(2)}A${rho.toFixed(2)} ${rho.toFixed(2)} 0 0 1 ${W
       width: 12px;
       height: 12px;
     }
+
     .xhero__actions {
       flex-direction: column;
       align-self: stretch;

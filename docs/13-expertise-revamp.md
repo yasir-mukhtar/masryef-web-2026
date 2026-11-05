@@ -52,7 +52,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 | # | Section | The visitor asks | Focal point |
 |---|---|---|---|
-| 1 | Hero | What can you do for my product? | The span from concept to certificate, in one line. |
+| 1 | Hero | What can you do for my product? | Every route from concept to certificate, engraved in one figure over the headline. |
 | 2 | Our firsts | Have you done something like mine before? | The firsts themselves: eleven products nobody had made Shariah-compliant before, read as one record. |
 | 3 | Services | What exactly do you do, and what would I get? | Four services in the order a product needs them, each with what you get. |
 | 4 | How we work | What would working with you look like, and where do I start? | One path from idea to endorsement and on past launch, with the three places you can join it. |
@@ -67,9 +67,11 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 **Job:** Say in one line what Masryef's expertise covers, and let the firsts start inside the first screen.
 
-**Focal point:** The span from concept to certificate, in one line.
+**Focal point:** Every route from concept to certificate, engraved in one figure over the headline.
 
-**Before this round:** A headline, a paragraph and two buttons on white. The words are right, but nothing shows the span from idea to certificate, and the page could belong to any adviser.
+**Before this round:** One solid arc over the headline, on an orange and a light blue point. The idea is right, the logo's arc spanning the words, but the arc reads as a plain swoosh, and the designer found the focal point too lazy.
+
+**Earlier round:** First design (replaced at the designer's request, who found its focal point too plain): one solid sunrise arc over the headline, on an orange and a light blue point; its references were Linear, Giga, beehiiv, Intercom, Daylight, TheyDo.
 
 **What must be true: information**
 
@@ -88,38 +90,38 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 
 | # | Site | What it shows | What makes it good | We take | Link |
 |---|---|---|---|---|---|
-| 1 | Linear | On a dark page, a two-line headline, 'Plan and navigate from idea to launch', in large regular type at the left, with only a small '2.0 Plan' label above it and nothing else in the first screen. | The headline names both ends of the span, idea and launch, so the whole range is known in one line. Nothing else on the screen competes with it. | Name both ends of the span in the headline, and let nothing compete with it. | [Open on Mobbin](https://mobbin.com/sites/sections/b3297fc3-e235-42d0-b693-b826a9aca786) |
-| 2 | Giga | A heading and a short paragraph above one thin line that runs the full width, glowing from blue to orange and ending in a bright white point, with five numbered steps under the line, the later ones dimmer. | One line carries the whole process from left to right, and its end point is the brightest thing on the screen, so the eye finds the destination before reading a step. | One stroke for the whole span, with the destination as its brightest point. | [Open on Mobbin](https://mobbin.com/sites/sections/f850ffc1-be4a-4064-88d5-9b52d2ec9d52) |
-| 3 | beehiiv | A centred headline in heavy capitals and one button, then a row of five boxed stages (Launch website, Send newsletter, Grow list, Monetize, Repeat) joined by pink arcs that hop from each box to the next. | Arcs, not arrows, join the stages, so the order reads as movement from one place to the next without numbers. | The arc as the joining shape: it reads as going from one place to another. | [Open on Mobbin](https://mobbin.com/sites/sections/64b43b61-7ecb-466f-90f5-a7e730f88cab) |
-| 4 | Intercom | The headline 'Connect the dots from sign-up to success' on the left, and on the right a drawing of two hands, one holding a start dot and the other an end dot, joined by a line with dots along it. | The headline names the start and the finish, and the drawing shows them as two dots joined by a line, so the words and the picture say the same thing. | The start and the finish as two points, with the span drawn between them. | [Open on Mobbin](https://mobbin.com/sites/sections/f88ea381-60de-4565-b07f-ff1fe99776b7) |
-| 5 | Daylight | 'A simple path to Daylight' in a large serif over a photo of the sun at the horizon, with the path's three stages (Scope, Install, Power on) as yellow cards along the bottom of the hero. | The sun and the path share one picture, and the stages sit in the first screen, so the whole route is seen without scrolling. | Keep the hero short, so the next part of the page shows in the first screen. | [Open on Mobbin](https://mobbin.com/sites/sections/3d371462-eede-464f-9512-2ecc9a3e008a) |
-| 6 | TheyDo | A large black headline over four lines with small icons set inside it, and under it a curve that runs from edge to edge with three coloured points on it, held by two drawn hands. | The curve spans the width under the headline as one stroke, and only the points along it carry colour, so each point reads as a place on the way. | Colour on the points, not the stroke: each point says what kind of place it is. | [Open on Mobbin](https://mobbin.com/sites/sections/af6741e4-6ba9-45bc-a83a-23f574c39c14) |
+| 1 | Linear (Method page) | On a dark page, a small 'The Linear Method' label, the serif title 'Practices for building' and a short paragraph, centred; under them two large hairline circles overlap, the lens between them filled with fine hatching and one arc picked out in white. | The one picture is pure geometry, two circles and the lens they make, and the fine hatching makes a plain shape look made with care. | Draw the lens between two circles in fine lines, as the hero's one figure. | [Open on Mobbin](https://mobbin.com/sites/sections/66f59864-ae93-419b-89c9-e53fbb46a3f3) |
+| 2 | SIGMA (About page) | A quiet centred title, 'ABOUT SIGMA', and one small line, then a large drawing of thin overlapping rings, lens elements in black line on white, filling the rest of the screen. | One delicate line object, drawn from what the company makes, carries the page; the thin lines keep it calm at a large size. | One delicate figure drawn from the brand's own shape, in thin lines, with white around it. | [Open on Mobbin](https://mobbin.com/sites/sections/cc9aa8a6-ff7b-4f0e-a0c7-76f65d0c9576) |
+| 3 | Linear (product page) | A centred two-line headline, 'From roadmap to release, all in a single tool.', a short paragraph, and under it one object: a stack of thin outlined layers, each labelled with a stage, with quiet labels at the sides. | The headline names a span and the one object is that span made visible, so the picture explains the words instead of decorating them. | Make the figure the span the headline names: every route from concept to certificate. | [Open on Mobbin](https://mobbin.com/sites/sections/f8b93019-f62b-4e58-8f0d-e577baa204f3) |
+| 4 | Spade (risk page) | A headline, 'Confidence in every authorization', with a small label, a paragraph and one button at the left; on the right one large padlock drawn entirely in fine contour lines on white. | Many fine lines make one simple object look engraved and valuable, with no fill and no shading. | Build the figure from many fine lines, like an engraving, so a simple shape looks crafted. | [Open on Mobbin](https://mobbin.com/sites/sections/c2c62fd8-3a53-4d28-9254-ce38c1f51bad) |
+| 5 | Altitude (cards page) | On a sky field, a small 'Cards and Spend' label, a centred three-line headline and a short paragraph; below them one card in a thin outline sits on a thin horizon line that runs across the field. | The page has one object and it sits on a line, so it looks placed, not floating; the centred type around it stays quiet. | Stand the figure on its two points, with the type centred and calm under it. | [Open on Mobbin](https://mobbin.com/sites/sections/17dcb2d8-90b9-4815-84e6-e002897057cb) |
+| 6 | Headspace (About page) | On a yellow field, 'About Headspace' in large type at the left and a short line on the mission; on the right one large orange sphere, the brand's own dot, with a small smiling face and a soft shadow. | The focal point is the brand's own mark, made large, so the page is recognisably theirs without a new illustration. | Use the logo's own arc as the figure, not a new illustration. | [Open on Mobbin](https://mobbin.com/sites/sections/aa196a75-3bb2-41ea-81ef-26168acdaf9b) |
 
 **What makes them good**
 
-- **The headline names both ends.** Linear and Intercom say where the span starts and where it ends in one line, so the range is known before anything else is read.
-- **One stroke carries the span.** Giga's line and TheyDo's curve run the full width as a single mark, so the eye follows it from start to finish.
-- **The joining shape is an arc.** beehiiv hops arcs between its stages, and an arc reads as travelling from one place to the next.
-- **The finish is lit, and the hero is short.** Giga's end point is the brightest thing on screen, and Daylight's stages sit in the first screen, so the destination and what follows are both in view.
+- **One figure, drawn from the brand's own shape.** SIGMA draws its lens elements and Headspace enlarges its dot, so each page is theirs at a glance without a new illustration.
+- **Fine lines make a plain shape look crafted.** Linear's hatched lens and Spade's contour padlock are simple shapes, made rich by many thin lines rather than colour or shading.
+- **The figure is the span the headline names.** Linear's stack is the road from roadmap to release, so the picture explains the words instead of decorating them.
+- **One object, placed, with calm around it.** Altitude's card sits on a line under centred, quiet type, so the one object is unmistakably the focus.
 
-**The design: Under one arc.** The headline is set like the logo's wordmark, and the logo's own arc spans it the way it spans the name: a crisp sunrise crescent with the logo's proportions, about a fifth as tall as it is wide, thick in the middle and pointed at both ends, centred over the words. It stands on two points: orange at its left foot, where the work starts (the business side), and light blue at its right, where the certificate lands (the Shariah side). The lede and two buttons sit centred under it: Let's talk, and a way straight to Fast-Track. Below 1200px the headline is set in two lines, 'From concept' over 'to certificate.', and the arc spans the longer one. The hero is short, so the firsts begin inside the first screen. The moment: as the page opens, the arc is drawn like a pen stroke from its orange foot to its light blue one, and the light blue point lands last.
+**The design: Every route.** The headline is set like the logo's wordmark and the logo's arc spans it, now engraved: twenty fine routes, arcs of circles that all leave the same orange point (where the work starts, the business side) and land on the same light blue point (where the certificate lands, the Shariah side). Together they fill the lens between the flattest route and the logo's own curve; the outer route is the heaviest and brightest, each inner one a step lighter, the way the arc repeats in lighter steps. One picture: many products, one start and one finish, drawn like the fine engraving on a certificate. It is still the short, centred lockup, so the firsts begin in the first screen, and it shares nothing with the home's globe or the About page's letters. The moment: the routes are drawn from the concept to the certificate, then the light blue point lands.
 
 | Part of the design | From |
 |---|---|
-| Both ends named in the headline: From concept to certificate. | Linear, Intercom |
-| One arc carries the whole span, over the words | Giga, TheyDo |
-| The logo's arc as the joining shape, in the logo's proportions | beehiiv, the Masryef logo |
-| Coloured points at the feet: orange where the work starts, light blue where the certificate lands | Intercom, TheyDo, the page's two-sides code |
-| The certificate's point lands last, after the arc draws | Giga |
-| A short hero, so the firsts show in the first screen | Daylight |
+| The lens between two circles, drawn in fine lines | Linear (Method page) |
+| One delicate figure from the brand's own shape, with white around it | SIGMA, Headspace |
+| The figure is the span the headline names: every route from concept to certificate | Linear (product page) |
+| Many fine lines, the outer heaviest and each inner one lighter, like an engraving | Spade, the arc's lighter steps |
+| The figure stands on its two points, the type centred and calm under it | Altitude |
+| Orange where the routes leave, light blue where they land | The page's two-sides code |
 
-**How it fits the page:** The hero sets the page's colour code with two points: orange for the business side, where the work starts, and light blue for the Shariah side, where the certificate lands. It is the logo's own composition, an arc over a name, so it can't be mistaken for the home hero's globe or the About hero's Arabic words.
+**How it fits the page:** It keeps the page's colour code: every route leaves the orange point and lands on the light blue one, the same light blue point Fast-Track's last hop lands on. It is the logo's own arc, engraved, so it can't be mistaken for the home hero's globe or the About hero's Arabic words, and it shows no certificate document, which the home page's services already do.
 
 **To confirm with Masryef:**
 
 - The headline 'From concept to certificate.' is the site plan's proposal; Masryef confirms or replaces it.
 
-**Design critique** (An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1024, 768, 390 and 360px, with and without motion and without JavaScript, and traced the opening frame by frame.)
+**Design critique** (On the first design (the critique of the new one follows): An independent reviewer (Opus, high effort) checked the screenshots, the code and the live page at 1440, 1280, 1024, 768, 390 and 360px, with and without motion and without JavaScript, and traced the opening frame by frame.)
 
 - The hero meets the brief: short, tied to the logo, clear of the home and About heroes, one primary action. Points sit exactly 48px above the headline (32px on phones), nothing overflows, and both buttons fit the first screen on phones.
 - Blocker: the arc never drew. Its clip went from a value to 'none', which can't be animated, so the arc appeared at once and only the light blue point moved.
