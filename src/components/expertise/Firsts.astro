@@ -1,0 +1,410 @@
+---
+/* Our firsts (docs/13, section 2): the record of first-of-their-kind products. The list is the
+   picture: every first is one row on a hairline, its title set large and starting with the same
+   word, so "First" stacks into one rust column read eleven times before any detail. Where the
+   brief says where it was a first, a small flag follows the title it qualifies. The right column
+   holds one kind of fact per line: the client (where the brief names one), then the field. Each
+   row opens its case study.
+   The filter picks a field: the matching rows keep their ink and rust and the others fall back to
+   mist, so all eleven stay in view and the visitor keeps their place. It works without JavaScript
+   (radio buttons and :has(), with one count line per field); the script only announces the count
+   to screen readers. The per-field rules are written from the data, so a new field needs no CSS.
+   The moment is the filter itself: the rust "First" stays lit on the chosen field's rows. */
+import Icon from '../Icon.astro';
+import { firsts, sectorBy } from '../../data/site';
+
+// short field names for the filter and the rows, in the order of how many firsts each has
+const FIELD: Record<string, string> = {
+  fintech: 'Fintech',
+  funds: 'Funds',
+  'digital-assets': 'Digital assets',
+  banks: 'Banks',
+};
+const fieldName = (id: string) => FIELD[id] ?? sectorBy(id).name;
+const fields = [...new Set(firsts.map((f) => f.sector))]
+  .map((id) => ({ id, name: fieldName(id), n: firsts.filter((f) => f.sector === id).length }))
+  .sort((a, b) => b.n - a.n);
+const total = firsts.length;
+const named = (c: string) => !/to confirm/i.test(c);
+const flag = (m: string) => (m === 'World' ? 'World first' : m === 'Malaysia' ? 'First in Malaysia' : '');
+// the title without its first word, with the last word kept on the flag's line
+const split = (title: string) => {
+  const words = title.replace(/^First\s+/, '').split(' ');
+  return { head: words.slice(0, -1).join(' '), last: words[words.length - 1] };
+};
+
+// one rule per field: dim the other fields' rows, and show that field's count line
+const css = fields
+  .map(
+    (f) =>
+      `.firsts:has(input[value='${f.id}']:checked) .first:not([data-field='${f.id}']){--words:var(--mist);--first:var(--mist);--field:var(--mist);--flag-ink:var(--mist);--flag-bg:transparent}` +
+      `.firsts:has(input[value='${f.id}']:checked) [data-count='${f.id}']{display:inline}` +
+      `.firsts:has(input[value='${f.id}']:checked) [data-count='all']{display:none}`,
+  )
+  .join('');
+---
+
+<style is:inline set:html={css}></style>
+
+<section class="xsec firsts" id="firsts" aria-labelledby="firsts-title" data-firsts>
+  <div class="container">
+    <div class="xhead xhead--split firsts__head">
+      <h2 class="t-heading" id="firsts-title">
+        {total} first-of-their-kind products, and counting.
+      </h2>
+      <p class="t-lede">
+        Each was a product nobody had made <span class="nobr">Shariah-compliant</span> before, and Masryef advised
+        on it. Choose your field to see the firsts closest to yours.
+      </p>
+    </div>
+
+    <form class="firsts__filter" aria-label="Show the firsts in one field" data-firsts-filter>
+      <fieldset>
+        <legend class="sr-only">Field</legend>
+        <label class="pill">
+          <input type="radio" name="field" value="all" checked />
+          <span>All <i>{total}</i></span>
+        </label>
+        {
+          fields.map((f) => (
+            <label class="pill">
+              <input type="radio" name="field" value={f.id} />
+              <span>
+                {f.name} <i>{f.n}</i>
+              </span>
+            </label>
+          ))
+        }
+      </fieldset>
+      <p class="firsts__count" aria-hidden="true">
+        <span data-count="all">Showing all {total}</span>
+        {fields.map((f) => <span data-count={f.id}>{`${f.n} of ${total} in ${f.name.toLowerCase()}`}</span>)}
+      </p>
+      <p class="sr-only" aria-live="polite" data-firsts-live></p>
+    </form>
+
+    <ol class="firsts__list">
+      {
+        firsts.map((f) => {
+          const t = split(f.title);
+          return (
+            <li class="first" data-field={f.sector}>
+              <a href={`/expertise/firsts/${f.slug}/`}>
+                <span class="first__title">
+                  <b>First</b> {t.head}{' '}
+                  <span class="first__end">
+                    {t.last}
+                    {flag(f.market) && (
+                      <>
+                        <span class="sr-only">, </span>
+                        <em class="first__flag">{flag(f.market)}</em>
+                      </>
+                    )}
+                  </span>
+                </span>
+                <span class="first__meta">
+                  <span class="first__client">{named(f.client) ? f.client : ''}</span>
+                  <span class="first__field">{fieldName(f.sector)}</span>
+                </span>
+                <span class="first__go" aria-hidden="true">
+                  <Icon name="arrow" size={20} />
+                </span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+    <div class="firsts__foot">
+      <a class="xlink" href="/expertise/firsts/">
+        Read the stories behind the firsts <Icon name="arrow" size={16} />
+      </a>
+      <p class="xnote">More firsts, and the clients behind them, are being added.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* the heading is one run of text, balanced into two even lines from 390px up, the same in any
+     font. On phones balancing would rather break "first-of-their-kind" at a hyphen, so plain
+     wrapping keeps the word whole (down to 340px) */
+  @media (max-width: 767px) {
+    .firsts__head .t-heading {
+      text-wrap: wrap;
+    }
+  }
+  /* the filter: pills with a count each (radio buttons, so arrows move between them), and the count
+     line at the right */
+  .firsts__filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-16) var(--sp-24);
+    margin: 0 0 var(--sp-24);
+  }
+  .firsts__filter fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-8);
+    min-inline-size: 0; /* a fieldset is as wide as its content by default, which stops it scrolling */
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .pill {
+    position: relative;
+    cursor: pointer;
+  }
+  .pill input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .pill span {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    height: 44px;
+    padding: 0 var(--sp-16);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-pill);
+    background: var(--white);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background var(--t-hover) ease,
+      border-color var(--t-hover) ease,
+      color var(--t-hover) ease;
+  }
+  .pill i {
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+    color: var(--mist);
+    transition: color var(--t-hover) ease;
+  }
+  .pill:hover span {
+    border-color: var(--ink);
+  }
+  .pill input:checked + span {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--white);
+  }
+  .pill input:checked + span i {
+    color: var(--gold);
+  }
+  .pill input:focus-visible + span {
+    outline: 2px solid var(--tangerine);
+    outline-offset: 3px;
+  }
+  .firsts__count {
+    margin: 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+    font-variant-numeric: tabular-nums;
+  }
+  .firsts__count span {
+    display: none;
+  }
+  .firsts__count [data-count='all'] {
+    display: inline;
+  }
+
+  /* the record: one row per first, on hairlines that run the content width; the hover wash bleeds
+     16px past them so the type keeps the column's left edge */
+  .firsts__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .first {
+    --words: var(--ink);
+    --first: var(--rust);
+    --field: var(--slate);
+    --flag-ink: var(--sky-ink);
+    --flag-bg: var(--sky-tint);
+  }
+  .first a {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px 20px;
+    column-gap: var(--sp-32);
+    align-items: baseline;
+    padding: var(--sp-16) 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .first a::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(-1 * var(--sp-16));
+    z-index: -1;
+    border-radius: var(--r-12);
+    background: var(--sand);
+    opacity: 0;
+    transition: opacity var(--t-hover) ease;
+  }
+  .first a:hover::before {
+    opacity: 1;
+  }
+  .first a:focus-visible {
+    outline: none;
+  }
+  .first a:focus-visible::before {
+    opacity: 1;
+    outline: 2px solid var(--tangerine);
+  }
+  .firsts__list {
+    position: relative;
+    z-index: 0;
+  }
+  .first__title {
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+    color: var(--words);
+    transition: color var(--t-state) var(--ease-arrive);
+  }
+  .first__title b {
+    font-weight: 500;
+    color: var(--first);
+    transition: color var(--t-state) var(--ease-arrive);
+  }
+  .first__end {
+    white-space: nowrap;
+  }
+  /* where it was a first, beside the title it qualifies; on a dimmed row it turns to mist type */
+  .first__flag {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    margin-left: var(--sp-12);
+    padding: 0 var(--sp-8);
+    border-radius: var(--r-pill);
+    background: var(--flag-bg);
+    color: var(--flag-ink);
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    font-style: normal;
+    vertical-align: 0.3em;
+    transition:
+      color var(--t-state) var(--ease-arrive),
+      background var(--t-state) var(--ease-arrive);
+  }
+  /* one kind of fact per line: the client, then the field */
+  .first__meta {
+    display: grid;
+    row-gap: 2px;
+  }
+  .first__client {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+    color: var(--words);
+    transition: color var(--t-state) var(--ease-arrive);
+  }
+  .first__client:empty {
+    display: none;
+  }
+  .first__field {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--field);
+    transition: color var(--t-state) var(--ease-arrive);
+  }
+  .first__go {
+    align-self: center;
+    color: var(--words);
+    transition:
+      transform var(--t-hover) var(--ease-arrive),
+      color var(--t-state) var(--ease-arrive);
+  }
+  .first a:hover .first__go {
+    transform: translateX(3px);
+  }
+
+  .firsts__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sp-8) var(--sp-24);
+    margin-top: var(--sp-24);
+  }
+  .firsts__foot .xnote {
+    margin: 0;
+  }
+
+  /* below 1024px: the first on top at title size, then the client and the field on one line */
+  @media (max-width: 1023px) {
+    .first a {
+      grid-template-columns: minmax(0, 1fr) 20px;
+      row-gap: var(--sp-8);
+    }
+    .first__title {
+      font-size: var(--fs-title);
+      line-height: 1.25;
+    }
+    .first__meta {
+      grid-column: 1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 var(--sp-8);
+    }
+    .first__client:not(:empty)::after {
+      content: '·';
+      margin-left: var(--sp-8);
+      font-weight: 400;
+      color: var(--mist);
+    }
+    .first__go {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+    }
+  }
+  /* phones: the filter scrolls sideways under the gutter */
+  @media (max-width: 767px) {
+    .firsts__filter fieldset {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin: 0 calc(-1 * var(--gutter));
+      padding: 2px var(--gutter) 6px;
+      scrollbar-width: none;
+    }
+    .firsts__filter fieldset::-webkit-scrollbar {
+      display: none;
+    }
+    .first__flag {
+      margin-left: var(--sp-8);
+      vertical-align: 0.15em;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .first a::before,
+    .first__title,
+    .first__title b,
+    .first__flag,
+    .first__client,
+    .first__field,
+    .first__go,
+    .pill span,
+    .pill i {
+      transition: none;
+    }
+    .first a:hover .first__go {
+      transform: none;
+    }
+  }
+</style>
