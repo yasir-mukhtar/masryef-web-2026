@@ -255,7 +255,7 @@ A light ink-and-sun palette: one navy ink, warm neutrals for lines, and a single
 
 ### Tertiary (light blue, the Shariah side)
 The logo wordmark's blue. It is defined in the polish layer only (src/styles/polish.css), so it appears on polish pages.
-- **Sky** (sky): shapes and markers on the Shariah side: the officers' arc group, the arc over a Shariah person's monogram.
+- **Sky** (sky): shapes and markers on the Shariah side (the governance chain's line and nodes, the registration ticks, the Shariah milestone on the About timeline), the letters of a monogram set like the logo, and the logo's own name.
 - **Sky Ink** (sky-ink): the only blue for words (5.5:1 on white). The Shariah letter in the About hero's name, a Shariah person's link on hover.
 - **Sky Tint** (sky-tint): the stage behind Shariah artefacts (the officers' panel, a Shariah monogram's frame), the way Sand sits behind the rest.
 
@@ -373,7 +373,7 @@ Big rounded (28px) panels painted with the sun, gold-to-flame or one of the six 
 - **Error:** flame border on a #fff6f1 wash, message in rust.
 
 ### Navigation
-White bar with the logo at left, four links in 16px/500 ink, and the language switch and a medium primary "Let's talk" at right. Hovering a link raises a small tangerine arc under it (the logo's arc in miniature, on the spring). The language menu drops from its toggle (0.18s ease-out) as a white 20px-radius panel with the Menu shadow; rows highlight in Peach Mist; the current language is rust. On phones the links fold into a menu button.
+White bar with the logo at left (the orange arc over the name in the logo's light blue, #709CD0), four links in 16px/500 ink, and the language switch and a medium primary "Let's talk" at right. Hovering a link raises a small tangerine arc under it (the logo's arc in miniature, on the spring). The language menu drops from its toggle (0.18s ease-out) as a white 20px-radius panel with the Menu shadow; rows highlight in Peach Mist; the current language is rust. On phones the links fold into a menu button.
 
 ### Hero globe (signature)
 A light dotted globe rises from the bottom right with Kuala Lumpur (HQ), Dubai and Perth pinned as white pill labels and flame flight arcs between them. A painted sun rises behind it once on load, inside a soft orange field of four large radial glows (gold, tangerine, peach, flame) that drift on 17 to 27 second loops. A ring, a dot field, a disc and an arc float above and lean toward the pointer. The globe can be dragged.

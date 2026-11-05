@@ -66,6 +66,7 @@ The page is white, always. Orange is for shapes, small markers and focus, never 
 - Type on an orange field is ink.
 - Orange marks the business side, light blue the Shariah side. Light blue never fills a field, and the sunrise stays the only gradient.
 - Light blue is the page's second accent, as it is the logo's second colour: every Shariah moment carries it (a credential, a milestone, a check), and a monogram set like the logo takes it for its letters under the orange arc.
+- The logo itself shows its own two colours on every page: the orange arc over the name in light blue (`public/icons/masryef-logo.svg`; designer's decision, 5 November, replacing the navy name).
 - At most two full orange fields on the whole page, never in neighbouring sections.
 - Only things that float cast a shadow, and it is warm: `0 12px 32px rgba(120, 60, 10, 0.12)`. Cards at rest are flat with a hairline.
 
