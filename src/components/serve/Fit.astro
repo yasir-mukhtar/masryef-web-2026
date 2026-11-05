@@ -1,14 +1,15 @@
 ---
-/* Fit and proof, "One team, all six" (docs/14, section 4). One table: the six kinds of client down
-   the side, and across them the four advisory services and Fast-Track, then the firsts done in
-   that sector and the regulator that matters there (Figma, 1Password). Where a service fits, a
-   small logo's arc marks it in its side's colour (orange for the business side, light blue for the
-   Shariah side), so the table reads at a glance as a field of marks before any word is read
-   (Vizcom's ticks, read as a pattern). The firsts are the proof, each a link to its case study
-   (Retool, ElevenLabs). The last row answers the grid on sand: every service marked, one team
-   across all six (Zaro). On
-   phones each row becomes a card that lists only what fits. The moment: as the table arrives,
-   its marks draw in row by row. */
+/* Fit and proof, "One team, all six" (docs/14, section 4, round 2). One table: the six kinds of
+   client down the side, and across them the four advisory services and Fast-Track, then the firsts
+   done in that sector and the regulators that matter there (Figma, 1Password). Where a service
+   fits, a tick in a tinted circle marks it in its side's colour (peach and rust for the business
+   side, light blue for the Shariah side), and a faint dash marks where it doesn't, so the table
+   reads at a glance as a pattern before any word is read (Figma's strong and faint marks, Vizcom's
+   and Dollar Shave Club's coloured ticks). The firsts are the proof, each a link to its case study
+   (Retool, ElevenLabs). The last row answers the grid on sand: every service ticked, 11 firsts, a
+   team in six countries (Zaro). From 900px down each sector stands on a hairline with its five
+   ticks in one labelled row. The moment: as the table arrives, its ticks draw themselves row by
+   row. */
 import Icon from '../Icon.astro';
 import { serveSectors, firstShort } from '../../data/serve';
 import { serviceBy, firsts } from '../../data/site';
@@ -74,8 +75,9 @@ const reg = (r: string) => {
               {cols.map((c) =>
                 fits(s, c.slug) ? (
                   <td class:list={['grid__mark', `grid__mark--${c.side}`]} data-fit="1">
-                    <svg viewBox="0 0 40 16" width="40" height="16" aria-hidden="true" focusable="false">
-                      <path d="M0 16C7 -4 33 -4 40 16C33 5 7 5 0 16Z" />
+                    <svg class="tick" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false">
+                      <circle cx="14" cy="14" r="14" />
+                      <path d="M9 14.6l3.4 3.4 7-7.4" />
                     </svg>
                     <span class="grid__mark-label">{fullName(c.slug)}</span>
                     <a class="grid__short" href={href(c.slug)}>
@@ -125,8 +127,9 @@ const reg = (r: string) => {
           {
             cols.map((c) => (
               <td class:list={['grid__mark', `grid__mark--${c.side}`]}>
-                <svg viewBox="0 0 40 16" width="40" height="16" aria-hidden="true" focusable="false">
-                  <path d="M0 16C7 -4 33 -4 40 16C33 5 7 5 0 16Z" />
+                <svg class="tick" viewBox="0 0 28 28" width="28" height="28" aria-hidden="true" focusable="false">
+                  <circle cx="14" cy="14" r="14" />
+                  <path d="M9 14.6l3.4 3.4 7-7.4" />
                 </svg>
                 <span class="grid__mark-label">{fullName(c.slug)}</span>
                 <span class="grid__short" aria-hidden="true">{c.label}</span>
@@ -230,22 +233,32 @@ const reg = (r: string) => {
     text-decoration-color: var(--tangerine);
   }
 
-  /* the mark: the logo's arc, in the service's side colour */
-  /* marks sit on the row's first line, level with the sector's name */
+  /* the mark: a tick in a tinted circle, in the service's side colour; level with the sector's name */
   .grid__mark {
     text-align: center !important;
-    padding-top: 20px !important;
+    padding-top: 14px !important;
   }
-  .grid__mark svg {
+  .tick {
     display: inline-block;
     vertical-align: top;
-    transform-origin: 50% 100%;
   }
-  .grid__mark--business svg {
-    fill: var(--logo);
+  .tick circle {
+    fill: var(--peach);
   }
-  .grid__mark--shariah svg {
-    fill: var(--sky);
+  .tick path {
+    fill: none;
+    stroke: var(--rust);
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 16;
+    stroke-dashoffset: 0;
+  }
+  .grid__mark--shariah .tick circle {
+    fill: #d9e6f6;
+  }
+  .grid__mark--shariah .tick path {
+    stroke: var(--sky-ink);
   }
   .grid__short,
   .grid__name-regs {
@@ -259,13 +272,14 @@ const reg = (r: string) => {
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
   }
+  /* where a service doesn't fit: a short faint dash, level with the ticks' middles */
   .grid__mark--none::after {
     content: '';
     display: inline-block;
-    width: 4px;
-    height: 4px;
-    margin-top: 6px;
-    border-radius: 50%;
+    width: 12px;
+    height: 2px;
+    margin-top: 13px;
+    border-radius: 2px;
     background: var(--hairline-strong);
     vertical-align: top;
   }
@@ -315,7 +329,7 @@ const reg = (r: string) => {
     padding-top: var(--sp-24);
   }
   .grid__all-row .grid__mark {
-    padding-top: 28px !important;
+    padding-top: 22px !important;
   }
   .grid__all-count {
     font-size: var(--fs-small);
@@ -337,15 +351,15 @@ const reg = (r: string) => {
     color: var(--ink);
   }
 
-  /* the moment: the marks draw in row by row */
+  /* the moment: the ticks draw themselves, row by row */
   @media (prefers-reduced-motion: no-preference) {
-    :global(.js-fit) .grid__mark svg {
-      transform: scaleX(0);
-      transition: transform var(--t-enter) var(--ease-draw);
-      transition-delay: calc(var(--r) * 90ms);
+    :global(.js-fit) .tick path {
+      stroke-dashoffset: 16;
+      transition: stroke-dashoffset var(--t-enter) var(--ease-draw);
+      transition-delay: calc(var(--r, 6) * 90ms + 120ms);
     }
-    :global(.js-fit.is-in) .grid__mark svg {
-      transform: scaleX(1);
+    :global(.js-fit.is-in) .tick path {
+      stroke-dashoffset: 0;
     }
   }
 
@@ -439,13 +453,9 @@ const reg = (r: string) => {
       align-items: center;
       gap: var(--sp-8);
     }
-    .grid__mark svg {
-      width: 32px;
-      height: 13px;
-    }
     .grid__mark--none::after {
       order: -1;
-      margin: 4px 0 5px;
+      margin: 13px 0;
     }
     .grid__short {
       display: block;

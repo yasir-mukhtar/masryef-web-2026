@@ -2,16 +2,13 @@
    sector data in site.ts. Keyed by the sector's slug, so a new sector in site.ts only needs a line
    here. Words new to this page are drawn from the services' own descriptions and are for Masryef
    to review (docs/14). The hyphens in Ar‑Rahnu and co‑ops do not break (U+2011). */
-import { sectors, type Sector } from './site';
+import { sectors, firsts, type Sector } from './site';
 
 type ServeExtra = {
   /** the sector as the visitor would call their own business, short enough for the hero */
   short: string;
   /** the same, as it reads in the middle of the hero's sentence */
   inline: string;
-  /** the part of the inline name the arc sits over when the name breaks onto two lines on a phone
-      (the whole name if it never breaks) */
-  lead?: string;
   /** how Masryef answers each of the sector's challenges (site.ts, in the same order): one line,
       and the service (a slug in site.ts, 'fast-track', or 'firsts' for the record of firsts) that does it. Proposed copy, drawn from
       the services' own descriptions and the registrations; for Masryef to review. */
@@ -47,7 +44,7 @@ const extra: Record<string, ServeExtra> = {
       { text: 'A Shariah endorsement and a review of the documents, so what investors are told matches how the product works.', by: 'shariah-endorsement' },
     ],
   },
-  'financing-ar-rahnu': { short: 'Ar‑Rahnu & co‑ops', inline: 'Ar‑Rahnu & co‑ops', lead: 'Ar‑Rahnu',
+  'financing-ar-rahnu': { short: 'Ar‑Rahnu & co‑ops', inline: 'Ar‑Rahnu & co‑ops',
     answers: [
       { text: 'Fast-Track: a Shariah certificate in 3\xa0days for standard Islamic financing and Ar‑Rahnu products.', by: 'fast-track' },
       { text: 'Our review service also helps your team apply the guidelines day to day, without a large Shariah function of its own.', by: 'shariah-review-audit' },
@@ -84,4 +81,49 @@ export const firstShort: Record<string, string> = {
   'ieo-platform': 'IEO platform',
   'asset-based-p2p': 'Asset-based P2P',
   'islamic-digital-bank': 'Islamic digital bank',
+};
+
+/* the firsts as they read inside a sentence */
+const firstInline: Record<string, string> = {
+  'crevistone-private-credit': 'a private credit fund',
+  'choco-up-rbf': 'revenue-based financing',
+  'lyte-commission': 'commission-based financing',
+  'paywatch-ewa': 'earned wage access',
+  'split-bnpl': 'BNPL',
+  'azimuth-pe-secondary': 'a PE secondary market',
+  'tokenised-art': 'tokenised art',
+  'p2p-crowdfunding': 'P2P crowdfunding',
+  'ieo-platform': 'an IEO platform',
+  'asset-based-p2p': 'asset-based P2P',
+  'islamic-digital-bank': 'an Islamic digital bank',
+};
+
+/* the firsts filed under a sector in the record of firsts (site.ts), so a new first counts on its own */
+export const firstsOf = (slug: string) => firsts.filter((f) => f.sector === slug);
+
+/* what a sector covers, as the words a buyer uses for their own business: the plan's "includes" */
+export const productsOf = (s: Sector) =>
+  s.includes.split(/,\s*/).map((t) => {
+    const x = t.replace(/\s*\(SKM\)/, '').replace('Ar-Rahnu', 'Ar\u2011Rahnu');
+    return x.charAt(0).toUpperCase() + x.slice(1);
+  });
+
+/* every product, spread evenly so each sector's words are scattered through the hero's panel rather
+   than bunched together: each word's place is its position within its own sector, as a fraction */
+export const productWall = serveSectors
+  .flatMap((s, si) => productsOf(s).map((label, j, all) => ({ slug: s.slug, label, key: (j + 0.5) / all.length + si * 0.013 })))
+  .sort((a, b) => a.key - b.key)
+  .map(({ slug, label }) => ({ slug, label }));
+
+/* one fact for each door, the one that proves this sector is real work (Square's one fact per door):
+   its firsts where it has them, Fast-Track for financing and Ar-Rahnu, otherwise its registration.
+   side: the colour code of the marker (proof is ink, the Shariah side light blue) */
+export const proofOf = (s: ServeSector): { text: string; side: 'proof' | 'shariah' } => {
+  const f = firstsOf(s.slug);
+  const named = [...s.firsts, ...f.map((x) => x.slug).filter((x) => !s.firsts.includes(x))];
+  if (f.length === 1) return { text: f[0].title, side: 'proof' };
+  if (f.length === 2) return { text: `2 firsts: ${firstInline[named[0]]} and ${firstInline[named[1]]}`, side: 'proof' };
+  if (f.length > 2) return { text: `${f.length} firsts, among them ${firstInline[named[0]]} and ${firstInline[named[1]]}`, side: 'proof' };
+  if (s.slug === 'financing-ar-rahnu') return { text: 'Fast-Track: a Shariah certificate in 3\u00a0days', side: 'shariah' };
+  return { text: `On ${s.regulators[0].replace(/^MDEC /, 'MDEC’s ').replace('advisor', 'adviser')}`, side: 'shariah' };
 };

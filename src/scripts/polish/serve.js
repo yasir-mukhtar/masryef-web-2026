@@ -1,30 +1,32 @@
-import './arcs.js';
-
 /* Who we serve (src/pages/who-we-serve/index.astro, docs/14). Everything shows without this script;
    ?still and reduced motion keep every section in its final state. */
 
 const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/* the hero: the logo's arc moves over one name at a time, every 3.2s, for one full round, then
-   rests on the first name (content never changes on its own for long: WCAG 2.2.2). Pointing at a
-   name lights it once the pointer has rested on it for 180ms, so crossing the sentence on the way
-   to the link under it does not change that link; tabbing to a name lights it at once. The round
-   pauses while the visitor is on the sentence, stops when the hero is off screen, and never runs
-   with reduced motion or ?still (pointing still works). The "for you if" line keeps the height of
-   its longest version, so nothing under it moves. */
+/* the hero: one kind of client is lit at a time (its name in the sentence, its products in the
+   orange panel, its "for you if" line at the panel's foot), every 3.2s, for one full round, then
+   the first rests lit (content never changes on its own for long: WCAG 2.2.2). Pointing at a name
+   or a product lights its sector once the pointer has rested for 180ms, so crossing the sentence
+   does not change the line at the panel's foot; tabbing to a name lights it at once. The round
+   pauses while the visitor is on the sentence or the panel, stops when the hero is off screen, and
+   never runs with reduced motion or ?still (pointing still works). The panel's foot keeps the
+   height of its tallest version, so nothing moves. */
 function hero() {
   const root = document.querySelector('[data-who]');
   if (!root) return;
   const names = [...root.querySelectorAll('.who__name')];
+  const chips = [...root.querySelectorAll('.chip')];
   const caption = root.querySelector('[data-who-for]');
+  const swap = caption.querySelector('[data-who-swap]');
+  const nameEl = caption.querySelector('[data-who-name]');
   const text = caption.querySelector('[data-who-text]');
   const link = caption.querySelector('[data-who-link]');
-  const linkText = caption.querySelector('[data-who-link-text]');
   const fill = (n) => {
+    nameEl.textContent = n.dataset.sector;
     text.textContent = n.dataset.for;
-    linkText.textContent = n.dataset.sector;
     link.href = n.getAttribute('href');
   };
+  const slugs = names.map((n) => n.dataset.slug);
   let lit = 0;
   let timer = 0;
   let steps = 0;
@@ -32,38 +34,31 @@ function hero() {
   let visible = true;
   let intent = 0;
 
-  /* each arc's height follows its name's width (the logo's proportion), and the line under the
-     sentence keeps the height of its tallest version */
   const measure = () => {
-    names.forEach((n) => {
-      const w = n.querySelector('.who__w');
-      n.style.setProperty('--aw', `${w.getBoundingClientRect().width}px`);
-    });
-    const p = caption.parentElement;
-    p.style.removeProperty('--for-h');
-    const keep = names[lit];
+    caption.style.removeProperty('--for-h');
     let h = 0;
     names.forEach((n) => {
       fill(n);
       h = Math.max(h, caption.getBoundingClientRect().height);
     });
-    fill(keep);
-    p.style.setProperty('--for-h', `${Math.ceil(h)}px`);
+    fill(names[lit]);
+    caption.style.setProperty('--for-h', `${Math.ceil(h)}px`);
   };
 
   const light = (i) => {
     if (i === lit) return;
     names[lit].classList.remove('is-lit');
     names[i].classList.add('is-lit');
+    chips.forEach((c) => c.classList.toggle('is-lit', c.dataset.slug === slugs[i]));
     lit = i;
     if (still) {
       fill(names[i]);
       return;
     }
-    caption.classList.add('is-swapping');
+    swap.classList.add('is-swapping');
     setTimeout(() => {
       fill(names[i]);
-      caption.classList.remove('is-swapping');
+      swap.classList.remove('is-swapping');
     }, 180);
   };
 
@@ -84,25 +79,32 @@ function hero() {
   const choose = (i, pass) => {
     steps = names.length; // the visitor has taken over: the round does not start again
     light(i);
-    if (pass) document.dispatchEvent(new CustomEvent('serve:sector', { detail: names[i].dataset.slug }));
+    if (pass) document.dispatchEvent(new CustomEvent('serve:sector', { detail: slugs[i] }));
   };
-  names.forEach((n, i) => {
-    n.addEventListener('pointerenter', () => {
+  const rest = (el, i) => {
+    el.addEventListener('pointerenter', () => {
       clearTimeout(intent);
       intent = setTimeout(() => choose(i, true), 180);
     });
-    n.addEventListener('pointerleave', () => clearTimeout(intent));
+    el.addEventListener('pointerleave', () => clearTimeout(intent));
+  };
+  names.forEach((n, i) => {
+    rest(n, i);
     n.addEventListener('focus', () => choose(i, false));
   });
+  chips.forEach((c) => rest(c, slugs.indexOf(c.dataset.slug)));
+
+  [root.querySelector('.who__h1'), root.querySelector('[data-finder]')].forEach((el) => {
+    el.addEventListener('pointerenter', () => {
+      paused = true;
+      stop();
+    });
+    el.addEventListener('pointerleave', () => {
+      paused = false;
+      run();
+    });
+  });
   const sentence = root.querySelector('.who__h1');
-  sentence.addEventListener('pointerenter', () => {
-    paused = true;
-    stop();
-  });
-  sentence.addEventListener('pointerleave', () => {
-    paused = false;
-    run();
-  });
   sentence.addEventListener('focusin', () => {
     paused = true;
     stop();
@@ -210,9 +212,9 @@ function pains() {
 
 hero();
 pains();
-/* six doors: the peach arcs draw over the doors one after another */
+/* six doors: the doors rise in one after another */
 reveal(document.querySelector('[data-doors]'), 'js-doors', 0.2);
-/* one team, all six: the marks draw in row by row */
+/* one team, all six: the ticks draw themselves row by row */
 reveal(document.querySelector('[data-fit]'), 'js-fit', 0.25);
 
 /* somewhere in between: when the dome arrives, the sunrise piece moves through the three middle
