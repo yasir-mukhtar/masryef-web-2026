@@ -1,101 +1,34 @@
 ---
-/* Masryef Academy (docs/10, 6.5). In the design it wears the light blue accent. */
-import WireLayout from '../../layouts/WireLayout.astro';
-import Hero from '../../components/wire/Hero.astro';
-import Sec from '../../components/wire/Sec.astro';
-import Cta from '../../components/wire/Cta.astro';
-import Box from '../../components/wire/Box.astro';
-import Todo from '../../components/wire/Todo.astro';
-import { programmes, trainers } from '../../data/site';
+/* Masryef Academy, on the polish rules (src/styles/polish.css, docs/09). The front door of
+   Masryef's second line of business and the hub of the four programme pages (docs/10, sections 4.5
+   and 6.5), redesigned section by section in docs/15. Its job: let a university, an institution or
+   an individual see within seconds that there is a programme for someone like them, taught by the
+   practitioners who do Masryef's advisory work, and send them to that programme or to Let's talk. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/academy/Hero.astro';
+import Programmes from '../../components/academy/Programmes.astro';
+import Practice from '../../components/academy/Practice.astro';
+import Trainers from '../../components/academy/Trainers.astro';
+import StudyWeek from '../../components/academy/StudyWeek.astro';
+import Voice from '../../components/academy/Voice.astro';
+import Close from '../../components/academy/Close.astro';
+import SiteFooter from '../../components/polish/SiteFooter.astro';
+import '../../styles/polish.css';
+import '../../styles/academy.css';
 ---
 
-<WireLayout title="Masryef Academy" description="Developing future-ready Islamic finance talent.">
-  <Hero
-    eyebrow="Masryef Academy"
-    title="Developing future-ready Islamic finance talent."
-    lede="The training and talent arm of Masryef, taught by the practitioners who do the advisory work."
-    visual="Masryef Academy wordmark and a session photo"
-    actions={[{ label: 'Enquire', href: '/contact/?path=academy#form' }, { label: 'See programmes', href: '#programmes', ghost: true }]}
-  />
-
-  <Sec name="Who it’s for" q="Is this for me?">
-    <div class="w-grid" style="--cols:3">
-      <div class="w-card"><h3 class="w-h3">Universities</h3><p class="w-p">Students, lecturers and PhD candidates.</p></div>
-      <div class="w-card"><h3 class="w-h3">Institutions and their teams</h3><p class="w-p">Banks, regulators and senior management.</p></div>
-      <div class="w-card"><h3 class="w-h3">Individuals</h3><p class="w-p">People starting out in Islamic finance.</p></div>
-    </div>
-  </Sec>
-
-  <Sec name="Programmes" q="What can I take?" id="programmes">
-    <div class="w-grid" style="--cols:2">
-      {
-        programmes.map((p) => (
-          <a class="w-card" href={`/academy/${p.slug}/`}>
-            <h3 class="w-h3">{p.name}</h3>
-            <p class="w-p">{p.overview}</p>
-            <p class="w-small">For: {p.forWho}</p>
-            <p class="w-small">{p.format}</p>
-          </a>
-        ))
-      }
-    </div>
-  </Sec>
-
-  <Sec name="How we teach" q="What is it like?">
-    <div class="w-grid" style="--cols:3">
-      <div class="w-card"><h3 class="w-h3">Practitioner-led</h3><p class="w-p">Real cases, many from Masryef’s own firsts.</p></div>
-      <div class="w-card"><h3 class="w-h3">Lectures and discussion</h3><p class="w-p">Face to face, hybrid or online.</p></div>
-      <div class="w-card"><h3 class="w-h3">Here or there</h3><p class="w-p">In Malaysia, or in your country.</p></div>
-    </div>
-  </Sec>
-
-  <Sec name="Trainers" q="Who teaches?">
-    <div class="w-grid" style="--cols:4">
-      {
-        trainers.map((t) => (
-          <div class="w-person">
-            <span class="w-avatar">{t.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
-            <div><h3 class="w-h3">{t.name}</h3><p class="w-small">{t.role}</p></div>
-          </div>
-        ))
-      }
-    </div>
-    <p class="w-small">Consent to show trainers’ photos and bios <Todo /></p>
-  </Sec>
-
-  <Sec name="Study visits" q="Can my team visit Malaysia?">
-    <div class="w-split">
-      <div>
-        <h2 class="w-h2">A sample week in Malaysia.</h2>
-        <ul class="w-list">
-          <li>Knowledge-sharing sessions</li>
-          <li>Visits to Islamic banks and universities</li>
-          <li>A strategy workshop</li>
-          <li>Certificates at the end</li>
-        </ul>
-        <a class="w-link" href="/academy/engagement/">University & industry engagement</a>
-      </div>
-      <Box label="Photo from a study visit" h={240} />
-    </div>
-  </Sec>
-
-  <Sec name="Upcoming dates" q="When is the next one?">
-    <p class="w-lede">Next intakes and sessions. Hidden when there are none. <Todo text="dates to come" /></p>
-  </Sec>
-
-  <Sec name="Stories" q="Who has done it?">
-    <div class="w-grid" style="--cols:2">
-      <div class="w-card"><p class="w-p">“Intern story from today’s About page.”</p><p class="w-small">Name <Todo /></p></div>
-      <div class="w-card"><p class="w-p">“Past participant quote.”</p><p class="w-small">Name <Todo /></p></div>
-    </div>
-  </Sec>
-
-  <Sec name="Led by" q="Who runs the Academy?">
-    <div class="w-person">
-      <span class="w-avatar">NM</span>
-      <div><h3 class="w-h3">Noor Maliana Mansor</h3><p class="w-small">Director, Masryef Academy · bio and photo to come</p></div>
-    </div>
-  </Sec>
-
-  <Cta title="Plan a programme with us." text="Tell us who it’s for and what you need." path="academy" label="Enquire" />
-</WireLayout>
+<BaseLayout
+  title="Masryef Academy — Masryef"
+  description="Masryef Academy, Masryef's training and talent arm: Islamic finance programmes for universities, institutions and individuals, taught by practitioners, in Malaysia, in your country or online."
+  rules="polish"
+  talk="#plan"
+>
+  <Hero />
+  <Programmes />
+  <Practice />
+  <Trainers />
+  <StudyWeek />
+  <Voice />
+  <Close />
+  <Fragment slot="footer"><SiteFooter path="/academy/" /></Fragment>
+</BaseLayout>

@@ -1,0 +1,195 @@
+---
+/* In their words (docs/15, section 6): one learner's own words, and nothing that competes with
+   them. Today's intern story from the About page of masryef.com, word for word: its first sentence
+   set large, the rest at lede size under it, the way Metalab and Glide let one quote be the whole
+   section, with the name small under the words. The section's one mark is its own: a large opening
+   quotation mark in tangerine, hung in the margin on wide screens, which no other section uses
+   (the sunrise underline stays the page's mark for the learner you chose). The heading is for
+   screen readers; on screen the mark and the name say whose words these are. It is honest about
+   being one voice (a note that participants' stories are added as they come in), and beside it, as
+   Wise sets its intern's words next to its internship programmes, an individual's way in: the
+   Micro-Credential, the programme for people new to Islamic finance.
+   The moment: the mark settles into place once, as the words arrive; the words never move. */
+import { internStory, academyProgrammeBy } from '../../data/academy';
+
+const s = internStory;
+const micro = academyProgrammeBy('micro-credential');
+/* hyphenated words do not break at the hyphen (U+2011) */
+const keep = (t: string) => t.replace(/(\w)-(\w)/g, '$1‑$2');
+const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+---
+
+<section class="asec voice" aria-labelledby="voice-title" data-voice>
+  <div class="container">
+    <h2 class="sr-only" id="voice-title">In an intern’s words</h2>
+    <div class="voice__grid">
+      <figure class="voice__fig">
+        <span class="voice__mark" aria-hidden="true">“</span>
+        <blockquote class="voice__quote">
+          <p class="voice__lead">{keep(s.lead)}</p>
+          <p class="voice__rest">{s.rest}”</p>
+        </blockquote>
+        <figcaption class="voice__who">
+          <span class="voice__name">{s.name}</span>
+          <span class="voice__role">{s.role} at Masryef</span>
+        </figcaption>
+      </figure>
+
+      <aside class="voice__way" aria-labelledby="voice-way">
+        <h3 class="voice__way-k" id="voice-way">Starting out yourself?</h3>
+        <p class="voice__way-t">
+          The {micro.short} is made for students and people new to Islamic finance: about three days, with
+          {' '}{lower(micro.leaveWith)}.
+        </p>
+        <a class="alink" href={`/academy/${micro.slug}/`}>
+          See the {micro.short}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+      </aside>
+    </div>
+    <p class="voice__note">One voice so far. Stories from programme participants will be added as they come in.</p>
+  </div>
+</section>
+
+<style>
+  .voice__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: center;
+    gap: var(--sp-48) var(--sp-64);
+  }
+  .voice__fig {
+    position: relative;
+    margin: 0;
+  }
+  /* the section's own mark: a large opening quotation mark in tangerine, hung in the margin */
+  .voice__mark {
+    position: absolute;
+    top: -0.08em;
+    left: -0.62em;
+    font-size: var(--fs-figure);
+    line-height: 1;
+    font-weight: 500;
+    color: var(--tangerine);
+    transition:
+      transform var(--t-enter) var(--ease-arrive),
+      opacity var(--t-enter) ease;
+  }
+  .voice__quote {
+    margin: 0;
+  }
+  .voice__lead {
+    max-width: 820px;
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: pretty;
+  }
+  .voice__rest {
+    max-width: 680px;
+    margin-top: var(--sp-24);
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .voice__who {
+    display: grid;
+    gap: var(--sp-4);
+    margin-top: var(--sp-32);
+  }
+  .voice__name {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+  }
+  .voice__role {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+  }
+
+  /* an individual's way in, beside the words, quiet */
+  .voice__way {
+    padding-top: var(--sp-24);
+    border-top: 1px solid var(--hairline-strong);
+  }
+  .voice__way-k {
+    margin: 0;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .voice__way-t {
+    margin-top: var(--sp-8);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .voice__way .alink {
+    margin-top: var(--sp-8);
+  }
+  .voice__note {
+    margin-top: var(--sp-48);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+  }
+
+  /* the moment: the mark settles into place once */
+  .voice.is-armed .voice__mark {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  .voice.is-armed.is-in .voice__mark {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* below 1200px the margin is too narrow to hang the mark: it sits above the words */
+  @media (max-width: 1199px) {
+    .voice__mark {
+      position: static;
+      display: block;
+      height: 0.5em;
+      margin-bottom: var(--sp-8);
+    }
+  }
+  @media (max-width: 1023px) {
+    .voice__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .voice__way {
+      max-width: 560px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .voice__mark {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-voice]');
+  const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const quote = root?.querySelector<HTMLElement>('.voice__lead');
+  if (root && quote && !still && 'IntersectionObserver' in window && quote.getBoundingClientRect().top > innerHeight * 0.85) {
+    root.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        requestAnimationFrame(() => root.classList.add('is-in'));
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(quote);
+  }
+</script>

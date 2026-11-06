@@ -182,6 +182,15 @@
         "rule": "side-tab",
         "value": "*",
         "files": [
+          "src/components/academy/Hero.astro"
+        ],
+        "createdAt": "2026-11-06T03:51:20.875Z",
+        "reason": "Claude, from the code: L244 is .who::after, the hero's selected-learner underline (a 3px sunrise line along the bottom edge of the chosen tab, full width), reviewed twice in docs/15 section 1; not a side border on a card"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
           "src/components/insights/Library.astro"
         ],
         "createdAt": "2026-11-06T09:54:49.106Z",

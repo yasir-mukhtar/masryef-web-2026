@@ -1,0 +1,183 @@
+---
+/* Trainers, "The people at the front of the room" (docs/15, section 4). The four practitioners as a
+   bill of names: each name set as large as the section's heading but lighter, the way MasterClass
+   sets a teacher's name as the headline, and under it the field they teach from at title size in the
+   Academy's blue, then, where the data says so, where they come from (Function, Skillshare). Name
+   first, field next, so the eye and a screen reader meet them in that order. No empty frames stand in
+   for the photos that are not on file: when a photo arrives it takes a slot beside the name, and the
+   bill stays. The Academy's director stands apart, at the head's right, set like the four, as the
+   one who runs the people who teach (Headspace keeps its teachers and its leaders apart).
+   The moment: as the bill arrives, the four fields light in the Academy's blue, one after another,
+   from the grey they start in; the words are readable throughout. */
+import { faculty, director } from '../../data/academy';
+---
+
+<section class="asec faculty" aria-labelledby="faculty-title" data-faculty>
+  <div class="container">
+    <div class="faculty__head">
+      <div class="ahead faculty__intro">
+        <h2 class="t-heading" id="faculty-title">The people at the front of the room.</h2>
+        <p class="t-lede">Four of our practitioners teach the programmes, each from the field they work in.</p>
+      </div>
+      <p class="faculty__lead">
+        <span class="faculty__lead-k">Led by</span>
+        <span class="faculty__lead-name">{director.name}</span>
+        <span class="faculty__lead-role">{director.role}</span>
+      </p>
+    </div>
+
+    <ul class="faculty__list" role="list">
+      {
+        faculty.map((t, i) => (
+          <li class="person" style={`--i:${i}`}>
+            <h3 class="person__name">{t.name}</h3>
+            <p class="person__field">{t.field}</p>
+            {t.note && <p class="person__note">{t.note}</p>}
+          </li>
+        ))
+      }
+    </ul>
+    <p class="faculty__soon">Photos and bios to follow.</p>
+  </div>
+</section>
+
+<style>
+  /* the head: the section's line on the left; the director, apart from the four, on the right, set
+     like the four (the name at heading size, lighter; the role in the Academy's blue) */
+  .faculty__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-32) var(--sp-64);
+    margin-bottom: var(--head-to-content);
+  }
+  .faculty__intro {
+    flex: 1 1 440px;
+    max-width: 640px;
+    margin-bottom: 0;
+  }
+  .faculty__lead {
+    flex: none;
+    display: grid;
+    gap: var(--sp-8);
+  }
+  .faculty__lead-k {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .faculty__lead-name {
+    font-size: var(--fs-heading);
+    line-height: 1.08;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+  .faculty__lead-role {
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--sky-ink);
+  }
+
+  /* the bill: two by two, each name on a hairline, as large as the heading and lighter */
+  .faculty__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-48) var(--sp-64);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .person {
+    padding-top: var(--sp-24);
+    border-top: 1px solid var(--hairline-strong);
+  }
+  .person__name {
+    margin: 0;
+    font-size: var(--fs-heading);
+    line-height: 1.08;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  /* the field each one teaches from, next in reading order, in the Academy's blue */
+  .person__field {
+    margin-top: var(--sp-12);
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--sky-ink);
+    text-wrap: balance;
+    transition: color var(--t-enter) var(--ease-arrive) calc(var(--i) * 90ms);
+  }
+  .person__note {
+    margin-top: var(--sp-12);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+  }
+  .faculty__soon {
+    margin-top: var(--sp-48);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+  }
+
+  /* the moment: the fields light in the Academy's blue, one after another, from a readable grey */
+  .faculty.is-armed .person__field {
+    color: var(--mist);
+  }
+  .faculty.is-armed.is-in .person__field {
+    color: var(--sky-ink);
+  }
+
+  /* when the director drops under the section's line, a step smaller than the four, so it reads
+     as the one who leads them rather than a fifth trainer */
+  @media (max-width: 1023px) {
+    .faculty__lead-name {
+      font-size: var(--fs-title-l);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .faculty__lead-role {
+      font-size: var(--fs-small);
+      line-height: 20px;
+    }
+  }
+  @media (max-width: 767px) {
+    .faculty__list {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-32);
+    }
+    .person__field {
+      margin-top: var(--sp-8);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .person__field {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-faculty]');
+  const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const list = root?.querySelector<HTMLElement>('.faculty__list');
+  if (root && list && !still && 'IntersectionObserver' in window && list.getBoundingClientRect().top > innerHeight * 0.85) {
+    root.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        requestAnimationFrame(() => root.classList.add('is-in'));
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(list);
+  }
+</script>
