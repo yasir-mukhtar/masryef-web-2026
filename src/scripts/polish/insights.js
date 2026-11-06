@@ -1,4 +1,4 @@
-/* Insights (src/pages/insights/index.astro, docs/15). Everything shows without this script;
+/* Insights (src/pages/insights/index.astro, docs/16). Everything shows without this script;
    ?still and reduced motion keep every section in its final state. */
 
 const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;

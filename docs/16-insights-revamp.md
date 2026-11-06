@@ -1,4 +1,4 @@
-# 15 · Insights revamp: the brief, 5 to 6 references per section, and a new design
+# 16 · Insights revamp: the brief, 5 to 6 references per section, and a new design
 
 The Insights page at [b-masryef.luncur.in/insights/](https://b-masryef.luncur.in/insights/) is the hub of Masryef's articles, news and events (site plan, [10](10-site-ia-v2.md), section 6.6). Before this round it was a low-fidelity wireframe: a heading ("Insights from the people building Islamic finance."), a grey featured card, six grey sample cards with "Sample article title", an empty "Upcoming events" note and a grey newsletter band. This round keeps the plan's content and gives the page a job, a story and a design of its own, section by section, the same way the About page ([12](12-about-revamp.md)), the Expertise page ([13](13-expertise-revamp.md)) and the Who we serve page ([14](14-who-we-serve-revamp.md)) were done.
 
@@ -231,6 +231,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The filter is CSS on the radio buttons, rendered with the page: it works without the script, and nothing moves on load. The script keeps the choice in the address, reads the line out, scrolls the chosen tab into view on a phone, and plays the moment.
 - Each link is named by its title and who it is for, with its date as the description; "Ar‑Rahnu" no longer breaks; gaps are on the 8px scale; focus rings are tangerine.
 - On phones the tabs are one row that scrolls sideways and fades at its edge.
+- After the whole-page review (end of this document): a label over the tabs ("Show me what’s written for") and darker names at rest; "For everyone" over the index only once a kind is chosen; "Date to confirm" beside each date still to come; the awards say "About Masryef"; the guide's reader in its own words.
 
 ---
 
@@ -311,6 +312,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The three smaller pages wear sand, so light blue keeps meaning the Shariah side.
 - Each session asks through the form on the right path ("Ask for a masterclass", "Ask for a study visit", "Ask for a briefing"); "about 6 days" reads the right way; the screen-reader line follows the title.
 - The moment no longer plays for a reader who arrives by a link to the section or below it.
+- After the whole-page review (end of this document): with no date yet, the big page's main line is "Running an event of your own?" at the 32px title size, with "Ask us to speak" under it, and "To be announced" goes small; under the page, who the talks are for.
 
 ---
 
@@ -391,3 +393,40 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The sample shows articles only, in one voice, and says when a kind has nothing of its own yet; the tag is rust; a line tells screen readers what each email holds.
 - The form is one column at every width and never overflows; on phones the sample shows one piece, so the form comes sooner.
 - Errors are tied to the field, worded for an empty field and an incomplete address (which now needs a dot after the @), marked with their own sign, and cleared as the reader types; one line is kept for the answer.
+- After the whole-page review (end of this document): before a choice the sample shows one piece and asks for the kind, so the close does not list the hero's articles again; a single shared piece reads "this one is for everyone"; the guide's reader in its own words.
+
+---
+
+## The whole page, reviewed
+
+*An independent reviewer (Opus, high effort) read the whole page at 1440, 1280, 1024, 768 and on an iPhone 13, with and without reduced motion: console, failed requests, sideways scrolling, layout shift, all 88 links, keyboard focus, and the library at `?for=fintech` and `?for=banks`.*
+
+**What the review found**
+
+- Nothing is broken: no console errors or failed requests, no layout shift, no sideways scrolling (on narrow screens the tabs scroll inside their own strip); every internal link opens a real page, including `#presence`, `#registered` and `?path=speaking`; the four articles point to their published addresses. (The footer's /ar/, /uz/ and /ru/ links are missing on every page of the site, not only this one.)
+- Keyboard order follows the reading order; focus is tangerine on white and ink on orange; the library's tabs take one Tab stop.
+- The hero is the strongest thing on the page at every width (the orange cover, 2026 at 96px); on a phone the headline and then the lead story come first; nothing copies another page's hero.
+- The rhythm holds: orange cover, white library, white calendar pages, orange close, so two orange fields that never touch; one filled Let's talk per section; the six kinds keep Who we serve's order and names; titles, dates and counts trace back to the data.
+- Major: before a choice, the close's sample listed the hero's three "Earlier in 2026" articles again, in the same layout, with the library's index in between.
+- Major: dates known only by their year were not marked, and two lines claimed more than the sources ("certified in days, not weeks"; "someone from Masryef now works in your market").
+- Major: section 3's largest object only said "To be announced", and the line under it repeated the lede.
+- Minor: before a choice the library read as a plain table, its tab names quiet; "newest first" twice on the Everyone tab; the awards labelled "For everyone"; the close said "these are for everyone" over one piece; the lead article's reader in two wordings; "country directors" in the news beside "Representative" in the footer; the header's Let's talk opens the plain form while the page's buttons open the advisory path.
+
+**What changed after it**
+
+- The close's sample shows one piece until the reader chooses a kind of business, with "Choose your kind of business above to see what would arrive."; a chosen kind still shows up to three, its own first; one shared piece reads "this one is for everyone".
+- Every date still to come from Masryef says "Date to confirm" beside it, in the small words section 3 uses for its format. Fast-Track now says "A standard Islamic financing or Ar‑Rahnu product can be certified in 3 days."; the country directors, "Masryef now has someone on the ground in these five markets, with Kuala Lumpur and Dubai behind them." The awards keep "2024–2026": those years are known (About lists them); only their days are to confirm.
+- Section 3's big page keeps "Next public date" on its band and "To be announced", small; its main line is "Running an event of your own?" at the 32px title size, with "Ask us to speak" under it; under the page, who it is for: "For conference and event organisers looking for a speaker on Islamic finance." The repeated sentence is gone.
+- The library's tabs have a visible label ("Show me what’s written for") and darker names at rest; the index's label shows only once a kind is chosen ("For everyone"), so "newest first" is said once; the awards' "For" column says "About Masryef".
+- The lead article speaks in its own words everywhere: "For issuers, fintechs, and financial institutions operating in or entering the Islamic finance space", on the cover, in the library and in the close.
+- Left for Masryef, since they are site-wide: the title of the people in the five markets (the site's data calls the people country directors and their offices representatives), and which form the header's Let's talk opens.
+
+---
+
+## Rebuilding the boards
+
+```bash
+python3 -I tools/build_insights_boards.py <work_dir> out/insights-boards   # the Figma boards, from this document
+```
+
+`<work_dir>` holds the Mobbin images, the wireframe's sections, round 1's sections and the screenshots of the page now (see the script's header). The boards are imported into Figma with `html_to_figma`, one page each (13.00 to 13.04).

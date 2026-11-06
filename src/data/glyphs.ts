@@ -1,6 +1,6 @@
 /* The six kinds of client, each as a small line drawing in the site's icon style (24px grid, round
    ends; src/components/Icon.astro): a bank, a phone, a chart, a token, gold bars, an office. Drawn
-   for the Who we serve doors (docs/14) and used again by the Insights library (docs/15), so a kind
+   for the Who we serve doors (docs/14) and used again by the Insights library (docs/16), so a kind
    of client looks the same wherever it appears. Keyed by the sector slugs in site.ts. */
 export const sectorGlyphs: Record<string, string> = {
   banks: '<path d="M3.5 9.5L12 4.5l8.5 5"/><path d="M5.5 10v7M10 10v7M14 10v7M18.5 10v7M3.5 19.5h17"/>',

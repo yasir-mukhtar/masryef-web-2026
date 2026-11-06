@@ -1,9 +1,9 @@
-"""Build the Insights revamp boards (Figma pages 13.00 to 13.04) from docs/15.
+"""Build the Insights revamp boards (Figma pages 13.00 to 13.04) from docs/16.
 
 Usage:
   python3 -I tools/build_insights_boards.py <work_dir> <out_dir>
 
-The content comes from docs/15-insights-revamp.md, so the boards and the document never drift: the
+The content comes from docs/16-insights-revamp.md, so the boards and the document never drift: the
 page brief, and for each section its brief, references, what makes them good, the design, round 1
 and the critique. The layout is the Who we serve boards' (tools/build_serve_boards.py).
 
@@ -25,12 +25,15 @@ from pathlib import Path
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
-DOC = (ROOT / "docs/15-insights-revamp.md").read_text()
+DOC = (ROOT / "docs/16-insights-revamp.md").read_text()
 WORK, OUT = (Path(p) for p in sys.argv[1:3])
 OUT.mkdir(parents=True, exist_ok=True)
 Image.MAX_IMAGE_PIXELS = None
 PAGE_NO = "13"
 PAGE_NAME = "Insights"
+# a section captured in a chosen state says so under its frames (the library, with a kind chosen,
+# shows both shelves; captured at ?still&for=fintech)
+STATE = {"s02": "Fintechs chosen"}
 
 
 # ---------- reading docs/14 ----------
@@ -350,7 +353,7 @@ def brief_board():
                    f'<div class="crit"><div><h3>What the review found</h3><ul>{plain(rv["r2_review"])}</ul></div>'
                    f'<div><h3>What changed</h3><ul>{plain(rv["r2_review_changed"])}</ul></div></div>')
     if rv["found"]:
-        review += (f'<div class="h"><h2>Round 1, reviewed</h2><p>{esc(rv["by"])}</p></div>'
+        review += (f'<div class="h"><h2>The whole page, reviewed</h2><p>{esc(rv["by"])}</p></div>'
                    f'<div class="crit"><div><h3>What the review found</h3><ul>{plain(rv["found"])}</ul></div>'
                    f'<div><h3>What changed</h3><ul>{plain(rv["changed"])}</ul></div></div>')
     return f'''<div class="board" data-frame="brief">
@@ -436,7 +439,8 @@ def section_board(s):
     dp, pp, r1 = WORK / f"proposals/{sid}-desktop.png", WORK / f"proposals/{sid}-phone.png", WORK / f"round1/{sid}.png"
     if dp.exists():
         src, h = fit_width(dp, 1440)
-        frames += (f'<div class="frame"><div class="fcap"><b>{PAGE_NO}.{i:02d} {esc(s["name"])} · desktop</b><span>From the code, 1440px</span></div>'
+        state = f", {STATE[sid]}" if sid in STATE else ""
+        frames += (f'<div class="frame"><div class="fcap"><b>{PAGE_NO}.{i:02d} {esc(s["name"])} · desktop</b><span>From the code, 1440px{state}</span></div>'
                    f'<img src="{src}" width="1440" height="{h}" alt="The section, desktop"></div>')
     if r1.exists():
         src, h = fit_width(r1, 1440, scale=1)
@@ -446,7 +450,7 @@ def section_board(s):
     phone = ""
     if pp.exists():
         src, h = fit_width(pp, 390, scale=2)
-        phone = (f'<div class="frame phone"><div class="fcap"><b>Phone</b><span>390px</span></div>'
+        phone = (f'<div class="frame phone"><div class="fcap"><b>Phone</b><span>390px{", " + STATE[sid] if sid in STATE else ""}</span></div>'
                  f'<img src="{src}" width="390" height="{h}" alt="The section, phone"></div>')
     return f'<div class="wall">{board}{left}{phone}</div>'
 

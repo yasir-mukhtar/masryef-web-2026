@@ -7,7 +7,7 @@ related_targets: ["src/components/insights","src/styles/insights.css","src/scrip
 
 Scope: the Insights page (src/pages/insights/index.astro, served at /insights/), its sections in src/components/insights/, their shared styles (src/styles/insights.css), script (src/scripts/polish/insights.js) and content (src/data/insights.ts). Visitor mode: Reassure, then route.
 
-Audience, job, action: see the brief in docs/15-insights-revamp.md. Job: a buyer sees within seconds that the page is about the changes their product depends on, written by the advisers behind 11 first-of-their-kind products; finds the pieces written for their own kind of business; can bring Masryef into their own room; and keeps up by email, or talks now. Primary action: Let's talk. The page's own actions: read a piece; choose a kind of business; sign up for the email. Content and order come from docs/10-site-ia-v2.md section 6.6, revised in docs/15: the news lives in the library, once; events and in-person sessions have their own section. Built on the polish rules (docs/09, src/styles/polish.css).
+Audience, job, action: see the brief in docs/16-insights-revamp.md. Job: a buyer sees within seconds that the page is about the changes their product depends on, written by the advisers behind 11 first-of-their-kind products; finds the pieces written for their own kind of business; can bring Masryef into their own room; and keeps up by email, or talks now. Primary action: Let's talk. The page's own actions: read a piece; choose a kind of business; sign up for the email. Content and order come from docs/10-site-ia-v2.md section 6.6, revised in docs/16: the news lives in the library, once; events and in-person sessions have their own section. Built on the polish rules (docs/09, src/styles/polish.css).
 
 ## Direction contract
 
@@ -19,8 +19,8 @@ STORY: The visitor reads the promise and sees the lead story's cover (the guide'
 
 FIRST VIEWPORT: White; the 48px headline left, who writes it and the two actions right; under it, from 1440px, the cover (8 of 12 columns) and "Earlier in 2026" (4 columns) side by side, so all four articles and who each is for are in the first screen at 1440 by 900. Below 1440px the cover takes the page's width and the three sit under it.
 
-FORM: Code-led extension of the established skin B world on the polish rules; structure from the approved IA (docs/10 section 6.6) as revised by the brief (docs/15). Each section was benchmarked on Mobbin (six references each), designed, built, and reviewed by an independent reviewer before the next. Seed key: none (extension, designer-directed).
+FORM: Code-led extension of the established skin B world on the polish rules; structure from the approved IA (docs/10 section 6.6) as revised by the brief (docs/16). Each section was benchmarked on Mobbin (six references each), designed, built, and reviewed by an independent reviewer before the next. Seed key: none (extension, designer-directed).
 
 SIGNATURE MOTION: Things meet and rise, once. The cover's three circles close in on the year as the page opens; the reader's shelf rises in with its rules drawing on a new choice; the calendar pages' bands fill in, left to right; the sample email rises out of the close's field. Moments that wait for a scroll play only for a reader who scrolls to them; reduced motion, ?still and no JavaScript show the final state, and no text waits for a scroll.
 
-FINISH: unreviewed and undocumented is unfinished; each section ends with its review and the changes it caused (docs/15), the page ends with a whole-page review, and the boards go to Figma pages 13.00 to 13.04.
+FINISH: unreviewed and undocumented is unfinished; each section ends with its review and the changes it caused (docs/16), the page ends with a whole-page review, and the boards go to Figma pages 13.00 to 13.04.

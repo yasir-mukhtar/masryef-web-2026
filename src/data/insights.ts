@@ -1,4 +1,4 @@
-/* Insights (src/pages/insights/index.astro, docs/15): every piece Masryef has published, its news and
+/* Insights (src/pages/insights/index.astro, docs/16): every piece Masryef has published, its news and
    its events, in one list, so the hero, the library and the news read the same thing.
 
    Where it comes from:
@@ -39,6 +39,8 @@ export type Insight = {
   date: string;
   /** shown instead of the full date when only the year is known */
   year?: string;
+  /** shown beside the date when the date itself is still to come from Masryef */
+  dateNote?: string;
   /** reading time in minutes (articles) */
   minutes?: number;
   /** the kinds of client it is written for (site.ts sector slugs), or 'all' */
@@ -59,6 +61,8 @@ export type Insight = {
   source?: string;
   /** news: the page that tells the full story, as its link reads ("Fast-Track certification") */
   go?: string;
+  /** news written for no one in particular: what the "For…" column says instead ("About Masryef") */
+  forLabel?: string;
   href: string;
   /** the lead story's cover: up to three words the piece turns on, in its own terms, and the
       words on its way in ("Read the guide") */
@@ -156,8 +160,9 @@ export const insights: Insight[] = [
     title: 'Country directors in the UAE, Australia, Singapore, Indonesia and Uzbekistan',
     date: '2026-01-04',
     year: '2026',
+    dateNote: 'Date to confirm',
     for: 'all',
-    means: 'Someone from Masryef now works in your market, with Kuala Lumpur and Dubai behind them.',
+    means: 'Masryef now has someone on the ground in these five markets, with Kuala Lumpur and Dubai behind them.',
     summary: 'Masryef now works in six countries: the Kuala Lumpur headquarters, a hub in Dubai and five country directors.',
     topics: ['markets'],
     markets: ['UAE', 'Australia', 'Singapore', 'Indonesia', 'Uzbekistan'],
@@ -171,8 +176,9 @@ export const insights: Insight[] = [
     title: 'Fast-Track: a Shariah certificate in 3 days',
     date: '2026-01-03',
     year: '2026',
+    dateNote: 'Date to confirm',
     for: ['financing-ar-rahnu'],
-    means: 'A standard Islamic financing or Ar\u2011Rahnu product can be certified in days, not weeks.',
+    means: 'A standard Islamic financing or Ar\u2011Rahnu product can be certified in 3 days.',
     summary: 'A new offer for Islamic financing and Ar\u2011Rahnu products that follow common structures.',
     topics: ['shariah-contracts'],
     markets: ['Malaysia'],
@@ -186,6 +192,7 @@ export const insights: Insight[] = [
     title: 'Masryef Academy: training taught by the people who do the advisory work',
     date: '2026-01-02',
     year: '2026',
+    dateNote: 'Date to confirm',
     for: 'all',
     means: 'Your team, or your university, can now learn Islamic finance from practitioners.',
     summary: 'Micro-credentials, masterclasses, an elective course and study visits, starting with a programme for Uzbekistan.',
@@ -208,6 +215,7 @@ export const insights: Insight[] = [
     topics: [],
     markets: [],
     source: 'Triple A, IFN, Global Islamic Fintech Awards',
+    forLabel: 'About Masryef',
     go: 'Registered and recognised',
     href: '/about/#registered',
     confirm: 'The days of the awards.',
@@ -235,7 +243,11 @@ export const shortDateOf = (p: { date: string; year?: string }) => p.year ?? fmt
 /** is the piece written for this kind of client? ('all' pieces are for everyone) */
 export const isFor = (p: { for: string[] | 'all' }, sector: string) => p.for === 'all' || p.for.includes(sector);
 
-/* Hear it in person (docs/15, section 3): until Masryef has public dates, the ways to have it in the
+/** who an article is for, the same words wherever it appears: its own words when it names its
+    readers ("For issuers, fintechs…"), otherwise ours ("If you lend to consumers in Malaysia") */
+export const readerOf = (p: { audience?: string; reader?: string }) => p.audience ?? (p.reader ? `If you ${p.reader}` : '');
+
+/* Hear it in person (docs/16, section 3): until Masryef has public dates, the ways to have it in the
    room, each in the words of a service or programme it already offers (site.ts): board-level advice
    from Business & Operational Strategy, and Masryef Academy's masterclasses and study visits. The
    board briefing's format is not known yet, so the page says "on request" and marks it to confirm. */

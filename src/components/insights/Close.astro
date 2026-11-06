@@ -1,11 +1,13 @@
 ---
-/* Close, "Keep up" (docs/15, section 4, after its critique). The heading sits on white, the way
+/* Close, "Keep up" (docs/16, section 4, after its critique). The heading sits on white, the way
    every section's does; under it a sample of the email rises out of the page's second sunrise field,
    the bookend to the hero's cover (Shopify's letter as the picture; 1Password and Linear say what
    comes). The reader's choice lives in the email itself: its header reads "Insights for [fintechs]",
    and choosing another kind of business redraws the sample (Faire asks the kind of business first),
    so choosing and seeing what arrives are one action. The sample shows articles only, the newest for
-   that kind first, each led by who it is for; a kind with nothing of its own says so. The field
+   that kind first, each led by who it is for; a kind with nothing of its own says so. Before a choice
+   it shows the newest piece alone and asks for the kind (after the whole-page review), so it does not
+   repeat the hero's list. The field
    below holds only the work email, its button, and Let's talk, the one filled button (GitBook's
    one white object on the brand's colour). The kind follows the library's choice until the reader
    picks one here. Nothing is promised that Masryef has not confirmed: no schedule, no unsubscribe;
@@ -13,21 +15,28 @@
    info@masryef.com, as the contact form does, and says so. The moment (src/scripts/polish/insights.js):
    as the field arrives, the letter rises into place; only for a reader who scrolls to it. */
 import Button from '../Button.astro';
-import { articles, dateOf, type Insight } from '../../data/insights';
+import { articles, dateOf, readerOf, type Insight } from '../../data/insights';
 import { serveSectors } from '../../data/serve';
 
 const kinds = serveSectors.map((s) => ({ slug: s.slug, inline: s.inline }));
-/* the sample: articles only; for a kind, its own first, then those for everyone; newest first */
+/* the sample: articles only; for a kind, its own first, then those for everyone; newest first.
+   Before a choice it shows the newest piece alone and asks for the kind, so the close does not
+   list again the articles the hero and the library have just shown */
 const pick = (k: string) =>
   k === 'all'
-    ? articles.slice(0, 3)
+    ? articles.slice(0, 1)
     : [...articles.filter((p) => p.for !== 'all' && p.for.includes(k)), ...articles.filter((p) => p.for === 'all')].slice(0, 3);
 const ownCount = (k: string) => articles.filter((p) => p.for !== 'all' && p.for.includes(k)).length;
-const item = (p: Insight) => ({ line: `If you ${p.reader}`, title: p.title, meta: `${dateOf(p)} · ${p.minutes} min read` });
+const item = (p: Insight) => ({ line: readerOf(p), title: p.title, meta: `${dateOf(p)} · ${p.minutes} min read` });
 const sample = pick('all').map(item);
 /* everything the script needs to redraw the sample for another kind */
-const feed = Object.fromEntries([['all', pick('all').map(item)], ...kinds.map((k) => [k.slug, pick(k.slug).map(item)])]);
-const notes = Object.fromEntries(kinds.filter((k) => ownCount(k.slug) === 0).map((k) => [k.slug, `Nothing written for ${k.inline} alone yet; these are for everyone.`]));
+const feed = Object.fromEntries([['all', sample], ...kinds.map((k) => [k.slug, pick(k.slug).map(item)])]);
+const notes: Record<string, string> = Object.fromEntries([
+  ['all', 'Choose your kind of business above to see what would arrive.'],
+  ...kinds
+    .filter((k) => ownCount(k.slug) === 0)
+    .map((k) => [k.slug, `Nothing written for ${k.inline} alone yet; ${pick(k.slug).length === 1 ? 'this one is' : 'these are'} for everyone.`]),
+]);
 ---
 
 <section class="isec keep" id="keep-up" aria-labelledby="keep-title" data-keep data-feed={JSON.stringify(feed)} data-notes={JSON.stringify(notes)}>
@@ -54,7 +63,7 @@ const notes = Object.fromEntries(kinds.filter((k) => ownCount(k.slug) === 0).map
           <span class="letter__tag">Sample email</span>
         </div>
         <p class="sr-only">Each email lists the new pieces for the kind of business you choose, with who each is for.</p>
-        <p class="letter__note" data-letter-note aria-hidden="true" hidden></p>
+        <p class="letter__note" data-letter-note aria-hidden="true">{notes.all}</p>
         <ol class="letter__list" role="list" aria-hidden="true" data-letter-list>
           {
             sample.map((p) => (

@@ -1,8 +1,9 @@
 ---
-/* Read by your world (docs/15, section 2, after its critique): a library of two shelves. The way in
+/* Read by your world (docs/16, section 2, after its critique): a library of two shelves. The way in
    is the reader's own kind of business (Ditto's roles as the way in; PayPal's one audience control):
-   seven tabs, everyone and the six kinds of client in Who we serve's words, order and drawings,
-   drawn bare, the chosen one underlined in tangerine. One large line says what the choice means, in
+   seven tabs under a small label ("Show me what's written for"), everyone and the six kinds of
+   client in Who we serve's words, order and drawings, drawn bare, the chosen one underlined in
+   tangerine. One large line says what the choice means, in
    words (Stripe's sentence for each kind of business): "3 articles written for fintechs." Then the
    reader's own shelf, which only a chosen kind of client has: its own pieces, larger, each under a
    tangerine rule. Under it, one index of everything else, newest first, a dated list (Cohere, Duna)
@@ -13,7 +14,7 @@
    (src/scripts/polish/insights.js) only keeps the choice in the address (?for=fintech), reads the
    line out when it changes, and plays the moment: the reader's shelf rises in, its rules drawing. */
 import Icon from '../Icon.astro';
-import { everything, dateOf, topics, type Insight } from '../../data/insights';
+import { everything, dateOf, readerOf, topics, type Insight } from '../../data/insights';
 import { serveSectors } from '../../data/serve';
 import { sectorGlyphs, everyoneGlyph } from '../../data/glyphs';
 
@@ -25,7 +26,8 @@ const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, 
 const own = (slug: string) => items.filter((p) => p.for !== 'all' && p.for.includes(slug));
 const shared = items.filter((p) => p.for === 'all');
 const forText = (p: Insight) =>
-  p.for === 'all' ? 'For everyone' : `For ${andList(kinds.filter((k) => (p.for as string[]).includes(k.slug)).map((k) => k.inline))}`;
+  p.forLabel ??
+  (p.for === 'all' ? 'For everyone' : `For ${andList(kinds.filter((k) => (p.for as string[]).includes(k.slug)).map((k) => k.inline))}`);
 const topicLine = (p: Insight) =>
   [p.topics.map((t, i) => (i ? topics[t].toLowerCase() : topics[t])).join(', '), p.markets.length > 3 ? `${p.markets.length} markets` : p.markets.join(', ')]
     .filter(Boolean)
@@ -61,9 +63,9 @@ const lines: Line[] = [
 const on = (v: string) => `.lib:has(.tab__input[value="${v}"]:checked)`;
 const chosen = `.lib:has(.tab__input:not([value="all"]):checked)`;
 const css = [
-  `.lib .line:not([data-line="all"]),.lib .shelf,.lib .shelf__item,.lib .index__label [data-when="kind"]{display:none}`,
-  `${chosen} .line[data-line="all"],${chosen} .index__label [data-when="all"],${chosen} .row:not([data-for="all"]){display:none}`,
-  `${chosen} .index__label [data-when="kind"]{display:inline}`,
+  `.lib .line:not([data-line="all"]),.lib .shelf,.lib .shelf__item,.lib .index__label{display:none}`,
+  `${chosen} .line[data-line="all"],${chosen} .row:not([data-for="all"]){display:none}`,
+  `${chosen} .index__label{display:block}`,
   ...kinds.map(
     (k) =>
       `${on(k.slug)} .line[data-line="${k.slug}"]{display:block}` +
@@ -84,7 +86,7 @@ const css = [
     </div>
 
     <fieldset class="tabs">
-      <legend class="sr-only">Show the pieces for</legend>
+      <legend class="tabs__legend">Show me what’s written for</legend>
       <div class="tabs__row">
         <label class="tab">
           <input class="tab__input" type="radio" name="for" value="all" checked />
@@ -150,11 +152,12 @@ const css = [
                 <span class="entry__meta" id={`s-${p.slug}-m`}>
                   {label[p.kind]} · <time datetime={p.year ? undefined : p.date}>{dateOf(p)}</time>
                   {p.minutes && ` · ${p.minutes} min read`}
+                  {p.dateNote && <span class="note">{p.dateNote}</span>}
                 </span>
                 <span class="entry__title" id={`s-${p.slug}`}>
                   {p.title}
                 </span>
-                <span class="entry__line">{p.kind === 'article' ? `If you ${p.reader}.` : p.means}</span>
+                <span class="entry__line">{p.kind === 'article' ? `${readerOf(p)}.` : p.means}</span>
                 <span class="entry__foot">
                   {p.kind === 'article' ? (
                     topicLine(p)
@@ -171,9 +174,7 @@ const css = [
     </ol>
 
     <div class="index">
-      <p class="index__label">
-        <span data-when="all">Newest first</span><span data-when="kind">For everyone</span>
-      </p>
+      <p class="index__label">For everyone</p>
       <ol class="index__list" role="list">
         {
           items.map((p) => (
@@ -181,6 +182,7 @@ const css = [
               <a class="row__link" href={p.href} aria-labelledby={`r-${p.slug} r-${p.slug}-f`} aria-describedby={`r-${p.slug}-d`}>
                 <span class="row__date" id={`r-${p.slug}-d`}>
                   <time datetime={p.year ? undefined : p.date}>{dateOf(p)}</time>
+                  {p.dateNote && <span class="note">{p.dateNote}</span>}
                 </span>
                 <span class="row__kind">{label[p.kind]}</span>
                 <span class="row__main">
@@ -188,7 +190,7 @@ const css = [
                     {p.title}
                   </span>
                   <span class="row__line">
-                    {p.kind === 'article' ? `If you ${p.reader}. ${p.minutes} min read.` : p.means}
+                    {p.kind === 'article' ? `${readerOf(p)}. ${p.minutes} min read.` : p.means}
                   </span>
                 </span>
                 <span class="row__for" id={`r-${p.slug}-f`}>
@@ -216,6 +218,20 @@ const css = [
     padding: 0;
     border: 0;
   }
+  /* what the row is for, said once, quietly: the names themselves are the choice */
+  .tabs__legend {
+    float: left;
+    width: 100%;
+    margin: 0 0 var(--sp-4);
+    padding: 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .tabs__legend + * {
+    clear: both;
+  }
   .tabs__row {
     display: flex;
     justify-content: space-between;
@@ -239,7 +255,7 @@ const css = [
     letter-spacing: -0.005em;
     font-weight: 500;
     white-space: nowrap;
-    color: var(--mist);
+    color: var(--slate);
     cursor: pointer;
     transition: color var(--t-hover) ease;
   }
@@ -354,6 +370,21 @@ const css = [
     font-weight: 500;
     color: var(--mist);
   }
+  /* a date still to come from Masryef says so, in the small words section 3 uses for its format */
+  .note {
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--mist);
+  }
+  .entry__meta .note {
+    margin-left: var(--sp-8);
+  }
+  .row__date .note {
+    display: block;
+    margin-top: 2px;
+  }
   .entry__title {
     font-size: var(--fs-title);
     line-height: 1.25;
@@ -401,7 +432,6 @@ const css = [
   .index__label {
     margin: 0;
     padding-bottom: var(--sp-12);
-    border-bottom: 1px solid var(--ink);
     font-size: var(--fs-small);
     line-height: 20px;
     font-weight: 500;
@@ -410,6 +440,7 @@ const css = [
   .index__list {
     margin: 0;
     padding: 0;
+    border-top: 1px solid var(--ink);
     list-style: none;
   }
   .row {
@@ -545,6 +576,10 @@ const css = [
     }
     .row__date {
       grid-column: 1;
+    }
+    .row__date .note {
+      display: inline;
+      margin: 0 0 0 var(--sp-8);
     }
     .row__main {
       grid-column: 1;

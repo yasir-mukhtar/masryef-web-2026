@@ -1,8 +1,9 @@
 ---
-/* Hear it in person (docs/15, section 3, after its critique). Calendar pages are the layout. One big
+/* Hear it in person (docs/16, section 3, after its critique). Calendar pages are the layout. One big
    page leads, the page's focal point: the next public date (Sana's where and when first; Airtable's
-   coloured band). Masryef has none yet, so the page says so in its own words, "To be announced", and
-   invites the event organisers and journalists who read Insights to ask for a talk. Beside it, three
+   coloured band). Masryef has none yet, so the page says so, small ("To be announced"), and its main
+   line is what an event organiser can do now: "Running an event of your own? Ask us to speak" (after
+   the whole-page review, docs/16, so the section's largest object is never an empty box). Beside it, three
    smaller pages: the ways to have Masryef in your own room, each from a service or programme it
    already offers, shown by where it happens and how long it takes (Notion's and Humble's sessions
    by their length), with one way to ask, the inquiry form on the right path (Mailchimp, Figma). The
@@ -33,54 +34,54 @@ const next = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeC
     </div>
 
     <div class="meet__grid">
-      <div class="next" style="--i:0">
-        <div class="page page--next" aria-hidden="true">
-          <span class="page__band">{next ? next.city : 'Next public date'}</span>
-          <span class="page__body">
-            {
-              next ? (
-                <>
-                  <span class="page__fig">{dayOf.format(new Date(next.date))}</span>
-                  <span class="page__unit">{monthOf.format(new Date(next.date))}</span>
-                </>
-              ) : (
-                <span class="page__tba">To be announced</span>
-              )
-            }
-          </span>
-        </div>
-        <div class="next__text">
-          {
-            next ? (
-              <>
-                <h3 class="next__title">{next.title}</h3>
-                <p class="next__what">
-                  {next.role}, {next.city}, {next.country},{' '}
-                  <time datetime={next.date}>
-                    {dayOf.format(new Date(next.date))} {monthOf.format(new Date(next.date))}
-                  </time>
-                  .
-                </p>
-                <a class="ask" href={next.href}>
-                  Details <Icon name="arrow" size={16} />
+      {
+        next ? (
+          <div class="next" style="--i:0">
+            <div class="page page--next" aria-hidden="true">
+              <span class="page__band">{next.city}</span>
+              <span class="page__body">
+                <span class="page__fig">{dayOf.format(new Date(next.date))}</span>
+                <span class="page__unit">{monthOf.format(new Date(next.date))}</span>
+              </span>
+            </div>
+            <div class="next__text">
+              <h3 class="next__title">{next.title}</h3>
+              <p class="next__what">
+                {next.role}, {next.city}, {next.country},{' '}
+                <time datetime={next.date}>
+                  {dayOf.format(new Date(next.date))} {monthOf.format(new Date(next.date))}
+                </time>
+                .
+              </p>
+              <a class="ask" href={next.href}>
+                Details <Icon name="arrow" size={16} />
+              </a>
+              <p class="next__speak">
+                Running an event of your own?{' '}
+                <a class="ask" href="/?path=speaking#contact">
+                  Ask us to speak <Icon name="arrow" size={16} />
                 </a>
-              </>
-            ) : (
-              <>
-                <h3 class="next__title">Talks and events</h3>
-                <p class="sr-only">No public date yet: to be announced.</p>
-                <p class="next__what">When we speak at or host an event, it appears here first.</p>
-              </>
-            )
-          }
-          <p class="next__speak">
-            Running an event of your own?{' '}
-            <a class="ask" href="/?path=speaking#contact">
-              Ask us to speak <Icon name="arrow" size={16} />
-            </a>
-          </p>
-        </div>
-      </div>
+              </p>
+            </div>
+          </div>
+        ) : (
+          /* no public date yet: the lede says so; the big page keeps its band and "To be announced",
+             small, and its main line is the one thing a reader can do now, have us speak */
+          <div class="next" style="--i:0">
+            <div class="page page--next page--open">
+              <span class="page__band" aria-hidden="true">Next public date</span>
+              <div class="page__body">
+                <span class="page__tba" aria-hidden="true">To be announced</span>
+                <h3 class="page__main">Running an event of your own?</h3>
+                <a class="ask ask--main" href="/?path=speaking#contact">
+                  Ask us to speak <Icon name="arrow" size={18} />
+                </a>
+              </div>
+            </div>
+            <p class="next__for">For conference and event organisers looking for a speaker on Islamic finance.</p>
+          </div>
+        )
+      }
 
       <ol class="ways" role="list" aria-label="Ways to bring us into your room">
         {
@@ -177,8 +178,7 @@ const next = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeC
     font-weight: 500;
     color: var(--mist);
   }
-  .page__big,
-  .page__tba {
+  .page__big {
     font-size: var(--fs-title-l);
     line-height: 1.15;
     font-weight: 500;
@@ -212,6 +212,37 @@ const next = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeC
   }
   .next__text {
     margin-top: var(--sp-24);
+  }
+  /* with no date yet: "To be announced" small, the way to have us speak as the page's main line */
+  .page--open .page__body {
+    gap: var(--sp-8);
+    padding: var(--sp-32);
+  }
+  .page__tba {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  .page__main {
+    margin: 0;
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .ask--main {
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+  .next__for {
+    margin: var(--sp-24) 0 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+    text-wrap: pretty;
   }
   .next__title,
   .way__title {
