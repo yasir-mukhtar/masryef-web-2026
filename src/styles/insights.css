@@ -1,0 +1,65 @@
+/* Insights (src/pages/insights/index.astro): what its sections share, on the polish rules
+   (src/styles/polish.css). Each section is white with 96px above and below (64px on phones) and adds
+   its own styles in its component. */
+
+.isec {
+  position: relative;
+  padding-top: var(--section-y);
+  padding-bottom: var(--section-y);
+  background: var(--white);
+  color: var(--ink);
+}
+
+/* a section head: the heading on the left, the lede on the right, on one bottom line */
+.ihead {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  column-gap: var(--sp-64);
+  align-items: end;
+  margin-bottom: var(--head-to-content);
+}
+.ihead .t-heading,
+.ihead .t-lede {
+  margin: 0;
+}
+@media (max-width: 1023px) {
+  .ihead {
+    grid-template-columns: 1fr;
+    row-gap: var(--head-gap);
+  }
+}
+
+/* a text link, the same as on the About and Who we serve pages: small, ink, a hairline underline
+   that turns tangerine, and an arrow that steps forward */
+.slink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  line-height: 20px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition:
+    color var(--t-hover) ease,
+    text-decoration-color var(--t-hover) ease;
+}
+.slink svg {
+  flex: none;
+  transition: transform var(--t-hover) var(--ease-arrive);
+}
+.slink:hover {
+  text-decoration-color: var(--tangerine);
+}
+.slink:hover svg {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

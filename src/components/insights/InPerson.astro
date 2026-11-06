@@ -1,0 +1,383 @@
+---
+/* Hear it in person (docs/16, section 3, after its critique). Calendar pages are the layout. One big
+   page leads, the page's focal point: the next public date (Sana's where and when first; Airtable's
+   coloured band). Masryef has none yet, so the page says so, small ("To be announced"), and its main
+   line is what an event organiser can do now: "Running an event of your own? Ask us to speak" (after
+   the whole-page review, docs/16, so the section's largest object is never an empty box). Beside it, three
+   smaller pages: the ways to have Masryef in your own room, each from a service or programme it
+   already offers, shown by where it happens and how long it takes (Notion's and Humble's sessions
+   by their length), with one way to ask, the inquiry form on the right path (Mailchimp, Figma). The
+   big page wears the sunrise; the three wear sand, so blue keeps meaning the Shariah side. A format
+   not known yet says so on its page ("Format to confirm"), as other pages mark what is still to come.
+   The moment (src/scripts/polish/insights.js): as the pages arrive, their bands fill in one after
+   another, left to right, like time on a calendar; only for a reader who scrolls to them. */
+import Icon from '../Icon.astro';
+import { events, sessions } from '../../data/insights';
+
+const dayOf = new Intl.DateTimeFormat('en-GB', { day: 'numeric', timeZone: 'UTC' });
+const monthOf = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const today = new Date().toISOString().slice(0, 10);
+const next = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date))[0];
+---
+
+<section class="isec meet" id="in-person" aria-labelledby="meet-title" data-meet>
+  <div class="container">
+    <div class="ihead">
+      <h2 class="t-heading" id="meet-title">Hear it from us in person.</h2>
+      <p class="t-lede">
+        {
+          next
+            ? 'Where we speak or host next, and the ways to bring us into your own room.'
+            : 'We have no public dates right now; when we speak at or host an event, it appears here first. Until then, bring us into your own room.'
+        }
+      </p>
+    </div>
+
+    <div class="meet__grid">
+      {
+        next ? (
+          <div class="next" style="--i:0">
+            <div class="page page--next" aria-hidden="true">
+              <span class="page__band">{next.city}</span>
+              <span class="page__body">
+                <span class="page__fig">{dayOf.format(new Date(next.date))}</span>
+                <span class="page__unit">{monthOf.format(new Date(next.date))}</span>
+              </span>
+            </div>
+            <div class="next__text">
+              <h3 class="next__title">{next.title}</h3>
+              <p class="next__what">
+                {next.role}, {next.city}, {next.country},{' '}
+                <time datetime={next.date}>
+                  {dayOf.format(new Date(next.date))} {monthOf.format(new Date(next.date))}
+                </time>
+                .
+              </p>
+              <a class="ask" href={next.href}>
+                Details <Icon name="arrow" size={16} />
+              </a>
+              <p class="next__speak">
+                Running an event of your own?{' '}
+                <a class="ask" href="/?path=speaking#contact">
+                  Ask us to speak <Icon name="arrow" size={16} />
+                </a>
+              </p>
+            </div>
+          </div>
+        ) : (
+          /* no public date yet: the lede says so; the big page keeps its band and "To be announced",
+             small, and its main line is the one thing a reader can do now, have us speak */
+          <div class="next" style="--i:0">
+            <div class="page page--next page--open">
+              <span class="page__band" aria-hidden="true">Next public date</span>
+              <div class="page__body">
+                <span class="page__tba" aria-hidden="true">To be announced</span>
+                <h3 class="page__main">Running an event of your own?</h3>
+                <a class="ask ask--main" href="/?path=speaking#contact">
+                  Ask us to speak <Icon name="arrow" size={18} />
+                </a>
+              </div>
+            </div>
+            <p class="next__for">For conference and event organisers looking for a speaker on Islamic finance.</p>
+          </div>
+        )
+      }
+
+      <ol class="ways" role="list" aria-label="Ways to bring us into your room">
+        {
+          sessions.map((s, i) => (
+            <li class="way" style={`--i:${i + 1}`}>
+              <div class="page page--way" aria-hidden="true">
+                <span class="page__band">{s.where}</span>
+                <span class="page__body">
+                  {s.about && <span class="page__about">{s.about}</span>}
+                  <span class="page__big">{s.big}</span>
+                  {s.unit && <span class="page__unit">{s.unit}</span>}
+                </span>
+                {s.confirm && <span class="page__note">{s.confirm}</span>}
+              </div>
+              <div class="way__text">
+                <h3 class="way__title">{s.title}</h3>
+                <p class="sr-only">{s.said}</p>
+                <p class="way__what">{s.what}</p>
+                <p class="way__for">{s.for}</p>
+                <a class="ask" href={s.href}>
+                  {s.ask} <Icon name="arrow" size={16} />
+                </a>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .meet__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--sp-48);
+    align-items: start;
+  }
+
+  /* the calendar page: a band that says where (or which), and the length, or the day, below */
+  .page {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    overflow: hidden;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-24);
+    background: var(--white);
+    text-align: center;
+  }
+  .page__band {
+    position: relative;
+    padding: var(--sp-12) var(--sp-16);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+    isolation: isolate;
+  }
+  /* the band's colour as its own layer, so it can fill in from the left */
+  .page__band::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--sand);
+    clip-path: inset(0 0 0 0);
+    transition: clip-path var(--t-draw) var(--ease-draw);
+  }
+  .next .page__band::before {
+    background: var(--sunrise);
+  }
+  .next .page__band::before,
+  .way .page__band::before {
+    transition-delay: calc(var(--i, 0) * 150ms);
+  }
+  /* armed by the script only, for a reader who scrolls to the pages */
+  :global(.meet.is-armed) .page__band::before {
+    clip-path: inset(0 100% 0 0);
+    transition: none;
+  }
+  .page__body {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--sp-4);
+    padding: var(--sp-24) var(--sp-16);
+  }
+  .page__about,
+  .page__unit {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  .page__big {
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .page__fig {
+    font-size: var(--fs-figure);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  .page__note {
+    padding: 0 var(--sp-12) var(--sp-12);
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--mist);
+  }
+
+  /* the big page: the next public date, the section's focal point */
+  .page--next {
+    min-height: 320px;
+  }
+  .page--next .page__band {
+    padding: var(--sp-16) var(--sp-24);
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+  .next__text {
+    margin-top: var(--sp-24);
+  }
+  /* with no date yet: "To be announced" small, the way to have us speak as the page's main line */
+  .page--open .page__body {
+    gap: var(--sp-8);
+    padding: var(--sp-32);
+  }
+  .page__tba {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  .page__main {
+    margin: 0;
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .ask--main {
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+  .next__for {
+    margin: var(--sp-24) 0 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .next__title,
+  .way__title {
+    margin: 0;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .next__what,
+  .way__what {
+    margin: var(--sp-8) 0 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .next__speak {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--sp-8);
+    margin: var(--sp-16) 0 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+
+  /* the three smaller pages: the ways to have Masryef in your own room */
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--card-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .page--way {
+    min-height: 200px;
+  }
+  .way__text {
+    margin-top: var(--sp-24);
+  }
+  .way__for {
+    margin: var(--sp-12) 0 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+
+  /* one way to ask, everywhere in the section */
+  .ask {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .ask :global(svg) {
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .ask:hover {
+    text-decoration-color: var(--tangerine);
+  }
+  .ask:hover :global(svg) {
+    transform: translateX(3px);
+  }
+  .way__text .ask {
+    margin-top: var(--sp-4);
+  }
+
+  @media (max-width: 1023px) {
+    .meet__grid {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-48);
+    }
+    .page--next {
+      min-height: 240px;
+    }
+  }
+  @media (max-width: 767px) {
+    /* on a phone each way is a row: its page beside its words */
+    .ways {
+      grid-template-columns: 1fr;
+      gap: var(--sp-32);
+    }
+    .way {
+      display: grid;
+      grid-template-columns: 104px minmax(0, 1fr);
+      column-gap: var(--sp-16);
+      align-items: start;
+    }
+    .page--way {
+      min-height: 120px;
+      border-radius: var(--r-12);
+    }
+    .page--way .page__band {
+      padding: var(--sp-8) var(--sp-4);
+      font-size: var(--fs-micro);
+      line-height: 16px;
+    }
+    .page--way .page__body {
+      padding: var(--sp-12) var(--sp-4);
+    }
+    .page--way .page__big {
+      font-size: var(--fs-title);
+    }
+    .page--way .page__about,
+    .page--way .page__unit {
+      font-size: var(--fs-micro);
+      line-height: 16px;
+    }
+    .page--way .page__note {
+      padding: 0 var(--sp-4) var(--sp-8);
+    }
+    .way__text {
+      margin-top: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .page__band::before,
+    .ask,
+    .ask :global(svg) {
+      transition: none;
+    }
+  }
+</style>
