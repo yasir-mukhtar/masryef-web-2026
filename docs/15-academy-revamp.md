@@ -461,7 +461,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | Framed as a sample, without numbers | Grail |
 | One bold field for the whole week, a thin line drawn on it | Figma, Joby Aviation |
 
-**How it fits the page:** The page's bold moment and its one orange field; the sections either side are white and quiet. Not the home page's sun's path, About's timeline or Expertise's three hops: no line runs through the days; the bracket spans them.
+**How it fits the page:** The page's second bold moment and its second sunrise field, after the hero's; the sections either side are white and quiet. Not the home page's sun's path, About's timeline or Expertise's Fast-Track (days in a row on a field, ending in a white panel): the week reads down beside the two directions, the bracket spans it, and no line runs through the days.
 
 **To confirm with Masryef:**
 
