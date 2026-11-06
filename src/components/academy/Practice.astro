@@ -26,7 +26,7 @@ const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1)
 const count = (n: number) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? String(n);
 /* what a screen reader hears after a linked module, in place of the line */
 const said = (fs: First[]) =>
-  `, where Masryef advised on ${list(fs.map((f) => `the ${lower(f.title)}${where(f.market)}${named(f.client) ? `, with ${f.client}` : ''}`))}`;
+  `, where we advised on ${list(fs.map((f) => `the ${lower(f.title)}${where(f.market)}${named(f.client) ? `, with ${f.client}` : ''}`))}`;
 
 const certs = practiceGroups.map((g, c) => {
   const mods = (g.items ?? []).map((name) => ({ name, firsts: (moduleFirsts[name] ?? []).map(firstBy) }));
@@ -50,7 +50,7 @@ const elective = foundations.elective;
       <h2 class="t-heading" id="practice-title">Taught from the work we do.</h2>
       <p class="t-lede">
         Practitioners lead the classes: lectures, discussion and real cases. In the Micro‑Credential’s two fintech
-        certificates, {count(linkedCount)} modules are products Masryef advised on when they were first in their market.
+        certificates, {count(linkedCount)} modules are products we advised on when they were first in their market.
       </p>
     </div>
 
@@ -79,7 +79,9 @@ const elective = foundations.elective;
                         {m.firsts.map((f) => (
                           <li>
                             <a href={`/expertise/firsts/${f.slug}/`}>
-                              <span class="mf__title">First {rest(f.title)}</span>
+                              <span class="mf__title">
+                                <b>First</b> {rest(f.title)}
+                              </span>
                               {(flag(f.market) || named(f.client)) && (
                                 <span class="mf__meta">
                                   {flag(f.market) && <em class="flag">{flag(f.market)}</em>}
@@ -107,7 +109,7 @@ const elective = foundations.elective;
       <svg class="board__lines" aria-hidden="true" focusable="false" data-lines></svg>
 
       <div class="board__firsts">
-        <p class="board__k">Firsts Masryef advised on</p>
+        <p class="board__k">Firsts we advised on</p>
         <ol class="fsts" role="list">
           {
             firsts.map((f) => (
@@ -277,7 +279,8 @@ const elective = foundations.elective;
     text-underline-offset: 4px;
     transition: text-decoration-color var(--t-hover) ease;
   }
-  .fst__title b {
+  .fst__title b,
+  .mf__title b {
     font-weight: 500;
     color: var(--rust);
   }

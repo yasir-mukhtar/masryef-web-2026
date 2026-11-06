@@ -354,7 +354,7 @@ def brief_board():
                    f'<div class="crit"><div><h3>What the review found</h3><ul>{plain(rv["r2_review"])}</ul></div>'
                    f'<div><h3>What changed</h3><ul>{plain(rv["r2_review_changed"])}</ul></div></div>')
     if rv["found"]:
-        review += (f'<div class="h"><h2>Round 1, reviewed</h2><p>{esc(rv["by"])}</p></div>'
+        review += (f'<div class="h"><h2>The whole page, reviewed</h2><p>{esc(rv["by"])}</p></div>'
                    f'<div class="crit"><div><h3>What the review found</h3><ul>{plain(rv["found"])}</ul></div>'
                    f'<div><h3>What changed</h3><ul>{plain(rv["changed"])}</ul></div></div>')
     return f'''<div class="board" data-frame="brief">

@@ -5,6 +5,13 @@
    page (decision of 1 November). */
 import Button from './Button.astro';
 
+interface Props {
+  /** where the header's Let's talk goes: the home page's form unless a page holds its own (the
+      Academy page's brief, #plan) */
+  talk?: string;
+}
+const { talk = '/#contact' } = Astro.props;
+
 const links = [
   { label: 'About', href: '/about/' },
   { label: 'Expertise', href: '/expertise/' },
@@ -51,7 +58,7 @@ const languages = [
           }
         </ul>
       </div>
-      <Button href="/#contact" size="m">Let’s talk</Button>
+      <Button href={talk} size="m">Let’s talk</Button>
       <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu-toggle>
         <img class="nav__menu-open" src="/icons/menu.svg" width="20" height="20" alt="" />
         <img class="nav__menu-close" src="/icons/close.svg" width="20" height="20" alt="" />

@@ -14,6 +14,9 @@ export type Audience = {
   who: string;
   /** the programmes that fit, in the order this audience would weigh them */
   fits: string[];
+  /** the hero's answer line for the lead programme when the deck's "for" line names another reader
+      first: the deck's own words, reordered so this audience reads itself first */
+  answerFor?: string;
 };
 
 export const audiences: Audience[] = [
@@ -28,12 +31,14 @@ export const audiences: Audience[] = [
     label: 'Institutions',
     who: 'Banks, regulators and their senior management',
     fits: ['masterclass', 'engagement'],
+    answerFor: 'For senior management, and for lecturers, PhD students and academic staff.',
   },
   {
     id: 'individuals',
     label: 'Individuals',
     who: 'Anyone starting out in Islamic finance',
     fits: ['micro-credential'],
+    answerFor: 'For people with no Islamic finance background, and for bachelor’s and MBA students.',
   },
 ];
 
@@ -157,7 +162,7 @@ export const enquiry = {
   ],
   interest: [
     { id: 'micro-credential', label: 'Micro‑Credential' },
-    { id: 'masterclass', label: 'Masterclass' },
+    { id: 'masterclass', label: 'Masterclass Series' },
     { id: 'elective-course', label: 'Elective course' },
     { id: 'visit', label: 'Study visit or expert visit' },
     { id: 'internship', label: 'Internship' },

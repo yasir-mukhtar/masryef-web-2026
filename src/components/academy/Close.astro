@@ -54,13 +54,13 @@ import { enquiry, director } from '../../data/academy';
 
         <fieldset class="q">
           <legend class="q__k">
-            <span class="q__n" aria-hidden="true">02</span> What interests you? <span class="q__opt">Optional</span>
+            <span class="q__n" aria-hidden="true">02</span> What interests you? <span class="q__opt">Optional, one or more</span>
           </legend>
           <div class="q__opts">
             {
               enquiry.interest.map((t) => (
                 <label class="opt">
-                  <input type="radio" name="interest" value={t.label} data-pick={t.id} />
+                  <input type="checkbox" name="interest" value={t.label} data-pick={t.id} />
                   <span class="opt__t">{t.label}</span>
                 </label>
               ))
@@ -97,7 +97,7 @@ import { enquiry, director } from '../../data/academy';
           </div>
         </fieldset>
 
-        <p class="brief__error" role="alert" data-brief-error></p>
+        <p class="brief__error" id="brief-error" role="alert" data-brief-error></p>
         <div class="brief__go">
           <Button type="submit">Let’s talk</Button>
           <p class="brief__next">Opens your email app with your answers, to info@masryef.com.</p>
@@ -395,7 +395,9 @@ import { enquiry, director } from '../../data/academy';
     document.addEventListener('click', (e) => {
       const a = (e.target as Element).closest<HTMLElement>('a[data-pick]');
       const pick = a && brief.querySelector<HTMLInputElement>(`input[name='interest'][data-pick='${a.dataset.pick}']`);
-      if (pick) pick.checked = true;
+      if (!pick) return;
+      pick.checked = true;
+      pick.focus({ preventScroll: true });
     });
 
     /* send: check what is needed, then open the email app with the brief written out */
@@ -405,13 +407,25 @@ import { enquiry, director } from '../../data/academy';
       e.preventDefault();
       const val = (n: string) => (field(n)?.value ?? '').trim();
       const who = brief.querySelector<HTMLInputElement>("input[name='for']:checked");
-      const interest = brief.querySelector<HTMLInputElement>("input[name='interest']:checked");
+      const interests = [...brief.querySelectorAll<HTMLInputElement>("input[name='interest']:checked")].map((i) => i.value);
       const bad = ['name', 'email'].filter((n) => !val(n) || !field(n).validity.valid);
-      ['name', 'email'].forEach((n) => (bad.includes(n) ? field(n).setAttribute('aria-invalid', 'true') : field(n).removeAttribute('aria-invalid')));
+      const radios = [...brief.querySelectorAll<HTMLInputElement>("input[name='for']")];
+      const mark = (el: HTMLInputElement, on: boolean) => {
+        if (on) {
+          el.setAttribute('aria-invalid', 'true');
+          el.setAttribute('aria-describedby', 'brief-error');
+        } else {
+          el.removeAttribute('aria-invalid');
+          el.removeAttribute('aria-describedby');
+        }
+      };
+      ['name', 'email'].forEach((n) => mark(field(n), bad.includes(n)));
+      radios.forEach((r) => mark(r, !who));
       if (!who || bad.length) {
-        error.textContent = 'Please choose who it’s for, and add your name and a valid email address.';
+        const need = [!who && 'choose who it’s for', bad.length && 'add your name and a valid email address'].filter(Boolean);
+        error.textContent = `Please ${need.join(', and ')}.`;
         done.textContent = '';
-        (who ? field(bad[0]) : brief.querySelector<HTMLInputElement>("input[name='for']"))!.focus();
+        (who ? field(bad[0]) : radios[0]).focus();
         return;
       }
       error.textContent = '';
@@ -420,9 +434,9 @@ import { enquiry, director } from '../../data/academy';
       const lines = [`Name: ${val('name')}`, `Email: ${val('email')}`];
       if (val('organisation')) lines.push(`University or organisation: ${val('organisation')}`);
       lines.push(`For: ${who.value.toLowerCase()}${size ? `, ${size} people` : ''}`);
-      if (interest) lines.push(`Interested in: ${interest.value}`);
+      if (interests.length) lines.push(`Interested in: ${interests.join(', ')}`);
       if (val('message')) lines.push('', val('message'));
-      const subject = `Masryef Academy enquiry${interest ? `: ${interest.value}` : ''}`;
+      const subject = `Masryef Academy enquiry${interests.length ? `: ${interests.join(', ')}` : ''}`;
       window.location.href = `mailto:info@masryef.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
       done.textContent = `Thanks, ${val('name').split(' ')[0]}. Your email app should open with your brief to info@masryef.com; press send there and the Academy team will reply.`;
     });

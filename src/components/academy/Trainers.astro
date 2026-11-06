@@ -135,6 +135,19 @@ import { faculty, director } from '../../data/academy';
     color: var(--sky-ink);
   }
 
+  /* when the director drops under the section's line, a step smaller than the four, so it reads
+     as the one who leads them rather than a fifth trainer */
+  @media (max-width: 1023px) {
+    .faculty__lead-name {
+      font-size: var(--fs-title-l);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+    .faculty__lead-role {
+      font-size: var(--fs-small);
+      line-height: 20px;
+    }
+  }
   @media (max-width: 767px) {
     .faculty__list {
       grid-template-columns: minmax(0, 1fr);

@@ -1,15 +1,17 @@
 ---
-/* Study week, "A week in Malaysia." (docs/15, section 5): the page's one orange
-   field, and University & industry engagement made concrete, both ways. The week is shown as one
-   span of time with only its end fixed: a bracket over it names its length, "About six days in
-   Malaysia" (KOBU's retreat gives its span once, beside its name; Joby draws one thin line on its
-   field); under it, set straight on the field as type, the three parts of the sample week the deck
-   names, unnumbered, because their order is set with each group (Grail: "no promises, just what
-   tends to happen"), each with what the group gets from it in the programme's own outcomes; and at
-   the bracket's far end, on a white card, the one fixed point: certificates at the end of the visit.
-   Under a hairline, the other direction at title size: our experts come to you. Type on the field is
+/* Study week, "A week in Malaysia." (docs/15, section 5): the page's second sunrise field, and
+   University & industry engagement made concrete, both ways. The field is split in two. On the
+   left, the two directions: come to Malaysia (the heading, the line and Plan a study visit), and,
+   under a hairline, or we come to you. On the right, the week itself, read down as one span of
+   time with only its end fixed: a bracket runs down its left side and names its length, "About six
+   days in Malaysia, in an order we set with your group" (KOBU's retreat gives its span once, beside
+   its name; Joby draws one thin line on its field); beside it the three parts of the sample week the
+   deck names, unnumbered on ink hairlines, because their order is set with each group (Grail: "no
+   promises, just what tends to happen"), each with what the group gets from it in the programme's
+   own outcomes; and at the bracket's foot, on the one white card, the fixed point: certificates at
+   the end of the visit. White on a field means what is yours, as in the hero. Type on the field is
    ink, and so is the focus ring.
-   The moment: as the field arrives, the bracket draws itself across the week to the certificates.
+   The moment: as the week comes into view, the bracket draws itself down to the certificates.
    Nothing waits to be seen. */
 import Button from '../Button.astro';
 import { academyProgrammeBy } from '../../data/academy';
@@ -31,19 +33,29 @@ const end = { title: 'Certificates', line: p.certificate.replace(/^Certificate\s
 <section class="asec asec--field week" aria-labelledby="week-title" data-week>
   <div class="container">
     <div class="week__field">
-      <div class="week__head">
-        <div>
+      <div class="week__side">
+        <div class="week__here">
           <h2 class="t-heading" id="week-title">A week in Malaysia.</h2>
           <p class="t-lede">
             For universities and institutions outside Malaysia: bring your group into Malaysia’s Islamic finance
             industry for about six days, with certificates at the end.
           </p>
+          <Button href="#plan" variant="ghost" data-pick="visit">Plan a study visit</Button>
         </div>
-        <Button href="#plan" variant="ghost" data-pick="visit">Plan a study visit</Button>
+        <div class="week__other">
+          <h3 class="week__other-t">Or we come to you.</h3>
+          <p class="week__other-l">Our experts travel to your country and teach your group there.</p>
+          <a class="alink week__link" href={`/academy/${p.slug}/`}>
+            {p.name}
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
       </div>
 
       <div class="span-week">
-        <p class="span"><span class="span__k">About six days in Malaysia, in an order we set with your group</span></p>
+        <p class="span__k">About six days in Malaysia, in an order we set with your group</p>
         <ul class="acts" role="list">
           {
             week.map((a) => (
@@ -59,17 +71,6 @@ const end = { title: 'Certificates', line: p.certificate.replace(/^Certificate\s
           </li>
         </ul>
       </div>
-
-      <div class="week__other">
-        <h3 class="week__other-t">Or we come to you.</h3>
-        <p class="week__other-l">Our experts travel to your country and teach your group there.</p>
-        <a class="alink week__link" href={`/academy/${p.slug}/`}>
-          {p.name}
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6"></path>
-          </svg>
-        </a>
-      </div>
     </div>
   </div>
 </section>
@@ -77,7 +78,10 @@ const end = { title: 'Certificates', line: p.certificate.replace(/^Certificate\s
 <style>
   /* the field: the sunrise, top to bottom, in a crisp rounded panel; type on it is ink */
   .week__field {
-    --line: rgba(11, 24, 56, 0.7);
+    --line: rgb(11 24 56 / 0.7);
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--sp-48) var(--sp-64);
     padding: var(--sp-64);
     border-radius: var(--r-24);
     background: linear-gradient(180deg, var(--gold) 0%, var(--logo) 55%, var(--tangerine) 100%);
@@ -86,62 +90,75 @@ const end = { title: 'Certificates', line: p.certificate.replace(/^Certificate\s
   .week__field :global(:focus-visible) {
     outline-color: var(--ink);
   }
-  .week__head {
+
+  /* the left side: come to Malaysia, then or we come to you */
+  .week__side {
     display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
+    flex-direction: column;
     justify-content: space-between;
-    gap: var(--sp-32) var(--sp-64);
-    margin-bottom: var(--sp-48);
+    gap: var(--sp-48);
   }
-  .week__head .t-lede {
-    max-width: 620px;
-    margin-top: var(--head-gap);
+  .week__here .t-lede {
+    max-width: 480px;
+    margin: var(--head-gap) 0 var(--sp-32);
     color: var(--ink);
   }
+  .week__other {
+    display: grid;
+    gap: var(--sp-8);
+    padding-top: var(--sp-24);
+    border-top: 1px solid rgb(11 24 56 / 0.25);
+  }
+  .week__other-t {
+    margin: 0;
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .week__other-l {
+    max-width: 420px;
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+  .week__link {
+    justify-self: start;
+    text-decoration-color: var(--ink);
+  }
 
-  /* the span: a bracket over the whole week, its length in the middle, drawn in ink */
-  .span {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--sp-12);
-    margin-bottom: var(--sp-24);
-  }
-  .span::before,
-  .span::after {
-    content: '';
-    flex: 1;
-    height: 8px;
-    margin-top: 10px;
-    border-top: 1.5px solid var(--line);
-    transform-origin: left;
-  }
-  .span::before {
-    border-left: 1.5px solid var(--line);
-    border-top-left-radius: 4px;
-  }
-  .span::after {
-    border-right: 1.5px solid var(--line);
-    border-top-right-radius: 4px;
-  }
+  /* the week, read down: a bracket down its left side, the parts on ink hairlines, the
+     certificates on the one white card at its foot */
   .span__k {
-    flex: none;
-    max-width: 60%;
+    margin-bottom: var(--sp-16);
     font-size: var(--fs-small);
     line-height: 20px;
     font-weight: 500;
-    text-align: center;
   }
-
-  /* the week: three parts in an order set with each group, set as type on the field; the
-     certificates, the one fixed end, on a white card */
   .acts {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--sp-24);
     margin: 0;
-    padding: 0;
+    padding: 0 0 0 var(--sp-32);
     list-style: none;
+  }
+  .acts::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    width: 12px;
+    border: 1.5px solid var(--line);
+    border-right: 0;
+    border-radius: 6px 0 0 6px;
+    transform-origin: top;
+  }
+  .act {
+    padding: var(--sp-16) 0;
+    border-bottom: 1px solid rgb(11 24 56 / 0.2);
+  }
+  .act:first-child {
+    padding-top: 0;
   }
   .act__t {
     margin: 0;
@@ -152,146 +169,68 @@ const end = { title: 'Certificates', line: p.certificate.replace(/^Certificate\s
     text-wrap: balance;
   }
   .act__l {
-    margin-top: var(--sp-8);
+    margin-top: var(--sp-4);
     font-size: var(--fs-body);
     line-height: 26px;
     text-wrap: pretty;
   }
-  .act {
-    padding-top: var(--sp-24);
-  }
   .act--end {
-    padding: var(--sp-24);
+    margin-top: var(--sp-16);
+    padding: var(--sp-16) var(--sp-24);
+    border-bottom: 0;
     border-radius: var(--r-12);
     background: var(--white);
   }
 
-  /* the other direction, given its own row */
-  .week__other {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: var(--sp-8) var(--sp-32);
-    margin-top: var(--sp-48);
-    padding-top: var(--sp-32);
-    border-top: 1px solid rgba(11, 24, 56, 0.25);
+  /* the moment: the bracket draws itself down the week to the certificates */
+  .week.is-armed .acts::before {
+    transform: scaleY(0);
   }
-  .week__other-t {
-    margin: 0;
-    font-size: var(--fs-title-l);
-    line-height: 1.15;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-  .week__other-l {
-    font-size: var(--fs-body);
-    line-height: 26px;
-  }
-  .week__link {
-    text-decoration-color: var(--ink);
+  .week.is-armed.is-in .acts::before {
+    transform: scaleY(1);
+    transition: transform var(--t-draw) var(--ease-draw);
   }
 
-  /* the moment: the bracket draws itself across the week, to the certificates */
-  .week.is-armed .span::before,
-  .week.is-armed .span::after {
-    transform: scaleX(0);
-  }
-  .week.is-armed.is-in .span::before {
-    transform: scaleX(1);
-    transition: transform 600ms var(--ease-draw);
-  }
-  .week.is-armed.is-in .span::after {
-    transform: scaleX(1);
-    transition: transform 600ms var(--ease-draw) 600ms;
-  }
-
-  /* 1024 to 1199px: the four stay in a row, with smaller titles */
   @media (max-width: 1199px) {
     .week__field {
-      padding: var(--sp-48) var(--sp-32);
-    }
-    .act__t {
-      font-size: var(--fs-lede);
-    }
-    .act {
-      padding-top: var(--sp-16);
-    }
-    .act--end {
-      padding: var(--sp-16);
-    }
-    .week__other {
-      grid-template-columns: minmax(0, 1fr) auto;
-    }
-    .week__other-t {
-      grid-column: 1 / -1;
+      padding: var(--sp-48);
+      gap: var(--sp-48);
     }
   }
-  /* below 1024px: the week read down, the bracket turned to run down its left side */
+  /* below 1024px: the two directions and the week in one column, the week between them */
   @media (max-width: 1023px) {
     .week__field {
-      padding: var(--sp-48);
-    }
-    .span {
-      display: block;
-      margin-bottom: var(--sp-16);
-    }
-    .span::before,
-    .span::after {
-      content: none;
-    }
-    .span__k {
-      max-width: none;
-      text-align: left;
-    }
-    .acts {
-      position: relative;
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--sp-16);
-      padding-left: var(--sp-24);
     }
-    .acts::before {
-      content: '';
-      position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: 0;
-      width: 8px;
-      border: 1.5px solid var(--line);
-      border-right: 0;
-      border-radius: 4px 0 0 4px;
-      transform-origin: top;
+    .week__side {
+      display: contents;
     }
-    .act__t {
-      font-size: var(--fs-title);
+    .week__here {
+      order: 1;
     }
-    .act__l {
-      margin-top: var(--sp-4);
-    }
-    .act {
-      padding-top: 0;
-    }
-    .act--end {
-      padding: var(--sp-16) var(--sp-24);
+    .span-week {
+      order: 2;
     }
     .week__other {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .week.is-armed .acts::before {
-      transform: scaleY(0);
-    }
-    .week.is-armed.is-in .acts::before {
-      transform: scaleY(1);
-      transition: transform var(--t-draw) var(--ease-draw);
+      order: 3;
     }
   }
   @media (max-width: 767px) {
     .week__field {
       padding: var(--sp-32) var(--sp-24);
+      gap: var(--sp-32);
+    }
+    .acts {
+      padding-left: var(--sp-24);
+    }
+    .act__t {
+      font-size: var(--fs-title);
+    }
+    .act--end {
+      padding: var(--sp-16);
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .span::before,
-    .span::after,
     .acts::before {
       transition: none !important;
     }
@@ -310,7 +249,7 @@ const end = { title: 'Certificates', line: p.certificate.replace(/^Certificate\s
         io.disconnect();
         requestAnimationFrame(() => root.classList.add('is-in'));
       },
-      { threshold: 0.5 },
+      { threshold: 0.4 },
     );
     io.observe(week);
   }

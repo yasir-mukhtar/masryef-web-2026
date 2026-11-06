@@ -37,6 +37,8 @@ const css = audiences
       `body:has(.learn input[value='${a.id}']:checked) .progs__now span[data-for='${a.id}']{display:inline}`,
   )
   .join('');
+/* hyphenated words do not break at the hyphen (U+2011) */
+const keep = (t: string) => t.replace(/(\w)-(\w)/g, '$1\u2011$2');
 ---
 
 <style is:inline set:html={css}></style>
@@ -90,17 +92,17 @@ const css = audiences
                 <div class="fact">
                   <dt>Inside</dt>
                   <dd>
-                    {p.inside}
+                    {keep(p.inside)}
                     {p.assessed && <span class="fact__note">Assessed: {p.assessed}</span>}
                   </dd>
                 </div>
                 <div class="fact">
                   <dt>Where</dt>
-                  <dd>{p.where}</dd>
+                  <dd>{keep(p.where)}</dd>
                 </div>
                 <div class="fact">
                   <dt>You leave with</dt>
-                  <dd>{p.leaveWith}</dd>
+                  <dd>{keep(p.leaveWith)}</dd>
                 </div>
               </dl>
               <span class="ticket__go" aria-hidden="true">

@@ -8,8 +8,10 @@ interface Props {
   /** 'polish': the page is built on the polish rules (src/styles/polish.css); 'wire': a low-fidelity
       wireframe (src/layouts/WireLayout.astro). Both are kept out of search. */
   rules?: 'polish' | 'wire';
+  /** where the header's Let's talk goes, when the page holds its own form (see SiteNav) */
+  talk?: string;
 }
-const { title, description, rules } = Astro.props;
+const { title, description, rules, talk } = Astro.props;
 ---
 
 <!doctype html>
@@ -28,7 +30,7 @@ const { title, description, rules } = Astro.props;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <SiteNav />
+    <SiteNav talk={talk} />
     <main id="main">
       <slot />
     </main>
