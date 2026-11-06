@@ -1,0 +1,310 @@
+/* Insights (src/pages/insights/index.astro, docs/16): every piece Masryef has published, its news and
+   its events, in one list, so the hero, the library and the news read the same thing.
+
+   Where it comes from:
+   - The four articles are today's masryef.com/insights (read on 6 November 2026): their published
+     titles and dates, a reading time worked out from their length (about 230 words a minute), and
+     one sentence from each, word for word (`quote`). Their addresses stay as they are (docs/10,
+     section 11); until the articles move to this site, public/_redirects sends each address to the
+     article on masryef.com.
+   - The news is what the plan asks for (docs/10, 4.6): the new country directors, the brief's two
+     new offers (Fast-Track and Masryef Academy), and the six awards on today's site as one entry
+     (they have their own list on the About page). Where the day is not known, only the year shows,
+     and the item is marked for Masryef to confirm.
+   - Events: none yet. They show here as soon as Masryef gives real ones.
+   - Words new to this page (who each piece is for, what a news item means for a buyer, the
+     headlines of the news) are drawn from the articles and the brief; for Masryef to review.
+
+   Who a piece is for uses the six kinds of client in site.ts (their slugs), so the library's
+   choice reads the same as Who we serve; 'all' means every kind of client. */
+
+export type Kind = 'article' | 'news' | 'event';
+export type Topic = 'markets' | 'regulation' | 'shariah-contracts' | 'governance' | 'digital-assets';
+
+export const topics: Record<Topic, string> = {
+  markets: 'Market trends',
+  regulation: 'Regulation',
+  'shariah-contracts': 'Shariah contracts',
+  governance: 'Governance',
+  'digital-assets': 'Digital assets',
+};
+
+export type Insight = {
+  slug: string;
+  kind: Kind;
+  title: string;
+  /** ISO date. A news item whose day is not known yet shows only `year`; its date here is a
+      placeholder at the start of that year, so it sorts after the pieces of that year whose day is
+      known, and orders the year-only items among themselves */
+  date: string;
+  /** shown instead of the full date when only the year is known */
+  year?: string;
+  /** shown beside the date when the date itself is still to come from Masryef */
+  dateNote?: string;
+  /** reading time in minutes (articles) */
+  minutes?: number;
+  /** the kinds of client it is written for (site.ts sector slugs), or 'all' */
+  for: string[] | 'all';
+  /** articles: who it is for, finishing the sentence "If you…" */
+  reader?: string;
+  /** the piece's own words for who it is for, word for word, when it names its readers */
+  audience?: string;
+  /** news: what it means for a buyer, in one sentence */
+  means?: string;
+  /** one sentence from the piece, word for word */
+  quote?: string;
+  /** what it covers, in one line */
+  summary: string;
+  topics: Topic[];
+  markets: string[];
+  /** news: who gave the award */
+  source?: string;
+  /** news: the page that tells the full story, as its link reads ("Fast-Track certification") */
+  go?: string;
+  /** news written for no one in particular: what the "For…" column says instead ("About Masryef") */
+  forLabel?: string;
+  href: string;
+  /** the lead story's cover: up to three words the piece turns on, in its own terms, and the
+      words on its way in ("Read the guide") */
+  cover?: { points: string[]; caption: string; read: string };
+  /** what Masryef should confirm before launch */
+  confirm?: string;
+};
+
+export type Event = {
+  slug: string;
+  title: string;
+  /** ISO date of the first day */
+  date: string;
+  city: string;
+  country: string;
+  /** what Masryef does there */
+  role: 'Speaking' | 'Hosting' | 'Attending';
+  for: string[] | 'all';
+  href: string;
+};
+
+export const insights: Insight[] = [
+  {
+    slug: 'definitive-guide-to-global-islamic-finance-fintech',
+    kind: 'article',
+    title: 'The Definitive Guide to Global Islamic Finance & Fintech in 2026',
+    date: '2026-07-06',
+    minutes: 10,
+    for: 'all',
+    reader: 'are an issuer, a fintech or a financial institution in Islamic finance, or entering it',
+    audience: 'For issuers, fintechs, and financial institutions operating in or entering the Islamic finance space',
+    quote: 'Businesses that only track one of these forces are already behind.',
+    summary:
+      'How big Islamic finance is in 2026, who leads it, five trends, the risks worth watching and the rules taking shape for the rest of the year.',
+    topics: ['markets', 'regulation', 'digital-assets'],
+    markets: ['Saudi Arabia', 'UAE', 'Malaysia', 'Indonesia', 'Pakistan', 'UK', 'Uzbekistan', 'Bahrain'],
+    href: '/definitive-guide-to-global-islamic-finance-fintech/',
+    /* the guide's own words: "What makes 2026 different is the convergence of three forces that used
+       to move independently: capital, technology, and governance." */
+    cover: {
+      points: ['Capital', 'Technology', 'Governance'],
+      caption: 'The three forces that used to move independently, converging in 2026',
+      read: 'Read the guide',
+    },
+  },
+  {
+    slug: 'governance-under-the-consumer-credit-commission',
+    kind: 'article',
+    title: 'Why Governance Matters in the Era of the Consumer Credit Commission (CCC)',
+    date: '2026-06-11',
+    minutes: 9,
+    for: ['financing-ar-rahnu', 'fintech'],
+    reader: 'lend to consumers in Malaysia',
+    quote: 'The Malaysian consumer credit landscape is entering a new chapter.',
+    summary:
+      'What the Consumer Credit Act 2025 and its new commission ask of credit companies, BNPL operators, leasing and factoring providers, and where governance usually falls short.',
+    topics: ['regulation', 'governance'],
+    markets: ['Malaysia'],
+    href: '/governance-under-the-consumer-credit-commission/',
+  },
+  {
+    slug: 'shariah-advisory-for-fintech-malaysia',
+    kind: 'article',
+    title: 'Shariah Advisory for Fintech Malaysia: What Every Founder Should Know',
+    date: '2026-06-04',
+    minutes: 7,
+    for: ['fintech'],
+    reader: 'are founding a fintech in Malaysia',
+    quote: 'For founders in Muslim-majority markets like Malaysia, just innovating isn’t enough anymore.',
+    summary:
+      'What Shariah advice covers, why to bring it in early, the mistakes founders make most often, and why Malaysia leads Islamic fintech.',
+    topics: ['shariah-contracts', 'governance'],
+    markets: ['Malaysia'],
+    href: '/shariah-advisory-for-fintech-malaysia/',
+  },
+  {
+    slug: 'agile-shariah-advisory-for-fintech-in-malaysia',
+    kind: 'article',
+    title: '4 Powerful Strategies for Agile Shariah Advisory for Fintech in Malaysia',
+    date: '2026-05-14',
+    minutes: 3,
+    for: ['fintech', 'digital-assets'],
+    reader: 'ship fast and need Shariah review to keep up',
+    summary:
+      'Why the adviser belongs in the product team, and how it works under Malaysia’s framework, in Dubai and the UAE, and for crypto and Web3.',
+    topics: ['shariah-contracts', 'regulation', 'digital-assets'],
+    markets: ['Malaysia', 'UAE'],
+    href: '/agile-shariah-advisory-for-fintech-in-malaysia/',
+  },
+
+  /* ---------- news: from the brief and today's site; days to confirm ---------- */
+  {
+    slug: 'country-directors',
+    kind: 'news',
+    title: 'Country directors in the UAE, Australia, Singapore, Indonesia and Uzbekistan',
+    date: '2026-01-04',
+    year: '2026',
+    dateNote: 'Date to confirm',
+    for: 'all',
+    means: 'Masryef now has someone on the ground in these five markets, with Kuala Lumpur and Dubai behind them.',
+    summary: 'Masryef now works in six countries: the Kuala Lumpur headquarters, a hub in Dubai and five country directors.',
+    topics: ['markets'],
+    markets: ['UAE', 'Australia', 'Singapore', 'Indonesia', 'Uzbekistan'],
+    go: 'Our six countries',
+    href: '/about/#presence',
+    confirm: 'The date each director joined.',
+  },
+  {
+    slug: 'fast-track',
+    kind: 'news',
+    title: 'Fast-Track: a Shariah certificate in 3 days',
+    date: '2026-01-03',
+    year: '2026',
+    dateNote: 'Date to confirm',
+    for: ['financing-ar-rahnu'],
+    means: 'A standard Islamic financing or Ar\u2011Rahnu product can be certified in 3 days.',
+    summary: 'A new offer for Islamic financing and Ar\u2011Rahnu products that follow common structures.',
+    topics: ['shariah-contracts'],
+    markets: ['Malaysia'],
+    go: 'Fast-Track certification',
+    href: '/expertise/fast-track/',
+    confirm: 'The launch date.',
+  },
+  {
+    slug: 'masryef-academy',
+    kind: 'news',
+    title: 'Masryef Academy: training taught by the people who do the advisory work',
+    date: '2026-01-02',
+    year: '2026',
+    dateNote: 'Date to confirm',
+    for: 'all',
+    means: 'Your team, or your university, can now learn Islamic finance from practitioners.',
+    summary: 'Micro-credentials, masterclasses, an elective course and study visits, starting with a programme for Uzbekistan.',
+    topics: ['markets'],
+    markets: ['Uzbekistan', 'Malaysia'],
+    go: 'Masryef Academy',
+    href: '/academy/',
+    confirm: 'The launch date.',
+  },
+  {
+    slug: 'six-awards',
+    kind: 'news',
+    title: 'Six awards since 2024, the latest in 2026',
+    date: '2026-01-01',
+    year: '2024–2026',
+    for: 'all',
+    means:
+      'Best Islamic Boutique Finance Consultancy (Triple A Awards, 2026), Best Islamic Finance Consultancy in 2024 and 2025 (IFN), and three more.',
+    summary: 'Triple A Awards, Islamic Finance News Awards and the Global Islamic Fintech Awards.',
+    topics: [],
+    markets: [],
+    source: 'Triple A, IFN, Global Islamic Fintech Awards',
+    forLabel: 'About Masryef',
+    go: 'Registered and recognised',
+    href: '/about/#registered',
+    confirm: 'The days of the awards.',
+  },
+];
+
+/* Events: none confirmed yet (docs/10, 4.6: "Upcoming events, shown when there are any"). */
+export const events: Event[] = [];
+
+/* newest first */
+export const byDate = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date);
+export const articles = insights.filter((p) => p.kind === 'article').sort(byDate);
+export const news = insights.filter((p) => p.kind === 'news').sort(byDate);
+export const everything = [...insights].sort(byDate);
+
+/* the lead story: the newest article (a piece can be chosen instead by giving it a cover) */
+export const lead = articles.find((a) => a.cover) ?? articles[0];
+
+const fmt = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const fmtShort = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+/** "6 July 2026", or the year alone when the day is not known */
+export const dateOf = (p: { date: string; year?: string }) => p.year ?? fmt.format(new Date(p.date));
+export const shortDateOf = (p: { date: string; year?: string }) => p.year ?? fmtShort.format(new Date(p.date));
+
+/** is the piece written for this kind of client? ('all' pieces are for everyone) */
+export const isFor = (p: { for: string[] | 'all' }, sector: string) => p.for === 'all' || p.for.includes(sector);
+
+/** who an article is for, the same words wherever it appears: its own words when it names its
+    readers ("For issuers, fintechs…"), otherwise ours ("If you lend to consumers in Malaysia") */
+export const readerOf = (p: { audience?: string; reader?: string }) => p.audience ?? (p.reader ? `If you ${p.reader}` : '');
+
+/* Hear it in person (docs/16, section 3): until Masryef has public dates, the ways to have it in the
+   room, each in the words of a service or programme it already offers (site.ts): board-level advice
+   from Business & Operational Strategy, and Masryef Academy's masterclasses and study visits. The
+   board briefing's format is not known yet, so the page says "on request" and marks it to confirm. */
+export type Session = {
+  slug: string;
+  title: string;
+  /** the calendar page: whose room or where, then how long, when known */
+  where: string;
+  about?: string;
+  big: string;
+  unit?: string;
+  /** read out in place of the page */
+  said: string;
+  for: string;
+  what: string;
+  href: string;
+  ask: string;
+  /** shown on the page, small, when part of it is still to come from Masryef */
+  confirm?: string;
+};
+
+export const sessions: Session[] = [
+  {
+    slug: 'board-briefing',
+    title: 'A briefing for your board',
+    where: 'Your board',
+    big: 'On request',
+    said: 'On request; the format is to be confirmed.',
+    for: 'For founders and institutions planning a new Islamic finance business or entering a new market.',
+    what: 'Board-level advice on governance and compliance, from our strategy team.',
+    href: '/?path=advisory#contact',
+    ask: 'Ask for a briefing',
+    confirm: 'Format to confirm',
+  },
+  {
+    slug: 'masterclass',
+    title: 'A masterclass',
+    where: 'On site',
+    big: '2.5–3',
+    unit: 'hours',
+    said: 'On site, 2.5 to 3 hours.',
+    for: 'For lecturers, PhD students, academic staff and senior management.',
+    what: 'Dual banking and regulation, Islamic treasury, Islamic banking or takaful, from Masryef Academy.',
+    href: '/?path=academy#contact',
+    ask: 'Ask for a masterclass',
+  },
+  {
+    slug: 'study-visit',
+    title: 'A study visit to Malaysia',
+    where: 'Malaysia',
+    about: 'about',
+    big: '6',
+    unit: 'days',
+    said: 'In Malaysia, about 6 days.',
+    for: 'For universities and institutions outside Malaysia.',
+    what: 'Knowledge-sharing sessions, bank and university visits and a strategy workshop; or our experts visit your country.',
+    href: '/?path=academy#contact',
+    ask: 'Ask for a study visit',
+  },
+];

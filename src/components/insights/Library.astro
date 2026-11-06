@@ -1,0 +1,607 @@
+---
+/* Read by your world (docs/16, section 2, after its critique): a library of two shelves. The way in
+   is the reader's own kind of business (Ditto's roles as the way in; PayPal's one audience control):
+   seven tabs under a small label ("Show me what's written for"), everyone and the six kinds of
+   client in Who we serve's words, order and drawings, drawn bare, the chosen one underlined in
+   tangerine. One large line says what the choice means, in
+   words (Stripe's sentence for each kind of business): "3 articles written for fintechs." Then the
+   reader's own shelf, which only a chosen kind of client has: its own pieces, larger, each under a
+   tangerine rule. Under it, one index of everything else, newest first, a dated list (Cohere, Duna)
+   in which every piece says who it is for and opens the page with the full story; the six awards are
+   one entry, since About lists them. For everyone, the index is everything.
+   The filter is plain CSS on a group of radio buttons (the rules are written below from the data), so
+   it works without the script and nothing moves when the page loads. The script
+   (src/scripts/polish/insights.js) only keeps the choice in the address (?for=fintech), reads the
+   line out when it changes, and plays the moment: the reader's shelf rises in, its rules drawing. */
+import Icon from '../Icon.astro';
+import { everything, dateOf, readerOf, topics, type Insight } from '../../data/insights';
+import { serveSectors } from '../../data/serve';
+import { sectorGlyphs, everyoneGlyph } from '../../data/glyphs';
+
+const items = everything;
+const kinds = serveSectors.map((s) => ({ slug: s.slug, short: s.short, inline: s.inline }));
+const label = { article: 'Article', news: 'News', event: 'Event' } as const;
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const own = (slug: string) => items.filter((p) => p.for !== 'all' && p.for.includes(slug));
+const shared = items.filter((p) => p.for === 'all');
+const forText = (p: Insight) =>
+  p.forLabel ??
+  (p.for === 'all' ? 'For everyone' : `For ${andList(kinds.filter((k) => (p.for as string[]).includes(k.slug)).map((k) => k.inline))}`);
+const topicLine = (p: Insight) =>
+  [p.topics.map((t, i) => (i ? topics[t].toLowerCase() : topics[t])).join(', '), p.markets.length > 3 ? `${p.markets.length} markets` : p.markets.join(', ')]
+    .filter(Boolean)
+    .join(' · ');
+const count = (ps: Insight[]) =>
+  andList(
+    (
+      [
+        [ps.filter((p) => p.kind === 'article').length, 'article', 'articles'],
+        [ps.filter((p) => p.kind === 'news').length, 'news item', 'news items'],
+        [ps.filter((p) => p.kind === 'event').length, 'event', 'events'],
+      ] as [number, string, string][]
+    )
+      .filter(([n]) => n > 0)
+      .map(([n, one, many]) => plural(n, one, many)),
+  );
+
+/* the line for each choice */
+type Line = { value: string; big: string; small: string; href?: string; link?: string; ask?: boolean };
+const lines: Line[] = [
+  { value: 'all', big: 'Everything we have published and announced, newest first.', small: `${count(items)}.` },
+  ...kinds.map((k): Line => {
+    const mine = own(k.slug);
+    return mine.length
+      ? { value: k.slug, big: `${count(mine)} written for ${k.inline}.`, small: `Then ${shared.length} for everyone.`, href: `/who-we-serve/${k.slug}/`, link: `${k.short} page` }
+      : { value: k.slug, big: `Nothing written for ${k.inline} alone yet.`, small: `These ${shared.length} are for everyone.`, ask: true };
+  }),
+];
+
+/* the filter, as CSS on the radio group: for a chosen kind of client its line shows, its own pieces
+   fill the shelf, and the index keeps only what is for everyone. Written from the six kinds, so a
+   kind added in site.ts gets its rules too. Without :has() the page simply shows everything. */
+const on = (v: string) => `.lib:has(.tab__input[value="${v}"]:checked)`;
+const chosen = `.lib:has(.tab__input:not([value="all"]):checked)`;
+const css = [
+  `.lib .line:not([data-line="all"]),.lib .shelf,.lib .shelf__item,.lib .index__label{display:none}`,
+  `${chosen} .line[data-line="all"],${chosen} .row:not([data-for="all"]){display:none}`,
+  `${chosen} .index__label{display:block}`,
+  ...kinds.map(
+    (k) =>
+      `${on(k.slug)} .line[data-line="${k.slug}"]{display:block}` +
+      `${on(k.slug)} .shelf:has(.shelf__item[data-own~="${k.slug}"]){display:grid}` +
+      `${on(k.slug)} .shelf__item[data-own~="${k.slug}"]{display:flex}`,
+  ),
+].join('\n');
+---
+
+<section class="isec lib" id="library" aria-labelledby="lib-title" data-lib>
+  <div class="container">
+    <div class="ihead">
+      <h2 class="t-heading" id="lib-title">Find the pieces written for your business.</h2>
+      <p class="t-lede">
+        Everything we publish and announce, in one place. Choose the kind of business closest to yours, and what is
+        written for it comes first.
+      </p>
+    </div>
+
+    <fieldset class="tabs">
+      <legend class="tabs__legend">Show me what’s written for</legend>
+      <div class="tabs__row">
+        <label class="tab">
+          <input class="tab__input" type="radio" name="for" value="all" checked />
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" set:html={everyoneGlyph} />
+          <span>Everyone</span>
+        </label>
+        {
+          kinds.map((k) => (
+            <label class="tab">
+              <input class="tab__input" type="radio" name="for" value={k.slug} />
+              <svg
+                viewBox="0 0 24 24"
+                width="32"
+                height="32"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+                set:html={sectorGlyphs[k.slug]}
+              />
+              <span>{k.short}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="lines">
+      {
+        lines.map((l) => (
+          <p class="line" data-line={l.value}>
+            <span class="line__big">{l.big}</span>{' '}
+            <span class="line__small">
+              {l.small}
+              {l.href && (
+                <>
+                  {' '}
+                  More on the <a href={l.href}>{l.link}</a>.
+                </>
+              )}
+              {l.ask && (
+                <>
+                  {' '}
+                  <a href="/#contact">Tell us what you would like us to cover</a>.
+                </>
+              )}
+            </span>
+          </p>
+        ))
+      }
+      <p class="sr-only" aria-live="polite" data-live />
+    </div>
+
+    <ol class="shelf" role="list" aria-label="Written for your business">
+      {
+        items
+          .filter((p) => p.for !== 'all')
+          .map((p) => (
+            <li class="shelf__item" data-own={(p.for as string[]).join(' ')}>
+              <a class="entry" href={p.href} aria-labelledby={`s-${p.slug}`} aria-describedby={`s-${p.slug}-m`}>
+                <span class="entry__meta" id={`s-${p.slug}-m`}>
+                  {label[p.kind]} · <time datetime={p.year ? undefined : p.date}>{dateOf(p)}</time>
+                  {p.minutes && ` · ${p.minutes} min read`}
+                  {p.dateNote && <span class="note">{p.dateNote}</span>}
+                </span>
+                <span class="entry__title" id={`s-${p.slug}`}>
+                  {p.title}
+                </span>
+                <span class="entry__line">{p.kind === 'article' ? `${readerOf(p)}.` : p.means}</span>
+                <span class="entry__foot">
+                  {p.kind === 'article' ? (
+                    topicLine(p)
+                  ) : (
+                    <span class="entry__go">
+                      {p.go} <Icon name="arrow" size={16} />
+                    </span>
+                  )}
+                </span>
+              </a>
+            </li>
+          ))
+      }
+    </ol>
+
+    <div class="index">
+      <p class="index__label">For everyone</p>
+      <ol class="index__list" role="list">
+        {
+          items.map((p) => (
+            <li class="row" data-for={p.for === 'all' ? 'all' : (p.for as string[]).join(' ')}>
+              <a class="row__link" href={p.href} aria-labelledby={`r-${p.slug} r-${p.slug}-f`} aria-describedby={`r-${p.slug}-d`}>
+                <span class="row__date" id={`r-${p.slug}-d`}>
+                  <time datetime={p.year ? undefined : p.date}>{dateOf(p)}</time>
+                  {p.dateNote && <span class="note">{p.dateNote}</span>}
+                </span>
+                <span class="row__kind">{label[p.kind]}</span>
+                <span class="row__main">
+                  <span class="row__title" id={`r-${p.slug}`}>
+                    {p.title}
+                  </span>
+                  <span class="row__line">
+                    {p.kind === 'article' ? `${readerOf(p)}. ${p.minutes} min read.` : p.means}
+                  </span>
+                </span>
+                <span class="row__for" id={`r-${p.slug}-f`}>
+                  {forText(p)}
+                </span>
+                <span class="row__go" aria-hidden="true">
+                  <Icon name="arrow" size={18} />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<Fragment set:html={`<style>${css}</style>`} />
+
+<style>
+  /* the tabs: the six drawings bare, the names beside them; the chosen one underlined */
+  .tabs {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  /* what the row is for, said once, quietly: the names themselves are the choice */
+  .tabs__legend {
+    float: left;
+    width: 100%;
+    margin: 0 0 var(--sp-4);
+    padding: 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .tabs__legend + * {
+    clear: both;
+  }
+  .tabs__row {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--sp-8);
+    overflow-x: auto;
+    border-bottom: 1px solid var(--hairline);
+    scrollbar-width: none;
+  }
+  .tabs__row::-webkit-scrollbar {
+    display: none;
+  }
+  .tab {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: var(--sp-8);
+    padding: var(--sp-12) var(--sp-8) var(--sp-16);
+    font-size: var(--fs-lede);
+    line-height: 1.3;
+    letter-spacing: -0.005em;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--slate);
+    cursor: pointer;
+    transition: color var(--t-hover) ease;
+  }
+  .tab::after {
+    content: '';
+    position: absolute;
+    left: var(--sp-8);
+    right: var(--sp-8);
+    bottom: -1px;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--tangerine);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-state) var(--ease-arrive);
+  }
+  .tab:hover,
+  .tab:has(.tab__input:checked) {
+    color: var(--ink);
+  }
+  .tab:has(.tab__input:checked)::after {
+    transform: scaleX(1);
+  }
+  .tab:has(.tab__input:focus-visible) {
+    outline: 2px solid var(--tangerine);
+    outline-offset: -4px;
+    border-radius: var(--r-12);
+  }
+  /* the radio stays for the keyboard and screen readers; the tab is what is seen */
+  .tab__input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    pointer-events: none;
+  }
+  .tab svg {
+    flex: none;
+  }
+
+  /* the line: what the choice means, in words */
+  .lines {
+    margin: var(--sp-32) 0 0;
+    min-height: 82px;
+  }
+  .line {
+    margin: 0;
+    max-width: 880px;
+  }
+  .line__big {
+    display: block;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .line__small {
+    display: block;
+    margin-top: var(--sp-8);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+  .line__small a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .line__small a:hover {
+    text-decoration-color: var(--tangerine);
+  }
+
+  /* the reader's own shelf: their pieces, larger, under tangerine rules */
+  .shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-48) var(--card-gap);
+    margin: var(--sp-32) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .shelf__item {
+    flex-direction: column;
+  }
+  .entry {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--sp-8);
+    padding-top: var(--sp-24);
+  }
+  .entry::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--tangerine);
+    transform-origin: left;
+  }
+  .entry__meta {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  /* a date still to come from Masryef says so, in the small words section 3 uses for its format */
+  .note {
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--mist);
+  }
+  .entry__meta .note {
+    margin-left: var(--sp-8);
+  }
+  .row__date .note {
+    display: block;
+    margin-top: 2px;
+  }
+  .entry__title {
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .entry:hover .entry__title {
+    text-decoration-color: var(--tangerine);
+  }
+  .entry__line {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .entry__foot {
+    margin-top: auto;
+    padding-top: var(--sp-8);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  .entry__go {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    color: var(--ink);
+  }
+  .entry:focus-visible {
+    outline-offset: 6px;
+    border-radius: var(--r-12);
+  }
+
+  /* the index: everything else, a dated list; each piece says who it is for */
+  .index {
+    margin-top: var(--sp-48);
+  }
+  .index__label {
+    margin: 0;
+    padding-bottom: var(--sp-12);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .index__list {
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--ink);
+    list-style: none;
+  }
+  .row {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .row__link {
+    display: grid;
+    grid-template-columns: 136px 72px minmax(0, 1fr) 200px 24px;
+    column-gap: var(--sp-24);
+    align-items: baseline;
+    padding: var(--sp-24) 0;
+  }
+  .row__date,
+  .row__kind,
+  .row__for {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .row__date {
+    color: var(--mist);
+  }
+  .row__kind {
+    color: var(--ink);
+  }
+  .row__main {
+    display: grid;
+    gap: var(--sp-4);
+  }
+  .row__title {
+    font-size: var(--fs-body);
+    line-height: 24px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .row__line {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .row__for {
+    color: var(--slate);
+  }
+  .row__go {
+    align-self: center;
+    color: var(--ink);
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .row__link:hover .row__title {
+    text-decoration-color: var(--tangerine);
+  }
+  .row__link:hover .row__go {
+    transform: translateX(3px);
+  }
+  .row__link:focus-visible {
+    outline-offset: 2px;
+    border-radius: var(--r-12);
+  }
+
+  /* the moment: the reader's shelf rises in, each rule drawing from the left */
+  @media (prefers-reduced-motion: no-preference) {
+    .shelf__item.is-rising .entry {
+      animation: entry-rise var(--t-enter) var(--ease-arrive) both;
+      animation-delay: calc(var(--n, 0) * 90ms);
+    }
+    .shelf__item.is-rising .entry::before {
+      animation: rule-draw var(--t-enter) var(--ease-draw) both;
+      animation-delay: calc(var(--n, 0) * 90ms);
+    }
+  }
+  @keyframes entry-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes rule-draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .tabs__row {
+      justify-content: flex-start;
+      margin-right: calc(-1 * var(--gutter));
+      padding-right: var(--gutter);
+      mask-image: linear-gradient(to right, #000 88%, transparent);
+    }
+    .row__link {
+      grid-template-columns: 120px minmax(0, 1fr) 24px;
+      row-gap: var(--sp-4);
+    }
+    .row__kind {
+      display: none;
+    }
+    .row__for {
+      grid-column: 2;
+      grid-row: 2;
+    }
+    .row__go {
+      grid-column: 3;
+      grid-row: 1 / span 2;
+    }
+  }
+  @media (max-width: 1023px) {
+    .shelf {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 599px) {
+    .lines {
+      min-height: 0;
+    }
+    .shelf {
+      grid-template-columns: 1fr;
+      gap: var(--sp-32);
+    }
+    .row__link {
+      grid-template-columns: minmax(0, 1fr) 24px;
+    }
+    .row__date {
+      grid-column: 1;
+    }
+    .row__date .note {
+      display: inline;
+      margin: 0 0 0 var(--sp-8);
+    }
+    .row__main {
+      grid-column: 1;
+      grid-row: 2;
+    }
+    .row__for {
+      grid-column: 1;
+      grid-row: 3;
+    }
+    .row__go {
+      grid-column: 2;
+      grid-row: 1 / span 3;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tab,
+    .tab::after,
+    .entry__title,
+    .row__title,
+    .row__go,
+    .line__small a {
+      transition: none;
+    }
+  }
+</style>
