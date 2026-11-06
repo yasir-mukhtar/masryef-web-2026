@@ -1,0 +1,60 @@
+/* Masryef Academy (src/pages/academy/index.astro, docs/15): what its sections share, on the polish
+   rules (src/styles/polish.css). Each section is white with 96px above and below (64px on phones)
+   and adds its own styles in its component. */
+
+.asec {
+  position: relative;
+  padding-top: var(--section-y);
+  padding-bottom: var(--section-y);
+  background: var(--white);
+  color: var(--ink);
+}
+
+.ahead {
+  max-width: 720px;
+  margin-bottom: var(--head-to-content);
+}
+.ahead .t-lede {
+  margin-top: var(--head-gap);
+  max-width: 600px;
+}
+
+/* a text link, the same as on the other pages: small, ink, a hairline underline that turns
+   tangerine, and an arrow that steps forward */
+.alink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  line-height: 20px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline-strong);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition:
+    color var(--t-hover) ease,
+    text-decoration-color var(--t-hover) ease;
+}
+.alink svg {
+  flex: none;
+  transition: transform var(--t-hover) var(--ease-arrive);
+}
+.alink:hover {
+  text-decoration-color: var(--tangerine);
+}
+.alink:hover svg {
+  transform: translateX(3px);
+}
+
+/* words that must not break at their hyphen at a line end */
+.nobr {
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

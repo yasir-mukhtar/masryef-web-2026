@@ -1,0 +1,408 @@
+---
+/* Programmes, "Four programmes, on the same terms" (docs/15, section 2). The four programmes as
+   four tickets, shortest first, the hero's order. The left of each ticket says who it fits, in the
+   hero's three words, then its name and who it is for; past the perforation, the stub (on sand, the
+   tint behind artefacts) holds its length, set as a title, and the same three facts in the same
+   columns on all four: what is inside, where it runs, what you leave with, so a committee compares
+   across (Browserbase, Leonardo). The ticket is the admission to a programme (Stripe Sessions), and
+   each one is an object of its own (Revolut). The length is a fact on the stub, not the headline
+   (Shopify Academy); the hero already ranked the four by time.
+   The hero's choice carries down without JavaScript: the chosen learner's word is marked in the
+   sunrise on the tickets that fit, and the others fall back to mist (body:has(), one rule per
+   learner). The moment: as the tickets arrive, those marks draw under the chosen word, one ticket
+   after another; a new choice in the hero moves them. Each ticket's name is its link, stretched
+   over the whole ticket. */
+import Icon from '../Icon.astro';
+import { audiences, academyProgrammeBy, forLine } from '../../data/academy';
+
+const order = ['masterclass', 'micro-credential', 'engagement', 'elective-course'];
+const tickets = order.map(academyProgrammeBy);
+const fitting = (id: string) => tickets.filter((p) => audiences.find((a) => a.id === id)!.fits.includes(p.slug));
+const count = ['none', 'one', 'two', 'three', 'all four'];
+const status = (id: string) => {
+  const f = fitting(id);
+  const a = audiences.find((x) => x.id === id)!;
+  return f.length === tickets.length
+    ? `For ${a.label.toLowerCase()}, all four fit.`
+    : `For ${a.label.toLowerCase()}, ${count[f.length]} ${f.length === 1 ? 'fits' : 'fit'}: ${f.map((p) => p.name).join(' and ')}.`;
+};
+
+/* one rule per learner: mark the chosen word on the tickets that fit, dim the rest */
+const css = audiences
+  .map(
+    (a) =>
+      `body:has(.learn input[value='${a.id}']:checked) .ticket:not([data-fits~='${a.id}']){--fit:0}` +
+      `body:has(.learn input[value='${a.id}']:checked) .ticket__who [data-who='${a.id}']{--mark:1}` +
+      `body:has(.learn input[value='${a.id}']:checked) .progs__now span{display:none}` +
+      `body:has(.learn input[value='${a.id}']:checked) .progs__now span[data-for='${a.id}']{display:inline}`,
+  )
+  .join('');
+---
+
+<style is:inline set:html={css}></style>
+
+<section class="asec progs" id="programmes" aria-labelledby="progs-title" data-progs>
+  <div class="container">
+    <div class="ahead">
+      <h2 class="t-heading" id="progs-title">Four programmes, on the same terms.</h2>
+      <p class="t-lede">
+        What is inside each one, where it runs and what you leave with. Fees are on request, and every programme
+        has its own page.
+      </p>
+    </div>
+
+    <p class="progs__status">
+      <span class="progs__now">
+        {audiences.map((a) => <span data-for={a.id}>{status(a.id)}</span>)}
+      </span>
+      <a class="alink" href="#learn-q">Change who’s learning</a>
+    </p>
+
+    <ol class="tickets" role="list">
+      {
+        tickets.map((p, i) => (
+          <li
+            class="ticket"
+            data-fits={audiences.filter((a) => a.fits.includes(p.slug)).map((a) => a.id).join(' ')}
+            style={`--i:${i}`}
+          >
+            <div class="ticket__main">
+              <p class="ticket__who">
+                <span class="sr-only">Fits </span>
+                {audiences
+                  .filter((a) => a.fits.includes(p.slug))
+                  .map((a, k, all) => (
+                    <>
+                      <span data-who={a.id}>{a.label}</span>
+                      {k < all.length - 1 && <span aria-hidden="true"> · </span>}
+                    </>
+                  ))}
+              </p>
+              <h3 class="ticket__name">
+                <a href={`/academy/${p.slug}/`}>{p.name}</a>
+              </h3>
+              <p class="ticket__for">{forLine(p)}</p>
+            </div>
+            <div class="ticket__cut" aria-hidden="true" />
+            <div class="ticket__stub">
+              <p class="ticket__len">{p.lengthFull}</p>
+              <dl class="facts">
+                <div class="fact">
+                  <dt>Inside</dt>
+                  <dd>
+                    {p.inside}
+                    {p.assessed && <span class="fact__note">Assessed: {p.assessed}</span>}
+                  </dd>
+                </div>
+                <div class="fact">
+                  <dt>Where</dt>
+                  <dd>{p.where}</dd>
+                </div>
+                <div class="fact">
+                  <dt>You leave with</dt>
+                  <dd>{p.leaveWith}</dd>
+                </div>
+              </dl>
+              <span class="ticket__go" aria-hidden="true">
+                <Icon name="arrow" size={18} />
+              </span>
+              <span class="ticket__more" aria-hidden="true">
+                See the programme <Icon name="arrow" size={16} />
+              </span>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .progs__status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-8) var(--sp-24);
+    margin-bottom: var(--sp-24);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+  }
+  .progs__now span + span {
+    display: none;
+  }
+
+  .tickets {
+    display: grid;
+    gap: var(--card-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ticket {
+    --fit: 1;
+    --ink-or: color-mix(in srgb, var(--ink) calc(var(--fit) * 100%), var(--mist));
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) 2px minmax(0, 7fr);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-24);
+    background: var(--white);
+    transition: border-color var(--t-hover) ease;
+  }
+  .ticket:has(a:hover) {
+    border-color: var(--hairline-strong);
+  }
+  .ticket:has(a:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+  .ticket__main {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-8);
+    padding: var(--card-pad);
+  }
+
+  /* who it fits, in the hero's words; the chosen one marked in the sunrise where it fits */
+  .ticket__who {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .ticket__who [data-who] {
+    --mark: 0;
+    position: relative;
+    display: inline-block;
+    color: color-mix(in srgb, var(--ink) calc(var(--mark) * var(--fit) * 100%), var(--slate));
+    transition: color var(--t-state) ease;
+  }
+  .ticket__who [data-who]::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 3px;
+    border-radius: var(--r-pill);
+    background: var(--sunrise);
+    transform: scaleX(calc(var(--mark) * var(--fit)));
+    transform-origin: left;
+    transition: transform var(--t-enter) var(--ease-arrive);
+  }
+  .ticket__name {
+    margin: var(--sp-8) 0 0;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink-or);
+    transition: color var(--t-state) ease;
+  }
+  /* the name is the link, stretched over the whole ticket */
+  .ticket__name a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--r-24);
+  }
+  .ticket__name a:focus-visible {
+    outline: none;
+  }
+  .ticket__for {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+
+  /* the perforation: a dashed line, with a bite out of the top and bottom edges */
+  .ticket__cut {
+    position: relative;
+    margin-block: var(--sp-16);
+    background: linear-gradient(var(--hairline-strong) 50%, transparent 0) center top / 1.5px 8px repeat-y;
+  }
+  .ticket__cut::before,
+  .ticket__cut::after {
+    content: '';
+    position: absolute;
+    left: -11px;
+    width: 24px;
+    height: 12px;
+    border: 1px solid var(--hairline);
+    background: var(--white);
+    transition: border-color var(--t-hover) ease;
+  }
+  .ticket__cut::before {
+    top: calc(-1 * var(--sp-16) - 1px);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+  }
+  .ticket__cut::after {
+    bottom: calc(-1 * var(--sp-16) - 1px);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+  }
+  .ticket:has(a:hover) .ticket__cut::before,
+  .ticket:has(a:hover) .ticket__cut::after {
+    border-color: var(--hairline-strong);
+  }
+
+  /* the stub: its length as a title, then the same three facts in the same columns */
+  .ticket__stub {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 40px;
+    gap: var(--sp-16) var(--sp-24);
+    align-content: start;
+    padding: var(--card-pad);
+    border-radius: 0 var(--r-24) var(--r-24) 0;
+    background: var(--sand);
+  }
+  .ticket__len {
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink-or);
+    transition: color var(--t-state) ease;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    gap: var(--sp-24);
+    margin: 0;
+  }
+  .fact {
+    display: grid;
+    align-content: start;
+    gap: var(--sp-4);
+  }
+  .fact dt {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--sky-ink);
+  }
+  .fact dd {
+    display: grid;
+    gap: var(--sp-4);
+    margin: 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--ink-or);
+    text-wrap: pretty;
+    transition: color var(--t-state) ease;
+  }
+  .fact__note {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+  }
+  .ticket__go {
+    grid-row: 1;
+    grid-column: 2;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1.5px solid var(--hairline-strong);
+    border-radius: 50%;
+    background: var(--white);
+    transition:
+      background var(--t-hover) ease,
+      border-color var(--t-hover) ease;
+  }
+  .ticket:has(a:hover) .ticket__go,
+  .ticket:has(a:focus-visible) .ticket__go {
+    border-color: transparent;
+    background: var(--sunrise);
+  }
+  .ticket__more {
+    display: none;
+  }
+
+  /* the moment: the chosen word's marks draw one ticket after another as the tickets arrive */
+  .progs.is-armed .ticket__who [data-who]::after {
+    transform: scaleX(0);
+  }
+  .progs.is-armed.is-in .ticket__who [data-who]::after {
+    transform: scaleX(calc(var(--mark) * var(--fit)));
+    transition-delay: calc(var(--i) * 120ms);
+  }
+
+  /* below 1200px the stub sits under the name, with the perforation across */
+  @media (max-width: 1199px) {
+    .ticket {
+      grid-template-columns: 1fr;
+    }
+    .ticket__cut {
+      height: 1.5px;
+      margin: 0 var(--sp-16);
+      background: linear-gradient(90deg, var(--hairline-strong) 50%, transparent 0) left center / 8px 1.5px repeat-x;
+    }
+    .ticket__cut::before,
+    .ticket__cut::after {
+      display: none;
+    }
+    .ticket__stub {
+      grid-template-columns: 1fr;
+      border-radius: 0 0 var(--r-24) var(--r-24);
+    }
+    .ticket__go {
+      display: none;
+    }
+    .ticket__more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: var(--fs-small);
+      line-height: 20px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-color: var(--hairline-strong);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+    }
+  }
+  @media (max-width: 767px) {
+    .facts {
+      grid-template-columns: 1fr;
+      gap: var(--sp-16);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ticket,
+    .ticket__go,
+    .ticket__name,
+    .ticket__len,
+    .fact dd,
+    .ticket__who [data-who],
+    .ticket__who [data-who]::after {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  /* the marks draw once, only when the tickets start below the fold and motion is allowed;
+     anything already on screen, reduced motion and ?still show them drawn */
+  const root = document.querySelector<HTMLElement>('[data-progs]');
+  const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const list = root?.querySelector<HTMLElement>('.tickets');
+  if (root && list && !still && 'IntersectionObserver' in window && list.getBoundingClientRect().top > innerHeight * 0.85) {
+    root.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        requestAnimationFrame(() => root.classList.add('is-in'));
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(list);
+  }
+</script>
