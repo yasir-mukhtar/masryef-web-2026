@@ -9,3 +9,14 @@
 /about-us/ /about/ 301
 /our-services/ /expertise/ 301
 /contact-us/ /contact/ 301
+# The four articles keep their addresses (docs/10, section 11; listed in src/data/insights.ts). Until
+# they are built on this site, each opens on today's masryef.com. Remove these lines when the
+# articles move here, or once this site is served at masryef.com, where they would loop.
+/definitive-guide-to-global-islamic-finance-fintech/ https://masryef.com/definitive-guide-to-global-islamic-finance-fintech/ 302
+/definitive-guide-to-global-islamic-finance-fintech https://masryef.com/definitive-guide-to-global-islamic-finance-fintech/ 302
+/governance-under-the-consumer-credit-commission/ https://masryef.com/governance-under-the-consumer-credit-commission/ 302
+/governance-under-the-consumer-credit-commission https://masryef.com/governance-under-the-consumer-credit-commission/ 302
+/shariah-advisory-for-fintech-malaysia/ https://masryef.com/shariah-advisory-for-fintech-malaysia/ 302
+/shariah-advisory-for-fintech-malaysia https://masryef.com/shariah-advisory-for-fintech-malaysia/ 302
+/agile-shariah-advisory-for-fintech-in-malaysia/ https://masryef.com/agile-shariah-advisory-for-fintech-in-malaysia/ 302
+/agile-shariah-advisory-for-fintech-in-malaysia https://masryef.com/agile-shariah-advisory-for-fintech-in-malaysia/ 302

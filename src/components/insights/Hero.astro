@@ -1,0 +1,501 @@
+---
+/* Insights hero, "The front page" (docs/15, section 1). The headline tells the buyer what the page
+   gives them, at the heading size the other pages' heroes use (48px): "Know what's changing before
+   it reaches your product." Under it the page opens like a front page (Maze, Mural): the lead story
+   on its own cover, and beside it the next three pieces, so all four are in the first screen.
+
+   The cover is made of type and the sunrise, no photo (Kit's report cover, Mural's type covers): the
+   date and reading time first (Cohere), then who the piece is for in the piece's own words (User
+   Interviews' "how to use this report"; GitBook's "what does it mean for you?"), then its real title.
+   Its picture is the piece's own idea: the 2026 guide follows three forces that "used to move
+   independently", capital, technology and governance, so three circles overlap on the year, set as
+   the cover's one big figure (Kit's year as the picture), with the guide's own warning under it.
+   The moment (src/scripts/polish/insights.js): as the page opens the three circles close in on the
+   year, once. Without the script, with reduced motion or ?still, they already overlap.
+
+   Beside the cover, "Earlier in 2026": each piece led by its date, then by the reader it is for
+   ("If you lend to consumers in Malaysia"), then its title. */
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { lead, articles, dateOf } from '../../data/insights';
+import { firsts } from '../../data/site';
+
+const earlier = articles.filter((a) => a !== lead).slice(0, 3);
+const leadYear = lead.date.slice(0, 4);
+const allSameYear = earlier.every((a) => a.date.startsWith(leadYear));
+/* the lead piece's own words for its readers when it has them, otherwise our "For you if…" */
+const readerLine = lead.audience ? `${lead.audience}.` : `For you if you ${lead.reader}.`;
+const nb = (s: string) => s.replace(/-/g, '‑');
+
+/* the three circles, drawn on a 304 by 272 plan: radius 84, centres on a triangle whose sides equal
+   the radius (a classic three-way overlap). Positions are kept as percentages of the plan so the
+   circles scale with the cover while their words stay at the page's type sizes: each force's name
+   in the part only its circle covers, the year across the middle all three share. */
+const W = 304;
+const H = 272;
+const R = 84;
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+const circles = [
+  { cx: 110, cy: 100, lx: 78, ly: 58 },
+  { cx: 194, cy: 100, lx: 226, ly: 58 },
+  { cx: 152, cy: 173, lx: 152, ly: 230 },
+].map((c) => ({
+  box: `left:${pct(c.cx - R, W)};top:${pct(c.cy - R, H)};width:${pct(2 * R, W)};height:${pct(2 * R, H)}`,
+  label: `left:${pct(c.lx - (c.cx - R), 2 * R)};top:${pct(c.ly - (c.cy - R), 2 * R)}`,
+}));
+const points = lead.cover?.points ?? [];
+---
+
+<section class="ihero" aria-labelledby="ihero-title" data-ihero>
+  <div class="container">
+    <div class="ihero__head">
+      <h1 class="ihero__h1" id="ihero-title">Know what’s changing before it reaches your product.</h1>
+      <div class="ihero__side">
+        <p class="ihero__lede">
+          Notes from the advisers behind {firsts.length}&nbsp;{nb('first-of-their-kind')} products, on the rules and
+          markets your product depends on.
+        </p>
+        <div class="ihero__ctas">
+          <Button href="/?path=advisory#contact">Let’s talk</Button>
+          <Button href="#keep-up" variant="ghost">Get them by email</Button>
+        </div>
+      </div>
+    </div>
+
+    <div class="front">
+      <article class="cover" aria-labelledby="cover-title">
+        <div class="cover__text">
+          <p class="cover__kicker">
+            <span class="cover__kind">Article</span>
+            <span><time datetime={lead.date}>{dateOf(lead)}</time> · {lead.minutes} min read</span>
+          </p>
+          <p class="cover__for">{readerLine}</p>
+          <h2 class="cover__title" id="cover-title">
+            <a class="cover__link" href={lead.href}>{lead.title}</a>
+          </h2>
+          <span class="cover__read" aria-hidden="true">
+            {lead.cover?.read ?? 'Read the article'}
+            <Icon name="arrow" size={18} />
+          </span>
+        </div>
+
+        {
+          lead.cover && points.length === 3 && (
+            <div class="cover__art">
+              <figure class="venn" data-venn>
+                <div class="venn__plan" aria-hidden="true">
+                  {circles.map((c, i) => (
+                    <div class="venn__set" style={`${c.box};--i:${i}`}>
+                      <span class="venn__word" style={c.label}>
+                        {points[i]}
+                      </span>
+                    </div>
+                  ))}
+                  <span class="venn__year">{leadYear}</span>
+                </div>
+                <figcaption class="venn__caption">
+                  <span class="sr-only">
+                    {lead.cover.caption}: {points.join(', ')}.{' '}
+                  </span>
+                  {lead.quote && <q>{lead.quote}</q>}
+                </figcaption>
+              </figure>
+            </div>
+          )
+        }
+      </article>
+
+      <div class="latest">
+        <p class="latest__label" id="latest-label">{allSameYear ? `Earlier in ${leadYear}` : 'Earlier'}</p>
+        <ol class="latest__list" role="list" aria-labelledby="latest-label">
+          {
+            earlier.map((a) => (
+              <li>
+                <a class="latest__item" href={a.href}>
+                  <span class="latest__meta">
+                    <time datetime={a.date}>{dateOf(a)}</time> · {a.minutes} min read
+                  </span>
+                  <span class="latest__if">If you {a.reader}</span>
+                  <span class="latest__title">{a.title}</span>
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+        <a class="slink latest__all" href="#library">
+          Everything we’ve published, by your business <Icon name="arrow-down" size={16} />
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ihero {
+    position: relative;
+    background: var(--white);
+    color: var(--ink);
+    padding-top: calc(88px + var(--sp-64));
+    padding-bottom: var(--section-y);
+  }
+
+  /* the head: the headline on the left, what the page gives and the two ways on, on the right; the
+     same columns as the front page under it */
+  .ihero__head {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: var(--sp-48);
+    align-items: start;
+    margin-bottom: var(--sp-48);
+  }
+  .ihero__h1 {
+    margin: 0;
+    max-width: 720px;
+    font-size: var(--fs-heading);
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .ihero__lede {
+    margin: 0;
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .ihero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-12);
+    margin-top: var(--sp-24);
+  }
+
+  /* the front page: the lead story's cover, and the next pieces beside it */
+  .front {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    column-gap: var(--sp-48);
+    align-items: stretch;
+  }
+
+  /* the cover: the sunrise, ink type; the words on the left, the piece's idea on the right; the
+     whole cover opens the piece */
+  .cover {
+    --art: 300px;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--art);
+    column-gap: var(--sp-48);
+    padding: var(--sp-48);
+    border-radius: var(--r-24);
+    background: var(--sunrise);
+    color: var(--ink);
+    isolation: isolate;
+  }
+  .cover__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .cover__kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-12);
+    margin: 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .cover__kind {
+    padding: 4px 12px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+  }
+  /* who it is for, in the piece's own words, before the title */
+  .cover__for {
+    margin: var(--sp-24) 0 0;
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+  }
+  .cover__title {
+    margin: var(--sp-16) 0 var(--sp-32);
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  /* one link for the whole cover: its title, stretched over the card */
+  .cover__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: var(--r-24);
+  }
+  .cover__link:focus-visible {
+    outline: none;
+  }
+  .cover__link:focus-visible::after {
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+  }
+  /* looks like the ink-line button; the cover itself is the link */
+  .cover__read {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-8);
+    height: 52px;
+    margin-top: auto;
+    padding: 0 var(--sp-24);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--r-pill);
+    font-size: var(--fs-body);
+    font-weight: 500;
+    transition: background var(--t-hover) ease;
+  }
+  .cover:hover .cover__read {
+    background: var(--white);
+  }
+  .cover__read :global(svg) {
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .cover:hover .cover__read :global(svg) {
+    transform: translateX(3px);
+  }
+
+  /* the piece's idea: three white circles that close in on the year */
+  .cover__art {
+    display: grid;
+    align-content: center;
+  }
+  .venn {
+    width: 100%;
+    margin: 0;
+  }
+  .venn__plan {
+    position: relative;
+    aspect-ratio: 304 / 272;
+  }
+  .venn__set {
+    position: absolute;
+    border: 2px solid var(--white);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.42);
+    transition: transform var(--t-enter) var(--ease-arrive);
+    transition-delay: calc(var(--i) * 90ms);
+  }
+  .venn__word,
+  .venn__year {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .venn__word {
+    font-size: var(--fs-small);
+    line-height: 20px;
+  }
+  /* the year: the cover's one big figure */
+  .venn__year {
+    left: 50%;
+    top: 46%;
+    font-size: var(--fs-figure);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+  }
+  .venn__caption {
+    margin-top: var(--sp-24);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .venn__caption q {
+    quotes: '“' '”';
+  }
+  /* armed by the script only: the three start apart, then close in on the year */
+  .venn.is-apart .venn__set {
+    transition: none;
+  }
+  .venn.is-apart .venn__set:nth-child(1) {
+    transform: translate(-56px, -40px);
+  }
+  .venn.is-apart .venn__set:nth-child(2) {
+    transform: translate(56px, -40px);
+  }
+  .venn.is-apart .venn__set:nth-child(3) {
+    transform: translate(0, 64px);
+  }
+
+  /* earlier: each piece led by its date, then the reader it is for, then its title */
+  .latest {
+    display: flex;
+    flex-direction: column;
+  }
+  .latest__label {
+    margin: 0;
+    padding-bottom: var(--sp-12);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+    border-bottom: 1px solid var(--ink);
+  }
+  .latest__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .latest__list > li + li {
+    border-top: 1px solid var(--hairline);
+    transition: border-color var(--t-hover) ease;
+  }
+  .latest__list > li + li:has(.latest__item:hover) {
+    border-top-color: var(--ink);
+  }
+  .latest__item {
+    display: grid;
+    gap: var(--sp-8);
+    padding: var(--sp-16) 0;
+  }
+  .latest__meta {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  .latest__if {
+    font-size: var(--fs-lede);
+    line-height: 1.3;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .latest__title {
+    font-size: var(--fs-body);
+    line-height: 24px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .latest__item:hover .latest__if {
+    text-decoration-color: var(--tangerine);
+  }
+  .latest__item:focus-visible {
+    outline-offset: 4px;
+    border-radius: var(--r-12);
+  }
+  .latest__all {
+    align-self: flex-start;
+    margin-top: auto;
+  }
+
+  /* below 1440: the cover takes the page's width, so its words keep their measure; the earlier
+     pieces sit under it in three columns */
+  @media (max-width: 1439px) {
+    .front {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-48);
+    }
+    .latest__list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--card-gap);
+    }
+    .latest__list > li + li {
+      border-top: 0;
+    }
+    .latest__item {
+      padding-right: var(--sp-16);
+    }
+    .latest__all {
+      margin-top: var(--sp-8);
+    }
+  }
+  @media (max-width: 1279px) {
+    .ihero__head {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+  }
+  @media (max-width: 1023px) {
+    .ihero {
+      padding-top: calc(72px + var(--sp-48));
+    }
+    .ihero__head {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-24);
+    }
+    .ihero__side {
+      max-width: 600px;
+    }
+  }
+  /* below 900: one column; the cover's picture comes last, under its way in */
+  @media (max-width: 899px) {
+    .cover {
+      grid-template-columns: 1fr;
+      padding: var(--sp-32);
+    }
+    .cover__art {
+      justify-self: center;
+      width: min(100%, 360px);
+      margin-top: var(--sp-32);
+    }
+    .latest__list {
+      grid-template-columns: 1fr;
+    }
+    .latest__list > li + li {
+      border-top: 1px solid var(--hairline);
+    }
+    .latest__item {
+      padding-right: 0;
+    }
+  }
+  @media (max-width: 599px) {
+    .ihero__head {
+      margin-bottom: var(--head-to-content);
+    }
+    .cover {
+      padding: var(--sp-24);
+    }
+    .cover__read {
+      align-self: stretch;
+      justify-content: center;
+    }
+    .cover__art {
+      width: min(100%, 300px);
+    }
+    /* on a phone the circles start closer, so they never pass the cover's edge */
+    .venn.is-apart .venn__set:nth-child(1) {
+      transform: translate(-20px, -14px);
+    }
+    .venn.is-apart .venn__set:nth-child(2) {
+      transform: translate(20px, -14px);
+    }
+    .venn.is-apart .venn__set:nth-child(3) {
+      transform: translate(0, 22px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .venn__set,
+    .cover__read,
+    .cover__read :global(svg),
+    .latest__if,
+    .latest__list > li + li {
+      transition: none;
+    }
+  }
+</style>

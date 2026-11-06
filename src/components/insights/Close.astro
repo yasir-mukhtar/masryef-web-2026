@@ -1,0 +1,368 @@
+---
+/* Close, "Keep up" (docs/15, section 4). The page's second sunrise field, the bookend to the hero's
+   cover. A sample of the email rises out of its top edge, like a letter (Shopify's envelope; 1Password
+   and Linear say what comes and how often): the newest pieces for the reader's kind of business, each
+   led by who it is for, so the reader sees what they would get before giving an address. Under it
+   the heading says what the email is, the sign-up asks for the reader's kind of business and a work
+   email (Faire asks what kind of business before the email; GitBook's white form on the brand's
+   field), and Let's talk stays the one filled button, for a reader who wants help now. The kind of
+   business follows the library's choice above until the reader picks one here.
+   Until a mailing service is connected, a valid sign-up opens the visitor's email app addressed to
+   info@masryef.com, as the contact form does, and says so. The moment (src/scripts/polish/insights.js):
+   as the field arrives, the sample rises into place; only when it starts below the fold. */
+import Button from '../Button.astro';
+import { everything, dateOf, type Insight } from '../../data/insights';
+import { serveSectors } from '../../data/serve';
+
+const kinds = serveSectors.map((s) => ({ slug: s.slug, short: s.short, inline: s.inline }));
+/* what the sample shows: for a kind, its own pieces first, then those for everyone; newest first */
+const pick = (k: string) =>
+  k === 'all'
+    ? everything.slice(0, 3)
+    : [...everything.filter((p) => p.for !== 'all' && p.for.includes(k)), ...everything.filter((p) => p.for === 'all')].slice(0, 3);
+const lineOf = (p: Insight) => (p.kind === 'article' ? `If you ${p.reader}` : p.means);
+const metaOf = (p: Insight) => (p.kind === 'article' ? `${dateOf(p)} · ${p.minutes} min read` : `News · ${dateOf(p)}`);
+const sample = pick('all');
+/* everything the script needs to redraw the sample for another kind */
+const feed = everything.map((p) => ({ for: p.for, line: lineOf(p), title: p.title, meta: metaOf(p), kind: p.kind }));
+const names = Object.fromEntries([['all', 'your business'], ...kinds.map((k) => [k.slug, k.inline])]);
+---
+
+<section class="isec keep" id="keep-up" aria-labelledby="keep-title" data-keep data-feed={JSON.stringify(feed)} data-names={JSON.stringify(names)}>
+  <div class="container">
+    <div class="keep__field">
+      <figure class="letter" aria-hidden="true" data-letter>
+        <div class="letter__head">
+          <img class="letter__logo" src="/icons/masryef-logo.svg" alt="" width="74" height="28" />
+          <span class="letter__to">Insights for <span data-letter-name>{names.all}</span></span>
+          <span class="letter__tag">Sample email</span>
+        </div>
+        <ol class="letter__list" role="list" data-letter-list>
+          {
+            sample.map((p) => (
+              <li class="letter__item">
+                <span class="letter__line">{lineOf(p)}</span>
+                <span class="letter__title">{p.title}</span>
+                <span class="letter__meta">{metaOf(p)}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="letter__foot">One email when something new is written for you. Leave any time.</p>
+      </figure>
+
+      <div class="keep__body">
+        <div class="keep__text">
+          <h2 class="t-heading keep__title" id="keep-title">Get what’s new for your business, by email.</h2>
+          <p class="keep__lede">
+            One email when we publish something for the kind of business you choose, and nothing else. Or, if a change
+            has already reached your product, talk to us now.
+          </p>
+        </div>
+
+        <div class="keep__act">
+          <form class="sign" novalidate data-sign>
+            <label class="sign__row">
+              <span class="sign__label">Send me what’s new for</span>
+              <select class="sign__select" name="for" data-sign-for>
+                <option value="all">every kind of business</option>
+                {kinds.map((k) => <option value={k.slug}>{k.inline}</option>)}
+              </select>
+            </label>
+            <div class="sign__row sign__row--email">
+              <label class="sr-only" for="sign-email">Work email</label>
+              <input class="sign__input" id="sign-email" name="email" type="email" autocomplete="email" placeholder="Work email" required />
+              <button class="sign__btn" type="submit">Sign me up</button>
+            </div>
+            <p class="sign__status" role="status" data-sign-status></p>
+          </form>
+
+          <div class="keep__talk">
+            <span class="keep__talk-q">Need help now?</span>
+            <Button href="/?path=advisory#contact">Let’s talk</Button>
+            <a class="keep__mail" href="mailto:info@masryef.com">info@masryef.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* the field: the page's second sunrise, with room above for the letter that rises out of it */
+  .keep {
+    padding-top: calc(var(--section-y) + var(--sp-128));
+  }
+  .keep__field {
+    position: relative;
+    /* its own block, so the letter's negative margin lifts the letter, not the field */
+    display: flow-root;
+    padding: 0 var(--sp-64) var(--sp-64);
+    border-radius: var(--r-24);
+    background: var(--sunrise);
+    color: var(--ink);
+  }
+
+  /* the sample email: white, floating, so it casts the warm shadow */
+  .letter {
+    position: relative;
+    width: min(640px, 100%);
+    margin: calc(-1 * var(--sp-128)) auto 0;
+    padding: var(--sp-24) var(--sp-32) var(--sp-24);
+    border-radius: var(--r-24);
+    background: var(--white);
+    box-shadow: var(--lift);
+    transition: transform var(--t-enter) var(--ease-arrive);
+  }
+  /* armed by the script only, when the field starts below the fold: the letter starts low, then rises */
+  :global(.keep.is-armed) .letter {
+    transform: translateY(var(--sp-48));
+    transition: none;
+  }
+  .letter__head {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-12);
+    padding-bottom: var(--sp-16);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .letter__logo {
+    height: 28px;
+    width: auto;
+  }
+  .letter__to {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .letter__tag {
+    margin-left: auto;
+    padding: 2px 10px;
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-pill);
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--mist);
+  }
+  .letter__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .letter__item {
+    display: grid;
+    gap: 2px;
+    padding: var(--sp-16) 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .letter__line {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--rust);
+  }
+  .letter__title {
+    font-size: var(--fs-body);
+    line-height: 24px;
+    font-weight: 500;
+  }
+  .letter__meta {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+  }
+  .letter__foot {
+    margin: var(--sp-16) 0 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+  }
+
+  /* under the letter: what the email is, then the sign-up and the way to talk now */
+  .keep__body {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    column-gap: var(--sp-64);
+    align-items: end;
+    margin-top: var(--sp-64);
+  }
+  .keep__title {
+    margin: 0;
+  }
+  .keep__lede {
+    max-width: 520px;
+    margin: var(--head-gap) 0 0;
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    text-wrap: pretty;
+  }
+
+  /* the sign-up: white on the field */
+  .sign {
+    display: grid;
+    gap: var(--sp-12);
+  }
+  .sign__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-12);
+  }
+  .sign__label {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+  }
+  .sign__select,
+  .sign__input {
+    height: 52px;
+    border: 1px solid var(--white);
+    border-radius: var(--r-pill);
+    background: var(--white);
+    font: inherit;
+    font-size: var(--fs-body);
+    color: var(--ink);
+  }
+  .sign__select {
+    padding: 0 var(--sp-48) 0 var(--sp-24);
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%230b1838" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    cursor: pointer;
+  }
+  .sign__row--email {
+    flex-wrap: nowrap;
+  }
+  .sign__input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 var(--sp-24);
+  }
+  .sign__input::placeholder {
+    color: var(--mist);
+  }
+  .sign__input[aria-invalid='true'] {
+    border-color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink);
+  }
+  /* the ink-line button: the one filled button here is Let's talk */
+  .sign__btn {
+    flex: none;
+    height: 52px;
+    padding: 0 var(--sp-24);
+    border: 1.5px solid var(--ink);
+    border-radius: var(--r-pill);
+    background: transparent;
+    font: inherit;
+    font-size: var(--fs-body);
+    font-weight: 500;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background var(--t-hover) ease,
+      transform var(--t-press) var(--ease-arrive);
+  }
+  .sign__btn:hover {
+    background: var(--white);
+  }
+  .sign__btn:active {
+    transform: scale(0.98);
+  }
+  .sign__status {
+    min-height: 26px;
+    margin: 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .sign__status:empty {
+    min-height: 0;
+  }
+
+  .keep__talk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-12) var(--sp-16);
+    margin-top: var(--sp-24);
+    padding-top: var(--sp-24);
+    border-top: 1px solid rgba(11, 24, 56, 0.24);
+  }
+  .keep__talk-q {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+  }
+  .keep__mail {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: rgba(11, 24, 56, 0.4);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .keep__mail:hover {
+    text-decoration-color: var(--ink);
+  }
+  .keep :global(:focus-visible) {
+    outline-color: var(--ink);
+  }
+
+  @media (max-width: 1023px) {
+    .keep__field {
+      padding: 0 var(--sp-48) var(--sp-48);
+    }
+    .keep__body {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-48);
+      margin-top: var(--sp-48);
+    }
+  }
+  @media (max-width: 599px) {
+    .keep {
+      padding-top: calc(var(--section-y) + var(--sp-64));
+    }
+    .keep__field {
+      padding: 0 var(--sp-16) var(--sp-32);
+    }
+    .letter {
+      margin-top: calc(-1 * var(--sp-64));
+      padding: var(--sp-16) var(--sp-16) var(--sp-16);
+    }
+    .letter__head {
+      flex-wrap: wrap;
+    }
+    .letter__to {
+      order: 3;
+      width: 100%;
+    }
+    .letter__item:nth-child(3) {
+      display: none;
+    }
+    .keep__body {
+      padding: 0 var(--sp-8);
+    }
+    .sign__row--email {
+      flex-wrap: wrap;
+    }
+    .sign__input,
+    .sign__btn,
+    .sign__select {
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .letter,
+    .sign__btn,
+    .keep__mail {
+      transition: none;
+    }
+  }
+</style>

@@ -1,63 +1,31 @@
 ---
-import WireLayout from '../../layouts/WireLayout.astro';
-import Hero from '../../components/wire/Hero.astro';
-import Sec from '../../components/wire/Sec.astro';
-import Box from '../../components/wire/Box.astro';
-import { posts, sectors } from '../../data/site';
+/* Insights, on the polish rules (src/styles/polish.css, docs/09). The hub of Masryef's articles,
+   news and events (docs/10, section 6.6), redesigned section by section in docs/15. Its job: show a
+   buyer that Masryef knows what is changing in their world, right now; let them find the pieces
+   written for their own business and market; show what is new at Masryef; and turn a reader into a
+   conversation, or a subscriber. All content comes from src/data/insights.ts. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/insights/Hero.astro';
+import Library from '../../components/insights/Library.astro';
+import InPerson from '../../components/insights/InPerson.astro';
+import Close from '../../components/insights/Close.astro';
+import SiteFooter from '../../components/polish/SiteFooter.astro';
+import '../../styles/polish.css';
+import '../../styles/insights.css';
 ---
 
-<WireLayout title="Insights" description="Articles, news and events from Masryef.">
-  <Hero title="Insights from the people building Islamic finance." lede="Articles, news and events." />
+<BaseLayout
+  title="Insights — Masryef"
+  description="What is changing in Islamic finance, and what it means for your product: articles, news and events from the advisers behind 11 first-of-their-kind products."
+  rules="polish"
+>
+  <Hero />
+  <Library />
+  <InPerson />
+  <Close />
+  <Fragment slot="footer"><SiteFooter path="/insights/" /></Fragment>
+</BaseLayout>
 
-  <Sec name="Featured post" q="What should I read first?">
-    <a class="w-card" href="/insights/sample-article/">
-      <div class="w-split">
-        <Box label="Featured image" h={220} />
-        <div>
-          <span class="w-tag">Article</span>
-          <h2 class="w-h2" style="margin-top:12px">Featured article title</h2>
-          <p class="w-p">Two-line summary of the featured post.</p>
-          <p class="w-small">Author · date · reading time</p>
-        </div>
-      </div>
-    </a>
-  </Sec>
-
-  <Sec name="Filters and feed" q="Is there something for me?">
-    <div class="w-filters" role="group" aria-label="Filter by type">
-      <a class="w-filter" aria-pressed="true" href="/insights/">All</a>
-      <a class="w-filter" aria-pressed="false" href="/insights/">Articles</a>
-      <a class="w-filter" aria-pressed="false" href="/insights/news/">News</a>
-      <a class="w-filter" aria-pressed="false" href="/insights/events/">Events</a>
-    </div>
-    <p class="w-small" style="margin-bottom:24px">More filters: sector ({sectors.length}), theme (regulation, Shariah contracts, governance, fintech, digital assets), country.</p>
-    <div class="w-grid" style="--cols:3">
-      {
-        posts.map((p) => (
-          <a class="w-card" href={`/insights/${p.slug}/`}>
-            <Box label="Image" h={120} />
-            <span class="w-tag">{p.type}</span>
-            <h3 class="w-h3">{p.title}</h3>
-            <p class="w-small">{p.date} · {p.sector} · reading time</p>
-          </a>
-        ))
-      }
-    </div>
-    <p class="w-small">Today’s four articles move here, plus news we already know (the six awards, new country directors).</p>
-  </Sec>
-
-  <Sec name="Upcoming events" q="Where can I meet you?">
-    <p class="w-lede">Shown when there are any.</p>
-    <a class="w-link" href="/insights/events/">All events</a>
-  </Sec>
-
-  <Sec name="Newsletter" q="How do I keep up?" tint>
-    <form class="w-cta" onsubmit="return false">
-      <h2 class="w-h2">Get new insights by email.</h2>
-      <div class="w-actions" style="margin:0">
-        <input class="w-input" style="width:280px" type="email" aria-label="Work email" placeholder="Work email" />
-        <button class="w-btn" type="submit">Sign up</button>
-      </div>
-    </form>
-  </Sec>
-</WireLayout>
+<script>
+  import '../../scripts/polish/insights.js';
+</script>

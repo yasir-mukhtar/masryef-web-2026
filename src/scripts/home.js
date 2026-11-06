@@ -303,8 +303,9 @@ function contact() {
     field('message').focus();
   });
   // a link with ?path= (the About page's three ways in) opens the form with its About line set;
-  // the Expertise page's close also sends ?product= on the advisory path (src/data/products.js)
-  const PATHS = { advisory: 'Shariah advisory', 'fast-track': 'Fast-Track certification', academy: 'Masryef Academy' };
+  // the Expertise page's close also sends ?product= on the advisory path (src/data/products.js);
+  // the Insights page asks for a talk with ?path=speaking (docs/15)
+  const PATHS = { advisory: 'Shariah advisory', 'fast-track': 'Fast-Track certification', academy: 'Masryef Academy', speaking: 'A talk at an event' };
   const params = new URLSearchParams(location.search);
   const p = params.get('path');
   const product = productTypes.find(t => t.id === params.get('product') && t.phrase);
