@@ -44,7 +44,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Every section has its own layout and its own focal point.** None repeats another section's composition, or a layout from the home, About, Expertise or Who we serve pages: not the home page's globe, orange accordion panels, sun's path or services bento; not About's Arabic name device, figure rows, timeline of stacked pills, labelled arcs, split monogram cards, stacked place names or orange close tile; not Expertise's engraved arc, rows of firsts with a rust "First", four columns under the brand line, path with pins, three hops or centred fill-in-the-blank close; not Who we serve's lit-name sentence with its panel of chips, six doors, problem rows on an orange field, table of ticks or dome. Small shared patterns (buttons, links, the hero's bottom line, hairlines) are fine.
 - It belongs to skin B on the polish rules ([09](09-polish-rules.md)): a white page, ink type in Inter Tight, the orange family, hairlines and pills, the nine type sizes, the 8px spacing and the three corner sizes. The logo's arc appears once at most (the client found the arcs overused on Who we serve); everywhere else the page speaks with type, colour and plain marks.
 - **Rhythm.** Quiet and bold sections take turns. At most two orange fields, never next to each other.
-- One primary action on every screen: Let's talk, which opens the form on the Academy path. Every programme links to its own page.
+- One primary action on every screen: Let's talk, which leads to the brief at the foot of the page, the form's Academy path, so the whole enquiry happens on the page it is about. Every programme links to its own page.
 - Works on a phone at 390px, with each focal point still the first thing you see.
 - Motion: one meaningful moment per section. Nothing waits for a scroll to become readable, and reduced motion shows the final state.
 - Accessible: text contrast of at least 4.5:1, visible focus, interactive parts that work with a keyboard and tell a screen reader what changed.
@@ -361,7 +361,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Teachers apart from leaders** (Headspace).
 - **Photos beside the words** (Fiverr, HoneyBook), so the words never wait for a photo.
 
-**The design: A bill of names.** "The people at the front of the room." over one line: four of our practitioners teach the programmes, each from the field they work in. Under it, apart from the four, the director on the logo's blue rule: Led by Noor Maliana Mansor, at title size, Director, Masryef Academy. Then the four as a bill, two by two on hairlines: each name as large as the section's heading but lighter; under it the field they teach from, at title size in sky ink (Banking; Shariah; Islamic treasury; Shariah, legal and governance); then, where the data says so, where they come from (one of our two principals; formerly Bank Negara Malaysia). "Photos and bios to follow." closes the section, quietly. No empty frames stand in for photos that are not on file; when a photo arrives it takes a slot beside the name. The moment: as the bill arrives, the four fields light in the Academy's blue, one after another, from a readable grey.
+**The design: A bill of names.** "The people at the front of the room." over one line: four of our practitioners teach the programmes, each from the field they work in. At the head's right, apart from the four but set like them: Led by, Noor Maliana Mansor at heading size and light, Director, Masryef Academy at title size in sky ink. Then the four as a bill, two by two on hairlines: each name as large as the section's heading but lighter; under it the field they teach from, at title size in sky ink (Banking; Shariah; Islamic treasury; Shariah, legal and governance); then, where the data says so, where they come from (one of our two principals; formerly Bank Negara Malaysia). "Photos and bios to follow." closes the section, quietly. No empty frames stand in for photos that are not on file; when a photo arrives it takes a slot beside the name. Below 1200px the director sits under the section's line. The moment: as the bill arrives, the four fields light in the Academy's blue, one after another, from a readable grey.
 
 | Part of the design | From |
 |---|---|
@@ -396,6 +396,17 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The director sits under the section's line at every width, the name at title size L, on the logo's blue rule.
 - "Four of our practitioners", "One of our two principals", and "Photos and bios to follow." at the foot.
 - The names at heading size are written into docs/09 as a named exception, not to be copied.
+
+**Re-check** (The reviewer of sections 6 and 7 (Opus, high effort) re-checked sections 4 and 5 at the same widths.)
+
+- Fixed: name first, then the field at title size in sky ink, on screen and for screen readers; the fields' moment is the section's own, readable throughout, and shows its final state with reduced motion and `?still`.
+- Remaining: the moment is quiet (grey to blue, two mid tones); the director, at 32px under a blue bar, read as the lesser person and the bar as a pull quote, while about 600px of the head stayed empty at 1440.
+
+**What changed after the re-check**
+
+- The director stands at the head's right, set like the four: the name at heading size and light, the role at title size in sky ink; no blue bar. Below 1200px it sits under the section's line.
+- Kept on purpose: the quiet moment. The fields lighting up is meant to be noticed by someone reading, not to perform; nothing on the page waits for it.
+
 
 ---
 
@@ -441,7 +452,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Honest about being a sample** (Grail: "No promises").
 - **One bold field carries the whole offer** (Figma, Joby).
 
-**The design: One span, its end fixed.** The page's one orange field: a rounded panel in the sunrise, gold at the top to tangerine at the foot, with ink type and an ink focus ring. "A week in Malaysia, or we come to you." over one line from the programme's own overview: for universities and institutions outside Malaysia, bring your group to Malaysia's Islamic finance industry for about six days, or bring our experts to yours. "Plan a study visit" (an outline button) opens the contact form with a study visit chosen. Then the week as one span of time: a thin ink bracket across it, "About six days in Malaysia, in an order we set with your group"; under it, set straight on the field as type and unnumbered, the three parts of the deck's sample week, each with the outcome it serves (knowledge-sharing sessions, meet practitioners and regulators; bank and university visits, see Islamic banks and universities at work; a strategy workshop, leave with a strategy for your institution); and at the bracket's far end, on the one white card, the only fixed point: certificates, at the end of the visit. Under a hairline, the other direction at title size L: "Or we come to you. Our experts travel to your country and teach your group there.", with a link to University & industry engagement. From 1024 to 1199px the four stay in a row with smaller titles; below 1024px the week reads down and the bracket turns to run down its left side. The moment: the bracket draws itself across the week to the certificates; nothing waits to be seen.
+**The design: One span, its end fixed.** The page's one orange field: a rounded panel in the sunrise from top to bottom (as on About's close), with ink type and an ink focus ring. "A week in Malaysia." over one line: for universities and institutions outside Malaysia, about six days inside Malaysia's Islamic finance industry, with certificates at the end. "Plan a study visit" (an outline button) takes the visitor to the brief at the foot of the page with a study visit ticked. Then the week as one span of time: a thin ink bracket across it, "About six days in Malaysia, in an order we set with your group"; under it, set straight on the field as type and unnumbered, the three parts of the deck's sample week, each with the outcome it serves (knowledge-sharing sessions, meet practitioners and regulators; bank and university visits, see Islamic banks and universities at work; a strategy workshop, leave with a strategy for your institution); and at the bracket's far end, on the one white card, the only fixed point: certificates, at the end of the visit. Under a hairline, the other direction at title size L: "Or we come to you. Our experts travel to your country and teach your group there.", with a link to University & industry engagement. From 1024 to 1199px the four stay in a row with smaller titles; below 1024px the week reads down and the bracket turns to run down its left side. The moment: the bracket draws itself across the week to the certificates; nothing waits to be seen.
 
 | Part of the design | From |
 |---|---|
@@ -477,7 +488,17 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The week is one span: the bracket names its length and says the order is set with each group; the three parts are unnumbered type on the field, each with an outcome from the programme's data; the certificates, the one fixed point, end it on the one white card. No shadows, no line drawings, and the titles line up.
 - The moment is the bracket drawing itself across the week; all text shows from the start.
 - The focus ring is ink on the field; the bracket's lines are 70% ink and run down the left side below 1024px.
-- "Plan a study visit" opens the form with a study visit chosen.
+- "Plan a study visit" takes the visitor to the brief with a study visit ticked.
+
+**Re-check** (the same re-check as section 4)
+
+- Fixed: no numbered day plan; no text waits for the scroll; no shadowed icon cards; "Or we come to you" has its own row; the focus ring is ink on the field; every fact traces to the programme's data.
+- Remaining: "or we come to you" now appeared three times (the heading, the lede and the row); the field's gradient runs top to bottom with its own stops rather than the sunrise token's angle.
+
+**What changed after the re-check**
+
+- The heading is "A week in Malaysia." again and the lede speaks of the week only; the row carries the other direction.
+- Kept on purpose: the field's sunrise runs top to bottom with the sunrise's own colours, as About's orange close does, so the field reads as one block from gold to tangerine.
 
 ---
 
@@ -511,7 +532,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | 2 | Metalab | One framed portrait with the quote in a black caption block under it ("I learned a huge amount about world-class product process…") and the name small. | One person, one quote, nothing else. | One voice, and nothing that competes with it. | [Open on Mobbin](https://mobbin.com/sites/sections/91130669-7c3f-4682-a522-c2c757bffa11) |
 | 3 | Glide | A dark rounded panel: a small round photo, the quote in large type, the name and role small under it. | The quote is large and the name small: the words lead. | The first sentence set large, the name small under the words. | [Open on Mobbin](https://mobbin.com/sites/sections/46bdb417-862a-4d11-a520-cf3b62457326) |
 | 4 | Steep | A customer's logo, then the quote in a large serif italic and the name and role in small grey type, on white. | The quote alone on white, at a size meant to be read. | The words on white, with room round them. | [Open on Mobbin](https://mobbin.com/sites/sections/0c2b53c7-4f79-43e1-bea1-7704507fecc6) |
-| 5 | Circle | A quote on a bold blue rounded field, a pink quotation mark above it and the customer's name below. | A whole section is given to one quote. | One quote as the section, without the field (the orange field is the section before). | [Open on Mobbin](https://mobbin.com/sites/sections/8cf23b3d-17b3-43b9-a9b0-0f05d04804f5) |
+| 5 | Circle | A quote on a bold blue rounded field, a pink quotation mark above it and the customer's name below. | A whole section is given to one quote, marked by one large quotation mark. | One large quotation mark as the section's own mark, without the field (the orange field is the section before). | [Open on Mobbin](https://mobbin.com/sites/sections/8cf23b3d-17b3-43b9-a9b0-0f05d04804f5) |
 | 6 | Ramp | A customer's words on a grey panel beside a photo with the customer's logo; the name and role in small type. | The customer's own words carry the point, with nothing added. | Nothing added to the words; the phrase that says what learning here is like is marked. | [Open on Mobbin](https://mobbin.com/sites/sections/69618a14-bae5-43a7-8997-884965f58cc5) |
 
 **What makes them good**
@@ -520,21 +541,38 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **The words beside the offer they prove** (Wise).
 - **The person named small, under the words** (Glide, Steep, Ramp).
 
-**The design: One voice, its point marked.** The section's heading stays small, "In an intern's words", so the words lead. Today's intern story from masryef.com, word for word: its first sentence large, "Being an intern at Masryef felt less like work and more like a hands-on crash course in Islamic Finance (with an all-star support system).", its opening quote mark hung in the margin and "hands-on crash course in Islamic Finance" on a sunrise mark; the rest at lede size in slate; then the name, Hanaa' Daud, and the role, intern at Masryef. Beside it, quiet, on a hairline: "Starting out yourself?" The Micro‑Credential is for bachelor's and MBA students, and people with no Islamic finance background, about 3 days or as agreed, with a Masryef Academy certificate of completion; a link opens it. Under both: "One voice so far. Stories from programme participants will be added as they come in." Below 1024px the way in sits under the words. The moment: the mark draws under the phrase once, as the words arrive.
+**The design: One voice, its own mark.** Today's intern story from masryef.com, word for word: its first sentence large, "Being an intern at Masryef felt less like work and more like a hands-on crash course in Islamic Finance (with an all-star support system).", the rest at lede size in slate; then the name, Hanaa' Daud, and the role, intern at Masryef. The section's one mark is its own: a large opening quotation mark in tangerine at figure size, hung in the margin from 1200px (above the words below that), used nowhere else on the page, so the sunrise underline keeps its one meaning, the learner you chose. The heading, "In an intern's words", is for screen readers; on screen the mark and the name say whose words these are. Beside the words, quiet, on a hairline: "Starting out yourself?" The Micro‑Credential is made for students and people new to Islamic finance, about three days, with a Masryef Academy certificate of completion; a link opens it. Under both: "One voice so far. Stories from programme participants will be added as they come in." Below 1024px the way in sits under the words. The moment: the mark settles into place once as the words arrive; the words never move.
 
 | Part of the design | From |
 |---|---|
-| One voice as the whole section, on white | Metalab, Steep, Circle |
+| One voice as the whole section, on white | Metalab, Steep |
+| One mark for the whole quote, its opening quotation mark | Circle |
 | The words large, the name small | Glide |
 | An individual's way in beside the intern's words | Wise |
-| Nothing added to the words; one phrase marked | Ramp (the words carry the point) |
+| Nothing added to the words | Ramp (the words carry the point) |
 
-**How it fits the page:** After the orange field, the quietest section: white, one voice, one mark in the sunrise. It answers what learning here is like in a learner's words, and gives individuals, the one learner the tickets serve with a single programme, their way in.
+**How it fits the page:** After the orange field, the quietest section: white, one voice, one tangerine mark. It answers what learning here is like in a learner's words, and gives individuals, the one learner the tickets serve with a single programme, their way in.
 
 **To confirm with Masryef:**
 
 - That the intern's story can move here from the About page, as the plan proposes (docs/10, 6.5), and that Hanaa' Daud agrees.
 - Participants' stories, when Masryef has them.
+
+**Round 1 was:** a small "In an intern's words" heading over the quote, and "hands-on crash course in Islamic Finance" on a sunrise mark that drew in as the words arrived.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked sections 6 and 7 at 1440, 1280, 1024, 768, 390 and 360px, by keyboard, scrolling in, with reduced motion, `?still` and JavaScript off, sent the brief through end to end, re-checked sections 4 and 5, and read the whole page from top to bottom.)
+
+- Works: the quote matches today's About page word for word, with the name and role as they are there; the "one voice so far" note is true; the first sentence large, the rest at lede size and the name small let the words lead; the quiet way in for individuals; the hung opening mark.
+- Major: the mark and its moment were borrowed: the same sunrise underline, drawn in the same way, that the hero and the programmes use to mean "the learner you chose", so here it was decoration, and it weakened that meaning everywhere.
+- Minor: the small heading worked like a label over the quote; the hung mark came within 9px of the screen's edge on phones; the marked phrase broke over three lines at 360px; the Micro‑Credential sentence read awkwardly; at 1440 the way in sat low, leaving the top right empty. (The reviewer also suggested an internship link here; the brief keeps internships to the form, so it is not added.)
+- Strongest suggestion: replace the borrowed underline with a mark that belongs only to this section.
+
+**What changed after it**
+
+- The section's own mark: a large opening quotation mark in tangerine, hung in the margin from 1200px and set above the words below that; its moment is to settle into place once. The sunrise underline is gone from this section, so it keeps one meaning on the page: the learner you chose.
+- The heading is for screen readers only; the mark and the name carry the section on screen.
+- "The Micro‑Credential is made for students and people new to Islamic finance: about three days, with a Masryef Academy certificate of completion."; the way in sits level with the words' middle.
+
 
 ---
 
@@ -579,7 +617,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Who replies, and what happens next** (Serus, Calendly).
 - **The quieter way beside it** (Savor's email).
 
-**The design: A brief, already started.** "Start with who's learning." over one line: tell us who it's for and what interests you; the Academy team, led by Noor Maliana Mansor, plans the programme with you; fees are on request. Under it, the quieter way: "Prefer to write? info@masryef.com". On the right, on sand, the form box's tint, a brief in numbered questions on hairlines: 01 Who is it for? (A university, An institution or company, An individual), already answered with the hero's choice and underlined in the sunrise, the hero's own mark; 02 What interests you? (Micro‑Credential, Masterclass, Elective course, Study visit or expert visit, Internship); 03 How many people? (optional, and gone when it is for an individual). Then Let's talk, which opens the contact form on the home page with the brief written into its About line ("Masryef Academy · Masterclass · for an institution or company, 25 people"), and a line saying so. It is a real form, so it works without JavaScript; the home page's script reads the answers (src/scripts/home.js). The moment: as the brief comes into view, the sun rises once inside Let's talk, the page's one action, the way it rises there on hover, and sets again.
+**The design: A brief, already started.** "Start with who's learning." over one line: tell us who it's for and what interests you; the Academy team, led by Noor Maliana Mansor, plans the programme with you and replies by email; fees are on request. Under it, the quieter way: "Prefer to write? info@masryef.com". The intro stays in view while the brief is filled in. On the right, on sand, the form box's tint, the whole form as a brief in numbered questions on hairlines: 01 Who is it for? (A university, An institution or company, An individual); 02 What interests you? (Micro‑Credential, Masterclass, Elective course, Study visit or expert visit, Internship); 03 How many people? (gone when it is for an individual); 04 How do we reach you? (name, email, university or organisation, anything else). When the visitor has chosen in the hero, the first answer is already ticked, and its sunrise line, the hero's own mark, draws as the brief comes into view; nothing is ticked for them otherwise. Let's talk, the page's one action (the hero's Let's talk and "Plan a study visit" lead here), opens the visitor's email app with the brief written out to info@masryef.com, as the home page's form does until a form service is connected; it is a real mailto form, so without JavaScript it still sends every answer. The moment: the carried learner's line draws as the brief arrives.
 
 | Part of the design | From |
 |---|---|
@@ -587,11 +625,32 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | The first question is who it is for | Ploy |
 | What interests you, and how many | Dovetail |
 | Who replies, and what happens next | Serus, Calendly |
-| The email beside the form | Savor |
+| The email beside the form, the form on the page | Savor |
 
-**How it fits the page:** The hero asked "Who's learning?"; the close starts with the same question, already answered, so the page ends where it began. On sand, white around it, the page's one primary action at its foot. Not About's orange tile, Expertise's centred sentence with chips or Who we serve's dome.
+**How it fits the page:** The hero asked "Who's learning?"; the close starts with the same question, answered already when the visitor chose there, so the page ends where it began. On sand, white around it, the page's one primary action at its foot, and the whole enquiry on the page it is about. Not About's orange tile, Expertise's centred sentence with chips or Who we serve's dome.
 
 **To confirm with Masryef:**
 
 - Internships on the Academy path of the form, as the plan lists them (docs/10, section 7).
 - No reply time is promised until Masryef sets one (docs/10, section 9).
+
+**Round 1 was:** the two questions and the group size on sand, with Let's talk sending the answers to the home page's form (its script wrote them into the form's About line); "A university" ticked from the start; the moment, the sun rising once inside Let's talk.
+
+**Design critique** (the same review as section 6)
+
+- Works: the numbered brief on hairlines, Let's talk at its foot and email as the quieter way; the hero's choice carrying over; the About line, with JavaScript, read exactly as meant; a sensible keyboard order with visible focus; no sideways scrolling; text contrast passes.
+- Major: one combination of answers made Let's talk do nothing: a group size under 2, then "An individual", left a hidden field invalid and the browser blocked the send without a word.
+- Major: without JavaScript the answers were lost: the home page's form did not show them and its mailto form did not send them, while the close promised it would.
+- Major: on a phone the answers landed out of sight, 941px down the home page.
+- Major: the landing page spoke to advisory clients ("An advisor replies by email."), not to learners.
+- Minor: the moment borrowed the button's hover and could read as "already pressed"; "A university" was ticked for visitors who never chose; "Optional" sat 340px from its question; ragged option rows at 1024; 12px corners on phones; an orphaned word; "Internship" looks settled though it is still to confirm.
+- Strongest suggestion: make the brief the whole form: one page, one send, works without JavaScript, nothing lost between pages.
+
+**What changed after it**
+
+- The brief is the whole form, on the Academy page: who it is for, what interests you, how many, then name, email, university or organisation and anything else. Let's talk opens the email app with the brief written out to info@masryef.com, as the home page's form does; without JavaScript the mailto form sends every answer as plain text. The home page's script is back as it was.
+- Nothing can block the send: the group size has no limits, and a missing answer or address gets a message and focus.
+- Nothing is ticked for the visitor: the first answer comes only from a real choice in the hero, and its sunrise line draws as the brief comes into view (the moment); the button's sun is left to hover.
+- "Optional" sits by its question; one answer per row; 24px corners at every width; the intro stays in view beside the brief from 1024px.
+- The hero's Let's talk and "Plan a study visit" lead to the brief (the second ticks a study visit).
+- Still to confirm: internships on the Academy path.

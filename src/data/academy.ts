@@ -137,24 +137,23 @@ export const faculty = trainers.map((t) => {
 export const director = people.leaders.find((l) => /Academy/.test(l.role))!;
 
 /* In their words (docs/15, section 6): today's intern story from the About page of masryef.com,
-   word for word, in two parts so its first sentence can lead, with the phrase the section marks.
+   word for word, in two parts so its first sentence can lead.
    Moving it here is the plan's (docs/10, 6.5); Masryef confirms it can. */
 export const internStory = {
   lead: 'Being an intern at Masryef felt less like work and more like a hands-on crash course in Islamic Finance (with an all-star support system).',
   rest: 'My colleagues were always there to guide me, making sure I learned the ropes without feeling lost. On top of that, I got a solid grasp of corporate life, from meetings to professional communication. Safe to say, I’m leaving with sharper skills, great experiences, and a newfound appreciation for fintech’s role in Islamic Finance!',
-  mark: 'hands-on crash course in Islamic Finance',
   name: 'Hanaa’ Daud',
   role: 'Intern',
 };
 
 /* The close (docs/15, section 7): the Academy path of the form (docs/10, section 7), in its words.
-   Each "who" carries the hero's learner it answers to; the home page's form reads the choice
-   (src/scripts/home.js: ?path=academy&who=&interest=&size=). */
+   Each "who" carries the hero's learner it answers to, so a choice made in the hero is ticked in the
+   brief; each interest has an id that a link elsewhere on the page can name (data-pick). */
 export const enquiry = {
   who: [
-    { id: 'university', label: 'A university', learner: 'universities' },
-    { id: 'institution', label: 'An institution or company', learner: 'institutions' },
-    { id: 'individual', label: 'An individual', learner: 'individuals' },
+    { label: 'A university', learner: 'universities' },
+    { label: 'An institution or company', learner: 'institutions' },
+    { label: 'An individual', learner: 'individuals' },
   ],
   interest: [
     { id: 'micro-credential', label: 'Micro‑Credential' },
