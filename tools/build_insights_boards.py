@@ -1,4 +1,4 @@
-"""Build the Insights revamp boards (Figma pages 12.00 to 12.04) from docs/15.
+"""Build the Insights revamp boards (Figma pages 13.00 to 13.04) from docs/15.
 
 Usage:
   python3 -I tools/build_insights_boards.py <work_dir> <out_dir>
@@ -29,7 +29,7 @@ DOC = (ROOT / "docs/15-insights-revamp.md").read_text()
 WORK, OUT = (Path(p) for p in sys.argv[1:3])
 OUT.mkdir(parents=True, exist_ok=True)
 Image.MAX_IMAGE_PIXELS = None
-PAGE_NO = "12"
+PAGE_NO = "13"
 PAGE_NAME = "Insights"
 
 

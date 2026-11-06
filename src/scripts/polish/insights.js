@@ -87,32 +87,34 @@ function meet() {
   io.observe(root.querySelector('.meet__grid'));
 }
 
-/* the close: the sample email shows the newest pieces for the chosen kind of business (its own
-   first, then those for everyone). It follows the library's choice until the reader picks one here.
-   Until a mailing service is connected, a valid sign-up opens the visitor's email app addressed to
-   info@masryef.com, as the contact form does, and the status line says so. As the field arrives,
-   the sample rises into place; only when it starts below the fold. */
+/* the close: the reader's choice lives in the sample email's header ("Insights for [fintechs]"); the
+   sample shows that kind's newest articles, its own first, and says so when it has none of its own.
+   It follows the library's choice until the reader picks one here. Until a mailing service is
+   connected, a valid sign-up opens the visitor's email app addressed to info@masryef.com, as the
+   contact form does, and the line under the field says what happened. As the field arrives, the
+   letter rises into place; only for a reader who scrolls to it. */
+const ICON = {
+  no: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>',
+  ok: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.7 2.7L16 9.6"/></svg>',
+};
 function keep() {
   const root = document.querySelector('[data-keep]');
   if (!root) return;
-  const feed = JSON.parse(root.dataset.feed || '[]');
-  const names = JSON.parse(root.dataset.names || '{}');
+  const feed = JSON.parse(root.dataset.feed || '{}');
+  const notes = JSON.parse(root.dataset.notes || '{}');
+  const form = root.querySelector('[data-sign]');
   const select = root.querySelector('[data-sign-for]');
   const list = root.querySelector('[data-letter-list]');
-  const name = root.querySelector('[data-letter-name]');
-  const form = root.querySelector('[data-sign]');
+  const note = root.querySelector('[data-letter-note]');
   const email = form.querySelector('input[type="email"]');
   const status = root.querySelector('[data-sign-status]');
+  const scope = [...list.attributes].find((a) => a.name.startsWith('data-astro-cid'));
   let touched = false;
 
-  const pick = (k) =>
-    k === 'all'
-      ? feed.slice(0, 3)
-      : [...feed.filter((p) => p.for !== 'all' && p.for.includes(k)), ...feed.filter((p) => p.for === 'all')].slice(0, 3);
   const draw = (k) => {
-    name.textContent = names[k] || names.all;
+    const items = feed[k] || feed.all;
     list.replaceChildren(
-      ...pick(k).map((p) => {
+      ...items.map((p) => {
         const li = document.createElement('li');
         li.className = 'letter__item';
         [['letter__line', p.line], ['letter__title', p.title], ['letter__meta', p.meta]].forEach(([c, t]) => {
@@ -124,12 +126,13 @@ function keep() {
         return li;
       }),
     );
-    // the scoped styles of the letter's items apply to elements made here too: copy the scope marker
-    const scope = [...list.attributes].find((a) => a.name.startsWith('data-astro-cid'));
+    // the scoped styles apply to elements made here too: copy the scope marker
     if (scope) list.querySelectorAll('*').forEach((el) => el.setAttribute(scope.name, ''));
+    note.textContent = notes[k] || '';
+    note.hidden = !notes[k];
   };
   const follow = (k) => {
-    if (touched || !names[k]) return;
+    if (touched || !feed[k]) return;
     select.value = k;
     draw(k);
   };
@@ -144,21 +147,28 @@ function keep() {
     draw(select.value);
   });
 
-  email.addEventListener('input', () => email.removeAttribute('aria-invalid'));
+  const say = (kind, text) => {
+    status.innerHTML = `${ICON[kind]}<span></span>`;
+    status.querySelector('span').textContent = text;
+  };
+  email.addEventListener('input', () => {
+    email.removeAttribute('aria-invalid');
+    status.replaceChildren();
+  });
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const value = email.value.trim();
     if (!value || !email.validity.valid) {
       email.setAttribute('aria-invalid', 'true');
-      status.textContent = 'Please add a valid work email.';
+      say('no', value ? 'That address looks incomplete; check it and try again.' : 'Please add your work email.');
       email.focus();
       return;
     }
-    const what = select.value === 'all' ? 'every kind of business' : names[select.value];
-    const subject = `Subscribe me to Masryef Insights: ${what}`;
-    const body = `Please send new Insights for ${what} to ${value}.`;
+    const what = select.options[select.selectedIndex].text;
+    const subject = `Masryef Insights for ${what}`;
+    const body = `Please send me new Insights for ${what}, at ${value}.`;
     window.location.href = `mailto:info@masryef.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    status.textContent = 'Thanks. Your email app should open with your request to info@masryef.com; press send there and we will add you.';
+    say('ok', 'Thanks. Your email app should open with your request to info@masryef.com; send it from there.');
   });
 
   if (!arrivesLater(root)) return;

@@ -23,4 +23,4 @@ FORM: Code-led extension of the established skin B world on the polish rules; st
 
 SIGNATURE MOTION: Things meet and rise, once. The cover's three circles close in on the year as the page opens; the reader's shelf rises in with its rules drawing on a new choice; the calendar pages' bands fill in, left to right; the sample email rises out of the close's field. Moments that wait for a scroll play only for a reader who scrolls to them; reduced motion, ?still and no JavaScript show the final state, and no text waits for a scroll.
 
-FINISH: unreviewed and undocumented is unfinished; each section ends with its review and the changes it caused (docs/15), the page ends with a whole-page review, and the boards go to Figma pages 12.00 to 12.04.
+FINISH: unreviewed and undocumented is unfinished; each section ends with its review and the changes it caused (docs/15), the page ends with a whole-page review, and the boards go to Figma pages 13.00 to 13.04.

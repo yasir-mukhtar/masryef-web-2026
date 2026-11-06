@@ -2,7 +2,7 @@
 
 The Insights page at [b-masryef.luncur.in/insights/](https://b-masryef.luncur.in/insights/) is the hub of Masryef's articles, news and events (site plan, [10](10-site-ia-v2.md), section 6.6). Before this round it was a low-fidelity wireframe: a heading ("Insights from the people building Islamic finance."), a grey featured card, six grey sample cards with "Sample article title", an empty "Upcoming events" note and a grey newsletter band. This round keeps the plan's content and gives the page a job, a story and a design of its own, section by section, the same way the About page ([12](12-about-revamp.md)), the Expertise page ([13](13-expertise-revamp.md)) and the Who we serve page ([14](14-who-we-serve-revamp.md)) were done.
 
-**In Figma** (the Masryef file): page **12.00** holds this brief; pages **12.01** to **12.04** hold one section each: the brief, the references, what makes them good, the design and the critique on the left, and the section from the code (desktop and phone) on the right.
+**In Figma** (the Masryef file): page **13.00** holds this brief; pages **13.01** to **13.04** hold one section each: the brief, the references, what makes them good, the design and the critique on the left, and the section from the code (desktop and phone) on the right.
 
 The Mobbin images are third-party, so they are not committed; every reference keeps its Mobbin link.
 
@@ -356,18 +356,38 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **One clean object on the brand's colour.** GitBook floats a white card on its orange.
 - **The benefit as the heading.** Teak and 1Password lead with what the reader gets.
 
-**The design: Keep up.** The page's second sunrise field, the bookend to the hero's cover, with a sample of the email rising out of its top edge like a letter: Masryef's logo, "Insights for fintechs" (the kind of business the reader chose in the library), "Sample email", then the newest pieces for that kind, each led in rust by who it is for, and its title, date and reading time; at its foot, "One email when something new is written for you. Leave any time." Under it, on the field: "Get what's new for your business, by email.", a line on what the email is, and the sign-up: "Send me what's new for [fintechs]", a work email, and "Sign me up" as an ink-line button. Below a rule, "Need help now?", Let's talk (the one filled button) and info@masryef.com. The kind of business follows the library's choice until the reader picks one here, and the sample redraws. Until a mailing service is connected, a valid sign-up opens the visitor's email app addressed to info@masryef.com, as the contact form does, and says so. The moment: as the field arrives, the letter rises into place.
+**The design: Keep up, the email as the picture.** "Get what's new for your business, by email." on white, with what the email is beside it ("New pieces for the kind of business you choose, sent to your inbox. Or, if a change has already reached your product, talk to us now."). Under it a sample of the email rises out of the page's second sunrise field, the bookend to the hero's cover. The reader's choice lives in the email itself: its header reads "Insights for [fintechs ▾]", a "Sample email" tag in rust beside it, and choosing another kind of business redraws the sample. The sample shows articles only, the newest for that kind first, each led in rust by who it is for, then its title, date and reading time; a kind with nothing of its own says so ("Nothing written for funds alone yet; these are for everyone."). The kind follows the library's choice until the reader picks one here. On the field below, only the work email, "Sign me up" as an ink-line button, a line on the privacy policy, and, under a rule, "Need help now?", Let's talk (the one filled button) and info@masryef.com. Until a mailing service is connected, a valid sign-up opens the visitor's email app addressed to info@masryef.com, as the contact form does, and says so. The moment: as the field arrives, the letter rises into place.
 
 | Part of the design | From |
 |---|---|
 | The sample email as the picture, rising out of the field | Shopify (the letter as the picture); the brand's rising sun |
-| Ask the kind of business first; it follows the library | Faire |
-| Say what comes, for whom, and that leaving is easy | 1Password, Linear |
+| The kind of business chosen in the email's own header | Faire (the kind of business first); the critique's bold idea |
+| Say what comes and for whom; promise nothing unconfirmed | 1Password, Linear |
 | One white object on the sunrise | GitBook |
 | The benefit as the heading | Teak |
 
-**How it fits the page:** The hero opens on a sunrise cover; the page closes on a sunrise field. Between them the page is white. The close picks up the library's choice, so a reader who chose fintechs sees fintech pieces in the sample. It is not the About close (an orange tile with three routes), not the Expertise close (a centred sentence with chips), not Who we serve's (the dome), and not the home page's contact section (a full-width field with chips and a message form beside office clocks).
+**How it fits the page:** The hero opens on a sunrise cover; the page closes on a sunrise field. Between them the page is white. The close picks up the library's choice, so a reader who chose fintechs sees fintech pieces in the sample. It is not the About close (an orange tile with a heading and three routes), not the Expertise close (a centred sentence with chips), not Who we serve's (the dome), and not the home page's contact section (a full-width field with chips and a message form beside office clocks).
 
 **To confirm with Masryef:**
 
 - How often the email goes out, which mailing service will send it, and the privacy wording beside the field.
+
+**Round 1 was:** the heading and the sign-up inside the sunrise field, side by side under the sample: "Send me what's new for [kind]" as a select, the email and "Sign me up" on one row, and the sample showing the three newest pieces of any kind, news included; its copy promised "one email … and nothing else" and "Leave any time".
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the close at 1440 to 360px, the link from the library, the form (empty, invalid and valid, catching the email link it opens), by keyboard and as a screen reader hears it, contrast on the gradient, and the motion, including arriving at `#keep-up`.)
+
+- Works: the sample email is a strong focal point and doesn't copy the home page's contact section; the library's choice carries over until the reader picks one here; Let's talk is the only filled button; contrast passes everywhere (ink on the sunrise about 6.4 to 11:1); no sideways scroll; the motion behaves.
+- Major: the copy promised what Masryef hasn't confirmed: a schedule ("one email when…, and nothing else"), an unsubscribe ("Leave any time") and a manual process ("we will add you").
+- Major: the sample was generic for Islamic banks, funds and corporates (the guide and two announcements), so "Insights for funds" showed nothing written for funds.
+- Major: at 1024px "Sign me up" ran past its column.
+- Major: on phones the form started below the first screen.
+- Minor: the "Sample email" tag was easy to miss; the rust lines changed voice between articles and news; the newest piece was four months old; one error message for empty and invalid, not tied to the field, and "a@b" accepted; the thank-you line made the tile taller; the lower half looked like the About close; the sample was hidden from screen readers.
+- One bold idea: put the kind of business in the email's own header, so choosing and seeing what arrives are one action, and leave only the email and Let's talk on the field.
+
+**What changed after it**
+
+- The kind of business is chosen in the email's header ("Insights for [fintechs]"); the field below holds only the email, "Sign me up", the privacy line and Let's talk. The heading sits on white above, like every other section's, so the field no longer reads like the About close.
+- The copy says only what is certain ("New pieces for the kind of business you choose, sent to your inbox."); the schedule, "Leave any time" and "we will add you" are gone; the privacy line links to the privacy policy.
+- The sample shows articles only, in one voice, and says when a kind has nothing of its own yet; the tag is rust; a line tells screen readers what each email holds.
+- The form is one column at every width and never overflows; on phones the sample shows one piece, so the form comes sooner.
+- Errors are tied to the field, worded for an empty field and an incomplete address (which now needs a dot after the @), marked with their own sign, and cleared as the reader types; one line is kept for the answer.
