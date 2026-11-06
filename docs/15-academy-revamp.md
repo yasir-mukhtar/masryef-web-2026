@@ -43,7 +43,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Skim test.** Reading only each section's focal point tells the whole story: there's a programme for you → here are the four, side by side → it's taught from live work, some of it done first by Masryef → by these practitioners → in Malaysia or in your country → plan it with us.
 - **Every section has its own layout and its own focal point.** None repeats another section's composition, or a layout from the home, About, Expertise or Who we serve pages: not the home page's globe, orange accordion panels, sun's path or services bento; not About's Arabic name device, figure rows, timeline of stacked pills, labelled arcs, split monogram cards, stacked place names or orange close tile; not Expertise's engraved arc, rows of firsts with a rust "First", four columns under the brand line, path with pins, three hops or centred fill-in-the-blank close; not Who we serve's lit-name sentence with its panel of chips, six doors, problem rows on an orange field, table of ticks or dome. Small shared patterns (buttons, links, the hero's bottom line, hairlines) are fine.
 - It belongs to skin B on the polish rules ([09](09-polish-rules.md)): a white page, ink type in Inter Tight, the orange family, hairlines and pills, the nine type sizes, the 8px spacing and the three corner sizes. The logo's arc appears once at most (the client found the arcs overused on Who we serve); everywhere else the page speaks with type, colour and plain marks.
-- **Rhythm.** Quiet and bold sections take turns. At most two orange fields, never next to each other (in the end: the hero's "Who's learning?" and the study week).
+- **Rhythm.** Quiet and bold sections take turns. At most two orange fields, never next to each other (in the end one: the study week; the hero's panel is white with the sunrise faint in one corner, the client's call in round 2).
 - One primary action on every screen: Let's talk, which leads to the brief at the foot of the page, the form's Academy path, so the whole enquiry happens on the page it is about. Every programme links to its own page.
 - Works on a phone at 390px, with each focal point still the first thing you see.
 - Motion: one meaningful moment per section. Nothing waits for a scroll to become readable, and reduced motion shows the final state.
@@ -108,7 +108,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **The answer is concrete.** Teachable and monday U answer with a real thing and its numbers (a course, its length), not with a promise.
 - **The people are the proof.** Shopify Learn shows who teaches before anything else.
 
-**The design: Three learners, four bands of time, on the sunrise.** The headline carries the Academy's name in the logo's blue over its line from the deck: "Masryef Academy / Developing future‑ready Islamic finance talent.", at the heading size the other menu pages use. Under it, one line says what the Academy is and the span of what it offers (four programmes, from a few hours to 18 weeks, taught by the practitioners who do our advisory work; face to face, hybrid or online, in Malaysia or in your own country), with Let's talk and See the programmes at the right. Then the hero's picture, the page's first sunrise field, running from gold to tangerine the way the bands run from short to long: "Who's learning?" and the three kinds of learner the deck names, set large (Universities, Institutions, Individuals), each with who that means under it. On the field everything is ink, and what is yours is white: the chosen learner is a white tab. Under a hairline, on the left, the answer: the length of the programme that fits that learner best at heading size, its name, who it is for (opening with that learner) and a link to its page; on the right, all four programmes in four plain bands of time, named above them (a few hours, a few days, about a week, a semester): each programme is a pill in its band, so the four step down from the shortest to the longest without being drawn to any scale. The pills that fit the chosen learner are white, the lead one ringed in ink; the others are ink outlines. At 1280×800 the matched programme is in the first screen. The choice carries down to the programmes section and into the brief. It works without JavaScript (radio buttons and :has()). The moment: the pills step in down the bands once as the page opens; a new choice relights them.
+**The design: Three learners, four bands of time.** The headline carries the Academy's name in the logo's blue over its line from the deck: "Masryef Academy / Developing future‑ready Islamic finance talent.", at the heading size the other menu pages use. Under it, one line says what the Academy is and the span of what it offers (four programmes, from a few hours to 18 weeks, taught by the practitioners who do our advisory work; face to face, hybrid or online, in Malaysia or in your own country), with Let's talk and See the programmes at the right. Then the hero's picture, on its own white panel with a hairline edge and the sunrise rising faintly in its top right corner: "Who's learning?" and the three kinds of learner the deck names, set large (Universities, Institutions, Individuals), each with who that means under it; the chosen one is ink over the sunrise line, the mark the page carries down. Under a hairline, on the left, the answer: the length of the programme that fits that learner best at heading size, its name, who it is for (opening with that learner) and a link to its page; on the right, all four programmes in four plain bands of time, named above them (a few hours, a few days, about a week, a semester): each programme is a pill in its band, so the four step down from the shortest to the longest without being drawn to any scale. The pills that fit the chosen learner are lit in their band's part of the sunrise, warmer the longer they run, the lead one ringed in ink; the others are white outlines. At 1280×800 the matched programme is in the first screen. The choice carries down to the programmes section and into the brief. It works without JavaScript (radio buttons and :has()). The moment: the pills step in down the bands once as the page opens; a new choice relights them.
 
 | Part of the design | From |
 |---|---|
@@ -158,6 +158,17 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The message is written from the data ("Elective Islamic Finance Course, 18 weeks. 4 of 4 programmes fit universities."); the masterclass figure is the whole range, "2.5–3 hours a session".
 - Below 1200px the answer sits over the bands, so the bands keep the full width; on phones the band lines run only through each pill's line, never through a name.
 - Kept on purpose: Universities is chosen on load, as the deck's first audience, and all four do fit it; the lead programme is ringed and shown large, so the first view still has one answer.
+
+
+**Round 2: what the client asked**
+
+- The "Who's learning?" panel felt too heavy as a block of yellow: make it white, with a subtle orange at the right side, near the top.
+
+**What changed in round 2**
+
+- The panel is white on a hairline edge, with the sunrise rising faintly in its top right corner: a straight fade from tangerine at about 16% to nothing by the middle, not a glow (docs/09 keeps radial glows out).
+- On white, the chosen learner is ink over the sunrise line again, the same mark sections 2 and 7 carry; the pills that fit are lit in their band's part of the sunrise, the lead one ringed in ink, and the others are white outlines (so a fitting gold pill and a resting one no longer look alike); the names that do not fit rest in mist.
+- The study week's field is the page's one orange field again.
 
 ---
 
@@ -452,7 +463,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **Honest about being a sample** (Grail: "No promises").
 - **One bold field carries the whole offer** (Figma, Joby).
 
-**The design: One span, its end fixed.** The page's second sunrise field: a rounded panel in the sunrise from top to bottom (as on About's close), with ink type and an ink focus ring, split in two. On the left, the two directions: "A week in Malaysia." over one line (for universities and institutions outside Malaysia, about six days inside Malaysia's Islamic finance industry, with certificates at the end) and "Plan a study visit", which takes the visitor to the brief with a study visit ticked; then, under a hairline, "Or we come to you." at title size L: our experts travel to your country and teach your group there, with a link to University & industry engagement. On the right, the week read down as one span of time: "About six days in Malaysia, in an order we set with your group"; a thin ink bracket down its left side; the three parts of the deck's sample week, unnumbered on ink hairlines, each with the outcome it serves (knowledge-sharing sessions, meet practitioners and regulators; bank and university visits, see Islamic banks and universities at work; a strategy workshop, leave with a strategy for your institution); and at the bracket's foot, on the one white card, the fixed point: certificates, at the end of the visit (white on a field is what is yours, as in the hero). Below 1024px it reads in one column: come to Malaysia, the week, then or we come to you. The moment: the bracket draws itself down the week to the certificates; nothing waits to be seen.
+**The design: One span, its end fixed.** The page's one orange field: a rounded panel in the sunrise from top to bottom (as on About's close), with ink type and an ink focus ring, split in two. On the left, the two directions: "A week in Malaysia." over one line (for universities and institutions outside Malaysia, about six days inside Malaysia's Islamic finance industry, with certificates at the end) and "Plan a study visit", which takes the visitor to the brief with a study visit ticked; then, under a hairline, "Or we come to you." at title size L: our experts travel to your country and teach your group there, with a link to University & industry engagement. On the right, the week read down as one span of time: "About six days in Malaysia, in an order we set with your group"; a thin ink bracket down its left side; the three parts of the deck's sample week, unnumbered on ink hairlines, each with the outcome it serves (knowledge-sharing sessions, meet practitioners and regulators; bank and university visits, see Islamic banks and universities at work; a strategy workshop, leave with a strategy for your institution); and at the bracket's foot, on the one white card, the fixed point: certificates, at the end of the visit (white on the field is what you take home). Below 1024px it reads in one column: come to Malaysia, the week, then or we come to you. The moment: the bracket draws itself down the week to the certificates; nothing waits to be seen.
 
 | Part of the design | From |
 |---|---|
@@ -461,7 +472,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | Framed as a sample, without numbers | Grail |
 | One bold field for the whole week, a thin line drawn on it | Figma, Joby Aviation |
 
-**How it fits the page:** The page's second bold moment and its second sunrise field, after the hero's; the sections either side are white and quiet. Not the home page's sun's path, About's timeline or Expertise's Fast-Track (days in a row on a field, ending in a white panel): the week reads down beside the two directions, the bracket spans it, and no line runs through the days.
+**How it fits the page:** The page's bold moment and its one orange field; the sections either side are white and quiet. Not the home page's sun's path, About's timeline or Expertise's Fast-Track (days in a row on a field, ending in a white panel): the week reads down beside the two directions, the bracket spans it, and no line runs through the days.
 
 **To confirm with Masryef:**
 
@@ -681,3 +692,16 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - More than one interest can be ticked; the error names only what is missing and is tied to its fields; "Plan a study visit" hands focus to the ticked interest; "Masterclass Series" everywhere; the director is a step smaller on narrow screens; "we advised on"; the rust "First" in the stacked list too; hyphenated facts keep together.
 - Kept on purpose: the brief asks rather than assumes, so only a real choice in the hero ticks its first answer; the hero shows Universities first as the deck's first audience, not as the visitor's answer.
 - Site-wide, not changed here: the tangerine focus ring is under 3:1 on white and sand (this page uses an ink ring on its fields); the Arabic, Uzbek and Russian versions of the pages are still to be built.
+
+---
+
+## Round 2: the client's review
+
+**What the client asked**
+
+- The hero's "Who's learning?" container felt too heavy because of the blocky yellow: make it white, with a subtle orange at the right side, near the top.
+
+**What changed**
+
+- The panel is white on a hairline edge, the sunrise rising faintly in its top right corner as a straight fade (not a glow). The chosen learner is ink over the sunrise line; the programmes that fit are lit in their band's part of the sunrise, the lead one ringed in ink, the others white outlines.
+- With the hero lighter, the study week is the page's one orange field again: quiet hero panel, tickets, drawn board, names, the orange week, one voice, the brief.
