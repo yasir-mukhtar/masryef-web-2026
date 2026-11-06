@@ -308,7 +308,20 @@ function contact() {
   const params = new URLSearchParams(location.search);
   const p = params.get('path');
   const product = productTypes.find(t => t.id === params.get('product') && t.phrase);
-  if (p && Object.hasOwn(PATHS, p)) setAbout(p === 'advisory' && product ? `${PATHS[p]} · ${product.label}` : PATHS[p]);
+  // the Academy page's close also sends who it is for, what interests them and, for a group, how
+  // many people (docs/15, section 7): "Masryef Academy · Micro‑Credential · for a university, 25 people"
+  const ACADEMY = {
+    who: { university: 'for a university', institution: 'for an institution or company', individual: 'for an individual' },
+    interest: { 'micro-credential': 'Micro\u2011Credential', masterclass: 'Masterclass', 'elective-course': 'Elective course', visit: 'Study visit or expert visit', internship: 'Internship' },
+  };
+  const academyLine = () => {
+    const who = params.get('who');
+    const n = Number.parseInt(params.get('size') || '', 10);
+    const size = who !== 'individual' && n > 1 && n < 10000 ? `${n} people` : '';
+    const forWho = [ACADEMY.who[who], size].filter(Boolean).join(', ');
+    return [PATHS.academy, ACADEMY.interest[params.get('interest')], forWho].filter(Boolean).join(' · ');
+  };
+  if (p && Object.hasOwn(PATHS, p)) setAbout(p === 'advisory' && product ? `${PATHS[p]} · ${product.label}` : p === 'academy' ? academyLine() : PATHS[p]);
 
   // the time in each office, with a sunrise, sun, sunset or moon for the hour
   const offices = $$('[data-clock]', root).map(el => ({

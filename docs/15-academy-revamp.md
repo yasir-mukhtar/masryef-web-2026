@@ -278,7 +278,7 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - **A mark where there is more.** Sketch's play mark sits only on the rows that carry something.
 - **The proof beside the syllabus, joined by a line.** Braintrust puts the experts next to the course; Fibery and Clay draw the link.
 
-**The design: The syllabus, joined to the record.** "Taught from the work we do." over one line: we teach in lectures, discussion and real cases, and in the Micro‑Credential's two fintech certificates six modules are products where Masryef advised on the first of its kind. Then a board in three columns. On the left, "On the syllabus": the two certificates, Islamic Finance Innovation, Investments & Fintech and Digital Solutions & Fintech, each with its seven modules on hairlines; the six that name a product Masryef advised on first are in ink and end in a dot in the logo's orange, the others rest in slate. On the right, "Done first, with Masryef": the seven firsts those modules lead to, each starting with the rust "First" the firsts carry on the Expertise page, the client under it where the brief names one, each a link to its case study. Between them, a fine line in the sunrise from each module to its first (P2P leads to two). Under the board, one line names the rest of the syllabus: Applied Islamic Finance, the four masterclasses and the elective's subjects. Below 1024px, and without the script, each linked module shows its first under it instead of a line. The moment: as the board arrives, the lines draw themselves from the syllabus to the record, one after another.
+**The design: The syllabus, joined to the record.** "Taught from the work we do." over one line: practitioners lead the classes, in lectures, discussion and real cases, and in the Micro‑Credential's two fintech certificates six modules are products Masryef advised on when they were first in their market. Then a board in three columns. On the left, "On the syllabus": the two certificates, Islamic Finance Innovation, Investments & Fintech and Digital Solutions & Fintech, each with its seven modules on hairlines; the six that name a product Masryef advised on are in ink and end in a tangerine dot, the others rest in slate. On the right, "Firsts Masryef advised on": the seven firsts those modules lead to, each starting with the rust "First" the firsts carry on the Expertise page, with where it was a first in the record's sky tag (World first, First in Malaysia) and the client where the brief names one; each opens its case study. Between them, a 2px tangerine line from each module to its first (P2P leads to two). Pointing at a first, or at its module, turns its line rust and fades the others. Under the board, one line, built from the data, names the rest of the syllabus: Applied Islamic Finance, the four masterclasses and the elective's eight subject areas. Below 1024px, and without the script, the board turns on its side: each certificate leads with its linked modules, a short tangerine line running down from each to the firsts under it, and names its other modules in one line. The moment: the lines draw themselves from the syllabus to the record, a certificate at a time as each arrives.
 
 | Part of the design | From |
 |---|---|
@@ -286,12 +286,37 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 | A dot at the end of the modules that lead somewhere | Sketch |
 | The firsts beside the syllabus as its proof | Braintrust Academy |
 | A drawn line from each module to its first | Fibery, Clay |
+| Where each was a first, in a sky tag | The Expertise page's record of firsts |
 
-**How it fits the page:** The hero said who it is for and how long; the tickets what each holds; this section why it is worth learning here: the syllabus names the products Masryef has done first. It is the page's one drawn picture of proof; the rust "First" ties it to the Expertise page's record without repeating its rows.
+**How it fits the page:** The hero said who it is for and how long; the tickets what each holds; this section why it is worth learning here: the syllabus names the products Masryef has advised on when they were first. It is the page's one drawn picture of proof; the rust "First" and the sky tags tie it to the Expertise page's record without repeating its rows.
 
 **To confirm with Masryef:**
 
-- Which real cases are used in class: the board shows only that the module's subject is a product Masryef advised on first, not that the case is taught.
+- Which real cases are used in class: the board shows only that the module's subject is a product Masryef advised on when it was first, not that the case is taught.
+- Where three of the firsts were first (Paywatch's earned wage access, Choco Up's revenue-based financing, Split's BNPL): the record says "market to confirm", so they carry no tag yet.
+
+**Round 1 was:** the same board with 1.5px lines in the sunrise and dots in the logo's orange; the firsts without where they were first, under "Done first, with Masryef"; and below 1024px all fourteen modules in a list, each linked one with its first in small rust type under it.
+
+**Design critique** (An independent reviewer (Opus, high effort) checked the section at 1440, 1280, 1024, 768, 390 and 360px, by pointer and keyboard, scrolling in, with reduced motion, `?still` and JavaScript off, checked every link against the data, and re-checked section 2 and the hero's bands.)
+
+- Works: the links are exact (equity crowdfunding, crypto-assets and investment schemes are rightly left unlinked); the lines redraw cleanly on resize and end exactly on the dots; reduced motion, `?still` and no JavaScript show the final state; the tab order runs through the seven firsts; text contrast passes.
+- Major: three firsts said too much. The Expertise record calls the Islamic digital bank, the IEO platform and the asset-based P2P platform firsts in Malaysia, but here they read as world firsts; "the first of its kind" and "Done first, with Masryef" also said more than the record.
+- Major: a screen reader could not tell which module leads to which first.
+- Major: the lines were too faint to be the focal point (1.5px, from gold at 1.6:1 to tangerine at 2.7:1), and pointing at a first did not light its line.
+- Major: below 1024px the section was a 1,600px list with no focal point.
+- Minor: no light blue in the section; seven lines drawn one after another (the rules allow six steps); the lower lines drew off screen; a 2px gap and 24px lines off the type rules; "revenue-based" broke at its hyphen; the line under the board was hand-written and left out the elective's "risk, governance and fintech"; the lede left out "practitioner-led"; small tap targets and no clients on phones; the sunrise on thin strokes.
+- Section 2 and the hero: every fix from their reviews works, with and without JavaScript, and the bands now read honestly. The reviewer suggested starting with no learner chosen, since Universities fits all four and the marks then underline the same word on every ticket.
+- Strongest suggestion: give every first its limit (the sky tag), make the lines strong enough to read, and light each one when its first or module is pointed at.
+
+**What changed after it**
+
+- Each first carries where it was a first, in the Expertise record's sky tag (World first, First in Malaysia), which also brings the page's light blue into the section; the lede says "when they were first in their market", and the right column is "Firsts Masryef advised on".
+- A screen reader hears each linked module with its firsts: "P2P, where Masryef advised on the first regulated Shariah‑compliant P2P crowdfunding platform in the world and the first asset‑based P2P financing platform in Malaysia".
+- The lines are 2px flat tangerine, with no gold end and no sunrise on a thin stroke; the dots are tangerine; pointing at a first, or at its module, turns its line rust, underlines both ends and fades the other lines.
+- Below 1024px each certificate leads with its linked modules, each joined by a short tangerine line to its firsts, with their tags and clients, and names the rest in one line; links are at least 24px tall.
+- The lines draw a certificate at a time as each arrives, in at most four steps (P2P's two lines together).
+- 26px lines and a 4px gap; hyphenated words stay together; the line under the board is built from the data and runs the elective from Islamic economics to risk, governance and fintech; "Practitioners lead the classes" opens the lede.
+- Kept on purpose: Universities stays chosen on load (see section 1). Section 2's status line says "For universities, all four fit", so the marks confirm it rather than say nothing, and choosing Institutions or Individuals shows the difference at once.
 
 ---
 
@@ -316,7 +341,61 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The names are what you see first, and each one's field reads at a glance.
 - Not About's split cards with the monogram frame (the orange arc over initials) and not a grid of grey avatars.
 - Photos and bios can arrive without a redesign.
-- The director stands apart from the trainers: she runs the Academy.
+- The director stands apart from the trainers, as the one who runs the Academy.
+
+**The references**
+
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | MasterClass | "Encourage your team to grow with lessons from the best in the business": four portraits, each with the teacher's name set huge over the photo, a short dash, and "Teaches Business Strategy and Leadership". | The name is the headline and what they teach is one line by a short rule, so you know who and what in a second. | The name set as large as the section's heading, the field over it, a short rule under it. | [Open on Mobbin](https://mobbin.com/sites/sections/797fcbf2-a089-4078-9e7c-c0339b4bf482) |
+| 2 | Function | "Built with the world's top doctors": eight portraits, each with the name and where they work or worked ("Former CEO of Cleveland Clinic", "Professor at Harvard"). | The authority comes from named places, not adjectives. | Where they come from, only where the data says so: formerly Bank Negara Malaysia; one of Masryef's two principals. | [Open on Mobbin](https://mobbin.com/sites/sections/5ec773ad-b8b9-406d-a649-315bdc05911a) |
+| 3 | Skillshare | "Learn from Creative Experts": "classes are taught by industry leaders"; each name over its photo with the field in two or three words ("Illustrator, eCommerce Expert"). | A few words are enough to place someone; no bio is needed to start. | The field each one teaches from, in the data's words. | [Open on Mobbin](https://mobbin.com/sites/sections/935733d7-1755-4eae-b4d7-010320758748) |
+| 4 | Headspace | "Our Teachers", on the About page: the teachers as a set of their own, each with a first name and a short line. | The people who teach are shown apart from the people who run the company. | The four trainers as one set; the director apart, in the section's head. | [Open on Mobbin](https://mobbin.com/sites/sections/7ea4c850-b0ba-4c96-bb54-6ebe134014a3) |
+| 5 | Fiverr Learn | "Our Instructors": a round photo beside each name, one bold line of credentials, then the bio and "Learn more". | The photo sits beside the name, so the name and the line carry each row. | When photos arrive they take a slot beside the name; nothing waits for them now. | [Open on Mobbin](https://mobbin.com/sites/sections/fbbf009d-4ddb-4dab-933a-3c61e5fac91d) |
+| 6 | HoneyBook | "Meet your instructors": a round photo beside each name, and a short paragraph about each one. | The bio is short and comes after the name. | The bios, when Masryef has them, go under the name. | [Open on Mobbin](https://mobbin.com/sites/sections/a816967d-32d7-4749-a0d4-cf82f1d10a37) |
+
+**What makes them good**
+
+- **The name leads.** MasterClass sets it as the headline; Skillshare sets it over the photo.
+- **A few words place each person:** the field (Skillshare) and the place they come from (Function).
+- **Teachers apart from leaders** (Headspace).
+- **Photos beside the words** (Fiverr, HoneyBook), so the words never wait for a photo.
+
+**The design: A bill of names.** "The people at the front of the room." over one line: four of our practitioners teach the programmes, each from the field they work in. Under it, apart from the four, the director on the logo's blue rule: Led by Noor Maliana Mansor, at title size, Director, Masryef Academy. Then the four as a bill, two by two on hairlines: each name as large as the section's heading but lighter; under it the field they teach from, at title size in sky ink (Banking; Shariah; Islamic treasury; Shariah, legal and governance); then, where the data says so, where they come from (one of our two principals; formerly Bank Negara Malaysia). "Photos and bios to follow." closes the section, quietly. No empty frames stand in for photos that are not on file; when a photo arrives it takes a slot beside the name. The moment: as the bill arrives, the four fields light in the Academy's blue, one after another, from a readable grey.
+
+| Part of the design | From |
+|---|---|
+| The name as the headline, what they teach under it | MasterClass |
+| Where they come from, only where the data says so | Function |
+| The field in a few words, not a bio | Skillshare |
+| The director apart from the four | Headspace |
+| A photo beside the name when it arrives | Fiverr Learn, HoneyBook |
+
+**How it fits the page:** After the board of proof, dense and drawn, the page breathes: four names in large type on white, then the orange field. It answers "who will teach us" with people's names rather than with cards. Blue appears only in words and one rule (the fields, the director's byline).
+
+**To confirm with Masryef:**
+
+- Consent to show the four trainers by name, and their photos and bios when ready.
+- The fields as `site.ts` has them, and the director's title.
+
+**Before the review:** the first build set each trainer in a tall, portrait-shaped sand frame, the field in a white tag at its top and the name at its foot, ready for a photo. With no photos on file, the four empty frames read as images that had not loaded, so the bill of names replaced them before the review.
+
+
+**Design critique** (An independent reviewer (Opus, high effort) checked sections 4 and 5 at 1440, 1280, 1024, 768, 390 and 360px, by keyboard, scrolling in, with reduced motion, `?still` and JavaScript off, against the home, About, Expertise and Who we serve pages.)
+
+- Works: the names lead at every width, and long names wrap cleanly; nothing is invented (both notes come from the data); the director stands apart; no grey avatars or empty frames; not About's monogram cards.
+- Major: the moment was borrowed and nearly invisible: the same short sunrise line drawing under words as the hero's choice and section 2's marks, with a gold end at 1.6:1 on white.
+- Major: the field did not read at a glance: 14px light blue text above a 48px name, a small label above a heading, and screen-reader users jumping from heading to heading skipped it.
+- Minor: at 1280px and up the director sat far to the right at 24px and read as a pull-quote; "One of Masryef's two principals" broke the page's "we"; the label over a large name and "Photos and full bios are being added" echoed About's leaders; five 48px lines in one section need to be written down as an exception.
+- Strongest suggestion: name first, then the field at 24px in the Academy's blue, and let the moment light the fields instead of drawing a line.
+
+**What changed after it**
+
+- Each trainer is now name, then field: the field at title size in sky ink, next in reading order, then the note.
+- The moment lights the fields: they turn from a readable grey to the Academy's blue, one after another; no sunrise line.
+- The director sits under the section's line at every width, the name at title size L, on the logo's blue rule.
+- "Four of our practitioners", "One of our two principals", and "Photos and bios to follow." at the foot.
+- The names at heading size are written into docs/09 as a named exception, not to be copied.
 
 ---
 
@@ -344,6 +423,62 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Not the home page's sun's path, About's timeline or Expertise's path and three hops.
 - Both directions are clear: come to Malaysia, or we come to you.
 
+**The references**
+
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | KOBU (retreat) | "Aegean Awakening": a wide photo, the retreat's name, "Hosted by Scorpios Bodrum", the dates (September 9–14, 2025) at the right, and "Join our next retreat". | The span of days is given once, beside the name, so the stay reads as one thing. | "About six days", named once over the whole week. | [Open on Mobbin](https://mobbin.com/sites/sections/ff0c8150-7f37-4df0-8fc8-9dde48c5bb3d) |
+| 2 | KOBU (experience) | "The Experience, Rituals of Renewal": the days told in the order they are lived, from "Each morning…" to "As twilight softens…", beside a photo. | Time passing is told in order, without a clock. | The week told as what a group does there and takes from it, ending in the certificates. | [Open on Mobbin](https://mobbin.com/sites/sections/4becddd2-8939-4127-b2b0-0758b02786a9) |
+| 3 | Grail | "It starts as one quest. It rarely stays that way.": three numbered moments, each "A chance / To end up at someone's table" with a small photo and a line, under "No promises. Just what tends to happen when you show up." | Moments framed honestly as a sample of what tends to happen, not a promise. | The honest frame, without numbers: "in an order we set with your group". | [Open on Mobbin](https://mobbin.com/sites/sections/17a1fab5-defb-422a-ab75-d4e8adc00025) |
+| 4 | Eventbrite | "Event schedule": the sessions in order, each with its times, its title and who leads it. | A schedule is scanned in order at a glance. | Each moment's name as a title, with one line on what it is. | [Open on Mobbin](https://mobbin.com/sites/sections/940fe929-6490-41f6-9f8b-4e3573b86fbf) |
+| 5 | Figma | An event on a bold blue field: When, Where and the Agenda in order (check-in, partner welcome, networking, goodbye), in white type. | A whole programme sits on one field of colour and reads as one block. | The week on the page's one orange field, with ink type. | [Open on Mobbin](https://mobbin.com/sites/sections/880f8522-85a2-4c7d-bf0f-f3b03bcf5594) |
+| 6 | Joby Aviation | "Be there in minutes.": a full blue field, a list of routes (JFK to Manhattan, DXB to Palm Jumeirah) and one thin route line drawn across a map. | A bold field carries the offer, with type and a thin line drawn on it. | The bracket over the week as one thin ink line on the field. | [Open on Mobbin](https://mobbin.com/sites/sections/c0ccdeed-d21d-46be-adf1-1a5cf4561265) |
+
+**What makes them good**
+
+- **The span named once** (KOBU's dates beside the retreat's name).
+- **Time told in order** (KOBU's day, Eventbrite's schedule, Figma's agenda).
+- **Honest about being a sample** (Grail: "No promises").
+- **One bold field carries the whole offer** (Figma, Joby).
+
+**The design: One span, its end fixed.** The page's one orange field: a rounded panel in the sunrise, gold at the top to tangerine at the foot, with ink type and an ink focus ring. "A week in Malaysia, or we come to you." over one line from the programme's own overview: for universities and institutions outside Malaysia, bring your group to Malaysia's Islamic finance industry for about six days, or bring our experts to yours. "Plan a study visit" (an outline button) opens the contact form with a study visit chosen. Then the week as one span of time: a thin ink bracket across it, "About six days in Malaysia, in an order we set with your group"; under it, set straight on the field as type and unnumbered, the three parts of the deck's sample week, each with the outcome it serves (knowledge-sharing sessions, meet practitioners and regulators; bank and university visits, see Islamic banks and universities at work; a strategy workshop, leave with a strategy for your institution); and at the bracket's far end, on the one white card, the only fixed point: certificates, at the end of the visit. Under a hairline, the other direction at title size L: "Or we come to you. Our experts travel to your country and teach your group there.", with a link to University & industry engagement. From 1024 to 1199px the four stay in a row with smaller titles; below 1024px the week reads down and the bracket turns to run down its left side. The moment: the bracket draws itself across the week to the certificates; nothing waits to be seen.
+
+| Part of the design | From |
+|---|---|
+| The week's length named once, over all of it | KOBU (retreat) |
+| The parts of the week, each a title and what it gives | KOBU (experience), Eventbrite |
+| Framed as a sample, without numbers | Grail |
+| One bold field for the whole week, a thin line drawn on it | Figma, Joby Aviation |
+
+**How it fits the page:** The page's bold moment and its one orange field; the sections either side are white and quiet. Not the home page's sun's path, About's timeline or Expertise's three hops: no line runs through the days; the bracket spans them.
+
+**To confirm with Masryef:**
+
+- Bank and university visits are shown as one part of the week, as the plan words them (docs/10, 4.5); the deck lists them apart.
+- Partner banks and universities are named only when confirmed.
+
+**Before the review:** in the first build the line drawings floated at different heights, the numbers were hidden on phones (so the order was lost there), and at 1024px the five broke into three and two. The drawings now sit at the top of each card, the numbers show at every width, the five stay in a row from 1024px, and the bracket was added to name the week's length.
+
+
+**Design critique** (the same review as section 4)
+
+- Works: one orange field, not next to another; ink type passes on it everywhere (11.1:1 at the gold top, 6.4:1 at the tangerine foot); the lede is honest that the week is a sample and names no partners; the "About six days" bracket; not the home page's sun's path, About's timeline or Expertise's arcs.
+- Major: text was hidden while on screen: the cards started at no opacity and waited for the scroll, against "text is never hidden waiting for a scroll".
+- Major: the keyboard focus ring, tangerine, disappeared on the field (1.0 to 1.7:1).
+- Major: numbering the cards 01 to 05 under "About six days" presented a fixed day plan the lede denies, and read as days one to five.
+- Major: "Or we come to you", one of the section's two directions, was a 16px line at the foot.
+- Major: five white cards with shadows and stock line drawings looked like a software feature row, looked clickable, and their titles stepped down the cards.
+- Minor: two lines invented detail ("How Malaysia teaches it", "Islamic finance as it runs, day to day") while the programme's own outcomes went unused; "run the programme in your own country" stretched the data (bank visits cannot travel); below 1024px the bracket ran across a list that runs down; the bracket's lines were faint (50% ink); "Plan a study visit" did not tell the form what it was for; a span of days on an orange panel with a white card can recall Expertise's Fast-Track field.
+- Strongest suggestion: rebuild the inside of the field as one span of time with only its end fixed, the bracket drawing between, the middle unnumbered, and "or we come to you" in the heading.
+
+**What changed after it**
+
+- The heading carries both directions, "A week in Malaysia, or we come to you.", and the second direction has its own row at title size L: "Our experts travel to your country and teach your group there."
+- The week is one span: the bracket names its length and says the order is set with each group; the three parts are unnumbered type on the field, each with an outcome from the programme's data; the certificates, the one fixed point, end it on the one white card. No shadows, no line drawings, and the titles line up.
+- The moment is the bracket drawing itself across the week; all text shows from the start.
+- The focus ring is ink on the field; the bracket's lines are 70% ink and run down the left side below 1024px.
+- "Plan a study visit" opens the form with a study visit chosen.
+
 ---
 
 ## 6 · In their words
@@ -367,6 +502,39 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - The words are the section; nothing competes with them.
 - Not a carousel of testimonial cards, and nothing that looks like a review site.
 - Honest about being one voice.
+
+**The references**
+
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Wise | "Internship programs": an intern's quote in a navy block over the intern's photo ("Being an intern at Wise has been an unforgettable experience…", Jasleen, Wise Intern 2021), beside what the internships are and "Read Jasleen's full story". | The intern's own words are the proof for the programme, set right beside it. | The intern's words, with an individual's way in beside them. | [Open on Mobbin](https://mobbin.com/sites/sections/4c293de0-117f-4ff5-b7bf-61e2e5dfd450) |
+| 2 | Metalab | One framed portrait with the quote in a black caption block under it ("I learned a huge amount about world-class product process…") and the name small. | One person, one quote, nothing else. | One voice, and nothing that competes with it. | [Open on Mobbin](https://mobbin.com/sites/sections/91130669-7c3f-4682-a522-c2c757bffa11) |
+| 3 | Glide | A dark rounded panel: a small round photo, the quote in large type, the name and role small under it. | The quote is large and the name small: the words lead. | The first sentence set large, the name small under the words. | [Open on Mobbin](https://mobbin.com/sites/sections/46bdb417-862a-4d11-a520-cf3b62457326) |
+| 4 | Steep | A customer's logo, then the quote in a large serif italic and the name and role in small grey type, on white. | The quote alone on white, at a size meant to be read. | The words on white, with room round them. | [Open on Mobbin](https://mobbin.com/sites/sections/0c2b53c7-4f79-43e1-bea1-7704507fecc6) |
+| 5 | Circle | A quote on a bold blue rounded field, a pink quotation mark above it and the customer's name below. | A whole section is given to one quote. | One quote as the section, without the field (the orange field is the section before). | [Open on Mobbin](https://mobbin.com/sites/sections/8cf23b3d-17b3-43b9-a9b0-0f05d04804f5) |
+| 6 | Ramp | A customer's words on a grey panel beside a photo with the customer's logo; the name and role in small type. | The customer's own words carry the point, with nothing added. | Nothing added to the words; the phrase that says what learning here is like is marked. | [Open on Mobbin](https://mobbin.com/sites/sections/69618a14-bae5-43a7-8997-884965f58cc5) |
+
+**What makes them good**
+
+- **One voice, set to be read** (Metalab, Glide, Steep, Circle).
+- **The words beside the offer they prove** (Wise).
+- **The person named small, under the words** (Glide, Steep, Ramp).
+
+**The design: One voice, its point marked.** The section's heading stays small, "In an intern's words", so the words lead. Today's intern story from masryef.com, word for word: its first sentence large, "Being an intern at Masryef felt less like work and more like a hands-on crash course in Islamic Finance (with an all-star support system).", its opening quote mark hung in the margin and "hands-on crash course in Islamic Finance" on a sunrise mark; the rest at lede size in slate; then the name, Hanaa' Daud, and the role, intern at Masryef. Beside it, quiet, on a hairline: "Starting out yourself?" The Micro‑Credential is for bachelor's and MBA students, and people with no Islamic finance background, about 3 days or as agreed, with a Masryef Academy certificate of completion; a link opens it. Under both: "One voice so far. Stories from programme participants will be added as they come in." Below 1024px the way in sits under the words. The moment: the mark draws under the phrase once, as the words arrive.
+
+| Part of the design | From |
+|---|---|
+| One voice as the whole section, on white | Metalab, Steep, Circle |
+| The words large, the name small | Glide |
+| An individual's way in beside the intern's words | Wise |
+| Nothing added to the words; one phrase marked | Ramp (the words carry the point) |
+
+**How it fits the page:** After the orange field, the quietest section: white, one voice, one mark in the sunrise. It answers what learning here is like in a learner's words, and gives individuals, the one learner the tickets serve with a single programme, their way in.
+
+**To confirm with Masryef:**
+
+- That the intern's story can move here from the About page, as the plan proposes (docs/10, 6.5), and that Hanaa' Daud agrees.
+- Participants' stories, when Masryef has them.
 
 ---
 
@@ -393,3 +561,37 @@ The Mobbin images are third-party, so they are not committed; every reference ke
 - Not About's orange tile with three routes, Expertise's centred sentence with product chips, or Who we serve's dome.
 - It works without JavaScript.
 - One primary action: Let's talk.
+
+**The references**
+
+| # | Site | What it shows | What makes it good | We take | Link |
+|---|---|---|---|---|---|
+| 1 | Büro | "Brief Adriano on what you need": a numbered brief on hairlines, 01 to 08 (what you need, from Website to Front-End Development; budget; company; name; email; details; delivery date; where you heard of them), then "Send Request". | The enquiry is a brief whose options are the studio's own offer, so filling it in starts the conversation. | The close as a numbered brief on hairlines, its options the Academy's own. | [Open on Mobbin](https://mobbin.com/sites/sections/02b4f59f-4535-4b13-8139-43a63c310be5) |
+| 2 | Ploy | "See Ploy in action": the first step of a form in a card, "Which best describes you?" (1 of 4), with five options from Marketing / Growth to Something else. | The form starts with who you are. | The brief starts with who it is for. | [Open on Mobbin](https://mobbin.com/sites/sections/a2d5e64d-e57e-4908-83aa-6eabf7b440a1) |
+| 3 | Dovetail | A sales form: "What are you interested in?", "How many seats are you interested in?", "What would you like to discuss?", with help beside the questions. | Each question is one the team needs to plan. | "What interests you?" and, for a group, "How many people?". | [Open on Mobbin](https://mobbin.com/sites/sections/71da4d48-2730-4c29-bb28-a8a79672d74e) |
+| 4 | Savor | "Send us a message if you'd like to join our newsletter, sample our delicious butter, partner with us or make an inquiry.", a short form with "I am a…", and the email and address at the side. | The email sits beside the form as the quieter way. | "Prefer to write? info@masryef.com" beside the brief. | [Open on Mobbin](https://mobbin.com/sites/sections/ae1f5fe6-9420-45e4-b097-64ae2aa8c06e) |
+| 5 | Serus | "We're here to advise": the team's faces over the title, and "Tell us a bit about your team and we'll get back to you as soon as possible." | You know who will reply before you write. | Who replies: the Academy team, led by its director. | [Open on Mobbin](https://mobbin.com/sites/sections/137fcd2e-439f-4b16-8991-b6a3ce71e4e3) |
+| 6 | Calendly | "Let's chat": a form card beside "Tell us about your business and what you need. We'll connect you with a Calendly expert…". | It says what happens after you send. | "Opens our contact form with your answers in it", by Let's talk. | [Open on Mobbin](https://mobbin.com/sites/sections/2d49c710-42b8-43bf-b8e7-ac634913b5c8) |
+
+**What makes them good**
+
+- **The enquiry as a brief** (Büro), **starting with who you are** (Ploy), asking only what the team needs to plan (Dovetail).
+- **Who replies, and what happens next** (Serus, Calendly).
+- **The quieter way beside it** (Savor's email).
+
+**The design: A brief, already started.** "Start with who's learning." over one line: tell us who it's for and what interests you; the Academy team, led by Noor Maliana Mansor, plans the programme with you; fees are on request. Under it, the quieter way: "Prefer to write? info@masryef.com". On the right, on sand, the form box's tint, a brief in numbered questions on hairlines: 01 Who is it for? (A university, An institution or company, An individual), already answered with the hero's choice and underlined in the sunrise, the hero's own mark; 02 What interests you? (Micro‑Credential, Masterclass, Elective course, Study visit or expert visit, Internship); 03 How many people? (optional, and gone when it is for an individual). Then Let's talk, which opens the contact form on the home page with the brief written into its About line ("Masryef Academy · Masterclass · for an institution or company, 25 people"), and a line saying so. It is a real form, so it works without JavaScript; the home page's script reads the answers (src/scripts/home.js). The moment: as the brief comes into view, the sun rises once inside Let's talk, the page's one action, the way it rises there on hover, and sets again.
+
+| Part of the design | From |
+|---|---|
+| A numbered brief on hairlines, its options the Academy's own | Büro |
+| The first question is who it is for | Ploy |
+| What interests you, and how many | Dovetail |
+| Who replies, and what happens next | Serus, Calendly |
+| The email beside the form | Savor |
+
+**How it fits the page:** The hero asked "Who's learning?"; the close starts with the same question, already answered, so the page ends where it began. On sand, white around it, the page's one primary action at its foot. Not About's orange tile, Expertise's centred sentence with chips or Who we serve's dome.
+
+**To confirm with Masryef:**
+
+- Internships on the Academy path of the form, as the plan lists them (docs/10, section 7).
+- No reply time is promised until Masryef sets one (docs/10, section 9).

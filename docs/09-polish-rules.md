@@ -23,6 +23,7 @@ One family, Inter Tight. Two weights: 400 for reading, 500 for everything else. 
 - Headings were 60px; they are now 48px, which is where Stripe and most of the references sit (32px to 48px).
 - No small label above a heading. The heading carries the section.
 - Numbers (01, 02) only where the order matters: the six steps of How we work.
+- One named exception to "one Heading per section": the Academy's trainers (docs/15, section 4), whose four names are set at Heading size but lighter (weight 400), because the names are that section's focal point. Not to be copied elsewhere.
 
 ## Spacing
 

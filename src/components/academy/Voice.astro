@@ -1,0 +1,191 @@
+---
+/* In their words (docs/15, section 6): one learner's own words, and nothing that competes with
+   them. Today's intern story from the About page of masryef.com, word for word: its first sentence
+   set large, the rest at lede size under it, the way Metalab and Glide let one quote be the whole
+   section; the phrase that says what learning here is like ("a hands-on crash course in Islamic
+   Finance") carries a sunrise mark. The section's heading stays small, so the words lead. It is
+   honest about being one voice (a note that participants' stories are added as they come in), and
+   beside it, as Wise sets its intern's words next to its internship programmes, an individual's way
+   in: the Micro-Credential, the programme for people new to Islamic finance.
+   The moment: the mark draws under the phrase once, as the words arrive. */
+import { internStory, academyProgrammeBy, forLine } from '../../data/academy';
+
+const s = internStory;
+const [before, after] = s.lead.split(s.mark);
+const micro = academyProgrammeBy('micro-credential');
+/* hyphenated words do not break at the hyphen (U+2011) */
+const keep = (t: string) => t.replace(/(\w)-(\w)/g, '$1‑$2');
+const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+---
+
+<section class="asec voice" aria-labelledby="voice-title" data-voice>
+  <div class="container">
+    <div class="voice__grid">
+      <figure class="voice__fig">
+        <h2 class="voice__k" id="voice-title">In an intern’s words</h2>
+        <blockquote class="voice__quote">
+          <p class="voice__lead">
+            “{keep(before)}<mark class="voice__mark">{keep(s.mark)}</mark>{keep(after)}
+          </p>
+          <p class="voice__rest">{s.rest}”</p>
+        </blockquote>
+        <figcaption class="voice__who">
+          <span class="voice__name">{s.name}</span>
+          <span class="voice__role">{s.role} at Masryef</span>
+        </figcaption>
+      </figure>
+
+      <aside class="voice__way" aria-labelledby="voice-way">
+        <h3 class="voice__way-k" id="voice-way">Starting out yourself?</h3>
+        <p class="voice__way-t">
+          The {micro.short} is {forLine(micro).replace(/^For/, 'for').replace(/\.$/, '')}: {lower(micro.lengthFull)}, with
+          {' '}{lower(micro.leaveWith)}.
+        </p>
+        <a class="alink" href={`/academy/${micro.slug}/`}>
+          See the {micro.short}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6"></path>
+          </svg>
+        </a>
+      </aside>
+    </div>
+    <p class="voice__note">One voice so far. Stories from programme participants will be added as they come in.</p>
+  </div>
+</section>
+
+<style>
+  .voice__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: end;
+    gap: var(--sp-48) var(--sp-64);
+  }
+  .voice__fig {
+    margin: 0;
+  }
+  /* the heading stays small, so the words lead */
+  .voice__k {
+    margin: 0 0 var(--sp-24);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .voice__quote {
+    margin: 0;
+  }
+  /* the first sentence, large; its opening mark hangs in the margin so the words keep the edge */
+  .voice__lead {
+    max-width: 820px;
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-indent: -0.42em;
+    text-wrap: pretty;
+  }
+  /* the phrase that says what learning here is like, on a sunrise mark */
+  .voice__mark {
+    padding: 0 0.04em;
+    background-color: transparent;
+    background-image: var(--sunrise);
+    background-repeat: no-repeat;
+    background-position: 0 92%;
+    background-size: 100% 0.3em;
+    color: inherit;
+    transition: background-size var(--t-draw) var(--ease-draw);
+  }
+  .voice__rest {
+    max-width: 680px;
+    margin-top: var(--sp-24);
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .voice__who {
+    display: grid;
+    gap: var(--sp-4);
+    margin-top: var(--sp-32);
+  }
+  .voice__name {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+  }
+  .voice__role {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+  }
+
+  /* an individual's way in, beside the words, quiet */
+  .voice__way {
+    padding-top: var(--sp-24);
+    border-top: 1px solid var(--hairline-strong);
+  }
+  .voice__way-k {
+    margin: 0;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .voice__way-t {
+    margin-top: var(--sp-8);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .voice__way .alink {
+    margin-top: var(--sp-8);
+  }
+  .voice__note {
+    margin-top: var(--sp-48);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+  }
+
+  /* the moment: the mark draws under the phrase once */
+  .voice.is-armed .voice__mark {
+    background-size: 0% 0.3em;
+  }
+  .voice.is-armed.is-in .voice__mark {
+    background-size: 100% 0.3em;
+  }
+
+  @media (max-width: 1023px) {
+    .voice__grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .voice__way {
+      max-width: 560px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .voice__mark {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-voice]');
+  const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const quote = root?.querySelector<HTMLElement>('.voice__lead');
+  if (root && quote && !still && 'IntersectionObserver' in window && quote.getBoundingClientRect().top > innerHeight * 0.85) {
+    root.classList.add('is-armed');
+    const io = new IntersectionObserver(
+      (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        requestAnimationFrame(() => root.classList.add('is-in'));
+      },
+      { threshold: 0.6 },
+    );
+    io.observe(quote);
+  }
+</script>

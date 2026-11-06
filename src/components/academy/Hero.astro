@@ -607,6 +607,16 @@ const css = audiences
       const input = e.target as HTMLInputElement;
       const answer = form.querySelector<HTMLElement>(`.answer[data-for='${input.value}']`);
       if (answer?.dataset.say) live.textContent = answer.dataset.say;
+      carry();
     });
+    /* Let's talk carries the choice to the contact form, as the close's brief does
+       (src/scripts/home.js reads ?who= on the Academy path) */
+    const WHO: Record<string, string> = { universities: 'university', institutions: 'institution', individuals: 'individual' };
+    const talk = document.querySelector<HTMLAnchorElement>('#ahero a[href^="/?path=academy"]');
+    const carry = () => {
+      const chosen = form.querySelector<HTMLInputElement>("input[name='who']:checked")?.value;
+      if (talk && chosen && WHO[chosen]) talk.href = `/?path=academy&who=${WHO[chosen]}#contact`;
+    };
+    carry();
   }
 </script>

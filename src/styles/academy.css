@@ -10,6 +10,12 @@
   color: var(--ink);
 }
 
+/* the section that holds the page's orange field: the field brings its own room, so less around it */
+.asec--field {
+  padding-top: var(--sp-48);
+  padding-bottom: var(--sp-48);
+}
+
 .ahead {
   max-width: 720px;
   margin-bottom: var(--head-to-content);
