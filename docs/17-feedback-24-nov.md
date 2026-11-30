@@ -302,3 +302,26 @@ Masryef asked: "Should we add gallery here? To update our event update?" Our ans
 - Reduced motion: removed and new sections show their final state.
 - Colour share per page (1.9), before and after, in the PR description.
 - Keyboard: the home audience panels still open with Enter/Space; the doors are no longer in the tab order (they are not links).
+
+---
+
+## 9. Round 2: Masryef's answers to the open questions
+
+The questions in section 7 went to Masryef as a short list (Google Doc, "Masryef – Pertanyaan konfirmasi feedback 24 Nov"). Their answers, how we read them, and what changed:
+
+| # | Question | Answer | What changed |
+|---|---|---|---|
+| 1 | FAOM link: fintechmalaysia.org? | Yes | Nothing; the link stays. |
+| 2 | The circled "40+ Malaysian financial institutions" | Remove | The 40+ tile is gone from Impact; client retention spans the two columns under clients and products. The FAQ "track record" answer no longer gives a number. |
+| 3 | Should Expertise split System Development out and add fund management, as on the home page? | Yes | `site.ts` services: Product & System Development becomes **Product Development** and **System Development**; **Fund Development** and **Asset Management** are added (seven services, seven service pages). Expertise ("Seven services, from the first idea to a fund that stays compliant.") shows them in two halves, one above the other: Business Savvy (strategy, product, system, fund development) and Shariah Ready (endorsement, review and audit, asset management). Footers, About, sector data and the sample article follow the new addresses. |
+| 4 | Take down the firsts' pages and the footer link? Is the word "first" still fine? | Yes; the word is fine, the lists of firsts are not | `/expertise/firsts/` and its eleven pages are gone, with the footer link and the service pages' "Related firsts". The Insights hero no longer counts them ("many first-of-their-kind products"). Academy's list of firsts stays as text, without links, until Academy is reviewed in mid-December. Sentences such as "many of them the first of their kind" stay. The one sentence that named two specific firsts (Who we serve, fintech: "We did it first for commission-based and revenue-based financing") now reads "…help build it into products such as commission-based and revenue-based financing", since it repeated the list Masryef wants out. The Insights page description no longer counts the firsts either. Old addresses of the removed pages redirect (`public/_redirects`). |
+| 5 | Keep the sector pages? | Take them down unless they matter for search | They do not matter yet (grey wireframes with "to write" and "to confirm", on a site not yet at masryef.com), so the six pages are gone. Every link to them now opens Who we serve on that sector's "Sound familiar?" tab: `/who-we-serve/?sector=funds#familiar` (footer, Insights library, service pages); the hero's names jump there in place. They can come back as real pages if search needs them later. |
+| 6 | The struck Regulators column | Remove the whole table; the service is mostly the same for every client | Already done in round 1. The per-sector regulator lists went with the sector pages, and the sectors' unused `services`, `firsts` and `regulators` fields were dropped from `site.ts`. |
+| 7 | The Review & Audit ticks for fintech and digital assets | Same as above | Kept as done in round 1. |
+| 8 | "Over 50 years", "five decades" and the Shariah audit claims in the FAQ | Remove | FAQ "What makes Masryef different" and About's story and leaders no longer give years; the FAQ on regulatory compliance keeps the framework and the standards and drops the audit functions, fatwa procedures and quarterly reports. |
+| 9 | The Why heading | "Which heading?" | Answered: the heading of the home page's "Why Masryef" section, which read "Islamic finance should be dynamic, smart, and built for the future." and now reads "Islamic finance that's dynamic, smart, and built for the future." |
+| 10 | Title case on the About heading too? | Yes | About's hero and page title read "Business Savvy, Shariah Ready."; the Expertise halves use the same case. |
+| 11 | Check the new copy | Listed the cards as "Fund Development", "Asset Management", "System Development" | The home page's wide Fund & Asset Management tile becomes two tiles, **Fund Development** (a fund structure sheet, on peach) and **Asset Management** (the screening sheet, on light blue); the bento is now three rows of three. The three fund FAQ answers and the System Providers sector stay as written. |
+| 12 | Event photos for an Insights gallery | Yes, they will send them | Nothing yet; the gallery is built when the photos arrive (section 6). |
+
+Still open from round 1: the light blue share on About, Who we serve and Insights (section 1.9), a decision for the designer.

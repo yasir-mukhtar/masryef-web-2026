@@ -14,14 +14,13 @@ export type Service = {
   name: string;
   short: string;
   /** when in a product's life you need it (Expertise page, docs/13), and which half of
-      "Business savvy, Shariah ready" it belongs to */
+      "Business Savvy, Shariah Ready" it belongs to */
   stage: string;
   side: 'business' | 'shariah';
   intro: string;
   forWho: string;
   gets: string[];
   steps: string[];
-  firsts: string[];
   sectors: string[];
   faq: string[];
 };
@@ -41,7 +40,6 @@ export const services: Service[] = [
       'Ongoing support after certification',
     ],
     steps: ['Send your product and documents', 'Shariah review', 'Questions and fixes', 'Endorsement and certificate', 'Support after launch'],
-    firsts: ['paywatch-ewa', 'split-bnpl', 'p2p-crowdfunding'],
     sectors: ['fintech', 'banks', 'financing-ar-rahnu'],
     faq: ['Is Masryef registered with any regulators or industry bodies?', 'How do you ensure regulatory compliance in Malaysia?'],
   },
@@ -55,23 +53,60 @@ export const services: Service[] = [
     forWho: 'Founders and institutions planning a new Islamic finance business or entering a new market.',
     gets: ['Business model roadmap', 'Governance and compliance alignment', 'Board-level advice', 'Regulatory and market entry'],
     steps: ['Workshop on the idea', 'Business model and roadmap', 'Governance set-up', 'Regulatory route', 'Hand-over to product build'],
-    firsts: ['islamic-digital-bank', 'crevistone-private-credit'],
     sectors: ['banks', 'funds', 'system-providers'],
     faq: ['What makes Masryef different from other Shariah advisors?', 'Does Masryef work on global Islamic finance projects?'],
   },
   {
-    slug: 'product-system-development',
-    name: 'Product & System Development',
-    short: 'Shariah structuring, workflows, systems and the contracts behind them.',
+    slug: 'product-development',
+    name: 'Product Development',
+    short: 'Islamic finance products structured for scale, from the contract to the documents.',
     stage: 'While you build it',
     side: 'business',
-    intro: 'We design the product and help build the system that runs it, so Shariah compliance is part of how it works, not a document on the side.',
+    intro: 'We design the product with you: its Shariah structure, the contracts behind it and the documents your regulator and customers will read.',
     forWho: 'Teams building a new Islamic finance product or adapting a conventional one.',
-    gets: ['Shariah product structuring', 'Workflow and system development', 'System integration', 'Contracts, term sheets and transaction guides'],
-    steps: ['Product brief', 'Shariah structure', 'Workflow and system design', 'Contracts and documents', 'Endorsement'],
-    firsts: ['choco-up-rbf', 'lyte-commission', 'ieo-platform'],
-    sectors: ['fintech', 'digital-assets', 'system-providers'],
-    faq: ['Does Masryef only provide advisory, or also implementation?', 'How does Masryef support product development?'],
+    gets: ['Shariah product structuring', 'Contract design', 'Term sheets and transaction guides', 'Product documentation'],
+    steps: ['Product brief', 'Shariah structure', 'Contracts', 'Documents', 'Endorsement'],
+    sectors: ['fintech', 'digital-assets', 'banks'],
+    faq: ['How does Masryef support product development?', 'Does Masryef only provide advisory, or also implementation?'],
+  },
+  {
+    slug: 'system-development',
+    name: 'System Development',
+    short: 'Shariah rules built into your systems, workflows and integrations.',
+    stage: 'While you build it',
+    side: 'business',
+    intro: 'We help build the system that runs the product, so Shariah compliance is part of how it works, not a document on the side.',
+    forWho: 'Institutions, fintechs and system providers whose software has to run Islamic finance products.',
+    gets: ['Workflow design', 'System development', 'System integration', 'Shariah rules and checks inside the system'],
+    steps: ['Process review', 'Workflow design', 'Rules in the system', 'Testing with the product', 'Go-live check'],
+    sectors: ['system-providers', 'fintech', 'digital-assets'],
+    faq: ['Does Masryef only provide advisory, or also implementation?', 'Can Masryef support digital transformation in Islamic finance?'],
+  },
+  {
+    slug: 'fund-development',
+    name: 'Fund Development',
+    short: 'Shariah structuring for new Islamic funds, from the fund’s model to its endorsement.',
+    stage: 'When you set up a fund',
+    side: 'business',
+    intro: 'We shape a new fund with you: its model, its Shariah rules and the documents investors read, so it is ready for endorsement before the first investment.',
+    forWho: 'Fund and asset managers launching an Islamic fund, private credit or private equity vehicle.',
+    gets: ['Fund model and Shariah structure', 'Fund documents and prospectus review', 'Shariah adviser appointment', 'Endorsement for launch'],
+    steps: ['Fund brief', 'Shariah structure', 'Documents', 'Endorsement', 'Launch'],
+    sectors: ['funds'],
+    faq: ['Does Masryef advise Islamic funds and asset managers?', 'Can Masryef act as the Shariah adviser for a fund in Malaysia or Labuan?'],
+  },
+  {
+    slug: 'asset-management',
+    name: 'Asset Management',
+    short: 'Shariah screening and ongoing review for Islamic funds and portfolios.',
+    stage: 'While the fund invests',
+    side: 'shariah',
+    intro: 'We screen what a fund or portfolio holds against Shariah criteria, keep screening it while it is held, and guide the purification of any income outside the rules.',
+    forWho: 'Fund and asset managers running Islamic funds, mandates or portfolios.',
+    gets: ['Shariah compliance screening', 'Ongoing portfolio review', 'Purification guidance', 'Reports for investors'],
+    steps: ['Screening criteria', 'Initial screening', 'Ongoing review', 'Purification', 'Report'],
+    sectors: ['funds'],
+    faq: ['Do you provide Shariah screening for funds and portfolios?', 'Does Masryef advise Islamic funds and asset managers?'],
   },
   {
     slug: 'shariah-review-audit',
@@ -83,7 +118,6 @@ export const services: Service[] = [
     forWho: 'Live products and institutions that need independent Shariah review or audit.',
     gets: ['Independent Shariah review', 'Shariah audit', 'Help applying the guidelines in daily operations'],
     steps: ['Scope and sample', 'Review or audit', 'Findings', 'Fixes and follow-up', 'Report'],
-    firsts: ['asset-based-p2p'],
     sectors: ['banks', 'funds', 'fintech', 'digital-assets'],
     faq: ['Does Masryef provide Shariah audit services?'],
   },
@@ -101,9 +135,6 @@ export type Sector = {
   forYou: string;
   includes: string;
   challenges: string[];
-  services: string[];
-  firsts: string[];
-  regulators: string[];
 };
 
 export const sectors: Sector[] = [
@@ -113,9 +144,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you run an Islamic bank, an Islamic window, a digital bank or a takaful business.',
     includes: 'Islamic banks and windows, digital banks, takaful',
     challenges: ['New digital products on old approvals', 'Governance that satisfies the central bank', 'Independent Shariah review'],
-    services: ['strategy', 'shariah-review-audit', 'shariah-endorsement'],
-    firsts: ['islamic-digital-bank'],
-    regulators: ['Securities Commission Malaysia', 'Bank Negara Malaysia (framework we work under)'],
   },
   {
     slug: 'funds',
@@ -123,9 +151,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you manage funds, private credit or private equity.',
     includes: 'Fund and asset managers, private credit, private equity',
     challenges: ['Screening and structuring investments', 'Fund documents that pass review', 'Ongoing compliance for investors'],
-    services: ['shariah-endorsement', 'shariah-review-audit', 'strategy'],
-    firsts: ['crevistone-private-credit', 'azimuth-pe-secondary'],
-    regulators: ['Securities Commission Malaysia', 'Labuan FSA'],
   },
   {
     slug: 'fintech',
@@ -133,9 +158,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you build P2P, crowdfunding, BNPL, EWA, e-wallets, payments or embedded finance.',
     includes: 'P2P, crowdfunding, BNPL, EWA, e-wallets, payments, embedded finance, robo-advisers',
     challenges: ['Structures nobody has approved before', 'Launching fast without cutting corners', 'Regulators and users who need proof'],
-    services: ['product-system-development', 'shariah-endorsement', 'strategy', 'shariah-review-audit'],
-    firsts: ['paywatch-ewa', 'split-bnpl', 'lyte-commission', 'choco-up-rbf', 'p2p-crowdfunding'],
-    regulators: ['Securities Commission Malaysia'],
   },
   {
     slug: 'digital-assets',
@@ -143,9 +165,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you run an exchange, an IEO platform or tokenise real-world assets.',
     includes: 'Exchanges, IEO platforms, tokenised real-world assets',
     challenges: ['Deciding which tokens are permissible', 'New asset classes with no precedent', 'Disclosure for Muslim investors'],
-    services: ['product-system-development', 'shariah-endorsement', 'shariah-review-audit'],
-    firsts: ['tokenised-art', 'ieo-platform'],
-    regulators: ['Securities Commission Malaysia'],
   },
   {
     slug: 'financing-ar-rahnu',
@@ -153,9 +172,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you are a credit company, money lender, Ar-Rahnu operator or cooperative.',
     includes: 'Credit companies, money lenders, Ar-Rahnu operators, cooperatives (SKM)',
     challenges: ['A certificate without a long engagement', 'Standard products, small teams', 'Cooperative rules (SKM)'],
-    services: ['shariah-endorsement', 'shariah-review-audit'],
-    firsts: [],
-    regulators: ['Suruhanjaya Koperasi Malaysia (SKM)'],
   },
   {
     slug: 'system-providers',
@@ -163,9 +179,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you build core-banking, payment or other software that Islamic financial institutions run on.',
     includes: 'Core-banking vendors, payment and software providers, system integrators',
     challenges: ['Making software Shariah-ready for clients', 'Shariah rules that live inside the system', 'Explaining compliance to buyers'],
-    services: ['product-system-development', 'strategy'],
-    firsts: [],
-    regulators: [],
   },
 ];
 
@@ -174,14 +187,14 @@ export type First = { slug: string; title: string; client: string; market: strin
 
 export const firsts: First[] = [
   { slug: 'crevistone-private-credit', title: 'First Shariah-compliant private credit fund', client: 'Crevistone International', market: 'Market to confirm', sector: 'funds', services: ['strategy', 'shariah-endorsement'] },
-  { slug: 'choco-up-rbf', title: 'First Shariah-compliant revenue-based financing', client: 'Choco Up', market: 'Market to confirm', sector: 'fintech', services: ['product-system-development', 'shariah-endorsement'] },
-  { slug: 'lyte-commission', title: 'First Shariah-compliant commission-based financing', client: 'Lyte', market: 'Market to confirm', sector: 'fintech', services: ['product-system-development', 'shariah-endorsement'] },
+  { slug: 'choco-up-rbf', title: 'First Shariah-compliant revenue-based financing', client: 'Choco Up', market: 'Market to confirm', sector: 'fintech', services: ['product-development', 'shariah-endorsement'] },
+  { slug: 'lyte-commission', title: 'First Shariah-compliant commission-based financing', client: 'Lyte', market: 'Market to confirm', sector: 'fintech', services: ['product-development', 'shariah-endorsement'] },
   { slug: 'paywatch-ewa', title: 'First Islamic earned wage access (EWA) platform', client: 'Paywatch', market: 'Market to confirm', sector: 'fintech', services: ['shariah-endorsement'] },
   { slug: 'split-bnpl', title: 'First Shariah-compliant BNPL operator', client: 'Split', market: 'Market to confirm', sector: 'fintech', services: ['shariah-endorsement'] },
   { slug: 'azimuth-pe-secondary', title: 'First Shariah-compliant private equity secondary market', client: 'Azimuth Global Partners', market: 'Market to confirm', sector: 'funds', services: ['strategy', 'shariah-endorsement'] },
-  { slug: 'tokenised-art', title: 'First Shariah-compliant tokenised share on art and antique assets', client: 'Client to confirm', market: 'World', sector: 'digital-assets', services: ['product-system-development'] },
+  { slug: 'tokenised-art', title: 'First Shariah-compliant tokenised share on art and antique assets', client: 'Client to confirm', market: 'World', sector: 'digital-assets', services: ['product-development'] },
   { slug: 'p2p-crowdfunding', title: 'First regulated Shariah-compliant P2P crowdfunding platform', client: 'Client to confirm', market: 'World', sector: 'fintech', services: ['shariah-endorsement'] },
-  { slug: 'ieo-platform', title: 'First Shariah-compliant Initial Exchange Offering (IEO) platform', client: 'Client to confirm', market: 'Malaysia', sector: 'digital-assets', services: ['product-system-development'] },
+  { slug: 'ieo-platform', title: 'First Shariah-compliant Initial Exchange Offering (IEO) platform', client: 'Client to confirm', market: 'Malaysia', sector: 'digital-assets', services: ['product-development'] },
   { slug: 'asset-based-p2p', title: 'First asset-based P2P financing platform', client: 'Client to confirm', market: 'Malaysia', sector: 'fintech', services: ['shariah-review-audit'] },
   { slug: 'islamic-digital-bank', title: 'First Islamic digital bank', client: 'Client to confirm', market: 'Malaysia', sector: 'banks', services: ['strategy'] },
 ];

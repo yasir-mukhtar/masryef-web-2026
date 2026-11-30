@@ -49,6 +49,20 @@ function hero() {
     light(i);
     if (pass) document.dispatchEvent(new CustomEvent('serve:sector', { detail: slugs[i] }));
   };
+  /* clicking a name (or its group) takes the visitor down to "Sound familiar?" with that sector
+     chosen, without reloading the page; without the script the link does the same with a reload */
+  const go = (e, i) => {
+    const target = document.getElementById('familiar');
+    if (!target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab or window stays a link
+    e.preventDefault();
+    choose(i, false);
+    document.dispatchEvent(new CustomEvent('serve:sector', { detail: { slug: slugs[i], chosen: true } }));
+    history.replaceState(null, '', `?sector=${slugs[i]}#familiar`);
+    target.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+    /* focus follows the visitor down: to the chosen sector's tab, or the section without the script's tabs */
+    const tab = target.querySelector('[role="tab"][aria-selected="true"]');
+    (tab && !tab.closest('[hidden]') ? tab : target).focus({ preventScroll: true });
+  };
   const rest = (el, i) => {
     el.addEventListener('pointerenter', () => {
       clearTimeout(intent);
@@ -59,7 +73,9 @@ function hero() {
   names.forEach((n, i) => {
     rest(n, i);
     n.addEventListener('focus', () => choose(i, false));
+    n.addEventListener('click', (e) => go(e, i));
   });
+  groups.forEach((g) => g.querySelector('a')?.addEventListener('click', (e) => go(e, slugs.indexOf(g.dataset.slug))));
   groups.forEach((g) => rest(g, slugs.indexOf(g.dataset.slug)));
 
   const sentence = root.querySelector('.who__h1');
@@ -138,6 +154,8 @@ function pains() {
   if (document.fonts) document.fonts.ready.then(fit);
   addEventListener('resize', () => requestAnimationFrame(fit));
 
+  /* a tab the visitor chose is kept in the address, so a copied link opens on it */
+  const remember = (slug) => history.replaceState(null, '', `?sector=${slug}#familiar`);
   const select = (slug, focus = false, animate = true) => {
     tabs.forEach((t) => {
       const on = t.dataset.slug === slug;
@@ -156,6 +174,7 @@ function pains() {
     t.addEventListener('click', () => {
       own = true;
       select(t.dataset.slug);
+      remember(t.dataset.slug);
     });
     t.addEventListener('keydown', (e) => {
       const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
@@ -163,11 +182,21 @@ function pains() {
       e.preventDefault();
       own = true;
       select(tabs[(next + tabs.length) % tabs.length].dataset.slug, true);
+      remember(tabs[(next + tabs.length) % tabs.length].dataset.slug);
     });
   });
   document.addEventListener('serve:sector', (e) => {
-    if (!own) select(e.detail, false, false);
+    if (e.detail.chosen) own = false; // a name clicked in the hero is the visitor's choice too
+    if (!own) select(e.detail.slug ?? e.detail, false, false);
+    if (e.detail.chosen) own = true;
   });
+  /* a link from elsewhere (the footer, the Insights library, a service page) names its sector:
+     /who-we-serve/?sector=funds#familiar opens "Sound familiar?" on it */
+  const asked = new URLSearchParams(location.search).get('sector');
+  if (asked && tabs.some((t) => t.dataset.slug === asked)) {
+    own = true;
+    select(asked, false, false);
+  }
 }
 
 hero();

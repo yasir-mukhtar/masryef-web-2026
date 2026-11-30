@@ -1,10 +1,11 @@
 ---
 /* 02 · Services, "deliverables bento" (Figma 08.02), skin B. Tile size follows importance and
    each tile shows what the client receives, on a stage with one shape of its own: light blue for the
-   Shariah side (endorsement, review and audit), peach for the business side. Since Masryef's
-   feedback of 24 November (docs/17, 2.3 and 2.4) Fund & Asset Management has a wide tile of its own,
+   Shariah side (endorsement, review and audit, asset management), peach for the business side.
+   Since Masryef's feedback (docs/17) Fund Development and Asset Management have tiles of their own,
    System Development stands apart from Product Development, and the Shariah Committee sits level
-   with the Board in the governance chart. The
+   with the Board in the governance chart. Three columns: the flagship and strategy, then the two
+   fund tiles and product, then system, review and training. The
    small artboards keep their designed size and are scaled to fit narrow tiles by
    src/scripts/home.js ([data-fit]). The first time the certificate comes into view it is
    endorsed: both committee members sign, the seal is stamped down with a spring and a ring
@@ -100,30 +101,38 @@ import Ornament from '../Ornament.astro';
           <p class="tile__desc">Digital finance and fintech strategy, plus the governance framework to run it.</p>
         </div>
       </article>
-      <article class="tile tile--wide tile--fund" style="--o-md:4">
-        <div class="tile__text">
-          <h3 class="h-statement">Fund &amp; Asset Management</h3>
-          <p class="tile__desc">Shariah advisory for Islamic funds and portfolios, including compliance screening, fund structuring and ongoing review.</p>
-          <ul class="checks">
-            <li><Icon name="check-circle" size={20} color="#3D6AA3" />Shariah compliance screening</li>
-            <li><Icon name="check-circle" size={20} color="#E8501C" />Fund structuring and documents</li>
-            <li><Icon name="check-circle" size={20} color="#3D6AA3" />Ongoing review and purification</li>
-          </ul>
-          <a class="text-link tile__link" href="#contact">Talk to us about your fund <Icon name="arrow" size={16} /></a>
+      <article class="tile" style="--o-md:4">
+        <div class="stage" data-fit-stage>
+          <Ornament kind="half" paint="sun" size={160} float="none" i={1} class="orn-fund-sun" />
+          <div class="artboard" data-fit="358" role="img" aria-label="Example fund structure sheet: a private credit fund on a Wakalah structure, with its documents reviewed">
+            <div class="paper screen screen--sm">
+              <div class="screen__head"><b>Fund structure</b><span class="pill">Draft</span></div>
+              <div class="screen__row"><span><b>Fund type</b>Private credit</span></div>
+              <div class="screen__row"><span><b>Shariah structure</b>Wakalah</span><em class="ok ok--business">Set</em></div>
+              <div class="screen__row"><span><b>Documents</b>Prospectus, trust deed</span><em class="ok ok--business">Reviewed</em></div>
+            </div>
+          </div>
         </div>
-        <div class="stage stage--wide stage--fund" data-fit-stage>
-          <Ornament kind="half" paint="sun" size={300} float="none" i={1} class="orn-fund-sun" />
+        <div class="tile__text">
+          <h3 class="h-title-l">Fund Development</h3>
+          <p class="tile__desc">Shariah structuring for new Islamic funds, from the fund’s model to its endorsement.</p>
+        </div>
+      </article>
+      <article class="tile tile--shariah" style="--o-md:5">
+        <div class="stage stage--shariah" data-fit-stage>
           <Ornament kind="ring" paint="skysoft" size={96} float="spin" dur={30} i={2} class="orn-fund-ring" />
-          <div class="artboard artboard--fund" data-fit="420" role="img" aria-label="Example Shariah screening of a fund's holdings: three pass, one is excluded, and a purification line">
-            <div class="paper screen">
+          <div class="artboard" data-fit="358" role="img" aria-label="Example Shariah screening of a portfolio: one holding passes, one is excluded, and a purification line">
+            <div class="paper screen screen--sm">
               <div class="screen__head"><b>Shariah screening</b><span class="pill pill--shariah"><Icon name="check" size={12} />Q4 portfolio</span></div>
               <div class="screen__row"><span><b>Sukuk</b>Government, 5 years</span><em class="ok">Passed</em></div>
-              <div class="screen__row"><span><b>Equities</b>Healthcare</span><em class="ok">Passed</em></div>
-              <div class="screen__row"><span><b>REIT</b>Logistics</span><em class="ok">Passed</em></div>
               <div class="screen__row screen__row--out"><span><b>Equities</b>Conventional bank</span><em class="out">Excluded</em></div>
               <div class="screen__purify"><Icon name="check" size={14} color="#3D6AA3" />Purification: <b>0.8%</b> of dividends to charity</div>
             </div>
           </div>
+        </div>
+        <div class="tile__text">
+          <h3 class="h-title-l">Asset Management</h3>
+          <p class="tile__desc">Shariah screening and ongoing review for Islamic funds and portfolios.</p>
         </div>
       </article>
       <article class="tile" style="--o-md:3">
@@ -153,7 +162,7 @@ import Ornament from '../Ornament.astro';
           <p class="tile__desc">Islamic finance products structured for scale, from the contract to the documents.</p>
         </div>
       </article>
-      <article class="tile" style="--o-md:5">
+      <article class="tile" style="--o-md:6">
         <div class="stage" data-fit-stage>
           <Ornament kind="quarter" paint="flame" size={120} float="none" i={1} class="orn-quarter" />
           <div class="artboard" data-fit="358" role="img" aria-label="Example system screen with three Shariah rules built in and an Integrated status">
@@ -171,7 +180,7 @@ import Ornament from '../Ornament.astro';
           <p class="tile__desc">Shariah rules built into your systems, workflows and integrations.</p>
         </div>
       </article>
-      <article class="tile tile--shariah" style="--o-md:6">
+      <article class="tile tile--shariah" style="--o-md:7">
         <div class="stage stage--shariah" data-fit-stage>
           <Ornament kind="ring" paint="sky" size={112} float="spin" dur={28} i={1} class="orn-ring" />
           <div class="artboard" data-fit="358" role="img" aria-label="Example Shariah review report, status compliant">
@@ -190,7 +199,7 @@ import Ornament from '../Ornament.astro';
         </div>
       </article>
 
-      <article class="tile tile--training" style="--o-md:7">
+      <article class="tile tile--training" style="--o-md:8">
         <div class="stage" data-fit-stage>
           <Ornament kind="arc" paint="flame" size={128} float="sway" dur={10} i={1} class="orn-arc" />
           <div class="artboard" data-fit="358" role="img" aria-label="Example training plan with two modules">
@@ -210,7 +219,7 @@ import Ornament from '../Ornament.astro';
         </div>
       </article>
 
-      <div class="cta" style="--o-md:8">
+      <div class="cta" style="--o-md:9">
         <div class="cta__art">
           <Ornament kind="rings" paint="white" size={240} float="none" i={1} class="orn-cta-rings" />
           <Ornament kind="disc" paint="ink" size={14} dur={7} i={3} class="orn-cta-dot" />
@@ -352,9 +361,6 @@ import Ornament from '../Ornament.astro';
     height: auto;
     min-height: 536px;
   }
-  .stage--fund {
-    min-height: 400px;
-  }
   /* the Shariah side's stages: the logo's light blue instead of peach */
   .stage--shariah {
     background: var(--grad-sky);
@@ -402,13 +408,13 @@ import Ornament from '../Ornament.astro';
     opacity: 0.85;
   }
   .stage :global(.orn-fund-sun) {
-    right: 24px;
+    right: -20px;
     bottom: 0;
-    opacity: 0.6;
+    opacity: 0.7;
   }
   .stage :global(.orn-fund-ring) {
-    left: 22px;
-    top: 26px;
+    right: 14px;
+    bottom: 14px;
   }
   .artboard {
     position: absolute;
@@ -422,10 +428,6 @@ import Ornament from '../Ornament.astro';
   .artboard--cert {
     width: 420px;
     height: 536px;
-  }
-  .artboard--fund {
-    width: 420px;
-    height: 400px;
   }
   /* the tile after a wide one shares its row: a taller stage, so the row's two stages line up */
   .tile--wide + .tile .stage {
@@ -785,6 +787,24 @@ import Ornament from '../Ornament.astro';
     width: 340px;
     padding: 22px;
   }
+  /* the small sheets on the fund tiles */
+  .screen--sm {
+    left: 28px;
+    top: 24px;
+    width: 302px;
+    padding: 16px 18px 14px;
+  }
+  .screen--sm .screen__head {
+    margin-bottom: 4px;
+    font-size: 13px;
+  }
+  .screen--sm .screen__row {
+    padding: 8px 0;
+  }
+  .screen__row .ok.ok--business {
+    background: var(--peach-100);
+    color: var(--rust);
+  }
   .screen__head {
     display: flex;
     align-items: center;
@@ -1038,8 +1058,8 @@ import Ornament from '../Ornament.astro';
     .tile--wide + .tile .stage {
       height: 236px;
     }
-    /* two columns: Strategy and Product share a row, then Fund, then System and Review; Training
-       spans the last row, so no cell is left empty (docs/17, 2.4) */
+    /* two columns: Strategy and Product share a row, then the two fund tiles, then System and
+       Review; Training spans the last row, so no cell is left empty (docs/17) */
     .bento > * {
       order: var(--o-md, 0);
     }
@@ -1082,9 +1102,6 @@ import Ornament from '../Ornament.astro';
       margin: 0 12px 12px;
       min-height: 0;
       height: 536px;
-    }
-    .stage--fund {
-      height: 400px;
     }
     .bento > * {
       order: 0;

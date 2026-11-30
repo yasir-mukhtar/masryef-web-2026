@@ -1,17 +1,19 @@
 ---
-/* Services (docs/13, section 3): the four advisory services in the order a product needs them,
-   grouped under the two halves of the brand line. "Business savvy" spans the two that shape and
-   build the business, on an orange rule; "Shariah ready" spans the two that certify it and keep it
-   compliant, on a light blue rule (the About page's colour code). Each service is a column: when
-   you need it, its name (the link to its page), one line, and what you get on hairlines, so the
-   four can be compared side by side without opening anything. Training points to Masryef Academy;
+/* Services (docs/13, section 3; docs/17, round 2): the seven advisory services in the order a
+   product or a fund needs them, grouped under the two halves of the brand line, one half above the
+   other. "Business Savvy" holds the four that shape and build the business (strategy, product,
+   system, fund), on an orange rule; "Shariah Ready" the three that certify it and keep it compliant
+   (endorsement, review and audit, asset management), on a light blue rule (the About page's colour
+   code). Each service is a column: when you need it, its name (the link to its page), one line, and
+   what you get on hairlines, so the services can be compared side by side without opening
+   anything. Training points to Masryef Academy;
    Fast-Track has its own section, pointed to once, from How we work. The head is stacked. Not the home page's tiles: no illustrations, no sample
    certificate. The moment: as the section arrives, the two rules draw from left to right, business
    first, then Shariah (src/scripts/polish/expertise.js). */
 import Icon from '../Icon.astro';
 import { services } from '../../data/site';
 
-const ORDER = ['strategy', 'product-system-development', 'shariah-endorsement', 'shariah-review-audit'];
+const ORDER = ['strategy', 'product-development', 'system-development', 'fund-development', 'shariah-endorsement', 'shariah-review-audit', 'asset-management'];
 const life = ORDER.map((slug) => services.find((s) => s.slug === slug)!);
 // the name without its last word, so the last word and the arrow never part
 const lastWord = (name: string) => {
@@ -19,18 +21,18 @@ const lastWord = (name: string) => {
   return { head: name.slice(0, i + 1), last: name.slice(i + 1) };
 };
 const sides = [
-  { id: 'business', name: 'Business savvy', items: life.filter((s) => s.side === 'business') },
-  { id: 'shariah', name: 'Shariah ready', items: life.filter((s) => s.side === 'shariah') },
+  { id: 'business', name: 'Business Savvy', items: life.filter((s) => s.side === 'business') },
+  { id: 'shariah', name: 'Shariah Ready', items: life.filter((s) => s.side === 'shariah') },
 ] as const;
 ---
 
 <section class="xsec services" id="services" aria-labelledby="services-title" data-services>
   <div class="container">
     <div class="xhead">
-      <h2 class="t-heading" id="services-title">Four services, in the order your product needs them.</h2>
+      <h2 class="t-heading" id="services-title">Seven services, from the first idea to a fund that stays compliant.</h2>
       <p class="t-lede">
-        Two shape and build the business. Two make it <span class="nobr">Shariah-ready</span> and keep it that way.
-        Start with the one you need now.
+        Four shape and build the business or the fund. Three make it <span class="nobr">Shariah-ready</span> and keep it
+        that way. Start with the one you need now.
       </p>
     </div>
 
@@ -80,23 +82,22 @@ const sides = [
 </section>
 
 <style>
-  /* one grid for all four columns, so each part of a service lines up with its neighbours' (the
-     halves and their lists step aside with display: contents; each service spans five shared rows) */
-  .sides {
+  /* each half is one four-column grid, the Shariah half above-aligned under the business half, so
+     each part of a service lines up with its neighbours' (the list steps aside with display:
+     contents; each service spans five shared rows) */
+  .side {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: var(--sp-48);
   }
-  .side,
+  .side + .side {
+    margin-top: var(--sp-64);
+  }
   .side__list {
     display: contents;
   }
-  .side--business .side__name {
-    grid-column: 1 / span 2;
-    grid-row: 1;
-  }
-  .side--shariah .side__name {
-    grid-column: 3 / span 2;
+  .side__name {
+    grid-column: 1 / -1;
     grid-row: 1;
   }
   .svc {
@@ -153,6 +154,21 @@ const sides = [
   }
   .side--shariah .svc:hover {
     background: #e2ecf8;
+  }
+  /* a hair of white between the light blue panels, with their words still on the columns' edges */
+  @media (min-width: 768px) {
+    .side--shariah .svc {
+      margin-inline: -20px;
+      padding-inline: 20px;
+    }
+  }
+  /* wide screens: the Shariah half's rule spans its three panels, edge to edge */
+  @media (min-width: 1200px) {
+    .side--shariah .side__name {
+      grid-column: 1 / span 3;
+      margin-inline: -20px;
+      padding-inline: 20px;
+    }
   }
   .svc__stage {
     margin: 0 0 var(--sp-12);
@@ -263,21 +279,25 @@ const sides = [
     transition: transform var(--t-draw) var(--ease-draw);
   }
 
-  /* below 1200px the two halves stack, each still two columns lined up with each other */
+  /* below 1200px each half is two columns lined up with each other; the services flow two to a band,
+     each band its own five rows */
   @media (max-width: 1199px) {
-    .sides {
-      display: block;
-    }
     .side {
       display: block;
     }
-    .side + .side {
-      margin-top: var(--sp-64);
+    .svc {
+      grid-row: auto / span 5;
     }
     .side__list {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       column-gap: var(--sp-48);
+    }
+  }
+  /* the gap between two bands, only where there are two columns */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .svc:nth-child(n + 3) {
+      margin-top: var(--sp-32);
     }
   }
   @media (max-width: 767px) {

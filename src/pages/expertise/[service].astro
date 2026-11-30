@@ -6,7 +6,7 @@ import Sec from '../../components/wire/Sec.astro';
 import Cta from '../../components/wire/Cta.astro';
 import Faqs from '../../components/wire/Faqs.astro';
 import Todo from '../../components/wire/Todo.astro';
-import { services, firstBy, sectorBy, faqFor, type Service } from '../../data/site';
+import { services, sectorBy, faqFor, type Service } from '../../data/site';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { service: s.slug }, props: { s } }));
@@ -39,29 +39,13 @@ const { s } = Astro.props as { s: Service };
     <p class="w-small">Typical time <Todo /></p>
   </Sec>
 
-  <Sec name="Related firsts" q="Have you done this before?">
-    <div class="w-grid" style="--cols:3">
-      {
-        s.firsts.map((slug) => {
-          const f = firstBy(slug);
-          return (
-            <a class="w-card" href={`/expertise/firsts/${f.slug}/`}>
-              <h3 class="w-h3">{f.title}</h3>
-              <p class="w-p">{f.client}</p>
-            </a>
-          );
-        })
-      }
-    </div>
-  </Sec>
-
   <Sec name="Who we do this for" q="Do you know my sector?">
     <div class="w-grid" style="--cols:3">
       {
         s.sectors.map((slug) => {
           const x = sectorBy(slug);
           return (
-            <a class="w-card" href={`/who-we-serve/${x.slug}/`}>
+            <a class="w-card" href={`/who-we-serve/?sector=${x.slug}#familiar`}>
               <h3 class="w-h3">{x.name}</h3>
               <p class="w-p">{x.includes}</p>
             </a>

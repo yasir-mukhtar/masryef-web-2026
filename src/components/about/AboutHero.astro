@@ -1,6 +1,6 @@
 ---
 /* About hero, "One letter apart" (docs/12, section 1). The name is the only large thing on the
-   screen: each half of "Business savvy, Shariah ready." shares a row and a baseline with the
+   screen: each half of "Business Savvy, Shariah Ready." shares a row and a baseline with the
    Arabic word it comes from, مصرف (masraf, bank) and مشرف (mushrif, principal), and the two
    words are set one above the other so their shared letters line up and the one letter that
    differs stands out. That letter is marked twice: in its side's colour (rust for business, sky
@@ -30,8 +30,8 @@ import Button from '../Button.astro';
   <div class="container ahero__inner">
     <div class="name">
       <h1 class="name__h1" id="about-title">
-        <span class="name__line"><span>Business savvy,</span></span>{" "}
-        <span class="name__line"><span>Shariah ready.</span></span>
+        <span class="name__line"><span>Business Savvy,</span></span>{" "}
+        <span class="name__line"><span>Shariah Ready.</span></span>
       </h1>
       <p class="sr-only">
         Our name joins two Arabic words that are one letter apart: maṣraf, bank, and mushrif, principal. Business and
@@ -263,10 +263,10 @@ import Button from '../Button.astro';
     transition: color var(--t-enter) var(--ease-arrive) 550ms;
   }
 
-  /* widths, measured: "Business savvy," at 76px is 505px; each Arabic word is 3.264em; the gloss
-     is about 95px at Title size and 64px at Body size. 1440: 505 + 48 + 490 + 48 + 95 = 1186 of
-     1200. 1280: 505 + 32 + 418 + 32 + 64 = 1051 of 1066. 1180: 505 + 32 + 339 + 32 + 64 = 972 of
-     984. Below 1180 the headline stacks. */
+  /* widths, measured: "Business Savvy," at 76px is 516px; each Arabic word is 3.264em; the gloss
+     is about 95px at Title size and 64px at Body size. 1440: 516 + 48 + 490 + 48 + 95 = 1197 of
+     1200. 1280: 516 + 32 + 418 + 32 + 64 = 1062 of 1066. 1200: 516 + 32 + 340 + 32 + 64 = 984 of
+     1000. Below 1200 the headline stacks, so a wider fallback font has room. */
   @media (max-width: 1439px) {
     .name {
       --ar: 128px;
@@ -282,8 +282,8 @@ import Button from '../Button.astro';
       --ar: 104px;
     }
   }
-  /* below 1180px the headline stacks above the two words, each with its gloss beside it */
-  @media (max-width: 1179px) {
+  /* below 1200px the headline stacks above the two words, each with its gloss beside it */
+  @media (max-width: 1199px) {
     .name {
       --ar: 128px;
       grid-template-columns: max-content minmax(0, 1fr);

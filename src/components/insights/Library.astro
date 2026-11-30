@@ -52,7 +52,7 @@ const lines: Line[] = [
   ...kinds.map((k): Line => {
     const mine = own(k.slug);
     return mine.length
-      ? { value: k.slug, big: `${count(mine)} written for ${k.inline}.`, small: `Then ${shared.length} for everyone.`, href: `/who-we-serve/${k.slug}/`, link: `${k.short} page` }
+      ? { value: k.slug, big: `${count(mine)} written for ${k.inline}.`, small: `Then ${shared.length} for everyone.`, href: `/who-we-serve/?sector=${k.slug}#familiar`, link: `what we do for ${k.inline}` }
       : { value: k.slug, big: `Nothing written for ${k.inline} alone yet.`, small: `These ${shared.length} are for everyone.`, ask: true };
   }),
 ];
@@ -126,7 +126,7 @@ const css = [
               {l.href && (
                 <>
                   {' '}
-                  More on the <a href={l.href}>{l.link}</a>.
+                  See <a href={l.href}>{l.link}</a>.
                 </>
               )}
               {l.ask && (

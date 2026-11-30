@@ -15,14 +15,14 @@ import { serveSectors } from '../../data/serve';
 import { serviceBy } from '../../data/site';
 
 /* the certificate, review and audit (and Fast-Track, a quick certificate) are the Shariah side */
-const SHARIAH = new Set(['shariah-endorsement', 'shariah-review-audit']);
+const SHARIAH = new Set(['shariah-endorsement', 'shariah-review-audit', 'asset-management']);
 const serviceOf = (by: string) =>
   by === 'fast-track'
     ? { name: 'Fast-Track Certification', href: '/expertise/fast-track/', side: 'shariah' }
     : { name: serviceBy(by).name, href: `/expertise/${by}/`, side: SHARIAH.has(by) ? 'shariah' : 'business' };
 ---
 
-<section class="ssec ssec--field pains" aria-labelledby="pains-title" data-pains>
+<section class="ssec ssec--field pains" id="familiar" tabindex="-1" aria-labelledby="pains-title" data-pains>
   <div class="container">
     <div class="field">
       <div class="field__head">

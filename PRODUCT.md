@@ -30,7 +30,7 @@ The site is built in this repository (Astro, static, served by Cloudflare). The 
 
 ## Capabilities and Constraints
 
-- About 28 pages in English at launch: Home, About, Our people, Expertise (4 advisory services, Fast-Track, the firsts; Training leads to the Academy), Who we serve (6 sectors), Masryef Academy (4 programmes), Insights, Contact, FAQ, legal.
+- About 28 pages in English at launch: Home, About, Our people, Expertise (7 advisory services, Fast-Track; Training leads to the Academy), Who we serve (6 sectors on one page; the sector pages and the firsts' pages were taken down after Masryef's answers, docs/17), Masryef Academy (4 programmes), Insights, Contact, FAQ, legal.
 - Four languages: English, Arabic, Uzbek and Russian, all reached from one language switcher that keeps the visitor on the same page. Arabic reads right to left.
 - One inquiry form everywhere, with paths for advisory, Fast-Track, Academy and other inquiries; it records the product type and market.
 - The contact form opens the visitor's email app until a form service is connected.
@@ -51,7 +51,7 @@ The site is built in this repository (Astro, static, served by Cloudflare). The 
 
 - Registrations: Securities Commission Malaysia, Labuan FSA, Suruhanjaya Koperasi Malaysia; associate member of the Fintech Association of Malaysia (FAOM). Masryef asked on 24 November that MDEC is not mentioned anywhere.
 - A list of 11 first-of-their-kind products (kept as evidence; since 24 November the site no longer lists them on Expertise or Who we serve, docs/17) (our count: 9 in the brief's list plus 2 only in its image; the brief adds "and more"), 7 of them shown with client logos (Paywatch, Lyte, Choco Up, Split, Azimuth Global Partners, Crevistone International and an art-tokenisation platform). Client names need Masryef's permission before they are shown.
-- Numbers: 100+ clients, 200+ products or deals and projects, 13+ client countries (Malaysia, Singapore, Indonesia, the Philippines, Hong Kong, China, South Korea, Japan, India, Saudi Arabia, the UK, the US and Russia), 90%+ retention, 40+ Malaysian financial institutions. RM 15bn+ was removed at Masryef's request (24 November).
+- Numbers: 100+ clients, 200+ products or deals and projects, 13+ client countries (Malaysia, Singapore, Indonesia, the Philippines, Hong Kong, China, South Korea, Japan, India, Saudi Arabia, the UK, the US and Russia), 90%+ retention. RM 15bn+, 40+ Malaysian financial institutions and the years of combined experience were removed at Masryef's request (docs/17).
 - Six awards, 2024 to 2026 (IFN Awards, IFN Investor Awards, Triple A, Global Islamic Fintech Awards).
 - Masryef Academy's programme deck: four programme families with modules, formats and four trainers.
 - No testimonials yet; none may be invented. No invented bios, partners or client names.
