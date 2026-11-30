@@ -17,6 +17,7 @@ Academy is on hold until mid-December (client's note), so nothing on `/academy/`
 | The 13 countries of the Impact map | **Malaysia, Singapore, Indonesia, Philippines, Hong Kong, China, South Korea, Japan, India, Saudi Arabia, United Kingdom, United States, Russia** (read from the flags on the "Who We Are?" slide). "10+ countries" becomes "13+ countries" wherever it appears; the form is always **"13+"**, in figures and in sentences alike. |
 | About "Since 2018…" "Remove this part" | **Only the three figures** (200+, 100+, 10+) go; the heading and paragraph stay to introduce the timeline. |
 | Struck "FINTECH VERTICALS WE ADVISE" label | **The label goes, the chips stay.** |
+| Credentials claim, with "three Malaysian" struck | **"A registered Shariah adviser, recognised by regulators."** (decided 30 November: the literal "…adviser with regulators." does not read as English) |
 | "Should we add gallery here?" (Insights) | **A proposal only** this round (section 6); nothing is built until Masryef sends event photos. |
 
 ---
@@ -115,7 +116,7 @@ The client removed the firsts from Expertise (5.1) and from Who we serve (doors,
 - Proof line: 13+ countries (1.4).
 
 ### 2.2 Credentials band (`src/components/home/Credentials.astro`)
-- Claim, with "three Malaysian" struck as marked: "**A registered Shariah adviser with regulators.**" This is the literal reading of the strike-through; it reads a little bare, so section 7 offers "A registered Shariah adviser, recognised by regulators." as an alternative for Masryef to choose.
+- Claim, with "three Malaysian" struck as marked: "**A registered Shariah adviser, recognised by regulators.**" (decided; the literal "A registered Shariah adviser with regulators." does not read as English).
 - Cells: SC, Labuan FSA, SKM, FAOM (1.2). MDEC cell deleted (1.1). Grid goes from 5 to 4 columns (`.cred__cells { grid-template-columns: repeat(4, …) }`). Below 1024 px it is 3 columns today (`Credentials.astro` ~line 213), which would orphan the fourth cell: make it **2 × 2**, with the `3n` / `3n + 1` border and padding rules rewritten as `2n` / `2n + 1`. Check the stacked layout below 768 px too.
 - Blue: 1.9.
 
@@ -266,7 +267,7 @@ Masryef asked: "Should we add gallery here? To update our event update?" Our ans
 ---
 
 ## 7. Open questions for Masryef (sent with the next preview)
-1. Credentials claim: keep the literal "A registered Shariah adviser with regulators." or use "A registered Shariah adviser, recognised by regulators."?
+1. (Decided on 30 November: "A registered Shariah adviser, recognised by regulators.")
 2. FAOM link address: is `https://fintechmalaysia.org/` the one to use?
 3. The circled "40+ Malaysian financial institutions" on Impact: keep, change, or remove?
 4. Expertise: should it also split System Development from Product Development and add Fund Management as services, as on the home page?
