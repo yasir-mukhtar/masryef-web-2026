@@ -46,13 +46,8 @@ const extra: Record<string, ServeExtra> = {
   'digital-assets': { short: 'Digital assets', inline: 'digital assets',
     chips: ['Exchanges', 'IEO platforms', 'Tokenised real\u2011world assets'],
     answers: [
-<<<<<<< HEAD
       { text: 'We structure each token or offering under Shariah before it lists, and help build the rules into the platform.', by: 'product-development' },
       { text: 'Where no precedent exists yet, such as tokenised real\u2011world assets and IEO platforms, we work out the Shariah structure from first principles.', by: 'product-development' },
-=======
-      { text: 'We structure each token or offering under Shariah before it lists, and help build the rules into the platform.', by: 'product-system-development' },
-      { text: 'Where no precedent exists yet, such as tokenised real\u2011world assets and IEO platforms, we work out the Shariah structure from first principles.', by: 'product-system-development' },
->>>>>>> bcf8251ddd19a647c9f07c2bd48d2c58f2cac4cf
       { text: 'A Shariah endorsement and a review of the documents, so what investors are told matches how the product works.', by: 'shariah-endorsement' },
     ],
   },
@@ -67,13 +62,8 @@ const extra: Record<string, ServeExtra> = {
   'system-providers': { short: 'System providers', inline: 'system providers',
     chips: ['Core\u2011banking vendors', 'Payment providers', 'Software vendors', 'System integrators'],
     answers: [
-<<<<<<< HEAD
       { text: 'Workflow, system development and integration, so your software is Shariah-ready before your clients ask.', by: 'system-development' },
       { text: 'We turn the Shariah rules into rules your system runs: profit fixed at signing, late charges to charity, checks before release.', by: 'system-development' },
-=======
-      { text: 'Workflow, system development and integration, so your software is Shariah-ready before your clients ask.', by: 'product-system-development' },
-      { text: 'We turn the Shariah rules into rules your system runs: profit fixed at signing, late charges to charity, checks before release.', by: 'product-system-development' },
->>>>>>> bcf8251ddd19a647c9f07c2bd48d2c58f2cac4cf
       { text: 'Governance and board-level advice you can show your buyers, so compliance is part of what you sell.', by: 'strategy' },
     ],
   },
