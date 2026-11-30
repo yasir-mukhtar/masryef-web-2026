@@ -154,6 +154,8 @@ function pains() {
   if (document.fonts) document.fonts.ready.then(fit);
   addEventListener('resize', () => requestAnimationFrame(fit));
 
+  /* a tab the visitor chose is kept in the address, so a copied link opens on it */
+  const remember = (slug) => history.replaceState(null, '', `?sector=${slug}#familiar`);
   const select = (slug, focus = false, animate = true) => {
     tabs.forEach((t) => {
       const on = t.dataset.slug === slug;
@@ -172,6 +174,7 @@ function pains() {
     t.addEventListener('click', () => {
       own = true;
       select(t.dataset.slug);
+      remember(t.dataset.slug);
     });
     t.addEventListener('keydown', (e) => {
       const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
@@ -179,6 +182,7 @@ function pains() {
       e.preventDefault();
       own = true;
       select(tabs[(next + tabs.length) % tabs.length].dataset.slug, true);
+      remember(tabs[(next + tabs.length) % tabs.length].dataset.slug);
     });
   });
   document.addEventListener('serve:sector', (e) => {

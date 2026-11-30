@@ -30,7 +30,7 @@ const extra: Record<string, ServeExtra> = {
   fintech: { short: 'Fintechs', inline: 'fintechs',
     chips: ['P2P', 'Crowdfunding', 'BNPL', 'EWA', 'E\u2011wallets', 'Payments', 'Embedded finance', 'Robo\u2011advisers'],
     answers: [
-      { text: 'We design the Shariah structure and help build it into the product, commission-based and revenue-based financing among them.', by: 'product-development' },
+      { text: 'We design the Shariah structure and help build it into products such as commission-based and revenue-based financing.', by: 'product-development' },
       { text: 'A roadmap from idea to launch with the business model, governance and the regulatory route in it from the start.', by: 'strategy' },
       { text: 'The Shariah endorsement regulators, partners and users ask for, and support after certification.', by: 'shariah-endorsement' },
     ],
