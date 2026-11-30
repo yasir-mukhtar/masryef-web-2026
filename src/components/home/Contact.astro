@@ -23,7 +23,6 @@ const phases = ['rise', 'sun', 'set', 'moon'] as const;
 const offices = [
   { city: 'Kuala Lumpur', zone: 'Asia/Kuala_Lumpur', tel: '+603 2697 2692', href: 'tel:+60326972692', hq: true },
   { city: 'Dubai', zone: 'Asia/Dubai', tel: '(04) 235 9909', href: 'tel:+97142359909' },
-  { city: 'Perth', zone: 'Australia/Perth', tel: '+61 414 009 804', href: 'tel:+61414009804' },
 ];
 ---
 
@@ -268,7 +267,7 @@ const offices = [
 
   .offices {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 180px));
+    grid-template-columns: repeat(2, minmax(0, 180px));
     gap: var(--space-16);
     margin-top: 56px;
   }

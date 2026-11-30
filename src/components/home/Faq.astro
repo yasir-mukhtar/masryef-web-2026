@@ -1,41 +1,47 @@
 ---
 /* 08 · FAQ, "ask an advisor", skin B. The open question is an ink chat bubble; the advisor types for
-   a beat, then the answer pops in on a peach bubble. The other questions wait as chips. Picking a
-   chip or a topic is handled in src/scripts/home.js. The "Ask a Shariah advisor" card is an orange
-   field. Answers are today's FAQ copy (docs/01-current-ia.md). */
+   a beat, then the answer pops in on a white bubble edged in light blue. The other questions wait
+   as chips. Picking a chip or a topic is handled in src/scripts/home.js. The section sits on a pale
+   wash of the logo's light blue and the "Ask a Shariah Advisor" card is a light-blue field: the
+   advisor is the Shariah side (docs/17, 1.9). Answers are today's FAQ copy (docs/01-current-ia.md),
+   updated after Masryef's feedback of 24 November (registrations, offices, funds). */
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
 import Ornament from '../Ornament.astro';
 
-type Topic = 'about' | 'regulation' | 'services' | 'fintech';
+type Topic = 'about' | 'regulation' | 'funds' | 'services' | 'fintech';
 const faqs: { q: string; a: string; topic: Topic; popular?: boolean }[] = [
   { topic: 'about', q: 'What is Masryef?', a: 'Masryef Advisory is an Islamic finance advisory firm based in Kuala Lumpur, led by industry practitioners in banking and finance, and recognised as a leader in the Islamic fintech and digital space, specialising in Shariah advisory, product development and governance for financial institutions and fintech companies.' },
-  { topic: 'regulation', popular: true, q: 'Is Masryef registered with any regulators or industry bodies?', a: 'Yes. Masryef is a registered Shariah advisory company with the Securities Commission Malaysia and serves on the Shariah advisor panel of the Malaysia Digital Economy Corporation (MDEC). It is also an associate member of the FinTech Association of Malaysia.' },
+  { topic: 'regulation', popular: true, q: 'Is Masryef registered with any regulators or industry bodies?', a: 'Yes. Masryef is a registered Shariah adviser with the Securities Commission Malaysia (SC), the Labuan Financial Services Authority (Labuan FSA) and Suruhanjaya Koperasi Malaysia (SKM). It is also an associate member of the Fintech Association of Malaysia (FAOM).' },
   { topic: 'regulation', popular: true, q: 'How do you ensure regulatory compliance in Malaysia?', a: 'Masryef operates under the oversight framework set by Bank Negara Malaysia’s Shariah Governance Framework (SGF). We maintain full compliance with BNM/RH Policy Documents and the Islamic Financial Services Act 2013. Our governance structure includes independent Shariah audit functions, documented fatwa reference procedures and quarterly compliance reporting to client institutions. Our advisory opinions reference authoritative Shariah standards from national and international bodies, so they hold up during regulatory reviews.' },
+  { topic: 'funds', popular: true, q: 'Does Masryef advise Islamic funds and asset managers?', a: 'Yes. We advise fund and asset management companies on Shariah-compliant funds and portfolios, from structuring the fund and its documents to the Shariah endorsement investors ask for, and independent review while the fund runs.' },
+  { topic: 'funds', popular: true, q: 'Do you provide Shariah screening for funds and portfolios?', a: 'Yes. We screen investments against Shariah criteria before they enter a fund and keep screening them while they are held, with guidance on purifying any income that falls outside the rules.' },
+  { topic: 'funds', q: 'Can Masryef act as the Shariah adviser for a fund in Malaysia or Labuan?', a: 'Yes. Masryef is a registered Shariah adviser with the Securities Commission Malaysia and the Labuan Financial Services Authority, so we can be appointed as the Shariah adviser for funds under either.' },
   { topic: 'services', popular: true, q: 'Does Masryef only provide advisory, or also implementation?', a: 'Masryef supports both advisory and implementation, including system development, process design, regulatory framework and Shariah governance framework setup, as well as post-launch review and audit.' },
-  { topic: 'fintech', popular: true, q: 'Can Masryef help fintech startups?', a: 'Yes. Masryef is actively involved in P2P financing, equity crowdfunding, robo-advisory, digital banking, digital asset exchanges, funds and embedded finance.' },
+  { topic: 'fintech', popular: true, q: 'Can Masryef help fintechs?', a: 'Yes. Masryef is actively involved in P2P financing, equity crowdfunding, robo-advisory, digital banking, digital asset exchanges, funds and embedded finance.' },
   { topic: 'services', popular: true, q: 'Does Masryef provide Shariah audit services?', a: 'Yes. Masryef conducts independent Shariah review and audit to ensure ongoing compliance and risk mitigation.' },
   { topic: 'services', popular: true, q: 'Does Masryef work on global Islamic finance projects?', a: 'Yes. Masryef collaborates with international clients and Shariah scholars across multiple jurisdictions.' },
   { topic: 'fintech', popular: true, q: 'Why is Shariah advisory important for fintech?', a: 'Shariah advisory gives you compliance with Islamic principles, trust from Muslim users, regulatory acceptance and a sustainable product structure.' },
   { topic: 'services', q: 'What services does Masryef offer?', a: 'Masryef provides end-to-end Shariah solutions: Shariah advisory and endorsement, Shariah certification and compliance screening, Islamic finance product structuring, Shariah review and audit, governance framework development, digital finance and fintech strategy, training and capacity building, and system integration.' },
-  { topic: 'about', q: 'Who does Masryef work with?', a: 'Banks and Islamic financial institutions, fintech startups (P2P, ECF, robo-advisors, micro-financing, insurtech, digital banks, e-wallets, digital asset platforms, BNPL providers, payment gateways and more), fund and asset management companies, digital exchanges and regulated digital asset platforms, corporates entering Islamic finance, and digital platforms and technology providers.' },
+  { topic: 'about', q: 'Who does Masryef work with?', a: 'Banks and Islamic financial institutions, fund and asset management companies, fintechs (P2P, ECF, robo-advisors, micro-financing, insurtech, digital banks, e-wallets, digital asset platforms, BNPL providers, payment gateways and more), digital exchanges and regulated digital asset platforms, and system and technology providers.' },
   { topic: 'services', q: 'What industries does Masryef specialise in?', a: 'Islamic finance, Islamic banking, Islamic fintech, takaful, digital financial services, governance and compliance systems, Shariah product structuring and documentation, regulatory advisory and policy development, and training and capacity building in Islamic finance.' },
-  { topic: 'about', q: 'Where is Masryef based?', a: 'Masryef is headquartered in Kuala Lumpur, Malaysia, with offices in Dubai and Perth.' },
+  { topic: 'about', q: 'Where is Masryef based?', a: 'Masryef is headquartered in Kuala Lumpur, Malaysia, with a hub in Dubai and representatives in Australia, Uzbekistan, Singapore and Indonesia.' },
   { topic: 'services', q: 'How does Masryef support product development?', a: 'Masryef supports the full lifecycle: idea validation and strategy, Shariah structuring (contract design), operational model design, documentation, system integration and final Shariah endorsement.' },
   { topic: 'about', q: 'What makes Masryef different from other Shariah advisors?', a: 'Masryef is led by principals with over 50 years of combined senior experience across Islamic banking and investment in Malaysia, the GCC and wider Asia, which gives us a practical, agile, business-driven perspective. Masryef has advised more than 100 clients, including many leading P2P, ECF, digital tokenisation, digital asset, fund and asset management, and BNPL platforms.' },
   { topic: 'about', q: 'Has Masryef received any awards?', a: 'Yes. Masryef has received multiple Islamic finance and consultancy awards, including recognition from the IFN Awards and the Triple A Awards.' },
   { topic: 'fintech', q: 'Can Masryef support digital transformation in Islamic finance?', a: 'Yes. Masryef specialises in digital-first Islamic finance, including embedded finance, fintech integration and scalable product design.' },
-  { topic: 'about', q: 'What is your track record with Malaysian financial institutions?', a: 'Masryef has advised over 40 Malaysian financial institutions, including commercial banks, takaful operators and investment management firms. We have supported the structuring and approval of more than RM 15 billion in Shariah-compliant transactions across sukuk issuances, Islamic fund launches and retail banking products, and our client retention rate exceeds 90%.' },
+  { topic: 'about', q: 'What is your track record with Malaysian financial institutions?', a: 'Masryef has advised over 40 Malaysian financial institutions, including commercial banks, takaful operators and investment management firms, on sukuk issuances, Islamic fund launches and retail banking products. Our client retention rate exceeds 90%.' },
 ];
 const topics: { key: string; label: string }[] = [
   { key: 'popular', label: 'Popular' },
   { key: 'about', label: 'About Masryef' },
   { key: 'regulation', label: 'Regulation' },
+  { key: 'funds', label: 'Funds' },
   { key: 'services', label: 'Services' },
   { key: 'fintech', label: 'Fintech' },
   { key: 'all', label: `All ${faqs.length}` },
 ];
-const topicName: Record<Topic, string> = { about: 'About Masryef', regulation: 'Regulation', services: 'Services', fintech: 'Fintech' };
+const topicName: Record<Topic, string> = { about: 'About Masryef', regulation: 'Regulation', funds: 'Funds', services: 'Services', fintech: 'Fintech' };
 ---
 
 <section class="sec faq" id="faq" aria-labelledby="faq-title" data-faq data-motion>
@@ -100,8 +106,8 @@ const topicName: Record<Topic, string> = { about: 'About Masryef', regulation: '
           <svg width="22" height="12" viewBox="0 0 22 12"><path d="M2 10.5C6.5 2.5 15.5 2.5 20 10.5" fill="none" stroke="#F47B20" stroke-width="2.6" stroke-linecap="round" /></svg>
         </span>
         <div>
-          <p class="ask__title">Ask a Shariah advisor</p>
-          <p class="ask__sub">Masryef Advisory, Kuala Lumpur</p>
+          <p class="ask__title">Ask a Shariah Advisor</p>
+          <p class="ask__sub">Masryef Advisory</p>
         </div>
       </div>
       <p class="ask__text">Can’t find your question? Send it here and an advisor will reply by email.</p>
@@ -133,6 +139,10 @@ const topicName: Record<Topic, string> = { about: 'About Masryef', regulation: '
     grid-area: thread;
     padding-top: 40px;
     border-top: 1px solid var(--navy-900);
+  }
+  /* the advisor's corner of the page: a pale wash of the logo's light blue, the Shariah side */
+  .faq {
+    background: linear-gradient(180deg, var(--white) 0%, #f3f8fd 22%, var(--sky-tint) 100%);
   }
   .ask {
     grid-area: ask;
@@ -230,7 +240,8 @@ const topicName: Record<Topic, string> = { about: 'About Masryef', regulation: '
     margin-top: var(--space-8);
     padding: 20px 24px;
     border-radius: 6px 24px 24px 24px;
-    background: #fff1e4;
+    background: var(--white);
+    box-shadow: inset 0 0 0 1px var(--sky-200);
     color: var(--ink-700);
     transform-origin: 0 0;
     animation: bubble-in 0.55s var(--ease-spring) 1s both;
@@ -313,14 +324,15 @@ const topicName: Record<Topic, string> = { about: 'About Masryef', regulation: '
   }
 
   /* ask your own: an orange field card */
+  /* the Shariah advisor's card: a field in the logo's light blue (docs/17, 1.9) */
   .ask {
     position: relative;
     overflow: hidden;
     padding: 28px;
     border-radius: var(--radius-24);
-    background: var(--grad-sun);
+    background: linear-gradient(160deg, #dbe8f6 0%, #b3cdeb 52%, #8fb3dd 100%);
     color: var(--navy-900);
-    box-shadow: 0 24px 50px -18px rgba(232, 80, 28, 0.45);
+    box-shadow: 0 24px 50px -18px rgba(61, 106, 163, 0.45);
   }
   .ask > :not(.orn) {
     position: relative;

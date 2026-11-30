@@ -216,8 +216,8 @@ export const insights: Insight[] = [
     markets: [],
     source: 'Triple A, IFN, Global Islamic Fintech Awards',
     forLabel: 'About Masryef',
-    go: 'Registered and recognised',
-    href: '/about/#registered',
+    go: 'Our awards',
+    href: '/#awards',
     confirm: 'The days of the awards.',
   },
 ];

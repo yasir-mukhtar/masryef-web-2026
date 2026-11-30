@@ -19,9 +19,7 @@ const SHARIAH = new Set(['shariah-endorsement', 'shariah-review-audit']);
 const serviceOf = (by: string) =>
   by === 'fast-track'
     ? { name: 'Fast-Track Certification', href: '/expertise/fast-track/', side: 'shariah' }
-    : by === 'firsts'
-      ? { name: 'Our firsts', href: '/expertise/firsts/', side: 'proof' }
-      : { name: serviceBy(by).name, href: `/expertise/${by}/`, side: SHARIAH.has(by) ? 'shariah' : 'business' };
+    : { name: serviceBy(by).name, href: `/expertise/${by}/`, side: SHARIAH.has(by) ? 'shariah' : 'business' };
 ---
 
 <section class="ssec ssec--field pains" aria-labelledby="pains-title" data-pains>
@@ -188,7 +186,7 @@ const serviceOf = (by: string) =>
     line-height: 26px;
   }
   /* the service that answers it, on a white pill marked by its side: logo orange for business,
-     sky for Shariah, ink for the record of firsts */
+     sky for Shariah */
   .pain__by {
     grid-area: by;
     display: inline-flex;
@@ -225,8 +223,9 @@ const serviceOf = (by: string) =>
   .pain__by--shariah .pain__dot {
     background: var(--sky);
   }
-  .pain__by--proof .pain__dot {
-    background: var(--ink);
+  .pain__by--shariah {
+    background: var(--sky-tint);
+    color: var(--sky-ink);
   }
 
   /* with the script: one sector at a time, its name said by the chosen pill */

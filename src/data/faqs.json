@@ -7,12 +7,27 @@
  {
   "group": "regulation",
   "q": "Is Masryef registered with any regulators or industry bodies?",
-  "a": "Yes. Masryef is a registered Shariah advisory company with the Securities Commission Malaysia and serves on the Shariah advisor panel of the Malaysia Digital Economy Corporation (MDEC). It is also an associate member of the FinTech Association of Malaysia."
+  "a": "Yes. Masryef is a registered Shariah adviser with the Securities Commission Malaysia (SC), the Labuan Financial Services Authority (Labuan FSA) and Suruhanjaya Koperasi Malaysia (SKM). It is also an associate member of the Fintech Association of Malaysia (FAOM)."
  },
  {
   "group": "regulation",
   "q": "How do you ensure regulatory compliance in Malaysia?",
   "a": "Masryef operates under the oversight framework set by Bank Negara Malaysia’s Shariah Governance Framework (SGF). We maintain full compliance with BNM/RH Policy Documents and the Islamic Financial Services Act 2013. Our governance structure includes independent Shariah audit functions, documented fatwa reference procedures and quarterly compliance reporting to client institutions. Our advisory opinions reference authoritative Shariah standards from national and international bodies, so they hold up during regulatory reviews."
+ },
+ {
+  "group": "funds",
+  "q": "Does Masryef advise Islamic funds and asset managers?",
+  "a": "Yes. We advise fund and asset management companies on Shariah-compliant funds and portfolios, from structuring the fund and its documents to the Shariah endorsement investors ask for, and independent review while the fund runs."
+ },
+ {
+  "group": "funds",
+  "q": "Do you provide Shariah screening for funds and portfolios?",
+  "a": "Yes. We screen investments against Shariah criteria before they enter a fund and keep screening them while they are held, with guidance on purifying any income that falls outside the rules."
+ },
+ {
+  "group": "funds",
+  "q": "Can Masryef act as the Shariah adviser for a fund in Malaysia or Labuan?",
+  "a": "Yes. Masryef is a registered Shariah adviser with the Securities Commission Malaysia and the Labuan Financial Services Authority, so we can be appointed as the Shariah adviser for funds under either."
  },
  {
   "group": "services",
@@ -21,7 +36,7 @@
  },
  {
   "group": "fintech",
-  "q": "Can Masryef help fintech startups?",
+  "q": "Can Masryef help fintechs?",
   "a": "Yes. Masryef is actively involved in P2P financing, equity crowdfunding, robo-advisory, digital banking, digital asset exchanges, funds and embedded finance."
  },
  {
@@ -47,7 +62,7 @@
  {
   "group": "about",
   "q": "Who does Masryef work with?",
-  "a": "Banks and Islamic financial institutions, fintech startups (P2P, ECF, robo-advisors, micro-financing, insurtech, digital banks, e-wallets, digital asset platforms, BNPL providers, payment gateways and more), fund and asset management companies, digital exchanges and regulated digital asset platforms, corporates entering Islamic finance, and digital platforms and technology providers."
+  "a": "Banks and Islamic financial institutions, fund and asset management companies, fintechs (P2P, ECF, robo-advisors, micro-financing, insurtech, digital banks, e-wallets, digital asset platforms, BNPL providers, payment gateways and more), digital exchanges and regulated digital asset platforms, and system and technology providers."
  },
  {
   "group": "services",
@@ -57,7 +72,7 @@
  {
   "group": "about",
   "q": "Where is Masryef based?",
-  "a": "Masryef is headquartered in Kuala Lumpur, Malaysia, with offices in Dubai and Perth."
+  "a": "Masryef is headquartered in Kuala Lumpur, Malaysia, with a hub in Dubai and representatives in Australia, Uzbekistan, Singapore and Indonesia."
  },
  {
   "group": "services",
@@ -82,6 +97,6 @@
  {
   "group": "about",
   "q": "What is your track record with Malaysian financial institutions?",
-  "a": "Masryef has advised over 40 Malaysian financial institutions, including commercial banks, takaful operators and investment management firms. We have supported the structuring and approval of more than RM 15 billion in Shariah-compliant transactions across sukuk issuances, Islamic fund launches and retail banking products, and our client retention rate exceeds 90%."
+  "a": "Masryef has advised over 40 Malaysian financial institutions, including commercial banks, takaful operators and investment management firms, on sukuk issuances, Islamic fund launches and retail banking products. Our client retention rate exceeds 90%."
  }
 ]

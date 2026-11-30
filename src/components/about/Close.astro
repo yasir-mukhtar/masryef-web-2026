@@ -15,8 +15,8 @@ import Arcs from '../polish/Arcs.astro';
 import Icon from '../Icon.astro';
 
 const doors = [
-  { title: 'Shariah advisory', text: 'Structure, certify, build and audit a product.', path: 'advisory' },
-  { title: 'Fast-Track certification', text: 'A Shariah certificate, quickly, for financing and Ar-Rahnu providers.', path: 'fast-track' },
+  { title: 'Shariah advisory', text: 'Structure, certify, build and audit a product.', path: 'advisory', shariah: true },
+  { title: 'Fast-Track certification', text: 'A Shariah certificate, quickly, for financing and Ar-Rahnu providers.', path: 'fast-track', shariah: true },
   { title: 'Masryef Academy', text: 'Training for universities, institutions and individuals.', path: 'academy' },
 ];
 ---
@@ -53,7 +53,7 @@ const doors = [
         {
           doors.map((d) => (
             <li>
-              <a class="door" href={`/?path=${d.path}#contact`}>
+              <a class:list={['door', { 'door--shariah': d.shariah }]} href={`/?path=${d.path}#contact`}>
                 <span class="door__title">{d.title}</span>
                 <span class="door__text">{d.text}</span>
                 <span class="door__go" aria-hidden="true">
@@ -191,6 +191,16 @@ const doors = [
   .door:hover .door__go {
     border-color: transparent;
     background: var(--sunrise);
+  }
+  /* the two Shariah routes (advice and the certificate) are marked in the logo's light blue */
+  .door--shariah .door__go {
+    border-color: var(--sky-200);
+    background: var(--sky-tint);
+    color: var(--sky-ink);
+  }
+  .door--shariah:hover .door__go {
+    background: var(--sky);
+    color: var(--white);
   }
   .door:hover .door__go :global(svg) {
     transform: translateX(3px);

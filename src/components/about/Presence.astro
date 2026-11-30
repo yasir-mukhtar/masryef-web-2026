@@ -61,6 +61,14 @@ const places: Place[] = [
     tel: { text: '+61 414 009 804', href: 'tel:+61414009804' },
   },
   {
+    label: 'Uzbekistan',
+    role: 'Representative',
+    tz: 'Asia/Tashkent',
+    gmt: 'GMT+5',
+    tzCity: 'Tashkent',
+    lead: { title: 'Country director', names: ['Abdulla'], confirm: true },
+  },
+  {
     label: 'Singapore',
     role: 'Representative',
     tz: 'Asia/Singapore',
@@ -75,14 +83,6 @@ const places: Place[] = [
     tzCity: 'Jakarta',
     lead: { title: 'Country director', names: ['Nurul Meirama Irsyan'] },
   },
-  {
-    label: 'Uzbekistan',
-    role: 'Representative',
-    tz: 'Asia/Tashkent',
-    gmt: 'GMT+5',
-    tzCity: 'Tashkent',
-    lead: { title: 'Country director', names: ['Abdulla'], confirm: true },
-  },
 ];
 const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.address ?? '')}`;
 ---
@@ -92,8 +92,8 @@ const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${en
     <div class="pres__head">
       <h2 class="t-heading" id="presence-title">One team in six countries.</h2>
       <p class="t-lede">
-        Kuala Lumpur is our headquarters and Dubai our hub. Country directors look after the UAE, Australia, Singapore,
-        Indonesia and Uzbekistan. Choose a place to see how to reach them.
+        Kuala Lumpur is our headquarters and Dubai our hub. Country directors look after the UAE, Australia, Uzbekistan,
+        Singapore and Indonesia. Choose a place to see how to reach them.
       </p>
     </div>
 

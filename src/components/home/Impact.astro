@@ -2,14 +2,17 @@
 /* 06 · Impact and reach, "numbers drawn in dots" (Figma 08.06), skin B. Each figure has its own
    picture made of the globe's dots, in the orange family; numbers count up once when they scroll
    into view (home.js), and each picture fills in with its number: the dots rise row by row, the
-   bars grow left to right, the ring turns to 90%, the cluster and the sunburst spread from their
-   centre. The map sits on a peach field with a quarter sun in its corner, and the Kuala Lumpur
-   pin keeps a slow beacon pulse. */
+   bars grow left to right, the ring turns to 90%, the cluster spreads from its centre. The map sits
+   on a peach field with a quarter sun in its corner: since Masryef's feedback of 24 November
+   (docs/17, 2.9) it is a world map with the 13 countries the clients come from lit in flame orange
+   and light-blue rays to them from Kuala Lumpur, whose pin keeps a slow beacon pulse. */
 import SunMark from '../SunMark.astro';
 import Ornament from '../Ornament.astro';
 import art from '../../data/art.json';
 
 const pins = art.map.pins;
+/* the 13 countries lit on the map (tools/countrymap.py draws them), read out to screen readers */
+const clientCountries = ['Malaysia', 'Singapore', 'Indonesia', 'Philippines', 'Hong Kong', 'China', 'South Korea', 'Japan', 'India', 'Saudi Arabia', 'United Kingdom', 'United States', 'Russia'];
 const stats = [
   { value: 100, suffix: '+', label: 'clients advised', art: 'dots-100', w: 156, h: 128, reveal: 'rise' },
   { value: 200, suffix: '+', label: 'products structured', art: 'dots-200', w: 168, h: 128, reveal: 'sweep' },
@@ -23,24 +26,24 @@ const stats = [
     <div class="sec-head">
       <div>
         <p class="sec-label"><SunMark t={0.65} />Impact and reach</p>
-        <h2 class="h-heading" id="impact-title" data-rise>Proven across<br />10+ countries.</h2>
+        <h2 class="h-heading" id="impact-title" data-rise>Proven across<br />multiple countries.</h2>
       </div>
       <p class="sec-head__intro">
-        From Kuala Lumpur, Dubai and Perth, we advise banks, funds and fintechs across Malaysia, the GCC and wider Asia.
+        We advise banks, funds and fintechs across Asia, the GCC and beyond.
       </p>
     </div>
 
     <div class="grid">
       <div class="tile tile--map">
         <Ornament kind="quarter" paint="sun" size={170} turn={-90} float="none" class="orn-map-sun" />
-        <p class="num" data-count="10" data-suffix="+">10+</p>
-        <p class="cap">countries advised, from offices in Kuala Lumpur, Dubai and Perth.</p>
+        <p class="num" data-count="13" data-suffix="+">13+</p>
+        <p class="cap">countries our clients come from.</p>
         <div class="map">
-          <img src="/art/impact-map.svg" width="588" height="330" alt="" loading="lazy" />
+          <img src="/art/impact-map.svg" width={art.map.width} height={art.map.height} alt="" loading="lazy" />
           <span class="beacon" style={`left:${pins.kl[0]}%;top:${pins.kl[1]}%`} aria-hidden="true"></span>
-          <span class="maplabel maplabel--kl" style={`left:${pins.kl[0]}%;top:${pins.kl[1]}%`}>Kuala Lumpur <i>HQ</i></span>
-          <span class="maplabel maplabel--sm" style={`left:${pins.du[0]}%;top:${pins.du[1]}%`}>Dubai</span>
-          <span class="maplabel maplabel--sm" style={`left:${pins.pe[0]}%;top:${pins.pe[1]}%`}>Perth</span>
+          <ul class="sr-only" aria-label="Countries our clients come from">
+            {clientCountries.map((c) => <li>{c}</li>)}
+          </ul>
         </div>
       </div>
       {
@@ -55,11 +58,6 @@ const stats = [
           </div>
         ))
       }
-      <div class="tile tile--wide">
-        <p class="num num--xl"><span>RM </span><span data-count="15" data-suffix="bn+">15bn+</span></p>
-        <p class="cap">in Shariah-compliant transactions.</p>
-        <img class="art tile__burst" src="/art/sunburst.svg" width="700" height="240" alt="" loading="lazy" data-reveal="burst" />
-      </div>
     </div>
   </div>
 </section>
@@ -68,7 +66,7 @@ const stats = [
   .grid {
     display: grid;
     grid-template-columns: minmax(0, 588fr) minmax(0, 282fr) minmax(0, 282fr);
-    grid-template-rows: 248px 248px auto;
+    grid-template-rows: 248px 248px;
     gap: var(--space-24);
   }
   .tile {
@@ -127,10 +125,6 @@ const stats = [
   [data-reveal='bloom'] {
     --reveal: radial-gradient(circle at 54.3% 50%, #000 calc(var(--p, 1) * 80% - 15%), transparent calc(var(--p, 1) * 80%));
   }
-  /* the sunburst's rings are centred below the tile's edge */
-  [data-reveal='burst'] {
-    --reveal: radial-gradient(circle at 61.4% 112%, #000 calc(var(--p, 1) * 120% - 20%), transparent calc(var(--p, 1) * 120%));
-  }
 
   /* the map: a peach field, a quarter sun in the corner */
   .tile--map {
@@ -159,36 +153,6 @@ const stats = [
     width: 100%;
     height: auto;
   }
-  .maplabel {
-    position: absolute;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    height: 30px;
-    margin: -15px 0 0 22px;
-    padding: 0 10px;
-    border-radius: var(--radius-pill);
-    background: var(--white);
-    color: var(--navy-900);
-    font-size: 13px;
-    line-height: 16px;
-    font-weight: 500;
-    white-space: nowrap;
-    box-shadow: 0 6px 16px rgba(120, 60, 10, 0.12);
-  }
-  .maplabel--sm {
-    margin-left: 18px;
-  }
-  .maplabel i {
-    padding: 2px 6px;
-    border-radius: var(--radius-pill);
-    background: var(--tangerine);
-    color: var(--navy-900);
-    font-size: 10px;
-    line-height: 12px;
-    font-style: normal;
-    font-weight: 600;
-  }
   /* Kuala Lumpur, the HQ: a ring that keeps spreading from the pin, slowly */
   .beacon {
     position: absolute;
@@ -211,48 +175,8 @@ const stats = [
     }
   }
 
-  /* the biggest number gets the page's strongest orange, with its sunburst in white */
-  .tile--wide {
-    grid-column: 1 / -1;
-    min-height: 240px;
-    padding: 40px;
-    border: 0;
-    background: linear-gradient(100deg, #ffc46b 0%, #f9a23b 38%, #f47b20 72%, #e8501c 100%);
-  }
-  .num--xl {
-    position: relative;
-    font-size: clamp(56px, 30px + 6vw, 116px);
-    letter-spacing: -0.035em;
-  }
-  .tile--wide .cap {
-    max-width: 360px;
-    font-size: 16px;
-    line-height: 26px;
-    color: var(--navy-900);
-  }
-  .tile__burst {
-    right: 0;
-    bottom: 0;
-    width: min(700px, 70%);
-    height: auto;
-    transform-origin: 61.4% 112%;
-    filter: brightness(0) invert(1);
-    opacity: 0.7;
-    animation: burst-sway 16s ease-in-out infinite;
-  }
-  /* the sunburst's rays turn a few degrees one way and back, like a slow sunrise */
-  @keyframes burst-sway {
-    0%,
-    100% {
-      rotate: -3deg;
-    }
-    50% {
-      rotate: 3deg;
-    }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .beacon,
-    .tile__burst {
+    .beacon {
       animation: none;
     }
   }
@@ -297,15 +221,6 @@ const stats = [
     .map {
       margin: var(--space-16) -24px 0;
     }
-    .maplabel {
-      height: 26px;
-      font-size: 12px;
-      margin: -13px 0 0 14px;
-    }
-    .maplabel--kl {
-      margin-left: -18px;
-      transform: translateX(-100%);
-    }
     .beacon {
       width: 32px;
       height: 32px;
@@ -318,12 +233,6 @@ const stats = [
     .tile__art {
       width: 50%;
       height: auto;
-    }
-    .tile--wide {
-      padding: 24px 24px 120px;
-    }
-    .tile__burst {
-      width: 100%;
     }
   }
   @media (hover: none) {

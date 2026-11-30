@@ -5,8 +5,7 @@
    compliant, on a light blue rule (the About page's colour code). Each service is a column: when
    you need it, its name (the link to its page), one line, and what you get on hairlines, so the
    four can be compared side by side without opening anything. Training points to Masryef Academy;
-   Fast-Track has its own section, pointed to once, from How we work. The head is stacked (the
-   split head is the firsts' own). Not the home page's tiles: no illustrations, no sample
+   Fast-Track has its own section, pointed to once, from How we work. The head is stacked. Not the home page's tiles: no illustrations, no sample
    certificate. The moment: as the section arrives, the two rules draw from left to right, business
    first, then Shariah (src/scripts/polish/expertise.js). */
 import Icon from '../Icon.astro';
@@ -148,8 +147,12 @@ const sides = [
   .side--business .svc:hover {
     background: var(--sand);
   }
-  .side--shariah .svc:hover {
+  /* the Shariah ready half sits on the logo's light blue, so the two halves read at a glance */
+  .side--shariah .svc {
     background: var(--sky-tint);
+  }
+  .side--shariah .svc:hover {
+    background: #e2ecf8;
   }
   .svc__stage {
     margin: 0 0 var(--sp-12);

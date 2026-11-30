@@ -37,11 +37,11 @@ const columns = [
     title: 'Who we serve',
     links: [
       ['Banks & Islamic financial institutions', '/who-we-serve/banks/'],
-      ['Fintech & digital finance', '/who-we-serve/fintech/'],
       ['Funds & capital markets', '/who-we-serve/funds/'],
+      ['Fintech & digital finance', '/who-we-serve/fintech/'],
       ['Digital assets & tokenisation', '/who-we-serve/digital-assets/'],
       ['Financing, Ar-Rahnu & cooperatives', '/who-we-serve/financing-ar-rahnu/'],
-      ['Corporates & technology providers', '/who-we-serve/corporates/'],
+      ['System & technology providers', '/who-we-serve/system-providers/'],
     ],
   },
   {
@@ -73,7 +73,7 @@ const year = new Date().getFullYear();
     <div class="pfoot__top">
       <div class="pfoot__brand">
         <a href="/" aria-label="Masryef home"><img src="/icons/masryef-logo.svg" width="104" height="54" alt="Masryef" loading="lazy" /></a>
-        <p class="pfoot__line">Business savvy, Shariah ready.</p>
+        <p class="pfoot__line"><span>Business Savvy,</span> <span>Shariah Ready.</span></p>
         <p class="pfoot__reg">
           A registered Shariah adviser with the Securities Commission Malaysia, Labuan FSA and Suruhanjaya Koperasi
           Malaysia.
@@ -168,6 +168,10 @@ const year = new Date().getFullYear();
     line-height: 1.25;
     font-weight: 500;
     letter-spacing: -0.01em;
+  }
+  /* one half of the line on each row (Masryef's feedback of 24 November) */
+  .pfoot__line span {
+    display: block;
   }
   .pfoot__reg {
     margin-top: var(--sp-16);

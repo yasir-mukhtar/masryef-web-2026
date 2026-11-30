@@ -1,10 +1,11 @@
 ---
-/* 03 · Who we work with, skin B: six orange fields, one step of the orange family each, from pale
-   gold to deep rust. Each panel owns one shape cut from the logo's arc; closed, the shape rests
+/* 03 · Who we work with, skin B: five orange fields, one step of the orange family each, from pale
+   gold to deep rust (the steps belong to the positions, not to the panels). Each panel owns one shape cut from the logo's arc; closed, the shape rests
    small near the panel's foot, and when the panel opens it grows and turns into place in the top
    corner. On wide screens the open panel widens (a horizontal accordion); below 1200px the panels
    stack and fold open. Opening a panel is handled in src/scripts/home.js, which also keeps the
-   tapped heading still on screen while the stack folds; without JS the fintech panel is open. */
+   tapped heading still on screen while the stack folds; without JS the funds panel is open, to put
+   fund management forward (Masryef's feedback of 24 November, docs/17). */
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
@@ -12,65 +13,54 @@ import Ornament from '../Ornament.astro';
 
 type Panel = {
   name: string;
+  desc: string;
+  help: string[];
+  verticals?: string[];
+};
+/* the orange family, one step per position from pale gold to deep rust, so the ramp reads the same
+   whichever panels there are; each step owns one shape cut from the logo's arc */
+type Field = {
   /** the field, lighter at the top and deeper at the foot */
-  sky: string;
+  field: string;
   /** the deepest colour, under the folded rows on small screens */
   base: string;
   /** white type on the deepest field; ink everywhere else */
   light?: boolean;
   shape: { kind: 'half' | 'rings' | 'ring' | 'quarter' | 'dots' | 'arc'; paint: 'sun' | 'white' | 'gold' | 'peach' | 'flame'; size: number; turn: number; float: 'bob' | 'spin' | 'sway'; dur: number };
-  desc: string;
-  help: string[];
-  verticals?: string[];
 };
+const fields: Field[] = [
+  { field: 'linear-gradient(170deg,#FFF4DE 0%,#FFE6B3 55%,#FFD38A 100%)', base: '#FFD38A', shape: { kind: 'half', paint: 'sun', size: 380, turn: 0, float: 'bob', dur: 11 } },
+  { field: 'linear-gradient(170deg,#FFEAD2 0%,#FFCC99 55%,#FFB06B 100%)', base: '#FFB06B', shape: { kind: 'rings', paint: 'white', size: 520, turn: 0, float: 'sway', dur: 14 } },
+  { field: 'linear-gradient(170deg,#FFD6A3 0%,#FDB360 55%,#F9A23B 100%)', base: '#F9A23B', shape: { kind: 'ring', paint: 'white', size: 300, turn: 0, float: 'bob', dur: 12 } },
+  { field: 'linear-gradient(170deg,#FFBE7D 0%,#F99545 55%,#F47B20 100%)', base: '#F47B20', shape: { kind: 'quarter', paint: 'gold', size: 300, turn: 0, float: 'sway', dur: 13 } },
+  { field: 'linear-gradient(170deg,#C9460F 0%,#B23B0C 55%,#982F08 100%)', base: '#982F08', light: true, shape: { kind: 'arc', paint: 'sun', size: 340, turn: 0, float: 'bob', dur: 12 } },
+];
+/* order and names from Masryef's feedback of 24 November: banks, funds, then fintechs; the
+   fintech panel renamed and panel no. 5 removed (docs/17, 2.5) */
 const panels: Panel[] = [
   {
     name: 'Banks & Islamic financial institutions',
-    sky: 'linear-gradient(170deg,#FFF4DE 0%,#FFE6B3 55%,#FFD38A 100%)',
-    base: '#FFD38A',
-    shape: { kind: 'half', paint: 'sun', size: 380, turn: 0, float: 'bob', dur: 11 },
     desc: 'From Islamic windows to new digital banks, we structure your products, set up Shariah governance and review them after launch.',
     help: ['Shariah endorsement', 'Product structuring', 'Governance framework', 'Shariah review & audit'],
   },
   {
-    name: 'Fintech startups',
-    sky: 'linear-gradient(170deg,#FFEAD2 0%,#FFCC99 55%,#FFB06B 100%)',
-    base: '#FFB06B',
-    shape: { kind: 'rings', paint: 'white', size: 520, turn: 0, float: 'sway', dur: 14 },
+    name: 'Fund & asset management companies',
+    desc: 'Shariah screening and product structuring for Islamic funds and portfolios, with independent review to keep them compliant.',
+    help: ['Compliance screening', 'Fund structuring', 'Shariah endorsement', 'Shariah review & audit'],
+  },
+  {
+    name: 'Fintechs',
     desc: 'From the first idea to launch day, we help you structure Shariah-compliant products, get them endorsed and keep them compliant as you grow.',
     help: [],
     verticals: ['P2P financing', 'Equity crowdfunding', 'Robo-advisory', 'Micro-financing', 'Insurtech', 'Digital banks', 'E-wallets', 'Digital assets', 'BNPL', 'Payment gateways', 'Embedded finance'],
   },
   {
-    name: 'Fund & asset management companies',
-    sky: 'linear-gradient(170deg,#FFD6A3 0%,#FDB360 55%,#F9A23B 100%)',
-    base: '#F9A23B',
-    shape: { kind: 'ring', paint: 'white', size: 300, turn: 0, float: 'bob', dur: 12 },
-    desc: 'Shariah screening and product structuring for Islamic funds and portfolios, with independent review to keep them compliant.',
-    help: ['Compliance screening', 'Product structuring', 'Shariah review & audit'],
-  },
-  {
     name: 'Digital exchanges & regulated digital asset platforms',
-    sky: 'linear-gradient(170deg,#FFBE7D 0%,#F99545 55%,#F47B20 100%)',
-    base: '#F47B20',
-    shape: { kind: 'quarter', paint: 'gold', size: 300, turn: 0, float: 'sway', dur: 13 },
     desc: 'Shariah advice on the assets you list and the products you build, plus the governance to run them with confidence.',
     help: ['Shariah endorsement', 'Compliance screening', 'Governance framework'],
   },
   {
-    name: 'Corporates entering Islamic finance',
-    sky: 'linear-gradient(170deg,#FFA066 0%,#F47436 55%,#EA5A22 100%)',
-    base: '#EA5A22',
-    shape: { kind: 'dots', paint: 'white', size: 340, turn: 0, float: 'spin', dur: 90 },
-    desc: 'Strategy, structuring and training for companies taking their first step into Islamic finance.',
-    help: ['Business strategy', 'Product structuring', 'Training'],
-  },
-  {
     name: 'Digital platforms & technology providers',
-    sky: 'linear-gradient(170deg,#C9460F 0%,#B23B0C 55%,#982F08 100%)',
-    base: '#982F08',
-    light: true,
-    shape: { kind: 'arc', paint: 'sun', size: 340, turn: 0, float: 'bob', dur: 12 },
     desc: 'We build the Shariah rules into your systems and integrations, so the products your clients launch stay compliant.',
     help: ['System integration', 'Governance framework', 'Shariah review & audit'],
   },
@@ -86,7 +76,7 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     <div class="sec-head">
       <div>
         <p class="sec-label"><SunMark t={0.3} />Who we work with</p>
-        <h2 class="h-heading" id="who-title" data-rise>From licensed banks<br />to fintech startups.</h2>
+        <h2 class="h-heading" id="who-title" data-rise>From licensed banks and funds<br />to fintechs.</h2>
       </div>
       <div class="sec-head__intro audience__more">
         <p>We advise across every corner of Islamic finance. Pick the one closest to you.</p>
@@ -96,16 +86,16 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
 
     <ul class="skies" style={`--cols:${columns(OPEN)}`} data-skies>
       {
-        panels.map((p, i) => (
-          <li class:list={['sky', { 'is-open': i === OPEN, 'sky--light': p.light }]} style={`--sky:${p.sky};--sky-base:${p.base}`} data-sky-panel>
+        panels.map((p, i) => { const f = fields[i]; return (
+          <li class:list={['sky', { 'is-open': i === OPEN, 'sky--light': f.light }]} style={`--field:${f.field};--field-base:${f.base}`} data-sky-panel>
             <Ornament
               class="sky__orn"
-              kind={p.shape.kind}
-              paint={p.shape.paint}
-              size={p.shape.size}
-              turn={p.shape.turn}
-              float={p.shape.float}
-              dur={p.shape.dur}
+              kind={f.shape.kind}
+              paint={f.shape.paint}
+              size={f.shape.size}
+              turn={f.shape.turn}
+              float={f.shape.float}
+              dur={f.shape.dur}
               delay={i * 1.7}
               i={i}
             />
@@ -134,8 +124,7 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
                 )}
                 {p.verticals && (
                   <>
-                    <p class="sky__sub t-micro">Fintech verticals we advise</p>
-                    <ul class="sky__chips">
+                    <ul class="sky__chips sky__chips--verticals">
                       {p.verticals.map((v) => (
                         <li class="chip chip--glass">{v}</li>
                       ))}
@@ -143,7 +132,7 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
                   </>
                 )}
                 <div class="sky__cta">
-                  <Button href="#contact" size="m" variant={p.light ? 'secondary' : 'primary'}>
+                  <Button href="#contact" size="m" variant={f.light ? 'secondary' : 'primary'}>
                     Talk to an advisor
                   </Button>
                   {i === OPEN && (
@@ -155,7 +144,7 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
               </div>
             </div>
           </li>
-        ))
+        ); })
       }
     </ul>
   </div>
@@ -172,12 +161,12 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     color: var(--navy-900);
   }
 
-  /* wide screens: six columns, and the open field takes the room the closed ones leave. home.js
+  /* wide screens: five columns, and the open field takes the room the closed ones leave. home.js
      swaps --cols and the columns glide to their new widths. Below 1440 the closed fields slim
      down so the open one keeps the 520px its content needs. */
   .skies {
-    --closed: clamp(84px, (100% - 580px) / 5, 112px);
-    --open: calc(100% - 5 * (var(--closed) + 12px));
+    --closed: clamp(84px, (100% - 580px) / 4, 112px);
+    --open: calc(100% - 4 * (var(--closed) + 12px));
     display: grid;
     grid-template-columns: var(--cols);
     gap: 12px;
@@ -192,7 +181,7 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     overflow: hidden;
     isolation: isolate;
     border-radius: var(--radius-24);
-    background: var(--sky);
+    background: var(--field);
     color: var(--ink);
     transition: background-size 0.5s var(--ease-out);
   }
@@ -355,6 +344,10 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     max-width: 500px;
     margin-top: 12px;
   }
+  /* the fintech verticals stand without a label, a section step under the description */
+  .sky__chips--verticals {
+    margin-top: var(--space-32);
+  }
   .sky__chips .chip {
     min-height: 32px;
     padding: 5px 13px;
@@ -421,7 +414,7 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
       background-size: 100% 560px;
       background-position: top;
       background-repeat: no-repeat;
-      background-color: var(--sky-base);
+      background-color: var(--field-base);
     }
     .sky.is-open {
       background-size: 100% 100%;

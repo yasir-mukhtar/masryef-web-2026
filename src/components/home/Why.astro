@@ -1,37 +1,23 @@
 ---
-/* 05 · Why Masryef, "two ways to launch" (Figma 08.05), skin B. The usual way next to the same
-   three rows with Masryef; the Masryef panel is an orange field with a sun rising in its corner.
-   Pointing at a row on either side brings its counterpart forward and lets the other rows step
-   back, so each problem reads with its answer. Each fact below sits on its own small horizon,
-   and its arc rises as the section arrives; the figures count up (home.js, [data-count]). */
+/* 05 · Why Masryef (Figma 08.05, skin B; reworked after Masryef's feedback of 24 November, docs/17,
+   2.6). One orange field, "Masryef Approach", with a sun rising in its corner: its title and arc on
+   the left, the two ways Masryef works side by side on the right. The comparison with "the usual
+   way" and the three facts under it (50+ years, offices, scholars) were removed at Masryef's
+   request. The moment: the two points rise in one after another as the section arrives (CSS, armed
+   by motion.js through data-motion); reduced motion and no script show them in place. */
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
 import Ornament from '../Ornament.astro';
 
-const rows = [
+const points = [
   {
-    usualKey: 'Too late',
-    usual: 'Shariah review starts after the product is built, so problems surface just before launch.',
-    key: 'Digital-first',
-    text: 'Shariah is designed into the product from day one, from embedded fintech models to system integrations.',
-  },
-  {
-    usualKey: 'Fragmented',
-    usual: 'Strategy, structuring, endorsement and audit sit with different firms that don’t talk.',
     key: 'Holistic approach',
     text: 'One team from ideation to post-launch audit: advisory, strategy and endorsement in one place.',
   },
   {
-    usualKey: 'Static',
-    usual: 'Rigid structures that lag behind what users and markets now expect.',
     key: 'Dynamic solutions',
     text: 'Agile, market-aligned products that keep up with user demand and trends.',
   },
-];
-const facts = [
-  { title: '50+ years', count: 50, suffix: '+', rest: ' years', text: 'of combined senior experience across Islamic banking and investment in Malaysia, the GCC and wider Asia.' },
-  { title: '3 offices', count: 3, suffix: '', rest: ' offices', text: 'A boutique firm based in Kuala Lumpur, with offices in Dubai and Perth.' },
-  { title: 'Diverse scholars', text: 'Inclusive collaboration with Shariah scholars from various backgrounds.' },
 ];
 ---
 
@@ -40,147 +26,91 @@ const facts = [
     <div class="sec-head">
       <div>
         <p class="sec-label"><SunMark t={0.55} />Why Masryef</p>
-        <h2 class="h-heading" id="why-title" data-rise>Islamic finance should be dynamic, smart, and built for the future.</h2>
+        <h2 class="h-heading" id="why-title" data-rise>Islamic finance that’s dynamic, smart, and built for the future.</h2>
       </div>
-      <p class="sec-head__intro">
-        Every solution is tailored to your needs and challenges. Here is how that differs from the way Shariah compliance
-        usually gets done.
-      </p>
+      <p class="sec-head__intro">Every solution is tailored to your needs and challenges.</p>
     </div>
 
-    <div class="versus">
-      <div class="way way--usual">
-        <h3 class="way__head"><Icon name="doc" size={22} color="#A99C90" />The usual way</h3>
-        <ul>
-          {
-            rows.map((r) => (
-              <li class="way__row">
-                <Icon name="x" size={20} color="#A99C90" />
-                <div>
-                  <span class="way__k">{r.usualKey}</span>
-                  <p class="way__t">{r.usual}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-      <span class="versus__arrow" aria-hidden="true"><Icon name="arrow" size={20} color="#FFC46B" /></span>
-      <div class="way way--masryef">
-        <Ornament kind="half" paint="gold" size={240} float="none" i={1} class="orn-why-sun" />
-        <Ornament kind="ring" paint="white" size={92} float="spin" dur={30} i={2} class="orn-why-ring" />
-        <h3 class="way__head">
-          <svg width="30" height="7" viewBox="0 0 30 7" aria-hidden="true"><path d="M1 6C8 0.5 22 0.5 29 6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path></svg>
-          With Masryef
-        </h3>
-        <ul>
-          {
-            rows.map((r) => (
-              <li class="way__row">
-                <Icon name="check-circle" size={20} color="#0B1838" />
-                <div>
-                  <span class="way__k">{r.key}</span>
-                  <p class="way__t">{r.text}</p>
-                </div>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
+    <div class="approach">
+      <Ornament kind="half" paint="gold" size={240} float="none" i={1} class="orn-why-sun" />
+      <Ornament kind="ring" paint="white" size={92} float="spin" dur={30} i={2} class="orn-why-ring" />
+      <h3 class="approach__head">
+        <svg width="30" height="7" viewBox="0 0 30 7" aria-hidden="true"><path d="M1 6C8 0.5 22 0.5 29 6" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path></svg>
+        Masryef Approach
+      </h3>
+      <ul class="approach__points">
+        {
+          points.map((p, i) => (
+            <li class="approach__point" style={`--i:${i}`}>
+              <Icon name="check-circle" size={20} color="#0B1838" />
+              <div>
+                <span class="approach__k">{p.key}</span>
+                <p class="approach__t">{p.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
     </div>
-
-    <ul class="facts">
-      {
-        facts.map((f) => (
-          <li>
-            <p class="h-statement">
-              {f.count ? (
-                <>
-                  <span data-count={f.count} data-suffix={f.suffix}>
-                    {f.count}
-                    {f.suffix}
-                  </span>
-                  {f.rest}
-                </>
-              ) : (
-                f.title
-              )}
-            </p>
-            <p class="facts__text">{f.text}</p>
-          </li>
-        ))
-      }
-    </ul>
   </div>
 </section>
 
 <style>
-  .versus {
-    position: relative;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--space-24);
-  }
-  .way {
+  /* the Masryef Approach: an orange field, ink type, the title on the left and the points on the right */
+  .approach {
     position: relative;
     overflow: hidden;
-    padding: 40px;
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--space-48);
+    padding: 48px;
     border-radius: var(--radius-24);
-  }
-  .way > ul {
-    position: relative;
-    margin-top: var(--space-32);
-  }
-  .way--usual {
-    border: 1px solid var(--line-200);
-  }
-  /* the Masryef side: an orange field, ink type */
-  .way--masryef {
     background: linear-gradient(158deg, #ffd27f 0%, #f9a23b 46%, #f47b20 100%);
     color: var(--navy-900);
   }
   /* ornaments are placed through :global(), since a scoped class does not reach a child component */
-  /* a sun setting into the corner, below the last line of text */
-  .way--masryef :global(.orn-why-sun) {
-    right: -100px;
-    bottom: -48px;
+  /* a sun setting into the corner, under the title */
+  .approach :global(.orn-why-sun) {
+    left: -60px;
+    bottom: -60px;
     opacity: 0.85;
   }
-  .way--masryef :global(.orn-why-ring) {
+  .approach :global(.orn-why-ring) {
     right: 34px;
     top: 30px;
     opacity: 0.75;
   }
-  .way__head {
+  .approach__head {
     position: relative;
     display: flex;
     align-items: center;
+    align-self: start;
     gap: 12px;
     min-height: 40px;
     font-family: var(--font-head);
-    font-size: 24px;
-    line-height: 30px;
+    font-size: 28px;
+    line-height: 34px;
     font-weight: 500;
     letter-spacing: -0.02em;
   }
-  .way--usual .way__head {
-    color: var(--ink-500);
+  .approach__points {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-32);
+    padding-right: 96px;
   }
-  .way__row {
+  .approach__point {
     display: flex;
     gap: var(--space-16);
-    min-height: 112px;
-    padding: var(--space-24) 0;
-    border-top: 1px solid var(--line-200);
+    padding-top: var(--space-24);
+    border-top: 1px solid rgba(11, 24, 56, 0.16);
   }
-  .way--masryef .way__row {
-    border-top-color: rgba(11, 24, 56, 0.16);
-  }
-  .way__row :global(svg) {
+  .approach__point :global(svg) {
     flex: none;
     margin-top: 3px;
   }
-  .way__k {
+  .approach__k {
     display: block;
     margin-bottom: 6px;
     font-size: 12px;
@@ -189,143 +119,54 @@ const facts = [
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
-  .way--usual .way__k {
-    color: var(--ink-500);
-  }
-  .way--masryef .way__k {
-    color: var(--navy-900);
-  }
-  .way__t {
+  .approach__t {
     font-size: 18px;
     line-height: 27px;
     letter-spacing: -0.01em;
   }
-  .way--usual .way__t {
-    color: var(--ink-500);
-  }
-  .way--masryef .way__t {
-    position: relative;
-  }
-  .versus__arrow {
-    position: absolute;
-    left: 50%;
-    top: 32px;
-    z-index: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 52px;
-    height: 52px;
-    margin-left: -26px;
-    border-radius: 50%;
-    background: var(--navy-900);
-    box-shadow: 0 0 0 6px var(--white);
-  }
-  .versus__arrow :global(svg) {
-    transition: transform 0.4s var(--ease-spring);
-  }
 
-  @media (hover: hover) {
-    .way__row {
-      transition: opacity 0.25s ease;
-    }
-    .versus:has(.way__row:hover) .way__row {
-      opacity: 0.45;
-    }
-    .versus:has(.way__row:nth-child(1):hover) .way__row:nth-child(1),
-    .versus:has(.way__row:nth-child(2):hover) .way__row:nth-child(2),
-    .versus:has(.way__row:nth-child(3):hover) .way__row:nth-child(3) {
-      opacity: 1;
-    }
-    /* pointing at a row nudges the arrow towards the answer */
-    .versus:has(.way__row:hover) .versus__arrow :global(svg) {
-      transform: translateX(4px);
-    }
-  }
-
-  /* facts: each sits on its own horizon, with a small sun arc standing on the line */
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    column-gap: var(--space-24);
-    margin-top: 88px;
-  }
-  .facts li {
-    position: relative;
-    padding-top: var(--space-24);
-    border-top: 1.5px solid var(--navy-900);
-  }
-  .facts li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: -21px;
-    width: 40px;
-    height: 20px;
-    border: 4px solid var(--tangerine);
-    border-bottom: 0;
-    border-radius: 20px 20px 0 0;
-    transform-origin: 50% 100%;
-  }
-  .facts li:nth-child(2)::before {
-    border-color: var(--orange);
-  }
-  .facts li:nth-child(3)::before {
-    border-color: var(--flame);
-  }
-  .facts__text {
-    margin-top: 12px;
-    color: var(--ink-700);
-  }
-  /* the arcs rise from their horizon one after another when the section arrives */
-  .why:global(.is-pending) .facts li::before {
-    transform: translateY(20px) scaleY(0);
+  /* the points rise in one after another when the section arrives from below the fold */
+  .why:global(.is-pending) .approach__point {
     opacity: 0;
+    transform: translateY(16px);
   }
-  .why:global(.is-in) .facts li::before {
+  .why:global(.is-in) .approach__point {
     transition:
-      transform 0.9s var(--ease-spring),
-      opacity 0.2s ease;
-    transition-delay: 0.5s;
-  }
-  .why:global(.is-in) .facts li:nth-child(2)::before {
-    transition-delay: 0.62s;
-  }
-  .why:global(.is-in) .facts li:nth-child(3)::before {
-    transition-delay: 0.74s;
+      opacity 0.6s ease,
+      transform 0.8s var(--ease-spring);
+    transition-delay: calc(0.3s + var(--i) * 0.12s);
   }
 
-  @media (max-width: 899px) {
-    .versus {
+  @media (max-width: 1023px) {
+    .approach {
+      grid-template-columns: 1fr;
+      row-gap: var(--space-32);
+      padding: 40px;
+    }
+    .approach__points {
+      padding-right: 0;
+    }
+    .approach :global(.orn-why-sun) {
+      left: auto;
+      right: -100px;
+    }
+  }
+  @media (max-width: 767px) {
+    .approach {
+      padding: var(--space-32) var(--space-24);
+    }
+    .approach__points {
       grid-template-columns: 1fr;
       row-gap: var(--space-24);
     }
-    .versus__arrow {
-      position: relative;
-      left: auto;
-      top: auto;
-      justify-self: center;
-      margin: -38px 0;
-      transform: rotate(90deg);
-    }
-    .way {
-      padding: var(--space-32) var(--space-24);
-    }
-    .way__row {
-      min-height: 0;
-    }
-    .way__t {
+    .approach__t {
       font-size: 17px;
       line-height: 26px;
     }
-    .way--masryef :global(.orn-why-sun) {
-      right: -170px;
-      bottom: -70px;
-    }
-    .facts {
-      grid-template-columns: 1fr;
-      row-gap: 56px;
-      margin-top: 80px;
+    /* on a phone the ring bleeds off the corner, clear of the title */
+    .approach :global(.orn-why-ring) {
+      right: -40px;
+      top: -40px;
     }
   }
 </style>

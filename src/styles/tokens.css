@@ -27,6 +27,17 @@
   --flame: #e8501c;
   --rust: #b3410e; /* orange that passes as text on white (5.7:1) */
 
+  /* light blue, the logo wordmark's blue, marks the Shariah half the way orange marks the business
+     half (docs/17, 1.9: about a quarter of the colour on every page): sky for shapes and markers,
+     sky-ink when blue has to be read (5.5:1 on white), sky-tint behind Shariah artefacts the way
+     peach sits behind the rest, sky-word for blue words at 24px and up (3.07:1 on white) */
+  --sky: #709cd0;
+  --sky-ink: #3d6aa3;
+  --sky-tint: #eef4fb;
+  --sky-word: #6a96cb;
+  --sky-200: #d6e4f4;
+  --grad-sky: linear-gradient(180deg, #f3f8fd 0%, #dde9f6 100%);
+
   /* gradients the ornaments and fields are painted with */
   --grad-sun: linear-gradient(160deg, #ffd27f 0%, #f9a23b 48%, #f47b20 100%);
   --grad-flame: linear-gradient(150deg, #ff9a45 0%, #f47b20 45%, #e8501c 100%);

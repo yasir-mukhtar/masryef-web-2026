@@ -131,7 +131,7 @@ def art_sky_sun():
 S04 = dict(W=1440, H=1080, cx=1280, cy=900, rx=1120, ry=600)
 S04_X = [190, 410, 630, 850, 1070, 1280]
 S04_STEPS = [
-    ("01", "Idea validation &amp; strategy", "Test the idea and shape the strategy.", "Feasibility view"),
+    ("01", "Idea validation &amp; strategy", "Test the idea and shape the strategy.", "Business review"),
     ("02", "Shariah structuring", "Design the Shariah contract structure.", "Contract structure"),
     ("03", "Operational model design", "Map how the product will run, day to day.", "Operating model"),
     ("04", "Documentation", "Prepare the documents that make it real.", "Product documents"),

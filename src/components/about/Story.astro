@@ -1,32 +1,24 @@
 ---
-/* Our story, "The record" (docs/12, section 2). The figures are the section: three full-width rows,
-   each a number at figure size with its noun beside it and a short note at the far end, split by
-   hairlines (Instrument, Customer.io). Under them, the growth: six named steps on one track, each
-   with a small tag for its year (Hims, fal), and above each step a stack of the places Masryef had
-   reached by then, each one named: the earliest at the foot, the places that step adds on top on
-   the sunrise, so the track rises from one city to six countries like a bar chart (V7, AngelList).
-   The step where Masryef became a registered Shariah adviser is marked in the logo's blue, the
-   page's colour for the Shariah side.
+/* Our story, "The record" (docs/12, section 2; docs/17, 3.1 and 3.2). Under the heading, the growth:
+   five named steps on one track, each with a small tag for its year (Hims, fal), and above each step
+   a stack of the countries Masryef had reached by then, each one named: the earliest at the foot,
+   the countries that step adds on top on the sunrise, so the track rises from one country to six
+   like a bar chart (V7, AngelList). The step where Masryef became a registered Shariah adviser is
+   marked in the logo's blue, the page's colour for the Shariah side.
    The moment (src/scripts/motion.js arms it): the stacks rise one step after another when the
    track arrives; reduced motion shows them in place.
 
-   Sources: the figures are the Academy deck's ("200+ deals and projects", "100+ clients and
-   partners"); "more than ten countries" agrees with the deck (13) and today's site (10+), which
-   Masryef still has to reconcile (docs/10, section 9). Only the founding year can be dated (2018 in
-   the deck, 2019 in the company number), so the other steps keep a "year to confirm" tag. The
-   order of the steps and the places come from today's About page and the Academy deck. */
-const rows = [
-  { n: '200', plus: true, label: 'deals and projects', note: 'Many of them the first of their kind.' },
-  { n: '100', plus: true, label: 'clients and partners', note: 'Banks, fintechs and funds among them.' },
-  { n: '10', plus: true, label: 'countries with clients', note: 'Served by a team in six countries.' },
-];
+   Since Masryef's feedback of 24 November the three figures (deals, clients, countries) are gone,
+   the Perth step is gone (Perth is a representative, counted with the other countries today) and
+   the stacks name countries, in Masryef's order: Malaysia, UAE, Australia, Uzbekistan, Singapore,
+   Indonesia. Only the founding year can be dated (2018 in the deck, 2019 in the company number),
+   so the other steps keep a "year to confirm" tag. */
 const steps = [
-  { when: '2018', name: 'Founded', text: 'In Kuala Lumpur, and incorporated as Masryef Advisory Sdn Bhd in 2019.', add: ['Kuala Lumpur'] },
+  { when: '2018', name: 'Founded', text: 'In Kuala Lumpur, and incorporated as Masryef Advisory Sdn Bhd in 2019.', add: ['Malaysia'] },
   { name: 'Registered', text: 'As a Shariah adviser with the Securities Commission Malaysia.', add: [], shariah: true },
   { name: 'A first of its kind', text: 'The first product of its kind Masryef advised on. Many more followed.', add: [] },
-  { name: 'Dubai', text: 'A hub in Dubai, United Arab Emirates.', add: ['Dubai'] },
-  { name: 'Perth', text: 'A representative in Perth, Australia.', add: ['Perth'] },
-  { when: 'Today', name: 'Six countries', text: 'Representatives in Singapore, Indonesia and Uzbekistan, and Masryef Academy.', add: ['Singapore', 'Indonesia', 'Uzbekistan'] },
+  { name: 'Dubai', text: 'A hub in Dubai, United Arab Emirates.', add: ['UAE'] },
+  { when: 'Today', name: 'Six countries', text: 'Representatives in Australia, Uzbekistan, Singapore and Indonesia, and Masryef Academy.', add: ['Australia', 'Uzbekistan', 'Singapore', 'Indonesia'] },
 ];
 let so_far: string[] = [];
 const path = steps.map((s) => {
@@ -46,21 +38,6 @@ const path = steps.map((s) => {
         lasting value.
       </p>
     </div>
-
-    <dl class="rec">
-      {
-        rows.map((r) => (
-          <div class="rec__row">
-            <dt class="rec__label t-title-l">{r.label}</dt>
-            <dd class="rec__n">
-              {r.n}
-              {r.plus && <span class="rec__plus">+</span>}
-            </dd>
-            <dd class="rec__note">{r.note}</dd>
-          </div>
-        ))
-      }
-    </dl>
 
     <ol class="path" aria-label="How Masryef grew" data-motion>
       {
@@ -99,54 +76,13 @@ const path = steps.map((s) => {
     margin-top: var(--head-gap);
   }
 
-  /* the record: three rows, the number at figure size with its noun beside it and a note at the
-     far end, on hairlines */
-  .rec {
-    margin: var(--head-to-content) 0 0;
-    border-bottom: 1px solid var(--hairline);
-  }
-  .rec__row {
-    display: grid;
-    grid-template-columns: 264px minmax(0, 1fr) 360px;
-    grid-template-areas: 'n label note';
-    align-items: baseline;
-    column-gap: var(--sp-32);
-    padding: var(--sp-16) 0;
-    border-top: 1px solid var(--hairline);
-  }
-  .rec__n {
-    grid-area: n;
-    margin: 0;
-    font-size: var(--fs-figure);
-    line-height: 1;
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    font-variant-numeric: tabular-nums;
-    color: var(--ink);
-  }
-  .rec__plus {
-    color: var(--rust);
-  }
-  .rec__label {
-    grid-area: label;
-    margin: 0;
-    color: var(--ink);
-  }
-  .rec__note {
-    grid-area: note;
-    margin: 0;
-    font-size: var(--fs-body);
-    line-height: 26px;
-    color: var(--slate);
-  }
-
-  /* the growth: six steps on one track; above each, the places reached by then, rising from the
+  /* the growth: five steps on one track; above each, the places reached by then, rising from the
      track like bars, the new place filled */
   .path {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     column-gap: var(--sp-24);
-    margin: var(--sp-64) 0 0;
+    margin: var(--head-to-content) 0 0;
     padding: 0;
     list-style: none;
   }
@@ -188,7 +124,7 @@ const path = steps.map((s) => {
     background: var(--sunrise);
     color: var(--ink);
   }
-  /* the track: one hairline through all six steps, with a small mark at each */
+  /* the track: one hairline through all five steps, with a small mark at each */
   .path__mark {
     position: relative;
     height: 16px;
@@ -272,11 +208,6 @@ const path = steps.map((s) => {
   }
 
   @media (max-width: 1199px) {
-    .rec__row {
-      grid-template-columns: 224px minmax(0, 1fr);
-      grid-template-areas: 'n label' '. note';
-      row-gap: var(--sp-8);
-    }
     .path {
       column-gap: var(--sp-16);
     }
@@ -284,24 +215,12 @@ const path = steps.map((s) => {
       right: calc(-1 * var(--sp-16));
     }
   }
-  @media (max-width: 767px) {
-    .rec__row {
-      grid-template-columns: 1fr;
-      grid-template-areas: 'n' 'label' 'note';
-      row-gap: var(--sp-4);
-      padding: var(--sp-16) 0;
-    }
-    .rec__label {
-      font-size: var(--fs-title);
-      line-height: 1.25;
-    }
-  }
   /* below 1024px the steps run down one line; each step shows only the place it adds and a count */
   @media (max-width: 1023px) {
     .path {
       grid-template-columns: 1fr;
       row-gap: 0;
-      margin-top: var(--sp-64);
+      margin-top: var(--head-to-content);
     }
     .path__step {
       grid-template-columns: 16px minmax(0, 1fr);

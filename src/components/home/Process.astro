@@ -83,7 +83,7 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
       }
     </ol>
     <div class="after">
-      <Icon name="loop" size={20} color="#E8501C" />
+      <Icon name="loop" size={20} color="#3D6AA3" />
       <p><b>After launch</b> Independent Shariah review &amp; audit keeps your product compliant as it grows.</p>
       <Button href="#contact" size="m">Talk to us</Button>
     </div>
@@ -269,7 +269,16 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
     margin-right: 10px;
     font-size: 14px;
     font-weight: 600;
-    color: var(--rust);
+    color: var(--sky-ink);
+  }
+  /* the Shariah side of the path in the logo's light blue (docs/17, 1.9): the endorsement it ends
+     in and the review loop after launch; the steps that build the business stay orange */
+  .process :global(.ps-loop) {
+    stroke: var(--sky-ink);
+  }
+  .step--sun .step__get {
+    background: var(--sky-tint);
+    color: var(--sky-ink);
   }
 
   /* wide screens, the drawn path. Until the section is reached (.is-pending, set by home.js only
