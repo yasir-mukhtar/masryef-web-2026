@@ -14,7 +14,7 @@ export type Service = {
   name: string;
   short: string;
   /** when in a product's life you need it (Expertise page, docs/13), and which half of
-      "Business savvy, Shariah ready" it belongs to */
+      "Business Savvy, Shariah Ready" it belongs to */
   stage: string;
   side: 'business' | 'shariah';
   intro: string;
@@ -135,9 +135,6 @@ export type Sector = {
   forYou: string;
   includes: string;
   challenges: string[];
-  services: string[];
-  firsts: string[];
-  regulators: string[];
 };
 
 export const sectors: Sector[] = [
@@ -147,9 +144,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you run an Islamic bank, an Islamic window, a digital bank or a takaful business.',
     includes: 'Islamic banks and windows, digital banks, takaful',
     challenges: ['New digital products on old approvals', 'Governance that satisfies the central bank', 'Independent Shariah review'],
-    services: ['strategy', 'shariah-review-audit', 'shariah-endorsement'],
-    firsts: ['islamic-digital-bank'],
-    regulators: ['Securities Commission Malaysia', 'Bank Negara Malaysia (framework we work under)'],
   },
   {
     slug: 'funds',
@@ -157,9 +151,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you manage funds, private credit or private equity.',
     includes: 'Fund and asset managers, private credit, private equity',
     challenges: ['Screening and structuring investments', 'Fund documents that pass review', 'Ongoing compliance for investors'],
-    services: ['fund-development', 'asset-management', 'shariah-endorsement', 'shariah-review-audit'],
-    firsts: ['crevistone-private-credit', 'azimuth-pe-secondary'],
-    regulators: ['Securities Commission Malaysia', 'Labuan FSA'],
   },
   {
     slug: 'fintech',
@@ -167,9 +158,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you build P2P, crowdfunding, BNPL, EWA, e-wallets, payments or embedded finance.',
     includes: 'P2P, crowdfunding, BNPL, EWA, e-wallets, payments, embedded finance, robo-advisers',
     challenges: ['Structures nobody has approved before', 'Launching fast without cutting corners', 'Regulators and users who need proof'],
-    services: ['product-development', 'system-development', 'shariah-endorsement', 'shariah-review-audit'],
-    firsts: ['paywatch-ewa', 'split-bnpl', 'lyte-commission', 'choco-up-rbf', 'p2p-crowdfunding'],
-    regulators: ['Securities Commission Malaysia'],
   },
   {
     slug: 'digital-assets',
@@ -177,9 +165,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you run an exchange, an IEO platform or tokenise real-world assets.',
     includes: 'Exchanges, IEO platforms, tokenised real-world assets',
     challenges: ['Deciding which tokens are permissible', 'New asset classes with no precedent', 'Disclosure for Muslim investors'],
-    services: ['product-development', 'system-development', 'shariah-endorsement', 'shariah-review-audit'],
-    firsts: ['tokenised-art', 'ieo-platform'],
-    regulators: ['Securities Commission Malaysia'],
   },
   {
     slug: 'financing-ar-rahnu',
@@ -187,9 +172,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you are a credit company, money lender, Ar-Rahnu operator or cooperative.',
     includes: 'Credit companies, money lenders, Ar-Rahnu operators, cooperatives (SKM)',
     challenges: ['A certificate without a long engagement', 'Standard products, small teams', 'Cooperative rules (SKM)'],
-    services: ['shariah-endorsement', 'shariah-review-audit'],
-    firsts: [],
-    regulators: ['Suruhanjaya Koperasi Malaysia (SKM)'],
   },
   {
     slug: 'system-providers',
@@ -197,9 +179,6 @@ export const sectors: Sector[] = [
     forYou: 'For you if you build core-banking, payment or other software that Islamic financial institutions run on.',
     includes: 'Core-banking vendors, payment and software providers, system integrators',
     challenges: ['Making software Shariah-ready for clients', 'Shariah rules that live inside the system', 'Explaining compliance to buyers'],
-    services: ['system-development', 'strategy'],
-    firsts: [],
-    regulators: [],
   },
 ];
 

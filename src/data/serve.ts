@@ -30,7 +30,7 @@ const extra: Record<string, ServeExtra> = {
   fintech: { short: 'Fintechs', inline: 'fintechs',
     chips: ['P2P', 'Crowdfunding', 'BNPL', 'EWA', 'E\u2011wallets', 'Payments', 'Embedded finance', 'Robo\u2011advisers'],
     answers: [
-      { text: 'We design the Shariah structure and help build it into the product. We did it first for commission-based and revenue-based financing.', by: 'product-development' },
+      { text: 'We design the Shariah structure and help build it into the product, commission-based and revenue-based financing among them.', by: 'product-development' },
       { text: 'A roadmap from idea to launch with the business model, governance and the regulatory route in it from the start.', by: 'strategy' },
       { text: 'The Shariah endorsement regulators, partners and users ask for, and support after certification.', by: 'shariah-endorsement' },
     ],
@@ -40,7 +40,7 @@ const extra: Record<string, ServeExtra> = {
     answers: [
       { text: 'We shape the fund’s model and governance with you, so its Shariah rules are set before the first investment.', by: 'fund-development' },
       { text: 'Review of the fund’s contracts and documents, ending in the endorsement investors ask for.', by: 'shariah-endorsement' },
-      { text: 'Shariah screening of what the fund holds, kept up while it runs, with independent review and audit.', by: 'asset-management' },
+      { text: 'Shariah screening of what the fund holds, kept up while it runs.', by: 'asset-management' },
     ],
   },
   'digital-assets': { short: 'Digital assets', inline: 'digital assets',

@@ -37,7 +37,7 @@ function onArrive(section, play, margin = '0px 0px -20% 0px') {
   io.observe(section.querySelector('[data-arrive]') || section);
 }
 
-/* 2 · Services: each half's rule, under "Business savvy" and "Shariah ready", draws from left to
+/* 2 · Services: each half's rule, under "Business Savvy" and "Shariah Ready", draws from left to
    right as that rule comes into view (the CSS in Services.astro). */
 document
   .querySelectorAll('[data-services-half]')

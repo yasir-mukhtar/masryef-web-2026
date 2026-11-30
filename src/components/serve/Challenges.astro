@@ -22,7 +22,7 @@ const serviceOf = (by: string) =>
     : { name: serviceBy(by).name, href: `/expertise/${by}/`, side: SHARIAH.has(by) ? 'shariah' : 'business' };
 ---
 
-<section class="ssec ssec--field pains" id="familiar" aria-labelledby="pains-title" data-pains>
+<section class="ssec ssec--field pains" id="familiar" tabindex="-1" aria-labelledby="pains-title" data-pains>
   <div class="container">
     <div class="field">
       <div class="field__head">

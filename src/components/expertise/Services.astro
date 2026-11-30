@@ -29,10 +29,10 @@ const sides = [
 <section class="xsec services" id="services" aria-labelledby="services-title" data-services>
   <div class="container">
     <div class="xhead">
-      <h2 class="t-heading" id="services-title">Seven services, in the order your product needs them.</h2>
+      <h2 class="t-heading" id="services-title">Seven services, from the first idea to a fund that stays compliant.</h2>
       <p class="t-lede">
-        Four shape and build the business, a fund included. Three make it <span class="nobr">Shariah-ready</span> and
-        keep it that way. Start with the one you need now.
+        Four shape and build the business or the fund. Three make it <span class="nobr">Shariah-ready</span> and keep it
+        that way. Start with the one you need now.
       </p>
     </div>
 
@@ -162,6 +162,14 @@ const sides = [
       padding-inline: 20px;
     }
   }
+  /* wide screens: the Shariah half's rule spans its three panels, edge to edge */
+  @media (min-width: 1200px) {
+    .side--shariah .side__name {
+      grid-column: 1 / span 3;
+      margin-inline: -20px;
+      padding-inline: 20px;
+    }
+  }
   .svc__stage {
     margin: 0 0 var(--sp-12);
     font-size: var(--fs-small);
@@ -271,10 +279,17 @@ const sides = [
     transition: transform var(--t-draw) var(--ease-draw);
   }
 
-  /* below 1200px each half is two columns lined up with each other */
+  /* below 1200px each half is two columns lined up with each other; the services flow two to a band,
+     each band its own five rows */
   @media (max-width: 1199px) {
     .side {
       display: block;
+    }
+    .svc {
+      grid-row: auto / span 5;
+    }
+    .svc:nth-child(n + 3) {
+      margin-top: var(--sp-32);
     }
     .side__list {
       display: grid;

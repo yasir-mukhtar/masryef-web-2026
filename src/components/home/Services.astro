@@ -104,7 +104,7 @@ import Ornament from '../Ornament.astro';
       <article class="tile" style="--o-md:4">
         <div class="stage" data-fit-stage>
           <Ornament kind="half" paint="sun" size={160} float="none" i={1} class="orn-fund-sun" />
-          <div class="artboard" data-fit="358" role="img" aria-label="Example fund structure sheet: a private credit fund on a Wakalah structure, its documents and its Shariah adviser">
+          <div class="artboard" data-fit="358" role="img" aria-label="Example fund structure sheet: a private credit fund on a Wakalah structure, with its documents reviewed">
             <div class="paper screen screen--sm">
               <div class="screen__head"><b>Fund structure</b><span class="pill">Draft</span></div>
               <div class="screen__row"><span><b>Fund type</b>Private credit</span></div>
@@ -121,7 +121,7 @@ import Ornament from '../Ornament.astro';
       <article class="tile tile--shariah" style="--o-md:5">
         <div class="stage stage--shariah" data-fit-stage>
           <Ornament kind="ring" paint="skysoft" size={96} float="spin" dur={30} i={2} class="orn-fund-ring" />
-          <div class="artboard" data-fit="358" role="img" aria-label="Example Shariah screening of a portfolio: two holdings pass, one is excluded, and a purification line">
+          <div class="artboard" data-fit="358" role="img" aria-label="Example Shariah screening of a portfolio: one holding passes, one is excluded, and a purification line">
             <div class="paper screen screen--sm">
               <div class="screen__head"><b>Shariah screening</b><span class="pill pill--shariah"><Icon name="check" size={12} />Q4 portfolio</span></div>
               <div class="screen__row"><span><b>Sukuk</b>Government, 5 years</span><em class="ok">Passed</em></div>
@@ -413,8 +413,8 @@ import Ornament from '../Ornament.astro';
     opacity: 0.7;
   }
   .stage :global(.orn-fund-ring) {
-    right: -30px;
-    bottom: -30px;
+    right: -34px;
+    top: -34px;
   }
   .artboard {
     position: absolute;

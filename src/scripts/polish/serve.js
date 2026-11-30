@@ -53,12 +53,15 @@ function hero() {
      chosen, without reloading the page; without the script the link does the same with a reload */
   const go = (e, i) => {
     const target = document.getElementById('familiar');
-    if (!target) return;
+    if (!target || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // a new tab or window stays a link
     e.preventDefault();
     choose(i, false);
     document.dispatchEvent(new CustomEvent('serve:sector', { detail: { slug: slugs[i], chosen: true } }));
     history.replaceState(null, '', `?sector=${slugs[i]}#familiar`);
     target.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+    /* focus follows the visitor down: to the chosen sector's tab, or the section without the script's tabs */
+    const tab = target.querySelector('[role="tab"][aria-selected="true"]');
+    (tab && !tab.closest('[hidden]') ? tab : target).focus({ preventScroll: true });
   };
   const rest = (el, i) => {
     el.addEventListener('pointerenter', () => {

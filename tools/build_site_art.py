@@ -45,7 +45,6 @@ files = {
     "dots-100": S.art_dots100(),
     "dots-200": S.art_dots200(),
     "ring-90": S.art_ring90(),
-    "cluster-40": S.art_cluster40(),
     "sunburst": S.art_sunburst(),
     "awards-glow": S.art_s07_glow(),
     "laurel": S.laurel_svg(32, 30, 16, 15, 11, n=4, leaf=7),
