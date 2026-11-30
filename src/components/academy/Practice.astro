@@ -1,4 +1,6 @@
 ---
+/* The firsts' own pages were taken down after Masryef's answers to our questions (docs/17): the firsts
+   below stay as text, in anchors without an address, until Academy is reviewed in mid-December. */
 /* Taught from practice, "Taught from the work we do" (docs/15, section 3). The proof that the
    Academy teaches from live work, drawn: on the left, the syllabus of the Micro-Credential's two
    fintech certificates, fourteen modules grouped as the deck groups them (Intercom's and Discord's
@@ -78,7 +80,7 @@ const elective = foundations.elective;
                       <ul class="mod__firsts" role="list">
                         {m.firsts.map((f) => (
                           <li>
-                            <a href={`/expertise/firsts/${f.slug}/`}>
+                            <a>
                               <span class="mf__title">
                                 <b>First</b> {rest(f.title)}
                               </span>
@@ -115,7 +117,7 @@ const elective = foundations.elective;
             firsts.map((f) => (
               <li class="fst" data-first={f.slug}>
                 <span class="fst__dot" aria-hidden="true" />
-                <a href={`/expertise/firsts/${f.slug}/`}>
+                <a>
                   <span class="fst__title">
                     <b>First</b> {rest(f.title)}
                   </span>

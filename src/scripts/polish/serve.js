@@ -49,6 +49,17 @@ function hero() {
     light(i);
     if (pass) document.dispatchEvent(new CustomEvent('serve:sector', { detail: slugs[i] }));
   };
+  /* clicking a name (or its group) takes the visitor down to "Sound familiar?" with that sector
+     chosen, without reloading the page; without the script the link does the same with a reload */
+  const go = (e, i) => {
+    const target = document.getElementById('familiar');
+    if (!target) return;
+    e.preventDefault();
+    choose(i, false);
+    document.dispatchEvent(new CustomEvent('serve:sector', { detail: { slug: slugs[i], chosen: true } }));
+    history.replaceState(null, '', `?sector=${slugs[i]}#familiar`);
+    target.scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
+  };
   const rest = (el, i) => {
     el.addEventListener('pointerenter', () => {
       clearTimeout(intent);
@@ -59,7 +70,9 @@ function hero() {
   names.forEach((n, i) => {
     rest(n, i);
     n.addEventListener('focus', () => choose(i, false));
+    n.addEventListener('click', (e) => go(e, i));
   });
+  groups.forEach((g) => g.querySelector('a')?.addEventListener('click', (e) => go(e, slugs.indexOf(g.dataset.slug))));
   groups.forEach((g) => rest(g, slugs.indexOf(g.dataset.slug)));
 
   const sentence = root.querySelector('.who__h1');
@@ -166,8 +179,17 @@ function pains() {
     });
   });
   document.addEventListener('serve:sector', (e) => {
-    if (!own) select(e.detail, false, false);
+    if (e.detail.chosen) own = false; // a name clicked in the hero is the visitor's choice too
+    if (!own) select(e.detail.slug ?? e.detail, false, false);
+    if (e.detail.chosen) own = true;
   });
+  /* a link from elsewhere (the footer, the Insights library, a service page) names its sector:
+     /who-we-serve/?sector=funds#familiar opens "Sound familiar?" on it */
+  const asked = new URLSearchParams(location.search).get('sector');
+  if (asked && tabs.some((t) => t.dataset.slug === asked)) {
+    own = true;
+    select(asked, false, false);
+  }
 }
 
 hero();

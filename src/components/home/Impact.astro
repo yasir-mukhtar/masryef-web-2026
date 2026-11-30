@@ -2,7 +2,7 @@
 /* 06 · Impact and reach, "numbers drawn in dots" (Figma 08.06), skin B. Each figure has its own
    picture made of the globe's dots, in the orange family; numbers count up once when they scroll
    into view (home.js), and each picture fills in with its number: the dots rise row by row, the
-   bars grow left to right, the ring turns to 90%, the cluster spreads from its centre. The map sits
+   bars grow left to right, the ring turns to 90%. The map sits
    on a peach field with a quarter sun in its corner: since Masryef's feedback of 24 November
    (docs/17, 2.9) it is a world map with the 13 countries the clients come from lit in flame orange
    and light-blue rays to them from Kuala Lumpur, whose pin keeps a slow beacon pulse. */
@@ -16,8 +16,7 @@ const clientCountries = ['Malaysia', 'Singapore', 'Indonesia', 'Philippines', 'H
 const stats = [
   { value: 100, suffix: '+', label: 'clients advised', art: 'dots-100', w: 156, h: 128, reveal: 'rise' },
   { value: 200, suffix: '+', label: 'products structured', art: 'dots-200', w: 168, h: 128, reveal: 'sweep' },
-  { value: 90, suffix: '%+', label: 'client retention', art: 'ring-90', w: 140, h: 132, reveal: 'turn' },
-  { value: 40, suffix: '+', label: 'Malaysian financial institutions', art: 'cluster-40', w: 140, h: 132, reveal: 'bloom' },
+  { value: 90, suffix: '%+', label: 'client retention', art: 'ring-90', w: 140, h: 132, reveal: 'turn', wide: true },
 ];
 ---
 
@@ -48,7 +47,7 @@ const stats = [
       </div>
       {
         stats.map((s) => (
-          <div class="tile">
+          <div class:list={['tile', { 'tile--span': s.wide }]}>
             <p class="num" data-count={s.value} data-suffix={s.suffix}>
               {s.value}
               {s.suffix}
@@ -68,6 +67,11 @@ const stats = [
     grid-template-columns: minmax(0, 588fr) minmax(0, 282fr) minmax(0, 282fr);
     grid-template-rows: 248px 248px;
     gap: var(--space-24);
+  }
+  /* client retention takes the two columns under clients and products (the 40+ figure was removed at
+     Masryef's request, docs/17) */
+  .tile--span {
+    grid-column: span 2;
   }
   .tile {
     position: relative;
@@ -121,9 +125,6 @@ const stats = [
   /* the ring's first dot is straight above its centre, the empty one comes last */
   [data-reveal='turn'] {
     --reveal: conic-gradient(from -18deg at 54.3% 50%, #000 calc(var(--p, 1) * 380deg - 20deg), transparent calc(var(--p, 1) * 380deg));
-  }
-  [data-reveal='bloom'] {
-    --reveal: radial-gradient(circle at 54.3% 50%, #000 calc(var(--p, 1) * 80% - 15%), transparent calc(var(--p, 1) * 80%));
   }
 
   /* the map: a peach field, a quarter sun in the corner */

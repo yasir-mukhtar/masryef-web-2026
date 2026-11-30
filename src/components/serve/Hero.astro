@@ -8,7 +8,8 @@
    kind of client runs and builds, in the buyer's own words, one group per kind in the sentence's
    order (P2P, BNPL, takaful, private credit, Ar‑Rahnu operators…), so a visitor finds the word for
    their own business, not only a sector (Maze, Square). The lit name's group lights in orange, so
-   the sentence and the panel point at the same client; each group opens its sector page (Lovart).
+   the sentence and the panel point at the same client; each name and each group opens "Sound
+   familiar?" on its sector (the sector pages were taken down after Masryef's answers, docs/17).
    The moment (src/scripts/polish/serve.js): the six take their turn once, every 3.2 seconds, then
    the first rests lit; pointing at a name or a group lights it, and tabbing to a name does too.
    Without the script, with reduced motion or ?still, the first is lit. */
@@ -29,7 +30,7 @@ const joiner = (i: number) => (i === last ? '.' : i === last - 1 ? ' and ' : ', 
             <Fragment>
               <a
                 class:list={['who__name', { 'is-lit': i === 0 }]}
-                href={`/who-we-serve/${s.slug}/`}
+                href={`?sector=${s.slug}#familiar`}
                 aria-describedby={`who-d-${s.slug}`}
                 data-slug={s.slug}
               >
@@ -62,7 +63,7 @@ const joiner = (i: number) => (i === last ? '.' : i === last - 1 ? ' and ' : ', 
         {
           serveSectors.map((s, i) => (
             <li class:list={['finder__group', { 'is-lit': i === 0 }]} data-slug={s.slug}>
-              <a class="finder__link" href={`/who-we-serve/${s.slug}/`} tabindex="-1">
+              <a class="finder__link" href={`?sector=${s.slug}#familiar`} tabindex="-1">
                 {s.chips.map((c, k) => (
                   <span class="chip" style={`--k:${k}`}>
                     {c}

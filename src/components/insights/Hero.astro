@@ -18,7 +18,6 @@
 import Button from '../Button.astro';
 import Icon from '../Icon.astro';
 import { lead, articles, dateOf } from '../../data/insights';
-import { firsts } from '../../data/site';
 
 const earlier = articles.filter((a) => a !== lead).slice(0, 3);
 const leadYear = lead.date.slice(0, 4);
@@ -52,7 +51,7 @@ const points = lead.cover?.points ?? [];
       <h1 class="ihero__h1" id="ihero-title">Know what’s changing before it reaches your product.</h1>
       <div class="ihero__side">
         <p class="ihero__lede">
-          Notes from the advisers behind {firsts.length}&nbsp;{nb('first-of-their-kind')} products, on the rules and
+          Notes from the advisers behind many {nb('first-of-their-kind')} products, on the rules and
           markets your product depends on.
         </p>
         <div class="ihero__ctas">
