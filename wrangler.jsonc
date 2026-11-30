@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   // Static assets only: no Worker code runs, Cloudflare serves the built site from dist/.
-  // Top level: the masryef-web-2026 Worker (masryef.luncur.in). Its Git builds also make pull request previews.
+  // The one Worker, masryef-web-2026, serves masryef.luncur.in. Its Git builds deploy main and make pull request previews.
   "name": "masryef-web-2026",
   "compatibility_date": "2026-10-01",
   "assets": {
@@ -12,17 +12,5 @@
   // `npx wrangler preview`, with no build step of their own, so without this dist/ would not exist.
   "build": { "command": "npm run build" },
   // `wrangler preview` needs this block; it can stay empty.
-  "previews": {},
-  "env": {
-    // Skin B "Orbit" (the site the client reviews) is its own Worker, masryef-web-2026-b, on b-masryef.luncur.in.
-    // Its Git builds run `npx wrangler deploy --env b` from main; by hand, `npm run deploy` does the same.
-    "b": {
-      "assets": {
-        "directory": "./dist",
-        "not_found_handling": "404-page"
-      },
-      "routes": [{ "pattern": "b-masryef.luncur.in", "custom_domain": true }],
-      "workers_dev": true
-    }
-  }
+  "previews": {}
 }
