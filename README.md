@@ -1,6 +1,6 @@
 # Masryef.com home page redesign (2026)
 
-> **This is the v2.0 site in skin B, "Orbit"**, the look the client chose: a light page where orange lives in soft moving fields and in shapes cut from the logo's arc, with type in Inter Tight (the free face closest to Sequel Sans). `main` is the only long-lived branch; both Cloudflare Workers build from it, `masryef-web-2026-b` for **b-masryef.luncur.in** and `masryef-web-2026` for masryef.luncur.in. See [Branches and publishing](#branches-and-publishing).
+> **This is the v2.0 site in skin B, "Orbit"**, the look the client chose: a light page where orange lives in soft moving fields and in shapes cut from the logo's arc, with type in Inter Tight (the free face closest to Sequel Sans). It lives at **[masryef.luncur.in](https://masryef.luncur.in)**, built from `main`, the only long-lived branch. See [Branches and publishing](#branches-and-publishing).
 
 A proposal for a new home page for [masryef.com](https://masryef.com/). The design work lives in Figma. This repository keeps the written research and the source of the high-fidelity page, so the work can be reviewed, changed and rebuilt.
 
@@ -97,16 +97,9 @@ Every page in the site plan (`docs/10-site-ia-v2.md`, sections 5 and 6) now exis
 
 **One branch: `main`.** All finished work lives on `main`. For a new round of work (for example the client's feedback), branch from `main`, open a pull request back into `main`, and delete the branch once it is merged. Until 30 November 2026 the v2.0 work was gathered on `claude/amazing-brahmagupta-lulbvb`; pull request #2 brought it into `main` and the old branches were removed.
 
-**Two Cloudflare Workers, both built from `main`:**
+**One Cloudflare Worker, `masryef-web-2026`, at [masryef.luncur.in](https://masryef.luncur.in).** Its **Production branch** is `main` (Cloudflare: the Worker, then **Settings**, then **Build**, then **Branch control**), so every merge into `main` goes live there. A pull request gets its own preview link from the same Worker without touching the live address. From a computer signed in to Cloudflare, `npm run deploy` publishes by hand.
 
-| Worker | Address | Deploy command |
-|---|---|---|
-| `masryef-web-2026-b` | **b-masryef.luncur.in** (the one the client reviews) | `npx wrangler deploy --env b` |
-| `masryef-web-2026` | masryef.luncur.in | `npx wrangler deploy` |
-
-Both have **Production branch** set to `main` (Cloudflare: the Worker, then **Settings**, then **Build**, then **Branch control**), so every merge into `main` updates both addresses. A pull request gets a preview link from the `masryef-web-2026` Worker without touching either address. In `wrangler.jsonc` skin B's Worker is the environment `b`; the top level is `masryef-web-2026`.
-
-From a computer signed in to Cloudflare, `npm run deploy` publishes to b-masryef.luncur.in by hand (it runs `wrangler deploy --env b`).
+**b-masryef.luncur.in** was skin B's own address (Worker `masryef-web-2026-b`) while it was an alternative to the dark proposal. Since 30 November 2026 masryef.luncur.in is the main address; b-masryef.luncur.in only forwards to it (a Cloudflare Redirect Rule), so older links in the docs still open the right page.
 
 Add `?still` to the address to hold the globe still, for screenshots.
 
