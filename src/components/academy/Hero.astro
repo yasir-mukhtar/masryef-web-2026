@@ -1,0 +1,682 @@
+---
+/* Academy hero, "Who's learning?" (docs/15, section 1). The Academy's name leads, in the logo's
+   blue, over its line from the deck, with one line on what the Academy is and Let's talk. Under it,
+   the hero's picture, on its own panel: the visitor names who is learning from the
+   deck's three kinds of learner, set large (Canva Education, Amplemarket); the answer is a concrete
+   programme with its length (monday U, Teachable); beside it, all four programmes in four plain
+   bands of time, a few hours, a few days, about a week and a semester, each a pill in its band, so
+   the four step down from the shortest to the longest without being drawn to any scale. The panel
+   is white on a hairline, with the sunrise rising faintly in its top right corner (the client's
+   call: the full sunrise field was too heavy). The chosen learner is ink over the sunrise line the
+   page carries down; the pills of the programmes that fit are lit in their band's part of the
+   sunrise, warmer the longer they run, the lead one ringed in ink; the rest are white outlines.
+   It works without JavaScript (radio buttons and :has(), one rule per learner written from the
+   data). The choice also carries down to the programmes section (Programmes.astro) and into the
+   brief (Close.astro). The script only lets the pills step in once as the page opens and tells a
+   screen reader what changed. */
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { audiences, academyProgrammeBy, bands, forLine } from '../../data/academy';
+
+/* every list of programmes on this page runs shortest first */
+const order = ['masterclass', 'micro-credential', 'engagement', 'elective-course'];
+const rows = order.map(academyProgrammeBy);
+const who = (slug: string) =>
+  audiences
+    .filter((a) => a.fits.includes(slug))
+    .map((a) => a.label.toLowerCase())
+    .join(' and ');
+const lenText = (p: (typeof rows)[number]) => [p.length.pre, p.length.n, p.length.unit].filter(Boolean).join(' ');
+/* the length as it fits in its band's pill: the unit without "a session" */
+const pillText = (p: (typeof rows)[number]) => lenText(p).replace(' a session', '');
+
+/* one rule per learner: dim the programmes that do not fit, ring the lead, show its answer */
+const css = audiences
+  .map(
+    (a) =>
+      `.learn:has(input[value='${a.id}']:checked) .row:not([data-fits~='${a.id}']){--fit:0;--name:var(--mist)}` +
+      `.learn:has(input[value='${a.id}']:checked) .row[data-lead='${a.id}']{--ring:1}` +
+      `.learn:has(input[value='${a.id}']:checked) .learn__chosen span{display:none}` +
+      `.learn:has(input[value='${a.id}']:checked) .learn__chosen span[data-for='${a.id}']{display:inline}` +
+      `.learn:has(input[value='${a.id}']:checked) .answer{--show:0;--vis:hidden}` +
+      `.learn:has(input[value='${a.id}']:checked) .answer[data-for='${a.id}']{--show:1;--vis:visible}`,
+  )
+  .join('');
+---
+
+<style is:inline set:html={css}></style>
+
+<section class="ahero" id="ahero" aria-labelledby="ahero-title">
+  <div class="container">
+    <h1 class="ahero__h1" id="ahero-title">
+      <span class="ahero__name">Masryef Academy</span>
+      <span class="ahero__line">Developing future‑ready Islamic finance talent.</span>
+    </h1>
+    <div class="ahero__bottom">
+      <p class="ahero__lede">
+        Our training and talent arm: four programmes, from a few hours to 18 weeks, taught by the practitioners who
+        do our advisory work. Face to face, hybrid or online, in Malaysia or in your own country.
+      </p>
+      <div class="ahero__ctas">
+        <Button href="#plan">Let’s talk</Button>
+        <Button href="#programmes" variant="ghost">See the programmes</Button>
+      </div>
+    </div>
+
+    <form class="learn" aria-label="Find the programmes for who is learning" data-learn>
+      <fieldset class="learn__fs">
+        <legend class="learn__q" id="learn-q">Who’s learning?</legend>
+        <div class="learn__who">
+          {
+            audiences.map((a, i) => (
+              <label class="who">
+                <input type="radio" name="who" value={a.id} checked={i === 0} />
+                <span class="who__label">{a.label}</span>
+                <span class="who__line">{a.who}</span>
+              </label>
+            ))
+          }
+        </div>
+        <p class="learn__chosen" aria-hidden="true">
+          {audiences.map((a) => <span data-for={a.id}>{a.who}</span>)}
+        </p>
+      </fieldset>
+
+      <div class="learn__body">
+        <div class="answers">
+          {
+            audiences.map((a) => {
+              const p = academyProgrammeBy(a.fits[0]);
+              return (
+                <a
+                  class="answer"
+                  data-for={a.id}
+                  data-say={`${p.name}, ${lenText(p)}. ${a.fits.length} of 4 programmes fit ${a.label.toLowerCase()}.`}
+                  href={`/academy/${p.slug}/`}
+                >
+                  <span class="answer__len">
+                    {p.length.pre && <span class="answer__pre">{p.length.pre}</span>}
+                    <b>{p.length.n}</b>
+                    <span class="answer__unit">{p.length.unit}</span>
+                  </span>
+                  <span class="answer__name">{p.name}</span>
+                  <span class="answer__for">{a.answerFor ?? forLine(p)}</span>
+                  <span class="answer__go">
+                    See the programme <Icon name="arrow" size={16} />
+                  </span>
+                </a>
+              );
+            })
+          }
+        </div>
+
+        <div class="scale">
+          <p class="sr-only" id="scale-title">All four programmes, by how long they run</p>
+          <div class="scale__grid">
+            <div class="scale__head" aria-hidden="true">
+              <span class="scale__k">All four, by how long they run</span>
+              {bands.map((b) => <span>{b}</span>)}
+            </div>
+            <ol class="scale__rows" role="list" aria-labelledby="scale-title">
+              {
+                rows.map((p, i) => (
+                  <li
+                    class="row"
+                    data-fits={audiences.filter((a) => a.fits.includes(p.slug)).map((a) => a.id).join(' ')}
+                    data-lead={audiences.find((a) => a.fits[0] === p.slug)?.id ?? ''}
+                    style={`--band:${i}`}
+                  >
+                    <a href={`/academy/${p.slug}/`}>
+                      <span class="row__name">{p.name}</span>
+                      <span class="row__cell">
+                        <span class="pill">
+                          <span class="sr-only">{bands[i]}: </span>
+                          {pillText(p)}
+                          <span class="sr-only">. For {who(p.slug)}.</span>
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+      <p class="sr-only" aria-live="polite" data-learn-live></p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .ahero {
+    padding-top: calc(88px + var(--sp-32));
+    padding-bottom: var(--section-y);
+    background: var(--white);
+    color: var(--ink);
+  }
+
+  /* the name in the logo's blue over the Academy's line: one heading, two lines */
+  .ahero__h1 {
+    display: grid;
+    margin: 0;
+    font-size: var(--fs-heading);
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .ahero__name {
+    color: var(--sky-word);
+  }
+
+  /* the bottom line: what the Academy is on the left, the two ways on at the right */
+  .ahero__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--sp-24) var(--sp-64);
+    margin-top: var(--head-gap);
+  }
+  .ahero__lede {
+    max-width: 640px;
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .ahero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-12);
+  }
+
+  /* who's learning: a white panel on a hairline, the sunrise rising faintly in its top right corner
+     (a straight fade, not a glow); the chosen learner wears the sunrise line the page carries down,
+     and the programmes that fit are lit in their band's part of the sunrise */
+  .learn {
+    margin-top: var(--sp-32);
+    padding: var(--sp-16) var(--sp-48) var(--sp-32);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-24);
+    background:
+      linear-gradient(
+        215deg,
+        rgb(244 123 32 / 0.16) 0%,
+        rgb(244 152 48 / 0.12) 14%,
+        rgb(255 196 107 / 0.1) 26%,
+        rgb(255 255 255 / 0) 46%
+      ),
+      var(--white);
+    color: var(--ink);
+  }
+  .learn :global(:focus-visible) {
+    outline-color: var(--ink);
+  }
+  .learn__fs {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .learn__q {
+    margin-bottom: var(--sp-12);
+    padding: 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .learn__who {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--sp-12);
+    margin-inline: calc(-1 * var(--sp-24));
+  }
+  /* each learner a tab; the chosen one in ink over the sunrise line, the others in mist */
+  .who {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--sp-4);
+    padding: var(--sp-8) var(--sp-24) var(--sp-24);
+    border-radius: var(--r-12);
+    cursor: pointer;
+    transition: background-color var(--t-hover) ease;
+  }
+  .who::after {
+    content: '';
+    position: absolute;
+    right: var(--sp-24);
+    bottom: var(--sp-12);
+    left: var(--sp-24);
+    height: 3px;
+    border-radius: var(--r-pill);
+    background: var(--sunrise);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-state) var(--ease-arrive);
+  }
+  .who:has(input:checked)::after {
+    transform: scaleX(1);
+  }
+  .who input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .who__label {
+    width: fit-content;
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--mist);
+    transition: color var(--t-hover) ease;
+  }
+  .who__line {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+    transition: color var(--t-hover) ease;
+  }
+  .who:hover .who__label,
+  .who:has(input:checked) .who__label {
+    color: var(--ink);
+  }
+  .who:has(input:checked) .who__line {
+    color: var(--sky-ink);
+  }
+  .who:has(input:focus-visible) {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+  .learn__chosen {
+    display: none;
+  }
+  .learn__chosen span + span {
+    display: none;
+  }
+
+  /* the answer on the left, the four bands of time on the right */
+  .learn__body {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    gap: var(--sp-48);
+    margin-top: var(--sp-16);
+    padding-top: var(--sp-24);
+    border-top: 1px solid var(--hairline);
+  }
+  .answers {
+    display: grid;
+  }
+  /* every answer takes the same cell, so the block keeps the height of the tallest; the first
+     learner's shows until the visitor chooses (and where :has() is missing) */
+  .answer {
+    --show: 0;
+    --vis: hidden;
+    grid-area: 1 / 1;
+    display: grid;
+    align-content: start;
+    visibility: var(--vis);
+    opacity: var(--show);
+    transition:
+      opacity var(--t-state) ease,
+      visibility var(--t-state);
+  }
+  .answer[data-for='universities'] {
+    --show: 1;
+    --vis: visible;
+  }
+  .answer__len {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--sp-8);
+  }
+  .answer__pre,
+  .answer__unit {
+    font-size: var(--fs-title);
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .answer__len b {
+    font-size: var(--fs-heading);
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .answer__name {
+    margin-top: var(--sp-12);
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .answer__for {
+    margin-top: var(--sp-8);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .answer__go {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    margin-top: var(--sp-16);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+  .answer:hover .answer__go {
+    text-decoration-color: var(--tangerine);
+  }
+  .answer:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 8px;
+    border-radius: var(--r-12);
+  }
+
+  /* the bands: four equal columns of time, named above the rows; each programme a pill in its band */
+  .scale__grid {
+    --names: 280px;
+    position: relative;
+  }
+  /* the band lines run down behind the rows */
+  .scale__grid::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--names);
+    right: 0;
+    background: repeating-linear-gradient(90deg, var(--hairline) 0 1px, transparent 1px 25%);
+    pointer-events: none;
+  }
+  .scale__head {
+    display: grid;
+    grid-template-columns: var(--names) repeat(4, minmax(0, 1fr));
+    align-items: end;
+    padding-bottom: var(--sp-12);
+    border-bottom: 1px solid var(--hairline-strong);
+  }
+  .scale__head span {
+    padding-left: var(--sp-12);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .scale__head .scale__k {
+    padding: 0 var(--sp-16) 0 0;
+  }
+  .scale__rows {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .row {
+    --fit: 1;
+    --ring: 0;
+  }
+  .row a {
+    display: grid;
+    grid-template-columns: var(--names) repeat(4, minmax(0, 1fr));
+    align-items: center;
+    min-height: 48px;
+  }
+  .row {
+    --name: var(--ink);
+  }
+  .row__name {
+    padding-right: var(--sp-16);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+    color: var(--name);
+    text-wrap: pretty;
+    transition: color var(--t-state) ease;
+  }
+  .row a:hover .row__name {
+    text-decoration: underline;
+    text-decoration-color: var(--tangerine);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+  .row a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+    border-radius: var(--r-12);
+  }
+  .row__cell {
+    grid-column: calc(2 + var(--band));
+    padding-inline: var(--sp-4);
+  }
+  /* the pill: lit in its band's part of the sunrise (warmer the longer it runs) where the programme
+     fits the learner, a white outline where it does not; the lead one ringed in ink */
+  .pill {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    padding: 0 var(--sp-12);
+    border-radius: var(--r-pill);
+    background: var(--white);
+    box-shadow:
+      inset 0 0 0 1px var(--hairline-strong),
+      0 0 0 calc(var(--ring) * 2px) var(--white),
+      0 0 0 calc(var(--ring) * 3.5px) var(--ink);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--ink);
+    transition:
+      box-shadow var(--t-state) ease,
+      transform var(--t-enter) var(--ease-arrive) calc(var(--band) * 90ms),
+      opacity var(--t-enter) ease calc(var(--band) * 90ms);
+  }
+  .pill::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--sunrise);
+    background-size: 400% 100%;
+    background-position: calc(var(--band) * 33.333%) 0;
+    opacity: var(--fit);
+    transition: opacity var(--t-state) ease;
+  }
+
+  /* the moment: the pills step in down the bands once as the page opens */
+  :global(.is-stepping) .pill {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+
+  @media (max-width: 1439px) {
+    .scale__grid {
+      --names: 260px;
+    }
+  }
+  @media (max-width: 1279px) {
+    .scale__grid {
+      --names: 230px;
+    }
+  }
+  /* 1024 to 1199px: the answer narrower, the bands keep their room */
+  @media (max-width: 1199px) {
+    .learn {
+      padding: var(--sp-32);
+    }
+    .learn__who {
+      margin-inline: calc(-1 * var(--sp-16));
+    }
+    .who {
+      padding: var(--sp-12) var(--sp-16) var(--sp-24);
+    }
+    .who::after {
+      right: var(--sp-16);
+      left: var(--sp-16);
+    }
+    .learn__body {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+      gap: var(--sp-32);
+    }
+    .scale__grid {
+      --names: 170px;
+    }
+    .pill {
+      padding: 0 var(--sp-8);
+    }
+  }
+  @media (max-width: 1023px) {
+    .ahero {
+      padding-top: calc(72px + var(--sp-48));
+    }
+    .learn__body {
+      grid-template-columns: 1fr;
+      gap: var(--sp-32);
+    }
+    .scale__grid {
+      --names: 160px;
+    }
+  }
+  /* on phones the learners are three short tabs, the names sit over their row, and the bands take
+     the full width */
+  @media (max-width: 767px) {
+    .ahero__bottom {
+      margin-top: var(--sp-16);
+    }
+    .learn {
+      margin-top: var(--sp-32);
+      padding: var(--sp-24) var(--sp-16);
+    }
+    .learn__who {
+      gap: var(--sp-4);
+      margin-inline: 0;
+    }
+    .who {
+      padding: var(--sp-8) var(--sp-8) var(--sp-16);
+      text-align: center;
+      justify-items: center;
+    }
+    .who::after {
+      right: var(--sp-8);
+      bottom: var(--sp-4);
+      left: var(--sp-8);
+    }
+    .who__label {
+      font-size: var(--fs-lede);
+      line-height: 1.25;
+    }
+    .who__line {
+      display: none;
+    }
+    .learn__chosen {
+      display: block;
+      margin-top: var(--sp-12);
+      font-size: var(--fs-small);
+      line-height: 20px;
+      font-weight: 500;
+      text-align: center;
+    }
+    .learn__body {
+      margin-top: var(--sp-16);
+      padding-top: var(--sp-24);
+    }
+    .scale__grid {
+      --names: 0px;
+    }
+    .scale__grid::before {
+      display: none;
+    }
+    .scale__head {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .scale__head .scale__k {
+      display: none;
+    }
+    .scale__head span {
+      padding-left: var(--sp-4);
+      font-size: var(--fs-micro);
+      line-height: 16px;
+    }
+    .row a {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      row-gap: var(--sp-8);
+      min-height: 0;
+      padding-block: var(--sp-12);
+      isolation: isolate;
+    }
+    /* the band lines run only through each row's pill line, never through a name */
+    .row a::before {
+      content: '';
+      grid-row: 2;
+      grid-column: 1 / -1;
+      z-index: -1;
+      margin-block: calc(-1 * var(--sp-8));
+      background: repeating-linear-gradient(90deg, var(--hairline) 0 1px, transparent 1px 25%);
+    }
+    .row__name {
+      grid-column: 1 / -1;
+    }
+    .row__cell {
+      grid-row: 2;
+      grid-column: calc(1 + var(--band));
+      padding-inline: var(--sp-4);
+    }
+    .pill {
+      height: 28px;
+      padding: 0 var(--sp-4);
+      font-size: var(--fs-micro);
+      line-height: 16px;
+    }
+  }
+  @media (max-width: 599px) {
+    .ahero__ctas :global(.btn) {
+      padding-inline: 20px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .who,
+    .who::after,
+    .who__label,
+    .who__line,
+    .answer,
+    .row__name,
+    .pill,
+    .pill::before {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-learn]');
+  if (form) {
+    const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const live = form.querySelector<HTMLElement>('[data-learn-live]')!;
+    /* the pills step in once, down the bands, as the page opens */
+    if (!still) {
+      form.classList.add('is-stepping');
+      requestAnimationFrame(() => requestAnimationFrame(() => form.classList.remove('is-stepping')));
+    }
+    /* tell a screen reader what the choice changed */
+    form.addEventListener('change', (e) => {
+      const input = e.target as HTMLInputElement;
+      const answer = form.querySelector<HTMLElement>(`.answer[data-for='${input.value}']`);
+      if (answer?.dataset.say) live.textContent = answer.dataset.say;
+    });
+  }
+</script>

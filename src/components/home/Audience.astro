@@ -1,57 +1,76 @@
 ---
-/* 03 · Who we work with, "six skies" (Figma 08.03). Six panels, each the hero's sky at a different
-   hour. On wide screens the open panel widens (a horizontal accordion); below 1200px the panels
+/* 03 · Who we work with, skin B: six orange fields, one step of the orange family each, from pale
+   gold to deep rust. Each panel owns one shape cut from the logo's arc; closed, the shape rests
+   small near the panel's foot, and when the panel opens it grows and turns into place in the top
+   corner. On wide screens the open panel widens (a horizontal accordion); below 1200px the panels
    stack and fold open. Opening a panel is handled in src/scripts/home.js, which also keeps the
    tapped heading still on screen while the stack folds; without JS the fintech panel is open. */
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
+import Ornament from '../Ornament.astro';
 
 type Panel = {
   name: string;
+  /** the field, lighter at the top and deeper at the foot */
   sky: string;
+  /** the deepest colour, under the folded rows on small screens */
+  base: string;
+  /** white type on the deepest field; ink everywhere else */
+  light?: boolean;
+  shape: { kind: 'half' | 'rings' | 'ring' | 'quarter' | 'dots' | 'arc'; paint: 'sun' | 'white' | 'gold' | 'peach' | 'flame'; size: number; turn: number; float: 'bob' | 'spin' | 'sway'; dur: number };
   desc: string;
   help: string[];
   verticals?: string[];
-  stars?: 'dawn' | 'night';
 };
 const panels: Panel[] = [
   {
     name: 'Banks & Islamic financial institutions',
-    stars: 'dawn',
-    sky: 'linear-gradient(180deg,#050F2E 0%,#0C1C4A 50%,#1F2656 88%,#6E4E66 95%,#D5A97A 100%)',
+    sky: 'linear-gradient(170deg,#FFF4DE 0%,#FFE6B3 55%,#FFD38A 100%)',
+    base: '#FFD38A',
+    shape: { kind: 'half', paint: 'sun', size: 380, turn: 0, float: 'bob', dur: 11 },
     desc: 'From Islamic windows to new digital banks, we structure your products, set up Shariah governance and review them after launch.',
     help: ['Shariah endorsement', 'Product structuring', 'Governance framework', 'Shariah review & audit'],
   },
   {
     name: 'Fintech startups',
-    sky: 'linear-gradient(180deg,#0F3A92 0%,#1A55B8 45%,#2D68C6 80%,#6F9FDF 92%,#C9D9EE 100%)',
+    sky: 'linear-gradient(170deg,#FFEAD2 0%,#FFCC99 55%,#FFB06B 100%)',
+    base: '#FFB06B',
+    shape: { kind: 'rings', paint: 'white', size: 520, turn: 0, float: 'sway', dur: 14 },
     desc: 'From the first idea to launch day, we help you structure Shariah-compliant products, get them endorsed and keep them compliant as you grow.',
     help: [],
     verticals: ['P2P financing', 'Equity crowdfunding', 'Robo-advisory', 'Micro-financing', 'Insurtech', 'Digital banks', 'E-wallets', 'Digital assets', 'BNPL', 'Payment gateways', 'Embedded finance'],
   },
   {
     name: 'Fund & asset management companies',
-    sky: 'linear-gradient(180deg,#1557C6 0%,#1A62D1 55%,#2A6ED8 88%,#7DB2F0 96%,#DCEBFB 100%)',
+    sky: 'linear-gradient(170deg,#FFD6A3 0%,#FDB360 55%,#F9A23B 100%)',
+    base: '#F9A23B',
+    shape: { kind: 'ring', paint: 'white', size: 300, turn: 0, float: 'bob', dur: 12 },
     desc: 'Shariah screening and product structuring for Islamic funds and portfolios, with independent review to keep them compliant.',
     help: ['Compliance screening', 'Product structuring', 'Shariah review & audit'],
   },
   {
     name: 'Digital exchanges & regulated digital asset platforms',
-    sky: 'linear-gradient(180deg,#1B3F84 0%,#22488F 55%,#34548F 88%,#C2A88A 96%,#F4B566 100%)',
+    sky: 'linear-gradient(170deg,#FFBE7D 0%,#F99545 55%,#F47B20 100%)',
+    base: '#F47B20',
+    shape: { kind: 'quarter', paint: 'gold', size: 300, turn: 0, float: 'sway', dur: 13 },
     desc: 'Shariah advice on the assets you list and the products you build, plus the governance to run them with confidence.',
     help: ['Shariah endorsement', 'Compliance screening', 'Governance framework'],
   },
   {
     name: 'Corporates entering Islamic finance',
-    sky: 'linear-gradient(180deg,#0B1846 0%,#23295B 55%,#3F3670 88%,#B4768F 96%,#E89880 100%)',
+    sky: 'linear-gradient(170deg,#FFA066 0%,#F47436 55%,#EA5A22 100%)',
+    base: '#EA5A22',
+    shape: { kind: 'dots', paint: 'white', size: 340, turn: 0, float: 'spin', dur: 90 },
     desc: 'Strategy, structuring and training for companies taking their first step into Islamic finance.',
     help: ['Business strategy', 'Product structuring', 'Training'],
   },
   {
     name: 'Digital platforms & technology providers',
-    stars: 'night',
-    sky: 'linear-gradient(180deg,#03081A 0%,#060E26 50%,#0E1A40 85%,#1A2B64 100%)',
+    sky: 'linear-gradient(170deg,#C9460F 0%,#B23B0C 55%,#982F08 100%)',
+    base: '#982F08',
+    light: true,
+    shape: { kind: 'arc', paint: 'sun', size: 340, turn: 0, float: 'bob', dur: 12 },
     desc: 'We build the Shariah rules into your systems and integrations, so the products your clients launch stay compliant.',
     help: ['System integration', 'Governance framework', 'Shariah review & audit'],
   },
@@ -62,12 +81,12 @@ const OPEN = 1;
 const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open)' : 'var(--closed)')).join(' ');
 ---
 
-<section class="sec audience" id="who" aria-labelledby="who-title">
+<section class="sec audience" id="who" aria-labelledby="who-title" data-motion>
   <div class="container">
     <div class="sec-head">
       <div>
         <p class="sec-label"><SunMark t={0.3} />Who we work with</p>
-        <h2 class="h-heading" id="who-title">From licensed banks<br />to fintech startups.</h2>
+        <h2 class="h-heading" id="who-title" data-rise>From licensed banks<br />to fintech startups.</h2>
       </div>
       <div class="sec-head__intro audience__more">
         <p>We advise across every corner of Islamic finance. Pick the one closest to you.</p>
@@ -78,8 +97,18 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     <ul class="skies" style={`--cols:${columns(OPEN)}`} data-skies>
       {
         panels.map((p, i) => (
-          <li class:list={['sky', { 'is-open': i === OPEN }]} style={`--sky:${p.sky}`} data-sky-panel>
-            {p.stars && <img class="art sky__stars" src={`/art/stars-${p.stars}.svg`} width="112" height="560" alt="" />}
+          <li class:list={['sky', { 'is-open': i === OPEN, 'sky--light': p.light }]} style={`--sky:${p.sky};--sky-base:${p.base}`} data-sky-panel>
+            <Ornament
+              class="sky__orn"
+              kind={p.shape.kind}
+              paint={p.shape.paint}
+              size={p.shape.size}
+              turn={p.shape.turn}
+              float={p.shape.float}
+              dur={p.shape.dur}
+              delay={i * 1.7}
+              i={i}
+            />
             <h3 class="sky__heading">
               <button class="sky__head" type="button" aria-expanded={i === OPEN ? 'true' : 'false'} aria-controls={`sky-${i + 1}`}>
                 <span class="sky__n">0{i + 1}</span>
@@ -98,7 +127,7 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
                     <p class="sky__sub t-micro">Where we help</p>
                     <ul class="sky__chips">
                       {p.help.map((h) => (
-                        <li class="chip chip--solid">{h}</li>
+                        <li class="chip chip--glass">{h}</li>
                       ))}
                     </ul>
                   </>
@@ -114,11 +143,11 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
                   </>
                 )}
                 <div class="sky__cta">
-                  <Button href="#contact" size="m">
+                  <Button href="#contact" size="m" variant={p.light ? 'secondary' : 'primary'}>
                     Talk to an advisor
                   </Button>
                   {i === OPEN && (
-                    <Button href="#how" size="m" variant="secondary">
+                    <Button href="#how" size="m" variant="ghost">
                       How endorsement works
                     </Button>
                   )}
@@ -143,8 +172,8 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     color: var(--navy-900);
   }
 
-  /* wide screens: six columns, and the open sky takes the room the closed ones leave. home.js
-     swaps --cols and the columns glide to their new widths. Below 1440 the closed skies slim
+  /* wide screens: six columns, and the open field takes the room the closed ones leave. home.js
+     swaps --cols and the columns glide to their new widths. Below 1440 the closed fields slim
      down so the open one keeps the 520px its content needs. */
   .skies {
     --closed: clamp(84px, (100% - 580px) / 5, 112px);
@@ -156,21 +185,50 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     transition: grid-template-columns 0.75s var(--ease-out);
   }
   .sky {
+    --ink: var(--navy-900);
+    --ink-soft: rgba(11, 24, 56, 0.78);
     position: relative;
     min-width: 0;
     overflow: hidden;
-    border-radius: var(--radius-16);
+    isolation: isolate;
+    border-radius: var(--radius-24);
     background: var(--sky);
-    color: var(--white);
-    transition:
-      filter 0.3s ease,
-      background-size 0.5s var(--ease-out);
+    color: var(--ink);
+    transition: background-size 0.5s var(--ease-out);
   }
-  .sky__stars {
-    left: 0;
-    top: 0;
-    width: 112px;
-    height: 560px;
+  /* the deepest field takes white type (5.8:1 and up on its rust) */
+  .sky--light {
+    --ink: var(--white);
+    --ink-soft: rgba(255, 255, 255, 0.9);
+  }
+
+  /* the panel's shape. Closed, it rests small at the foot of the column; open, it grows and turns
+     into place in the top corner, cropped by the panel's edge. */
+  .sky :global(.sky__orn) {
+    z-index: -1;
+    left: calc(50% - var(--w) / 2);
+    top: calc(100% - var(--h) / 2 - 104px);
+    transform: scale(0.26) rotate(-50deg);
+    transition:
+      left 0.75s var(--ease-out),
+      top 0.75s var(--ease-out),
+      transform 1s var(--ease-spring);
+  }
+  .sky.is-open :global(.sky__orn) {
+    left: calc(100% - var(--w) * 0.62);
+    top: calc(var(--h) * -0.38);
+    transform: none;
+  }
+  /* the half disc and the arc rise from the bottom corner instead, the way the sun does */
+  .sky.is-open :global(.sky__orn.orn--half),
+  .sky.is-open :global(.sky__orn.orn--arc) {
+    top: calc(100% - var(--h) + 2px);
+  }
+  /* the ring and the dots are white on mid oranges; held back so ink type keeps its contrast */
+  .sky :global(.sky__orn.orn--ring),
+  .sky :global(.sky__orn.orn--dots),
+  .sky :global(.sky__orn.orn--rings) {
+    opacity: 0.85;
   }
 
   /* closed: the whole panel is the button */
@@ -194,19 +252,21 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     top: 20px;
     font-size: 14px;
     line-height: 20px;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.78);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-soft);
   }
-  /* the name and the plus come back once a closing sky has narrowed */
+  /* the name and the plus come back once a closing field has narrowed */
   .sky__name {
     position: absolute;
     left: 24px;
     top: 68px;
     writing-mode: vertical-rl;
     font-family: var(--font-head);
-    font-size: 17px;
+    font-size: 18px;
     line-height: 24px;
     font-weight: 500;
+    letter-spacing: -0.02em;
     white-space: nowrap;
     transition:
       opacity 0.3s ease 0.3s,
@@ -219,25 +279,30 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    border-radius: 16px;
-    background: rgba(7, 17, 42, 0.38);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--navy-900);
+    box-shadow: 0 6px 16px rgba(120, 60, 10, 0.16);
     transition:
-      transform 0.2s ease,
+      transform 0.35s var(--ease-spring),
       opacity 0.3s ease 0.3s,
       visibility 0s;
   }
   .sky:not(.is-open) .sky__head:focus-visible .sky__plus {
-    transform: scale(1.12);
+    transform: scale(1.15) rotate(90deg);
+  }
+  .sky__head:focus-visible {
+    outline-offset: -4px;
   }
   @media (hover: hover) {
     .sky:not(.is-open) .sky__head:hover .sky__plus {
-      transform: scale(1.12);
+      transform: scale(1.15) rotate(90deg);
     }
-    .sky:not(.is-open):hover {
-      filter: brightness(1.12);
+    /* a closed field's shape lifts and turns a little under the pointer */
+    .sky:not(.is-open):hover :global(.sky__orn) {
+      transform: scale(0.34) rotate(-20deg);
     }
   }
 
@@ -271,14 +336,17 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     height: 100%;
     padding: 132px 40px 40px;
   }
+  .sky__title {
+    max-width: 460px;
+  }
   .sky__desc {
     max-width: 440px;
     margin-top: var(--space-16);
-    color: var(--on-sky-1);
+    color: var(--ink-soft);
   }
   .sky__sub {
     margin-top: var(--space-32);
-    color: var(--on-sky-2);
+    color: var(--ink-soft);
   }
   .sky__chips {
     display: flex;
@@ -291,9 +359,6 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     min-height: 32px;
     padding: 5px 13px;
     font-size: 13px;
-  }
-  .chip--solid {
-    border-color: var(--white);
   }
   .sky__cta {
     display: flex;
@@ -308,12 +373,7 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
   @keyframes sky-in {
     from {
       opacity: 0;
-      transform: translateY(8px);
-    }
-  }
-  @keyframes sky-fade {
-    from {
-      opacity: 0;
+      transform: translateY(10px);
     }
   }
   @media (min-width: 1200px) {
@@ -329,7 +389,7 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
       opacity: 1;
       transition: none;
     }
-    /* a newly opened sky: its content settles in, in reading order, as the column widens */
+    /* a newly opened field: its content settles in, in reading order, as the column widens */
     .is-live .is-entering .sky__inner > * {
       animation: sky-in 0.7s var(--ease-out) 0.14s both;
     }
@@ -347,7 +407,8 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     }
   }
 
-  /* below 1200px: a vertical accordion; each closed row shows the top of its sky */
+  /* below 1200px: a vertical accordion; each closed row shows the top of its field, with its shape
+     cropped at the row's right edge */
   @media (max-width: 1199px) {
     .skies {
       display: flex;
@@ -356,17 +417,27 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
       transition: none;
     }
     .sky {
+      border-radius: var(--radius-16);
       background-size: 100% 560px;
       background-position: top;
       background-repeat: no-repeat;
-      background-color: #0b1846;
+      background-color: var(--sky-base);
     }
     .sky.is-open {
       background-size: 100% 100%;
     }
-    .sky__stars {
-      width: 100%;
-      object-fit: cover;
+    .sky :global(.sky__orn) {
+      left: calc(100% - var(--w) * 0.36 - 72px);
+      top: calc(var(--h) * -0.42 + 36px);
+      transform: scale(0.42) rotate(-30deg);
+    }
+    .sky.is-open :global(.sky__orn),
+    .sky.is-open :global(.sky__orn.orn--half),
+    .sky.is-open :global(.sky__orn.orn--arc),
+    .sky.is-open :global(.sky__orn.orn--rings) {
+      left: calc(100% - var(--w) * 0.5);
+      top: calc(var(--h) * -0.5);
+      transform: scale(0.8);
     }
     .sky__head,
     .sky.is-open .sky__head {
@@ -392,7 +463,7 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
       flex: 1;
       writing-mode: horizontal-tb;
       white-space: normal;
-      font-size: 16px;
+      font-size: 17px;
       line-height: 22px;
     }
     .sky__plus {
@@ -405,7 +476,7 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     .sky.is-open .sky__plus {
       opacity: 1;
       visibility: visible;
-      transition: transform 0.4s var(--ease-out);
+      transition: transform 0.45s var(--ease-spring);
     }
     .sky.is-open .sky__plus {
       transform: rotate(45deg);
@@ -455,6 +526,11 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     .is-live .is-open .sky__inner {
       opacity: 1;
       transition: opacity 0.35s ease 0.1s;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sky :global(.sky__orn) {
+      transition: none;
     }
   }
 </style>

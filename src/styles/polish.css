@@ -1,0 +1,166 @@
+/* The polish rules (docs/09-polish-rules.md), fixed before any section is rebuilt.
+   One page of numbers: nine type sizes, one spacing scale, a short palette, three corner sizes,
+   and the shape and motion rules. Sections built on these rules live in src/components/polish/
+   and are shown at /polish/ until the client approves them; the live home page is unchanged. */
+:root {
+  /* colour: one ink, two quieter inks, warm hairlines, one tint, five oranges */
+  --ink: #0b1838;
+  --slate: #3c4560; /* ledes and descriptions, 9.9:1 on white */
+  --mist: #5f6880; /* captions only, 5.6:1 on white */
+  --hairline: #ece5de;
+  --hairline-strong: #d9cec3;
+  --sand: #fff6ee; /* the one tint: stages behind artefacts, the form box, hover washes */
+  --peach: #ffe3c8;
+  --gold: #ffc46b;
+  --logo: #f49830; /* the logo's arc */
+  --tangerine: #f47b20;
+  --rust: #b3410e; /* the only orange for words, 5.7:1 on white */
+  /* light blue, the logo wordmark's blue, marks the Shariah half the way orange marks the business
+     half: sky for shapes and markers, sky-ink when blue has to be read (5.5:1 on white), sky-tint
+     behind Shariah artefacts the way sand sits behind the rest */
+  --sky: #709cd0;
+  --sky-ink: #3d6aa3;
+  --sky-tint: #eef4fb;
+  /* the logo's blue for words: a touch deeper than sky so words at 24px and up pass 3:1 on white
+     (3.07:1); smaller blue words use sky-ink */
+  --sky-word: #6a96cb;
+  /* the one gradient, only inside a crisp shape or field */
+  --sunrise: linear-gradient(100deg, #ffc46b 0%, #f49830 50%, #f47b20 100%);
+
+  /* type: nine sizes, nothing in between (desktop values; phones below) */
+  --fs-figure: 96px;
+  --fs-display: 76px;
+  --fs-heading: 48px;
+  --fs-title-l: 32px;
+  --fs-title: 24px;
+  --fs-lede: 20px;
+  --fs-body: 16px;
+  --fs-small: 14px;
+  --fs-micro: 12px;
+
+  /* spacing: the 8px scale, plus the named distances every section uses */
+  --sp-4: 4px;
+  --sp-8: 8px;
+  --sp-12: 12px;
+  --sp-16: 16px;
+  --sp-24: 24px;
+  --sp-32: 32px;
+  --sp-48: 48px;
+  --sp-64: 64px;
+  --sp-96: 96px;
+  --sp-128: 128px;
+  --section-y: 96px; /* above and below every section */
+  --head-gap: 24px; /* heading to lede */
+  --head-to-content: 64px; /* section head to its content */
+  --lede-to-actions: 40px;
+  --card-gap: 24px;
+  --card-pad: 32px;
+  --clear: 48px; /* no shape comes closer than this to text, a button or a form */
+
+  /* corners: three sizes */
+  --r-12: 12px;
+  --r-24: 24px;
+  --r-pill: 999px;
+
+  /* depth: only things that float cast a shadow, and it is warm */
+  --lift: 0 12px 32px rgba(120, 60, 10, 0.12);
+
+  /* motion: arrive fast and settle; arcs draw at an even pace; nothing overshoots */
+  --ease-arrive: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-draw: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-press: 120ms;
+  --t-hover: 200ms;
+  --t-state: 300ms;
+  --t-enter: 700ms;
+  --t-draw: 1200ms;
+  --stagger: 60ms;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --fs-figure: 56px;
+    --fs-display: 44px;
+    --fs-heading: 34px;
+    --fs-title-l: 26px;
+    --fs-title: 20px;
+    --fs-lede: 18px;
+    --section-y: 64px;
+    --head-gap: 16px;
+    --head-to-content: 40px;
+    --lede-to-actions: 32px;
+    --card-gap: 16px;
+    --card-pad: 24px;
+    --clear: 32px;
+  }
+}
+
+/* the type styles: each size has one line height and one tracking, and the bigger it is, the tighter */
+.t-figure {
+  font-size: var(--fs-figure);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.t-display {
+  font-size: var(--fs-display);
+  line-height: 1;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.t-heading {
+  font-size: var(--fs-heading);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.t-title-l {
+  font-size: var(--fs-title-l);
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.t-title {
+  font-size: var(--fs-title);
+  line-height: 1.25;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.t-lede {
+  font-size: var(--fs-lede);
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  color: var(--slate);
+  text-wrap: pretty;
+}
+.t-body {
+  font-size: var(--fs-body);
+  line-height: 26px;
+  font-weight: 400;
+}
+.t-small {
+  font-size: var(--fs-small);
+  line-height: 20px;
+  font-weight: 500;
+}
+.t-micro {
+  font-size: var(--fs-micro);
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* the polished page keeps every browser surface in the palette */
+[data-rules='polish'] {
+  scrollbar-color: var(--peach) var(--white);
+  accent-color: var(--tangerine);
+  caret-color: var(--tangerine);
+}
+[data-rules='polish'] ::selection {
+  background: var(--peach);
+  color: var(--ink);
+}

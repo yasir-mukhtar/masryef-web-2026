@@ -1,0 +1,13 @@
+---
+/* A grey placeholder for an image, a map, a logo or any visual still to design. */
+interface Props {
+  label: string;
+  h?: number;
+  class?: string;
+}
+const { label, h = 200, class: cls } = Astro.props;
+---
+
+<div class:list={['w-box', cls]} style={`min-height:${h}px`} role="img" aria-label={`Placeholder: ${label}`}>
+  <span>{label}</span>
+</div>

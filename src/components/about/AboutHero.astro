@@ -1,0 +1,346 @@
+---
+/* About hero, "One letter apart" (docs/12, section 1). The name is the only large thing on the
+   screen: each half of "Business savvy, Shariah ready." shares a row and a baseline with the
+   Arabic word it comes from, مصرف (masraf, bank) and مشرف (mushrif, principal), and the two
+   words are set one above the other so their shared letters line up and the one letter that
+   differs stands out. That letter is marked twice: in its side's colour (rust for business, sky
+   ink for Shariah) and on a tinted tile (sand, sky tint), so the difference is seen before any
+   caption is read (Zendesk, Linear). Everything else is small and sits in fixed places: the
+   gloss beside each word, one note on the difference, and the definition and two actions on the
+   bottom line (TinyWins, Typesafe AI). The opening (src/scripts/polish/about.js): the headline
+   rises line by line, then the two tiles grow behind their letters and the letters take their
+   colour. Reduced motion and ?still show the final state. */
+import Button from '../Button.astro';
+---
+
+<script is:inline>
+  // hold the opening until the script plays it (never with ?still or reduced motion); if the
+  // script never runs, show everything after 3s
+  (function () {
+    if (/[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js-motion');
+    setTimeout(function () {
+      var h = document.querySelector('[data-about-hero]');
+      if (h) h.classList.add('is-open');
+    }, 3000);
+  })();
+</script>
+
+<section class="ahero" aria-labelledby="about-title" data-about-hero>
+  <div class="container ahero__inner">
+    <div class="name">
+      <h1 class="name__h1" id="about-title">
+        <span class="name__line"><span>Business savvy,</span></span>{" "}
+        <span class="name__line"><span>Shariah ready.</span></span>
+      </h1>
+      <p class="sr-only">
+        Our name joins two Arabic words that are one letter apart: maṣraf, bank, and mushrif, principal. Business and
+        Shariah, in one name.
+      </p>
+      <div class="name__ar" lang="ar" dir="rtl" aria-hidden="true">
+        <span class="ar">م<b class="ar__x ar__x--b">ص</b>رف</span>
+        <span class="ar">م<b class="ar__x ar__x--s">ش</b>رف</span>
+      </div>
+      <div class="name__gloss" aria-hidden="true">
+        <span class="gl"><b>ma<i class="gl__b">ṣ</i>raf</b><span>bank</span></span>
+        <span class="gl"><b>mu<i class="gl__s">sh</i>rif</b><span>principal</span></span>
+      </div>
+      <p class="name__note" aria-hidden="true">
+        One letter apart: <span class="name__b">business</span> and <span class="name__s">Shariah</span>, in one name.
+      </p>
+    </div>
+
+    <div class="ahero__foot">
+      <p class="ahero__lede">
+        A global, agile Shariah advisory firm, native to both business and Shariah. We help banks, fintechs and funds
+        design, certify and run Shariah-compliant products, many of them the first of their kind.
+      </p>
+      <div class="ahero__ctas">
+        <Button href="/#contact">Let’s talk</Button>
+        <Button href="#leaders" variant="ghost">Meet our people</Button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ahero {
+    position: relative;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .ahero__inner {
+    padding-top: calc(88px + var(--sp-96));
+    padding-bottom: var(--sp-64);
+  }
+
+  /* the name: English | Arabic | gloss, on two shared rows (subgrid), so each half of the headline
+     sits on the baseline of its word, and the two words stack with their shared letters aligned */
+  .name {
+    --ar: 150px;
+    display: grid;
+    grid-template-columns: max-content max-content minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: var(--sp-48);
+    align-items: baseline;
+  }
+  .name__h1,
+  .name__ar,
+  .name__gloss {
+    display: grid;
+    grid-row: 1 / 3;
+    grid-template-rows: subgrid;
+    align-items: baseline;
+  }
+  .name__h1 {
+    grid-column: 1;
+    margin: 0;
+    font-size: var(--fs-display);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+  }
+  .name__line {
+    display: block;
+  }
+  .name__ar {
+    grid-column: 2;
+    font-family: var(--font-arabic);
+    font-size: var(--ar);
+    line-height: 1;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .ar {
+    display: block;
+  }
+  /* the letter that differs, in its side's colour */
+  .ar__x {
+    font-weight: inherit;
+  }
+  .ar__x--b {
+    color: var(--rust);
+  }
+  .ar__x--s {
+    color: var(--sky-ink);
+  }
+  /* one column behind the two letters that differ: sand behind the business letter, sky tint
+     behind the Shariah letter. Both words end on the same edge (right to left), and the initial
+     meem is 0.61em wide in Readex Pro, so both letters start 0.61em from that edge; the column is
+     as wide as the wider letter (sad, 1.07em) plus 0.08em each side. Each row is 1em tall, so the
+     two tints meet at the rows' seam. Peach and sky tint weigh about the same against white. */
+  .name__ar {
+    position: relative;
+    isolation: isolate;
+  }
+  .name__ar::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 0.02em;
+    bottom: -0.04em;
+    right: 0.53em;
+    width: 1.226em;
+    border-radius: var(--r-24);
+    background: linear-gradient(var(--peach) 0 48.5%, var(--sky-tint) 48.5% 100%);
+  }
+
+  .name__gloss {
+    grid-column: 3;
+  }
+  .gl {
+    display: flex;
+    flex-direction: column;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  .gl b {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .gl > span {
+    color: var(--slate);
+  }
+
+  .name__note {
+    grid-column: 2 / 4;
+    grid-row: 3;
+    margin: var(--sp-24) 0 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+    text-wrap: balance;
+  }
+  .name__b,
+  .gl__b {
+    color: var(--rust);
+  }
+  .name__s,
+  .gl__s {
+    color: var(--sky-ink);
+  }
+  .name__b,
+  .name__s {
+    font-weight: 500;
+  }
+  .gl i {
+    font-style: normal;
+  }
+
+  /* the bottom line: the definition and the two actions, under one hairline */
+  .ahero__foot {
+    display: grid;
+    grid-template-columns: minmax(0, 600px) auto;
+    justify-content: space-between;
+    align-items: end;
+    column-gap: var(--sp-48);
+    margin-top: var(--sp-96);
+    padding-top: var(--sp-32);
+    border-top: 1px solid var(--hairline);
+  }
+  .ahero__lede {
+    margin: 0;
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+    color: var(--slate);
+  }
+  .ahero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-12);
+  }
+
+  /* the opening: everything shows without the script; with it (html.js-motion) each headline line
+     rises from behind its own edge, then the tiles grow behind the two letters, which take their
+     colour, and the rest follows */
+  .name__line {
+    overflow: clip;
+    overflow-clip-margin: 0.14em;
+  }
+  .name__line > span {
+    display: inline-block;
+  }
+  :global(.js-motion) .ahero:not(:global(.is-open)) .name__line > span {
+    transform: translateY(108%);
+  }
+  :global(.js-motion) .ahero:global(.is-open) .name__line > span {
+    transition: transform var(--t-enter) var(--ease-arrive);
+  }
+  :global(.js-motion) .ahero:global(.is-open) .name__line + .name__line > span {
+    transition-delay: 90ms;
+  }
+  :global(.js-motion) .ahero:not(:global(.is-open)) :is(.name__ar, .name__gloss, .name__note, .ahero__foot) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  :global(.js-motion) .ahero:global(.is-open) :is(.name__ar, .name__gloss, .name__note, .ahero__foot) {
+    transition:
+      opacity var(--t-enter) var(--ease-arrive),
+      transform var(--t-enter) var(--ease-arrive);
+  }
+  :global(.js-motion) .ahero:global(.is-open) .name__ar {
+    transition-delay: 180ms;
+  }
+  :global(.js-motion) .ahero:global(.is-open) :is(.name__gloss, .name__note) {
+    transition-delay: 300ms;
+  }
+  :global(.js-motion) .ahero:global(.is-open) .ahero__foot {
+    transition-delay: 420ms;
+  }
+  :global(.js-motion) .ahero:not(:global(.is-open)) .ar__x {
+    color: var(--ink);
+  }
+  :global(.js-motion) .ahero:not(:global(.is-open)) .name__ar::before {
+    clip-path: inset(50% 0 50% 0 round var(--r-24));
+  }
+  :global(.js-motion) .ahero:global(.is-open) .name__ar::before {
+    clip-path: inset(0 0 0 0 round var(--r-24));
+    transition: clip-path var(--t-enter) var(--ease-arrive) 450ms;
+  }
+  :global(.js-motion) .ahero:global(.is-open) .ar__x {
+    transition: color var(--t-enter) var(--ease-arrive) 550ms;
+  }
+
+  /* widths, measured: "Business savvy," at 76px is 505px; each Arabic word is 3.264em; the gloss
+     is about 95px at Title size and 64px at Body size. 1440: 505 + 48 + 490 + 48 + 95 = 1186 of
+     1200. 1280: 505 + 32 + 418 + 32 + 64 = 1051 of 1066. 1180: 505 + 32 + 339 + 32 + 64 = 972 of
+     984. Below 1180 the headline stacks. */
+  @media (max-width: 1439px) {
+    .name {
+      --ar: 128px;
+      column-gap: var(--sp-32);
+    }
+    .gl {
+      font-size: var(--fs-body);
+      line-height: 26px;
+    }
+  }
+  @media (max-width: 1279px) {
+    .name {
+      --ar: 104px;
+    }
+  }
+  /* below 1180px the headline stacks above the two words, each with its gloss beside it */
+  @media (max-width: 1179px) {
+    .name {
+      --ar: 128px;
+      grid-template-columns: max-content minmax(0, 1fr);
+      grid-template-rows: auto auto auto auto;
+      column-gap: var(--sp-32);
+    }
+    .name__h1 {
+      display: block;
+      grid-column: 1 / 3;
+      grid-row: 1;
+      margin-bottom: var(--sp-32);
+    }
+    .name__ar {
+      grid-column: 1;
+      grid-row: 2 / 4;
+    }
+    .name__gloss {
+      grid-column: 2;
+      grid-row: 2 / 4;
+    }
+    .name__note {
+      grid-column: 1 / 3;
+      grid-row: 4;
+    }
+    .ahero__foot {
+      grid-template-columns: minmax(0, 600px);
+      row-gap: var(--sp-32);
+      margin-top: var(--sp-64);
+    }
+  }
+  @media (max-width: 767px) {
+    .ahero__inner {
+      padding-top: calc(72px + var(--sp-48));
+      padding-bottom: var(--sp-48);
+    }
+    .name {
+      --ar: 72px;
+      column-gap: var(--sp-24);
+    }
+    .name__h1 {
+      font-size: var(--fs-display);
+      margin-bottom: var(--sp-24);
+    }
+    .name__ar::before {
+      border-radius: var(--r-12);
+    }
+    .ahero__foot {
+      margin-top: var(--sp-48);
+      padding-top: var(--sp-24);
+    }
+  }
+  /* the smallest phones (under 380px): the two words at 60px, so words and gloss fit in 280px
+     (60 x 3.264 = 196, + 16 + the 56px gloss = 268) */
+  @media (max-width: 379px) {
+    .name {
+      --ar: 60px;
+      column-gap: var(--sp-16);
+    }
+  }
+</style>

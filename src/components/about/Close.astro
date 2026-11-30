@@ -1,0 +1,264 @@
+---
+/* The close, "The next step" (docs/12, section 8), the page's second orange moment. The orange is
+   one contained tile, not a band, so it reads as the one thing to act on (Ada): the closing line,
+   the one primary button and the company profile. It is the page's sunset: the sunrise runs top to
+   bottom, lightest at the top, and the logo's sun sets into the tile's bottom-right corner with its
+   arc, so it never meets the words and does not repeat the Beyond field (a left-to-right field with
+   a labelled diagram). Beside it, on white, the three ways in sit as rows a visitor can scan in one
+   look, each saying what it is for (Stripe, Altitude, TravelPerk), a clear step below the button
+   (Apple, Dropbox). There is no profile PDF yet, so its button says it opens email (docs/10,
+   section 9, item 12). The routes open the home page's working form with its About line already set
+   (src/scripts/home.js reads ?path); they move to the Contact page once it can send. The moment:
+   the arc draws itself around the setting sun when the tile arrives (arcs.js). */
+import Button from '../Button.astro';
+import Arcs from '../polish/Arcs.astro';
+import Icon from '../Icon.astro';
+
+const doors = [
+  { title: 'Shariah advisory', text: 'Structure, certify, build and audit a product.', path: 'advisory' },
+  { title: 'Fast-Track certification', text: 'A Shariah certificate, quickly, for financing and Ar-Rahnu providers.', path: 'fast-track' },
+  { title: 'Masryef Academy', text: 'Training for universities, institutions and individuals.', path: 'academy' },
+];
+---
+
+<section class="asec close" id="talk" aria-labelledby="close-title">
+  <div class="container close__grid">
+    <div class="tile">
+      <Arcs
+        class="tile__sun"
+        w={300}
+        h={260}
+        circle={{ cx: 300, cy: 290, r: 150 }}
+        light={315}
+        arcs={[{ gap: 0.12, t: 0.16, span: 40, paint: 'rgba(255, 255, 255, 0.85)' }]}
+        fill="rgba(255, 255, 255, 0.92)"
+        draw
+      />
+      <h2 class="t-heading tile__title" id="close-title">Let’s talk about what you’re building.</h2>
+      <p class="tile__lede">
+        Tell us a little about your needs and we’ll connect you with the right team, in Kuala Lumpur, Dubai or wherever
+        you are.
+      </p>
+      <div class="tile__ctas">
+        <Button href="/#contact">Let’s talk</Button>
+        <Button href="mailto:info@masryef.com?subject=Company%20profile%20request" variant="ghost">
+          Email us for the company profile
+        </Button>
+      </div>
+    </div>
+
+    <nav class="doors" aria-labelledby="doors-title">
+      <h3 class="doors__title" id="doors-title">Or go straight to the right team</h3>
+      <ul>
+        {
+          doors.map((d) => (
+            <li>
+              <a class="door" href={`/?path=${d.path}#contact`}>
+                <span class="door__title">{d.title}</span>
+                <span class="door__text">{d.text}</span>
+                <span class="door__go" aria-hidden="true">
+                  <Icon name="arrow" size={20} />
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</section>
+
+<style>
+  .close__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--sp-64);
+    align-items: center;
+  }
+
+  /* the tile: the sunrise top to bottom, the page's sunset; the sun sets into the bottom-right corner */
+  .tile {
+    position: relative;
+    overflow: hidden;
+    padding: var(--sp-64) var(--sp-64) var(--sp-64);
+    border-radius: var(--r-24);
+    background: linear-gradient(180deg, #ffc46b 0%, #f49830 55%, #f47b20 100%);
+    color: var(--ink);
+  }
+  .tile :global(.tile__sun) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 260px;
+    height: auto;
+    pointer-events: none;
+  }
+  .tile__title,
+  .tile__lede,
+  .tile__ctas {
+    position: relative;
+  }
+  .tile__title {
+    max-width: 480px;
+    margin: 0;
+  }
+  .tile__lede {
+    max-width: 440px;
+    margin: var(--head-gap) 0 0;
+    font-size: var(--fs-lede);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+  /* the buttons stop short of the sun: at least 48px clear of its arc */
+  .tile__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-12);
+    max-width: calc(100% - 200px);
+    margin-top: var(--lede-to-actions);
+  }
+  .tile :focus-visible {
+    outline-color: var(--ink);
+  }
+  /* on the orange, the primary stays ink on hover (the rising sun would vanish into the tile) and
+     the ghost takes a light white wash rather than a solid fill, so the order holds */
+  .tile :global(.btn--primary::before) {
+    display: none;
+  }
+  .tile :global(.btn--primary:hover) {
+    color: var(--white);
+    box-shadow: inset 0 -3px 0 var(--gold);
+  }
+  .tile :global(.btn--ghost:hover) {
+    background: rgba(255, 255, 255, 0.24);
+  }
+
+  /* the three ways in: rows on hairlines, each saying what it is for */
+  .doors__title {
+    margin: 0;
+    padding-bottom: var(--sp-12);
+    border-bottom: 1px solid var(--hairline-strong);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .doors ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .doors li + li .door {
+    border-top: 1px solid var(--hairline);
+  }
+  .door {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: 'title go' 'text go';
+    align-items: center;
+    column-gap: var(--sp-16);
+    row-gap: var(--sp-4);
+    padding: var(--sp-24) 0;
+  }
+  .door__title {
+    grid-area: title;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .door__text {
+    grid-area: text;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+  .door__go {
+    grid-area: go;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    transition:
+      background var(--t-hover) ease,
+      border-color var(--t-hover) ease;
+  }
+  .door__go :global(svg) {
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .door:hover .door__go {
+    border-color: transparent;
+    background: var(--sunrise);
+  }
+  .door:hover .door__go :global(svg) {
+    transform: translateX(3px);
+  }
+
+  /* below 1024px the tile keeps a reading width and the routes become a row of three under it */
+  @media (max-width: 1023px) {
+    .close__grid {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-48);
+    }
+    .tile {
+      max-width: 680px;
+    }
+    .doors ul {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: var(--sp-24);
+    }
+    .doors li + li .door {
+      border-top: 0;
+    }
+    .door {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'title' 'text' 'go';
+      align-content: start;
+      row-gap: var(--sp-8);
+    }
+    .door__go {
+      margin-top: var(--sp-8);
+    }
+  }
+  @media (max-width: 767px) {
+    .doors ul {
+      grid-template-columns: 1fr;
+    }
+    .doors li + li .door {
+      border-top: 1px solid var(--hairline);
+    }
+    .door {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'title go' 'text go';
+      row-gap: var(--sp-4);
+      padding: var(--sp-16) 0;
+    }
+    .door__go {
+      margin-top: 0;
+    }
+  }
+  /* phones: both buttons full width, and room under them for the setting sun */
+  @media (max-width: 599px) {
+    .tile {
+      padding: var(--sp-32) var(--sp-24) 152px;
+    }
+    .tile :global(.tile__sun) {
+      width: 200px;
+    }
+    .tile__lede {
+      font-size: var(--fs-body);
+      line-height: 26px;
+    }
+    .tile__ctas {
+      max-width: none;
+      flex-direction: column;
+    }
+    .tile__ctas :global(.btn) {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

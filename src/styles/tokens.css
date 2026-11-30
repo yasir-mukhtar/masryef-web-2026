@@ -1,25 +1,36 @@
-/* Design tokens from the Figma file (variables "Masryef v2", text styles v2/ and v2.1/). */
+/* Design tokens, skin B "Orbit": a light page where orange lives in the fields and ornaments.
+   Type is Inter Tight, the free face measured nearest to Sequel Sans (the client's Jeton
+   reference). The navy names stay: navy is the ink. */
 :root {
-  /* colour */
+  /* ink */
   --white: #ffffff;
   --navy-900: #0b1838;
   --navy-950: #07112a;
-  --navy-800: #142450;
-  --navy-line: #283450;
-  --planet: #08112e;
-  --ink-700: #3f4b66;
-  --ink-500: #5f6b85;
-  --line-200: #e4e8f0;
-  --line-300: #cbd3e1;
-  --line-400: #848fa9;
-  --mist-300: #b6c1d9;
-  --mist-500: #8c98b5;
-  --on-sky-1: #e6ecf7;
-  --on-sky-2: #d3dcec;
-  --blue: #709cd0;
-  --blue-ink: #2f5e9e;
-  --orange: #f49830;
-  --amber: #ffc46b;
+  --ink-700: #3c4560;
+  --ink-500: #5f6880;
+
+  /* warm hairlines on white */
+  --line-100: #f6f0ea;
+  --line-200: #ede4db;
+  --line-300: #ddd1c5;
+  --line-400: #a99c90;
+
+  /* the orange family, from the palest field to the deepest flame */
+  --peach-50: #fff8f2;
+  --peach-100: #fff0e3;
+  --peach-200: #ffdfc4;
+  --peach-300: #ffc999;
+  --gold: #ffc46b;
+  --amber: #ffb24a;
+  --orange: #f49830; /* the logo's arc */
+  --tangerine: #f47b20;
+  --flame: #e8501c;
+  --rust: #b3410e; /* orange that passes as text on white (5.7:1) */
+
+  /* gradients the ornaments and fields are painted with */
+  --grad-sun: linear-gradient(160deg, #ffd27f 0%, #f9a23b 48%, #f47b20 100%);
+  --grad-flame: linear-gradient(150deg, #ff9a45 0%, #f47b20 45%, #e8501c 100%);
+  --grad-peach: linear-gradient(170deg, #fff3e7 0%, #ffe2c7 100%);
 
   /* spacing */
   --space-4: 4px;
@@ -35,22 +46,26 @@
   /* space above and below each home page section: 128px on desktop, 72px on phones */
   --section-pad: clamp(72px, 40px + 6vw, 128px);
 
-  /* radius */
-  --radius-8: 8px;
-  --radius-12: 12px;
-  --radius-16: 16px;
+  /* radius: rounder than the main proposal, to match the arcs */
+  --radius-8: 10px;
+  --radius-12: 14px;
+  --radius-16: 20px;
+  --radius-24: 28px;
   --radius-pill: 999px;
 
-  /* type: Mona Sans for headings, Funnel Sans for everything else */
-  --font-head: 'Mona Sans', system-ui, sans-serif;
-  --font-body: 'Funnel Sans', system-ui, sans-serif;
+  /* type: one family, display cuts set tight */
+  --font-head: 'Inter Tight', 'Readex Pro', system-ui, sans-serif;
+  --font-body: 'Inter Tight', 'Readex Pro', system-ui, sans-serif;
+  --font-arabic: 'Readex Pro', 'Inter Tight', system-ui, sans-serif;
 
   /* page grid: 1200px of content, 120px gutters at 1440 */
   --content-max: 1200px;
   --gutter: clamp(20px, 8.333vw, 120px);
 
-  /* motion: things arrive quickly and settle (out); the sun travels its path (in-out) */
+  /* motion: things arrive quickly and settle (out); shapes pop a hair past their size (spring);
+     the arcs draw at the sun's pace (in-out) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
 }
 

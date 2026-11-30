@@ -1,0 +1,22 @@
+---
+/* Questions and answers, open on click. */
+import Todo from './Todo.astro';
+interface Props {
+  items: { q: string; a: string; todo?: boolean }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="w-faqs">
+  {
+    items.map((f) => (
+      <details>
+        <summary>
+          {f.q}
+          {f.todo && <Todo text="answer to come" />}
+        </summary>
+        <p>{f.a}</p>
+      </details>
+    ))
+  }
+</div>

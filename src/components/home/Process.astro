@@ -1,6 +1,7 @@
 ---
-/* 04 · How we work, "the sun's path" (Figma 08.04). A midday-blue band: the six steps sit on the
-   arc the sun travels and the endorsement is the sun at the top. From 1200px the steps follow the
+/* 04 · How we work, "the sun's path", skin B. An orange field, pale peach at the top deepening to
+   tangerine, with soft warm light drifting through it: the six steps sit on the ink arc the sun
+   travels and the endorsement is the sun at the top, ringed with light. From 1200px the steps follow the
    arc in the 1440 x 1080 design frame (positions from src/data/art.json); narrower screens get a
    vertical path that ends in the sun.
    The path is drawn in when the section comes into view (src/scripts/home.js, sunPath): the line
@@ -16,7 +17,7 @@ const { steps } = art.path;
 const place = (s: (typeof steps)[number]) => {
   if (s.side === 'below') return `left:${s.x - 14}px;top:${Math.round(s.y + 26)}px`;
   if (s.side === 'above') return `left:${s.x - 14}px;top:${Math.round(s.y - 196)}px`;
-  return `left:${s.x - 212 + 26}px;top:${Math.round(s.y + 46)}px`;
+  return `left:${s.x - 212 + 26}px;top:${Math.round(s.y + 58)}px`;
 };
 
 /* The path art (tools/build_site_art.py) is inlined so its parts can move: the arc, a dot per step,
@@ -36,7 +37,7 @@ const ks = steps.map((s) => (pts.length ? along(s.x, s.y) : 1));
 let pathArt = pathSun.replace('<svg ', '<svg class="art process__path" ');
 const loop = pathSun.match(/<path d="([^"]+)"[^>]*stroke-dasharray/);
 const dots = [...pathSun.matchAll(/<circle cx="([\d.]+)" cy="([\d.]+)" r="(?:11|4)"/g)];
-if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r="30"')) {
+if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r="40"')) {
   pathArt = pathArt
     .replace('</defs>', `<mask id="ps-loop-mask" maskUnits="userSpaceOnUse"><path class="ps-loop-draw" d="${loop[1]}" fill="none" stroke="#fff" stroke-width="8" pathLength="1"/></mask></defs>`)
     .replace('<ellipse ', '<ellipse class="ps-glow" ')
@@ -46,15 +47,16 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
       const i = steps.findIndex((s) => Math.abs(s.x - +x) < 1);
       return `<circle class="ps-dot" data-k="${ks[i]}" ${attrs}`;
     })
-    .replace(/<circle (cx="[\d.]+" cy="[\d.]+" r="30")/g, '<circle class="ps-sun" $1')
-    .replace(/<path (d="M[\d.]+ [\d.]+l7 7 14-15")/, '<path class="ps-check" pathLength="1" $1');
+    .replace(/<circle (cx="[\d.]+" cy="[\d.]+" r="40")/g, '<circle class="ps-sun" $1')
+    .replace(/<path (d="M[\d.]+ [\d.]+l9 9 18-19")/, '<path class="ps-check" pathLength="1" $1');
 }
 ---
 
-<section class="process sec--dark" id="how" aria-labelledby="how-title" data-sun-path>
+<section class="process sec--field" id="how" aria-labelledby="how-title" data-sun-path>
+  <div class="process__light" aria-hidden="true"><i></i><i></i><i></i></div>
   <img class="art process__earth" src="/art/path-earth.svg" width="1440" height="1080" alt="" loading="lazy" />
   <div class="container process__head">
-    <p class="sec-label"><SunMark t={0.45} tone="sky" />How we work</p>
+    <p class="sec-label"><SunMark t={0.45} tone="dark" />How we work</p>
     <h2 class="h-heading" id="how-title">From idea to endorsement.</h2>
     <p class="process__lede">
       Masryef supports both advisory and implementation: system development, process design, regulatory and Shariah
@@ -81,7 +83,7 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
       }
     </ol>
     <div class="after">
-      <Icon name="loop" size={20} color="#FFC46B" />
+      <Icon name="loop" size={20} color="#E8501C" />
       <p><b>After launch</b> Independent Shariah review &amp; audit keeps your product compliant as it grows.</p>
       <Button href="#contact" size="m">Talk to us</Button>
     </div>
@@ -92,9 +94,61 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
   .process {
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     height: 1080px;
-    background: linear-gradient(180deg, #1557c6 0%, #1a62d1 38%, #3c82e3 70%, #8dbdf3 100%);
-    color: var(--white);
+    background: linear-gradient(180deg, #fff5ea 0%, #ffe3c4 28%, #ffc98f 56%, #fba04c 80%, #f47b20 100%);
+    color: var(--navy-900);
+  }
+  /* soft warm light drifting through the field, slower than anything else on the page */
+  .process__light {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  .process__light i {
+    position: absolute;
+    border-radius: 50%;
+    will-change: transform;
+  }
+  .process__light i:nth-child(1) {
+    left: 58%;
+    top: -18%;
+    width: 900px;
+    height: 900px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 62%);
+    animation: drift-a 26s ease-in-out infinite;
+  }
+  .process__light i:nth-child(2) {
+    left: -16%;
+    top: 30%;
+    width: 820px;
+    height: 820px;
+    background: radial-gradient(circle, rgba(255, 210, 127, 0.75) 0%, rgba(255, 210, 127, 0) 64%);
+    animation: drift-b 32s ease-in-out infinite;
+  }
+  .process__light i:nth-child(3) {
+    left: 52%;
+    top: 58%;
+    width: 900px;
+    height: 700px;
+    background: radial-gradient(closest-side, rgba(232, 80, 28, 0.38) 0%, rgba(232, 80, 28, 0) 100%);
+    animation: drift-c 29s ease-in-out infinite;
+  }
+  @keyframes drift-a {
+    50% {
+      transform: translate(-90px, 60px) scale(1.08);
+    }
+  }
+  @keyframes drift-b {
+    50% {
+      transform: translate(140px, -70px) scale(1.12);
+    }
+  }
+  @keyframes drift-c {
+    50% {
+      transform: translate(-160px, 30px) scale(0.92);
+    }
   }
   .process__earth {
     left: 50%;
@@ -111,15 +165,12 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
   .process__head > * {
     max-width: 588px;
   }
-  .process .sec-label {
-    color: var(--on-sky-2);
-  }
   .process__head .h-heading {
     margin-top: var(--space-16);
   }
   .process__lede {
     margin-top: var(--space-24);
-    color: var(--on-sky-1);
+    color: rgba(11, 24, 56, 0.82);
   }
 
   /* wide screens: the 1440 x 1080 frame, centred */
@@ -153,9 +204,9 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
   .step__n {
     font-size: 13px;
     line-height: 18px;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.04em;
-    color: var(--amber);
+    font-variant-numeric: tabular-nums;
   }
   .step .h-title-s {
     margin-top: var(--space-4);
@@ -164,32 +215,34 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
     margin-top: var(--space-4);
     font-size: 15px;
     line-height: 22px;
-    color: var(--on-sky-1);
+    color: rgba(11, 24, 56, 0.82);
   }
   .step__get {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     margin-top: 10px;
-    height: 26px;
-    padding: 0 10px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
+    height: 28px;
+    padding: 0 12px;
     border-radius: var(--radius-pill);
-    background: rgba(7, 17, 42, 0.22);
+    background: var(--white);
+    box-shadow: 0 4px 12px rgba(150, 70, 10, 0.12);
     font-size: 12px;
     line-height: 14px;
-    font-weight: 500;
+    font-weight: 600;
   }
   .step__get i {
     font-style: normal;
-    color: var(--on-sky-2);
+    font-weight: 500;
+    color: var(--ink-500);
   }
   .step--sun {
     text-align: right;
   }
   .step--sun .h-title-s {
-    font-size: 22px;
+    font-size: 24px;
     line-height: 30px;
+    letter-spacing: -0.025em;
   }
   .after {
     position: absolute;
@@ -199,14 +252,11 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
     display: flex;
     align-items: center;
     gap: 14px;
-    min-height: 56px;
+    min-height: 60px;
     padding: 8px 8px 8px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: var(--radius-pill);
-    background: rgba(7, 17, 42, 0.55);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-    box-shadow: 0 12px 32px rgba(7, 17, 42, 0.25);
+    background: var(--white);
+    box-shadow: 0 16px 40px rgba(150, 60, 10, 0.22);
   }
   .after :global(svg) {
     flex: none;
@@ -219,13 +269,14 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
     margin-right: 10px;
     font-size: 14px;
     font-weight: 600;
-    color: var(--amber);
+    color: var(--rust);
   }
 
   /* wide screens, the drawn path. Until the section is reached (.is-pending, set by home.js only
      when it starts below the fold) the route ahead is faint and no step is shown. The script
-     climbs the line and lights each dot and step as it passes (.is-lit); at the top the sun takes
-     its glow and check, then the loop and the after-launch note follow (.is-endorsed). */
+     climbs the line and lights each dot and step as it passes (.is-lit); at the top the sun pops
+     up with a spring, its rings of light open out and the check is drawn, then the loop and the
+     after-launch note follow (.is-endorsed). */
   @media (min-width: 1200px) {
     .process :global(.ps-dot),
     .process :global(.ps-sun),
@@ -239,17 +290,17 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
     }
     .is-pending :global(.ps-dot) {
       opacity: 0.3;
-      transform: scale(0.55);
+      transform: scale(0.4);
       transition:
         opacity 0.3s ease,
-        transform 0.5s var(--ease-out);
+        transform 0.6s var(--ease-spring);
     }
     .is-pending .step {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(12px);
       transition:
         opacity 0.5s ease,
-        transform 0.7s var(--ease-out);
+        transform 0.8s var(--ease-spring);
     }
     .is-pending :global(.ps-dot.is-lit),
     .is-pending .step.is-lit {
@@ -258,22 +309,22 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
     }
     .is-pending :global(.ps-sun) {
       opacity: 0;
-      transform: scale(0.6);
+      transform: scale(0.3);
       transition:
-        opacity 0.4s ease,
-        transform 0.8s var(--ease-out);
+        opacity 0.3s ease,
+        transform 0.9s var(--ease-spring);
     }
     .is-pending :global(.ps-glow) {
       opacity: 0;
-      transform: scale(0.4);
+      transform: scale(0.25);
       transition:
-        opacity 1.4s ease,
-        transform 1.6s var(--ease-out);
+        opacity 1.2s ease,
+        transform 1.8s var(--ease-out);
     }
     .is-pending :global(.ps-check) {
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
-      transition: stroke-dashoffset 0.45s var(--ease-out) 0.3s;
+      transition: stroke-dashoffset 0.45s var(--ease-out) 0.35s;
     }
     .is-pending :global(.ps-loop-draw) {
       stroke-dasharray: 1;
@@ -282,10 +333,10 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
     }
     .is-pending .after {
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(14px) scale(0.96);
       transition:
         opacity 0.5s ease 1.3s,
-        transform 0.8s var(--ease-out) 1.3s;
+        transform 0.9s var(--ease-spring) 1.3s;
     }
     .is-endorsed :global(.ps-sun),
     .is-endorsed :global(.ps-glow),
@@ -296,6 +347,17 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
     .is-endorsed :global(.ps-check),
     .is-endorsed :global(.ps-loop-draw) {
       stroke-dashoffset: 0;
+    }
+    /* once endorsed, the sun's rings keep breathing, slowly */
+    .is-endorsed :global(.ps-glow),
+    .process:not(.is-pending) :global(.ps-glow) {
+      animation: glow-breathe 7s ease-in-out 2s infinite;
+    }
+    @keyframes glow-breathe {
+      50% {
+        transform: scale(1.06);
+        opacity: 0.8;
+      }
     }
   }
 
@@ -327,7 +389,7 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
       margin-left: 11px;
       padding-left: 36px;
       border-left: 2px solid transparent;
-      border-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), #ffc46b 85%, #f49830) 1;
+      border-image: linear-gradient(180deg, rgba(11, 24, 56, 0.3), #0b1838 85%) 1;
     }
     .step,
     .step--sun {
@@ -338,7 +400,7 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
       padding-bottom: var(--space-32);
       text-align: left;
     }
-    /* the white core is the gap left by an inset ring, so a dot can light up smoothly */
+    /* the ink core is the gap left by an inset ring, so a dot can light up smoothly */
     .step__dot {
       display: block;
       position: absolute;
@@ -346,32 +408,34 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
       top: -1px;
       width: 24px;
       height: 24px;
-      border: 2px solid var(--white);
+      border: 2px solid var(--navy-900);
       border-radius: 50%;
-      background: var(--white);
-      box-shadow: inset 0 0 0 6px #1a62d1;
+      background: var(--navy-900);
+      box-shadow: inset 0 0 0 5px var(--white);
       transition:
         box-shadow 0.45s var(--ease-out),
         border-color 0.3s ease,
-        background-color 0.3s ease;
+        transform 0.5s var(--ease-spring);
     }
     .step--sun .step__dot {
-      left: -54px;
-      top: -6px;
-      width: 34px;
-      height: 34px;
-      border-color: var(--amber);
-      background: #fff6e8;
-      box-shadow: 0 0 0 10px rgba(255, 196, 107, 0.25), 0 0 40px 12px rgba(244, 152, 48, 0.35);
+      left: -56px;
+      top: -8px;
+      width: 38px;
+      height: 38px;
+      border: 3px solid var(--white);
+      background: linear-gradient(135deg, #ffe08f, #f9a23b 50%, #f47b20);
+      box-shadow:
+        0 0 0 10px rgba(255, 255, 255, 0.35),
+        0 0 0 22px rgba(255, 255, 255, 0.18);
     }
     .step--sun .h-title-s {
-      font-size: 18px;
+      font-size: 20px;
       line-height: 26px;
     }
     /* with JS (.is-tracking) the line fills down to where the visitor is reading (--fill, set by
        home.js) and each dot lights once the line reaches it; the last one rises as the sun */
     .is-tracking .steps {
-      border-image: linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.22)) 1;
+      border-image: linear-gradient(rgba(11, 24, 56, 0.16), rgba(11, 24, 56, 0.16)) 1;
     }
     .is-tracking .steps::before {
       content: '';
@@ -380,19 +444,20 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
       top: 0;
       bottom: 0;
       width: 2px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.35), #ffc46b 85%, #f49830);
+      background: linear-gradient(180deg, rgba(11, 24, 56, 0.35), #0b1838 85%);
       clip-path: inset(0 0 calc(100% - var(--fill, 1) * 100%) 0);
     }
     .is-tracking .step:not(.is-reached) .step__dot {
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: inset 0 0 0 10px #1a62d1;
+      border-color: rgba(11, 24, 56, 0.3);
+      box-shadow: inset 0 0 0 12px var(--white);
+      transform: scale(0.8);
     }
     .is-tracking .step--sun:not(.is-reached) .step__dot {
-      border-color: rgba(255, 196, 107, 0.55);
-      background-color: rgba(255, 246, 232, 0.2);
+      border-color: rgba(255, 255, 255, 0.6);
       box-shadow:
-        0 0 0 0 rgba(255, 196, 107, 0),
-        0 0 0 0 rgba(244, 152, 48, 0);
+        0 0 0 0 rgba(255, 255, 255, 0),
+        0 0 0 0 rgba(255, 255, 255, 0);
+      transform: scale(0.6);
     }
     .after {
       position: relative;
@@ -410,6 +475,11 @@ if (arc && loop && dots.length === 2 * (steps.length - 1) && pathSun.includes('r
   @media (max-width: 767px) {
     .process {
       padding-bottom: 140px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .process__light i {
+      animation: none;
     }
   }
 </style>

@@ -1,0 +1,18 @@
+---
+/* A wireframe section: a note with the section's name and the visitor question it answers, then
+   the content. `tint` gives it a grey ground, to show where a coloured field will go. */
+interface Props {
+  name: string;
+  q?: string;
+  id?: string;
+  tint?: boolean;
+}
+const { name, q, id, tint = false } = Astro.props;
+---
+
+<section class:list={['w-sec', { 'w-sec--tint': tint }]} id={id}>
+  <div class="container">
+    <p class="w-note"><b>{name}</b>{q && <span>{q}</span>}</p>
+    <slot />
+  </div>
+</section>

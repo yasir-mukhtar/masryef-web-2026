@@ -1,0 +1,64 @@
+---
+/* Programme page template (docs/10, 6.5). Fees on request until Masryef decides. */
+import WireLayout from '../../layouts/WireLayout.astro';
+import Hero from '../../components/wire/Hero.astro';
+import Sec from '../../components/wire/Sec.astro';
+import Cta from '../../components/wire/Cta.astro';
+import Todo from '../../components/wire/Todo.astro';
+import { programmes, trainers, type Programme } from '../../data/site';
+
+export function getStaticPaths() {
+  return programmes.map((p) => ({ params: { programme: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Programme };
+---
+
+<WireLayout title={p.name} description={p.overview} crumbs={[{ label: 'Masryef Academy', href: '/academy/' }]}>
+  <Hero eyebrow="Masryef Academy" title={p.name} lede={p.overview} actions={[{ label: 'Enquire', href: '/contact/?path=academy#form' }]} />
+
+  <Sec name="Who it’s for" q="Is this for me?">
+    <p class="w-lede">{p.forWho}</p>
+  </Sec>
+
+  <Sec name="What you’ll be able to do" q="What will I learn?">
+    <ul class="w-list">{p.outcomes.map((o) => <li>{o}</li>)}</ul>
+  </Sec>
+
+  <Sec name="Modules and topics" q="What’s in it?">
+    <div class="w-grid" style={`--cols:${Math.min(p.modules.length, 4)}`}>
+      {
+        p.modules.map((m) => (
+          <div class="w-card">
+            <h3 class="w-h3">{m.title}</h3>
+            {m.items && <ul class="w-list">{m.items.map((i) => <li>{i}</li>)}</ul>}
+          </div>
+        ))
+      }
+    </div>
+  </Sec>
+
+  <Sec name="Format" q="How long, where, and how is it assessed?">
+    <p class="w-lede">{p.format}</p>
+  </Sec>
+
+  <Sec name="Trainers" q="Who teaches it?">
+    <div class="w-grid" style="--cols:4">
+      {
+        trainers.map((t) => (
+          <div class="w-person">
+            <span class="w-avatar">{t.name.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+            <div><h3 class="w-h3">{t.name}</h3><p class="w-small">{t.role}</p></div>
+          </div>
+        ))
+      }
+    </div>
+    <p class="w-small">Which trainers teach this programme <Todo /></p>
+  </Sec>
+
+  <Sec name="Certificate" q="What do I get at the end?">
+    <p class="w-lede">{p.certificate}</p>
+    <p class="w-small">Fees: on request <Todo text="show fees or not" /></p>
+  </Sec>
+
+  <Cta title="Enquire about this programme." text="Tell us who it’s for, how many people and when." path="academy" label="Enquire" />
+</WireLayout>

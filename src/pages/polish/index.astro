@@ -1,0 +1,15 @@
+---
+/* The polish review page: sections rebuilt on the polish rules (src/styles/polish.css), one at a
+   time, for the client to approve before the home page switches over. Kept out of search. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/polish/Hero.astro';
+import '../../styles/polish.css';
+---
+
+<BaseLayout
+  title="Masryef — Your journey in Islamic finance begins here"
+  description="Tailored Shariah solutions for fintechs, banks and businesses, backed by a proven track record and industry recognition."
+  rules="polish"
+>
+  <Hero />
+</BaseLayout>

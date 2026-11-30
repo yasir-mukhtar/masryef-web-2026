@@ -1,0 +1,549 @@
+---
+/* Taught from practice, "Taught from the work we do" (docs/15, section 3). The proof that the
+   Academy teaches from live work, drawn: on the left, the syllabus of the Micro-Credential's two
+   fintech certificates, fourteen modules grouped as the deck groups them (Intercom's and Discord's
+   curricula); on the right, the firsts Masryef advised on, each with where it was a first, as the
+   Expertise record tags them; between them, a tangerine line from each module that names one of
+   those products to its first (Fibery's map, Clay's linked lists). Six modules, seven firsts;
+   nothing stretched: a module is linked only when it names the product. Pointing at a first, or at
+   its module, lights that one line and fades the rest. Each first opens its case study.
+   Below 1024px, and without the script, the picture turns on its side: each certificate leads with
+   its linked modules, each joined by a short line to the firsts under it, and names the rest of its
+   modules in one line. The moment: the lines draw themselves once, a certificate at a time, as it
+   arrives. The rest of the syllabus is named in one line under the board, from the data. */
+import { practiceGroups, moduleFirsts, foundations } from '../../data/academy';
+import { firstBy, type First } from '../../data/site';
+
+const named = (c: string) => !/to confirm/i.test(c);
+/* where it was a first, in the Expertise record's words */
+const flag = (m: string) => (m === 'World' ? 'World first' : m === 'Malaysia' ? 'First in Malaysia' : '');
+const where = (m: string) => (m === 'World' ? ' in the world' : m === 'Malaysia' ? ' in Malaysia' : '');
+/* hyphenated words do not break at the hyphen (U+2011) */
+const keep = (s: string) => s.replace(/(\w)-(\w)/g, '$1‑$2');
+const rest = (title: string) => keep(title.replace(/^First\s+/, ''));
+const lower = (s: string) => (/^(Islamic|Shariah|AI)\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1));
+const list = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const count = (n: number) => ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? String(n);
+/* what a screen reader hears after a linked module, in place of the line */
+const said = (fs: First[]) =>
+  `, where we advised on ${list(fs.map((f) => `the ${lower(f.title)}${where(f.market)}${named(f.client) ? `, with ${f.client}` : ''}`))}`;
+
+const certs = practiceGroups.map((g, c) => {
+  const mods = (g.items ?? []).map((name) => ({ name, firsts: (moduleFirsts[name] ?? []).map(firstBy) }));
+  const linked = mods.filter((m) => m.firsts.length > 0);
+  return { c, title: g.title, mods, linked, also: mods.filter((m) => m.firsts.length === 0).map((m) => m.name) };
+});
+const linkedCount = certs.reduce((n, c) => n + c.linked.length, 0);
+/* the firsts in the order of the modules that lead to them, so the lines barely cross */
+const firsts = certs.flatMap((c) => c.linked.flatMap((m) => m.firsts));
+
+/* the rest of the syllabus, from the data: a masterclass's title as it reads inside a sentence */
+const subject = (t: string) =>
+  ({ 'Dual Banking & Regulatory Framework': 'dual banking and regulation', 'Islamic Treasury': 'Islamic treasury', 'Islamic Banking': 'Islamic banking', Takaful: 'takaful' })[t] ?? lower(t);
+const applied = foundations.applied.items ?? [];
+const elective = foundations.elective;
+---
+
+<section class="asec practice" aria-labelledby="practice-title" data-practice>
+  <div class="container">
+    <div class="ahead">
+      <h2 class="t-heading" id="practice-title">Taught from the work we do.</h2>
+      <p class="t-lede">
+        Practitioners lead the classes: lectures, discussion and real cases. In the Micro‑Credential’s two fintech
+        certificates, {count(linkedCount)} modules are products we advised on when they were first in their market.
+      </p>
+    </div>
+
+    <div class="board" data-board>
+      <div class="board__syl">
+        <p class="board__k">On the syllabus</p>
+        {
+          certs.map((cert) => (
+            <div class="cert" data-cert={cert.c}>
+              <h3 class="cert__title">{cert.title}</h3>
+              <ul class="cert__mods" role="list">
+                {cert.mods.map((m) =>
+                  m.firsts.length > 0 ? (
+                    <li
+                      class="mod is-linked"
+                      data-mod={m.firsts.map((f) => f.slug).join(' ')}
+                      data-step={cert.linked.indexOf(m)}
+                      style={`--step:${cert.linked.indexOf(m)}`}
+                    >
+                      <span class="mod__name">
+                        {keep(m.name)}
+                        <span class="mod__said">{said(m.firsts)}</span>
+                      </span>
+                      <span class="mod__dot" aria-hidden="true" />
+                      <ul class="mod__firsts" role="list">
+                        {m.firsts.map((f) => (
+                          <li>
+                            <a href={`/expertise/firsts/${f.slug}/`}>
+                              <span class="mf__title">
+                                <b>First</b> {rest(f.title)}
+                              </span>
+                              {(flag(f.market) || named(f.client)) && (
+                                <span class="mf__meta">
+                                  {flag(f.market) && <em class="flag">{flag(f.market)}</em>}
+                                  {named(f.client) && <span>{f.client}</span>}
+                                </span>
+                              )}
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  ) : (
+                    <li class="mod">{keep(m.name)}</li>
+                  ),
+                )}
+              </ul>
+              <p class="cert__also">
+                <span class="cert__also-k">Also in this certificate:</span> {cert.also.map(keep).join(' · ')}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <svg class="board__lines" aria-hidden="true" focusable="false" data-lines></svg>
+
+      <div class="board__firsts">
+        <p class="board__k">Firsts we advised on</p>
+        <ol class="fsts" role="list">
+          {
+            firsts.map((f) => (
+              <li class="fst" data-first={f.slug}>
+                <span class="fst__dot" aria-hidden="true" />
+                <a href={`/expertise/firsts/${f.slug}/`}>
+                  <span class="fst__title">
+                    <b>First</b> {rest(f.title)}
+                  </span>
+                  {(flag(f.market) || named(f.client)) && (
+                    <span class="fst__meta">
+                      {flag(f.market) && (
+                        <>
+                          <span class="sr-only">, </span>
+                          <em class="flag">{flag(f.market)}</em>
+                        </>
+                      )}
+                      {named(f.client) && <span class="fst__client">{f.client}</span>}
+                    </span>
+                  )}
+                </a>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+
+    <p class="practice__rest">
+      Alongside them: {foundations.applied.title}, the Micro‑Credential’s other certificate, from {lower(applied[0])} to
+      {' '}{lower(applied[applied.length - 1])}; masterclasses in {list(foundations.masterclasses.map(subject))}; and
+      the elective course’s {count(elective.length)} subject areas, from {lower(elective[0])} to
+      {' '}{lower(elective[elective.length - 1])}.
+    </p>
+  </div>
+</section>
+
+<style>
+  .board {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 2fr) minmax(0, 5fr);
+  }
+  .board__k {
+    margin-bottom: var(--sp-16);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+
+  /* the syllabus: two certificates of seven modules, on hairlines */
+  .cert + .cert {
+    margin-top: var(--sp-32);
+  }
+  .cert__title {
+    margin: 0 0 var(--sp-8);
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .cert__mods {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .mod {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    border-bottom: 1px solid var(--hairline);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+  .mod.is-linked {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .mod__name {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .mod__said {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mod__dot,
+  .fst__dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--tangerine);
+  }
+  .mod__firsts,
+  .cert__also {
+    display: none;
+  }
+
+  /* the lines, drawn by the script between the two dots of each link: flat tangerine, 2px */
+  .board__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .board__lines :global(path) {
+    fill: none;
+    stroke: var(--tangerine);
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition:
+      opacity var(--t-hover) ease,
+      stroke var(--t-hover) ease;
+  }
+
+  /* the firsts: the rust "First" each one starts with, as on the Expertise page, and where it was a first */
+  .board__firsts {
+    display: flex;
+    flex-direction: column;
+    grid-column: 3;
+  }
+  .fsts {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-around;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .fst {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-16);
+    padding-block: var(--sp-8);
+  }
+  .fst__dot {
+    margin-top: 9px;
+  }
+  .fst a {
+    display: grid;
+    gap: var(--sp-4);
+  }
+  .fst__title {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+    text-wrap: pretty;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .fst__title b,
+  .mf__title b {
+    font-weight: 500;
+    color: var(--rust);
+  }
+  .fst__meta,
+  .mf__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-4) var(--sp-8);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 400;
+    color: var(--slate);
+  }
+  /* where it was a first, in the Expertise record's sky tag */
+  .flag {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 var(--sp-8);
+    border-radius: var(--r-pill);
+    background: var(--sky-tint);
+    color: var(--sky-ink);
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    font-style: normal;
+  }
+
+  /* pointing at a first, or at its module, lights its line and fades the others */
+  .board.is-lit .board__lines :global(path) {
+    opacity: 0.16;
+  }
+  .board.is-lit .board__lines :global(path.is-on) {
+    opacity: 1;
+    stroke: var(--rust);
+  }
+  .fst.is-on .fst__title,
+  .mod.is-on .mod__name {
+    text-decoration-color: var(--tangerine);
+  }
+
+  .practice__rest {
+    max-width: 760px;
+    margin-top: var(--sp-48);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+
+  /* the moment: each certificate's lines draw themselves from module to first as it arrives */
+  .practice.is-armed .board__lines :global(path) {
+    stroke-dasharray: var(--len);
+    stroke-dashoffset: var(--len);
+  }
+  .practice.is-armed .board__lines :global(path.is-in) {
+    stroke-dashoffset: 0;
+    transition:
+      stroke-dashoffset var(--t-draw) var(--ease-draw) var(--delay, 0ms),
+      opacity var(--t-hover) ease,
+      stroke var(--t-hover) ease;
+  }
+
+  /* on its side (below 1024px, and without the script): each certificate leads with its linked
+     modules, a short line running from each down to the firsts under it; the rest in one line */
+  .board:not(.has-lines) {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+  }
+  .board:not(.has-lines) .board__lines,
+  .board:not(.has-lines) .board__firsts,
+  .board:not(.has-lines) .mod:not(.is-linked) {
+    display: none;
+  }
+  .board:not(.has-lines) .mod.is-linked {
+    display: block;
+    padding: var(--sp-16) 0 var(--sp-16) var(--sp-24);
+  }
+  .board:not(.has-lines) .mod__dot {
+    position: absolute;
+    top: calc(var(--sp-16) + 9px);
+    left: 0;
+  }
+  .board:not(.has-lines) .mod__firsts {
+    position: relative;
+    display: grid;
+    gap: var(--sp-8);
+    margin: var(--sp-8) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* the line, from the module's dot down past its last first */
+  .board:not(.has-lines) .mod__firsts::before {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--sp-16) - 4px);
+    bottom: var(--sp-8);
+    left: calc(-1 * var(--sp-24) + 3px);
+    width: 2px;
+    border-radius: 1px;
+    background: var(--tangerine);
+    transform-origin: top;
+  }
+  .board:not(.has-lines) .mod__firsts a {
+    display: grid;
+    gap: var(--sp-4);
+    min-height: 24px;
+    padding-block: var(--sp-4);
+  }
+  .mf__title {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    text-wrap: pretty;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .mod__firsts a:hover .mf__title {
+    text-decoration-color: var(--tangerine);
+  }
+  .board:not(.has-lines) .mod.is-linked .mod__name {
+    color: var(--slate);
+    font-weight: 500;
+  }
+  .board:not(.has-lines) .cert__also {
+    display: block;
+    padding-top: var(--sp-16);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .cert__also-k {
+    font-weight: 500;
+  }
+  .practice.is-armed .board:not(.has-lines) .cert:not(.is-in) .mod__firsts::before {
+    transform: scaleY(0);
+  }
+  .practice.is-armed .board:not(.has-lines) .cert.is-in .mod__firsts::before {
+    transition: transform var(--t-draw) var(--ease-draw) calc(var(--step, 0) * 120ms);
+  }
+  .board:not(.has-lines) .mod__said {
+    display: none;
+  }
+
+  @media (hover: hover) {
+    .fst a:hover .fst__title {
+      text-decoration-color: var(--tangerine);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .practice.is-armed .board__lines :global(path) {
+      stroke-dasharray: none;
+      stroke-dashoffset: 0;
+    }
+    .practice.is-armed .board:not(.has-lines) .cert .mod__firsts::before {
+      transform: none;
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  /* draws one line from each linked module's dot to its first's dot, and redraws on resize; only
+     from 1024px, where the two lists sit side by side. Pointing at a first or a module lights its
+     line. The lines draw themselves once, a certificate at a time, when the board starts below the
+     fold and motion is allowed. */
+  const board = document.querySelector<HTMLElement>('[data-board]');
+  const section = document.querySelector<HTMLElement>('[data-practice]');
+  if (board && section) {
+    const svg = board.querySelector<SVGSVGElement>('[data-lines]')!;
+    const wide = matchMedia('(min-width: 1024px)');
+    const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const NS = 'http://www.w3.org/2000/svg';
+    const shown = new Set<string>();
+    const armed = !still && 'IntersectionObserver' in window && board.getBoundingClientRect().top > innerHeight * 0.85;
+    if (armed) section.classList.add('is-armed');
+
+    const draw = () => {
+      board.classList.toggle('has-lines', wide.matches);
+      svg.querySelectorAll('path').forEach((p) => p.remove());
+      if (!wide.matches) return;
+      const box = board.getBoundingClientRect();
+      board.querySelectorAll<HTMLElement>('.mod.is-linked').forEach((mod) => {
+        const cert = mod.closest<HTMLElement>('.cert')!.dataset.cert!;
+        const a = mod.querySelector('.mod__dot')!.getBoundingClientRect();
+        mod.dataset.mod!.split(' ').forEach((slug) => {
+          const dot = board.querySelector(`.fst[data-first='${slug}'] .fst__dot`);
+          if (!dot) return;
+          const b = dot.getBoundingClientRect();
+          const x1 = a.right + 6 - box.left;
+          const y1 = a.top + a.height / 2 - box.top;
+          const x2 = b.left - 6 - box.left;
+          const y2 = b.top + b.height / 2 - box.top;
+          const dx = (x2 - x1) * 0.5;
+          const path = document.createElementNS(NS, 'path');
+          path.setAttribute('d', `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`);
+          path.dataset.first = slug;
+          path.dataset.cert = cert;
+          if (shown.has(cert)) path.classList.add('is-in');
+          svg.appendChild(path);
+          path.style.setProperty('--len', String(Math.ceil(path.getTotalLength())));
+          path.style.setProperty("--delay", `${Number(mod.dataset.step) * 120}ms`);
+        });
+      });
+    };
+    draw();
+    new ResizeObserver(() => draw()).observe(board);
+    wide.addEventListener('change', draw);
+    document.fonts?.ready.then(draw);
+
+    /* pointing at a first, or at a linked module, lights its line(s) */
+    const light = (slugs: string[] | null) => {
+      const on = (s: string) => !!slugs && slugs.includes(s);
+      board.classList.toggle('is-lit', !!slugs);
+      svg.querySelectorAll<SVGPathElement>('path').forEach((p) => p.classList.toggle('is-on', on(p.dataset.first!)));
+      board.querySelectorAll<HTMLElement>('.fst').forEach((f) => f.classList.toggle('is-on', on(f.dataset.first!)));
+      board
+        .querySelectorAll<HTMLElement>('.mod.is-linked')
+        .forEach((m) => m.classList.toggle('is-on', m.dataset.mod!.split(' ').some(on)));
+    };
+    const slugsAt = (t: EventTarget | null) => {
+      if (!(t instanceof Element) || !board.classList.contains('has-lines')) return null;
+      const f = t.closest<HTMLElement>('.fst');
+      if (f) return [f.dataset.first!];
+      const m = t.closest<HTMLElement>('.mod.is-linked');
+      return m ? m.dataset.mod!.split(' ') : null;
+    };
+    board.addEventListener('pointerover', (e) => light(slugsAt(e.target)));
+    board.addEventListener('pointerleave', () => light(null));
+    board.addEventListener('focusin', (e) => light(slugsAt(e.target)));
+    board.addEventListener('focusout', () => light(null));
+
+    /* the moment, a certificate at a time */
+    if (armed) {
+      const io = new IntersectionObserver(
+        (es) => {
+          es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            io.unobserve(e.target);
+            const cert = (e.target as HTMLElement).dataset.cert!;
+            requestAnimationFrame(() => {
+              shown.add(cert);
+              e.target.classList.add('is-in');
+              svg.querySelectorAll<SVGPathElement>(`path[data-cert='${cert}']`).forEach((p) => p.classList.add('is-in'));
+            });
+          });
+        },
+        { threshold: 0.3 },
+      );
+      board.querySelectorAll('.cert').forEach((c) => io.observe(c));
+    } else {
+      board.querySelectorAll<HTMLElement>('.cert').forEach((c) => {
+        shown.add(c.dataset.cert!);
+        c.classList.add('is-in');
+      });
+      svg.querySelectorAll('path').forEach((p) => p.classList.add('is-in'));
+    }
+  }
+</script>

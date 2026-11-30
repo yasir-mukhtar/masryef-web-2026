@@ -1,0 +1,80 @@
+---
+/* Service page template (docs/10, 6.3). */
+import WireLayout from '../../layouts/WireLayout.astro';
+import Hero from '../../components/wire/Hero.astro';
+import Sec from '../../components/wire/Sec.astro';
+import Cta from '../../components/wire/Cta.astro';
+import Faqs from '../../components/wire/Faqs.astro';
+import Todo from '../../components/wire/Todo.astro';
+import { services, firstBy, sectorBy, faqFor, type Service } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { service: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Service };
+---
+
+<WireLayout title={s.name} description={s.short} crumbs={[{ label: 'Expertise', href: '/expertise/' }]}>
+  <Hero title={s.name} lede={s.intro} actions={[{ label: 'Talk about this service', href: '/contact/?path=advisory#form' }]} />
+
+  <Sec name="Who it’s for" q="Is this for me?">
+    <p class="w-lede">{s.forWho}</p>
+  </Sec>
+
+  <Sec name="What you get" q="What exactly do you do?">
+    <div class="w-grid" style={`--cols:${Math.min(s.gets.length, 4)}`}>
+      {
+        s.gets.map((g) => (
+          <div class="w-card">
+            <h3 class="w-h3">{g}</h3>
+            <p class="w-small">One line on what this covers <Todo text="to write" /></p>
+          </div>
+        ))
+      }
+    </div>
+  </Sec>
+
+  <Sec name="How it runs" q="What happens, and how long does it take?">
+    <ol class="w-steps" style={`--cols:${s.steps.length}`}>{s.steps.map((t) => <li>{t}</li>)}</ol>
+    <p class="w-small">Typical time <Todo /></p>
+  </Sec>
+
+  <Sec name="Related firsts" q="Have you done this before?">
+    <div class="w-grid" style="--cols:3">
+      {
+        s.firsts.map((slug) => {
+          const f = firstBy(slug);
+          return (
+            <a class="w-card" href={`/expertise/firsts/${f.slug}/`}>
+              <h3 class="w-h3">{f.title}</h3>
+              <p class="w-p">{f.client}</p>
+            </a>
+          );
+        })
+      }
+    </div>
+  </Sec>
+
+  <Sec name="Who we do this for" q="Do you know my sector?">
+    <div class="w-grid" style="--cols:3">
+      {
+        s.sectors.map((slug) => {
+          const x = sectorBy(slug);
+          return (
+            <a class="w-card" href={`/who-we-serve/${x.slug}/`}>
+              <h3 class="w-h3">{x.name}</h3>
+              <p class="w-p">{x.includes}</p>
+            </a>
+          );
+        })
+      }
+    </div>
+  </Sec>
+
+  <Sec name="Questions" q="What do people usually ask?">
+    <Faqs items={faqFor(s.faq)} />
+    <a class="w-link" href="/faq/">All questions</a>
+  </Sec>
+
+  <Cta path="advisory" />
+</WireLayout>

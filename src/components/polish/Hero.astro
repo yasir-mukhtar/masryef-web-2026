@@ -1,0 +1,351 @@
+---
+/* Hero on the polish rules. One composition, anchored to the bottom right and cropped by the
+   hero's bottom line: the dotted globe with the three offices, and the logo's own arc lying on
+   its lit edge, repeated outwards in two lighter arcs. Nothing floats, nothing sits behind the
+   copy. On load the copy rises line by line, then the arc lights the globe's edge and the city
+   pins come up. The globe sways slowly and can be dragged. The scene is drawn by src/scripts/globe.js
+   (the globe) and src/scripts/polish/hero.js (the arcs, pins and the opening). */
+import Button from '../Button.astro';
+
+const pins = [
+  { city: 'Kuala Lumpur', lat: 3.14, lon: 101.69, hq: true },
+  { city: 'Dubai', lat: 25.2, lon: 55.27 },
+  { city: 'Perth', lat: -31.95, lon: 115.86 },
+];
+const words = 'Your journey in Islamic finance begins here.'.split(' ');
+---
+
+<script is:inline>
+  // hold the opening until the script plays it (never with ?still or reduced motion); if the
+  // script never runs, show everything after 3s
+  (function () {
+    if (/[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.documentElement.classList.add('js-motion');
+    setTimeout(function () {
+      var h = document.querySelector('[data-polish-hero]');
+      if (h) h.classList.add('is-open');
+    }, 3000);
+  })();
+</script>
+
+<section class="hero" aria-labelledby="hero-title" data-polish-hero data-mask="/images/land-mask.png">
+  <div class="hero__art" aria-hidden="true" data-art>
+    <svg class="hero__arcs" data-arcs>
+      <defs>
+        <linearGradient id="hero-arc-paint" gradientUnits="userSpaceOnUse" data-arc-paint>
+          <stop offset="0" stop-color="#FFC46B"></stop>
+          <stop offset="0.5" stop-color="#F49830"></stop>
+          <stop offset="1" stop-color="#F47B20"></stop>
+        </linearGradient>
+      </defs>
+      <path class="arc arc--3" data-arc="2"></path>
+      <path class="arc arc--2" data-arc="1"></path>
+      <path class="arc arc--1" data-arc="0" fill="url(#hero-arc-paint)"></path>
+    </svg>
+    <canvas class="hero__globe" data-globe></canvas>
+    <div class="hero__pins">
+      {
+        pins.map((p) => (
+          <span class:list={['pin', { 'pin--hq': p.hq }]} data-pin data-lat={p.lat} data-lon={p.lon}>
+            <b />
+            <em>
+              {p.city}
+              {p.hq && <i>HQ</i>}
+            </em>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="container hero__inner">
+    <div class="hero__copy">
+      <h1 class="hero__title t-display" id="hero-title" data-lines>
+        {
+          words.map((w) => (
+            <>
+              <span class="w">
+                <span>{w}</span>
+              </span>{' '}
+            </>
+          ))
+        }
+      </h1>
+      <p class="hero__lede t-lede">
+        Tailored Shariah solutions for fintechs, banks and businesses, backed by a proven track record and industry
+        recognition.
+      </p>
+      <div class="hero__ctas">
+        <Button href="#contact">Let’s talk</Button>
+        <Button href="#services" variant="ghost">Explore services</Button>
+      </div>
+      <p class="hero__proof">Trusted by <strong>100+ clients</strong> across <strong>10+ countries</strong></p>
+    </div>
+    <p class="hero__tagline">
+      <svg width="20" height="7" viewBox="0 0 20 7" aria-hidden="true"
+        ><path d="M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z" fill="#F49830"></path></svg
+      >Your trusted partner in Shariah solutions
+    </p>
+  </div>
+</section>
+
+<script>
+  import '../../scripts/polish/hero.js';
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    height: clamp(720px, 100svh, 880px);
+    overflow: hidden;
+    background: var(--white);
+    color: var(--ink);
+    /* the horizon: the globe is cut by the line the next section starts on */
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  /* the art: one composition in the bottom right, cropped by the hero's edges */
+  .hero__art {
+    position: absolute;
+    inset: 0;
+  }
+  .hero__arcs,
+  .hero__globe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .hero__arcs {
+    overflow: visible;
+    pointer-events: none;
+  }
+  .arc--2 {
+    fill: #ffc999;
+  }
+  .arc--3 {
+    fill: var(--peach);
+  }
+  .hero__globe {
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* city pins follow the turning globe (placed by the script) */
+  .hero__pins {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .pin {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    opacity: 0;
+    transition: opacity var(--t-hover) ease;
+    will-change: transform;
+  }
+  .pin b {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    margin: -5px 0 0 -5px;
+    border-radius: 50%;
+    background: var(--tangerine);
+    box-shadow: 0 0 0 3px var(--white);
+  }
+  .pin--hq b {
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    box-shadow:
+      0 0 0 3px var(--white),
+      0 0 0 7px rgba(244, 123, 32, 0.22);
+  }
+  .pin:global(.is-flipped) {
+    flex-direction: row-reverse;
+  }
+  .pin:global(.is-flipped) b {
+    margin: -5px -5px 0 0;
+  }
+  .pin--hq:global(.is-flipped) b {
+    margin: -6px -6px 0 0;
+  }
+  .pin em {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: -5px;
+    padding: 4px 12px;
+    border-radius: var(--r-pill);
+    background: var(--white);
+    box-shadow: var(--lift);
+    font-style: normal;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .pin em i {
+    padding: 0 6px;
+    border-radius: var(--r-pill);
+    background: var(--peach);
+    color: var(--rust);
+    font-style: normal;
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+  }
+
+  /* the copy: left column, clear of the art; only it takes the pointer so the globe can be dragged */
+  .hero__inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    padding-top: 88px;
+    pointer-events: none;
+  }
+  .hero__copy {
+    max-width: 560px;
+    padding-bottom: var(--sp-48);
+    pointer-events: auto;
+  }
+  .hero__lede {
+    margin-top: var(--head-gap);
+  }
+  .hero__ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-12);
+    margin-top: var(--lede-to-actions);
+  }
+  .hero__proof {
+    margin-top: var(--sp-32);
+    color: var(--slate);
+    font-size: var(--fs-body);
+    line-height: 26px;
+  }
+  .hero__proof strong {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  /* the tagline sits on the horizon, bottom left, like a caption to the picture */
+  .hero__tagline {
+    position: absolute;
+    left: var(--gutter);
+    bottom: var(--sp-24);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--slate);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    pointer-events: auto;
+  }
+  @media (min-width: 1440px) {
+    .hero__tagline {
+      left: calc((100% - var(--content-max)) / 2);
+    }
+  }
+
+  /* the opening. Everything is visible without the script; with it (html.js-motion), the headline
+     waits for its font, then rises line by line from behind its own line; the rest follows. */
+  .hero__title .w {
+    display: inline-block;
+    overflow: clip;
+    overflow-clip-margin: 0.14em;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+    vertical-align: top;
+  }
+  .hero__title .w > span {
+    display: inline-block;
+  }
+  :global(.js-motion) .hero:not(:global(.is-open)) .hero__title .w > span {
+    transform: translateY(108%);
+  }
+  :global(.js-motion) .hero:global(.is-open) .hero__title .w > span {
+    transition: transform var(--t-enter) var(--ease-arrive);
+    transition-delay: calc(var(--line, 0) * 90ms);
+  }
+  :global(.js-motion) .hero:not(:global(.is-open)) :is(.hero__lede, .hero__ctas, .hero__proof, .hero__tagline) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  :global(.js-motion) .hero:global(.is-open) :is(.hero__lede, .hero__ctas, .hero__proof, .hero__tagline) {
+    transition:
+      opacity var(--t-enter) var(--ease-arrive),
+      transform var(--t-enter) var(--ease-arrive);
+  }
+  :global(.js-motion) .hero:global(.is-open) .hero__lede {
+    transition-delay: 280ms;
+  }
+  :global(.js-motion) .hero:global(.is-open) .hero__ctas {
+    transition-delay: 340ms;
+  }
+  :global(.js-motion) .hero:global(.is-open) .hero__proof {
+    transition-delay: 400ms;
+  }
+  :global(.js-motion) .hero:global(.is-open) .hero__tagline {
+    transition-delay: 460ms;
+  }
+  :global(.js-motion) .hero:not(:global(.is-open)) .hero__globe {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  :global(.js-motion) .hero:global(.is-open) .hero__globe {
+    transition:
+      opacity 900ms var(--ease-arrive) 120ms,
+      transform 900ms var(--ease-arrive) 120ms;
+  }
+
+  /* below 1024px the copy stacks above the art, which keeps its own stage under it */
+  @media (max-width: 1023px) {
+    .hero {
+      display: flex;
+      flex-direction: column-reverse;
+      height: auto;
+    }
+    .hero__art {
+      position: relative;
+      inset: auto;
+      flex: none;
+      height: clamp(360px, 70vw, 540px);
+    }
+    .hero__inner {
+      display: block;
+      height: auto;
+      padding-top: 120px;
+    }
+    .hero__copy {
+      padding-bottom: 0;
+    }
+    .hero__tagline {
+      position: static;
+      margin-top: var(--sp-48);
+    }
+  }
+  @media (max-width: 767px) {
+    .hero__inner {
+      padding-top: 104px;
+    }
+    .hero__proof {
+      margin-top: var(--sp-24);
+    }
+    .hero__tagline {
+      margin-top: var(--sp-32);
+    }
+  }
+  @media (max-width: 599px) {
+    .hero__inner {
+      padding-top: 96px;
+    }
+  }
+</style>

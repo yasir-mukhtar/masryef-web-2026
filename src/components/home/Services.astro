@@ -1,20 +1,22 @@
 ---
-/* 02 · Services, "deliverables bento" (Figma 08.02). Tile size follows importance and each tile
-   shows what the client receives. The small artboards keep their designed size and are scaled
-   to fit narrow tiles by src/scripts/home.js ([data-fit]). The first time the certificate comes
-   into view it is endorsed: both committee members sign, the seal is stamped, then the
-   "Endorsed" note appears (home.js, [data-endorse]). */
+/* 02 · Services, "deliverables bento" (Figma 08.02), skin B. Tile size follows importance and
+   each tile shows what the client receives, on a peach stage with one shape of its own. The
+   small artboards keep their designed size and are scaled to fit narrow tiles by
+   src/scripts/home.js ([data-fit]). The first time the certificate comes into view it is
+   endorsed: both committee members sign, the seal is stamped down with a spring and a ring
+   ripples out from it, then the "Endorsed" note appears (home.js, [data-endorse]). */
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
+import Ornament from '../Ornament.astro';
 ---
 
-<section class="sec services" id="services" aria-labelledby="services-title">
+<section class="sec services" id="services" aria-labelledby="services-title" data-motion>
   <div class="container">
     <div class="sec-head">
       <div>
         <p class="sec-label"><SunMark t={0.16} />Services</p>
-        <h2 class="h-heading" id="services-title">Let’s build the right solution for you.</h2>
+        <h2 class="h-heading" id="services-title" data-rise>Let’s build the right solution for you.</h2>
       </div>
       <p class="sec-head__intro">
         We’re here to guide you with a customized approach tailored to your goals. Whether you’re launching a fintech
@@ -32,14 +34,15 @@ import Button from '../Button.astro';
           <h3 class="h-statement">Shariah Endorsement</h3>
           <p class="tile__desc">Shariah advisory, certification and compliance screening, all the way to your final endorsement.</p>
           <ul class="checks">
-            <li><Icon name="check-circle" size={20} color="#2F5E9E" />Shariah advisory and endorsement</li>
-            <li><Icon name="check-circle" size={20} color="#2F5E9E" />Certification &amp; compliance screening</li>
-            <li><Icon name="check-circle" size={20} color="#2F5E9E" />Final Shariah endorsement</li>
+            <li><Icon name="check-circle" size={20} color="#E8501C" />Shariah advisory and endorsement</li>
+            <li><Icon name="check-circle" size={20} color="#E8501C" />Certification &amp; compliance screening</li>
+            <li><Icon name="check-circle" size={20} color="#E8501C" />Final Shariah endorsement</li>
           </ul>
           <a class="text-link tile__link" href="#how">How endorsement works <Icon name="arrow" size={16} /></a>
         </div>
         <div class="stage stage--wide" data-fit-stage>
-          <img class="art stage__art" src="/art/stage-wide.svg" alt="" width="420" height="536" />
+          <Ornament kind="rings" paint="sun" size={480} float="none" class="orn-cert-rings" />
+          <Ornament kind="disc" paint="gold" size={56} dur={11} depth={0.06} i={2} class="orn-cert-sun" />
           <div class="artboard artboard--cert" data-fit="420" data-endorse>
             <div class="paper cert cert--back" aria-hidden="true"></div>
             <div class="paper cert" role="img" aria-label="Example of a Shariah pronouncement, endorsed and ready to launch">
@@ -51,7 +54,8 @@ import Button from '../Button.astro';
               <p class="cert__title">Shariah<br />pronouncement</p>
               <p class="cert__for">Issued for<b>Your product</b></p>
               <div class="cert__lines" aria-hidden="true"><i style="width:100%"></i><i style="width:92%"></i><i style="width:96%"></i><i style="width:64%"></i></div>
-              <img class="cert__seal" src="/art/seal.svg" width="76" height="76" alt="" />
+              <span class="cert__ripple" aria-hidden="true"></span>
+            <img class="cert__seal" src="/art/seal.svg" width="76" height="76" alt="" />
               <div class="cert__sigs">
                 <span><img src="/art/sig-1.svg" width="104" height="28" alt="" />Shariah Committee</span>
                 <span><img src="/art/sig-2.svg" width="104" height="28" alt="" />Shariah Committee</span>
@@ -64,14 +68,14 @@ import Button from '../Button.astro';
 
       <article class="tile">
         <div class="stage" data-fit-stage>
-          <img class="art stage__art" src="/art/stage-tall.svg" alt="" width="358" height="300" />
+          <Ornament kind="dots" paint="tangerine" size={120} float="none" i={1} class="orn-dots" />
           <div class="artboard" data-fit="358" style="height:300px" role="img" aria-label="Example Shariah governance framework chart">
             <span class="t-micro stage__cap">Shariah governance framework</span>
             <svg class="org" width="358" height="300" viewBox="0 0 358 300" aria-hidden="true"
               ><path
                 d="M179 86V107M102 107H263M102 107V128M263 107V128M102 158V179M54 179H138M54 179V200M138 179V200M263 158V179M222 179H306M222 179V200M306 179V200"
                 fill="none"
-                stroke="#9AA8C2"
+                stroke="#CDB8A4"
                 stroke-width="1.2"></path></svg
             >
             <span class="node node--dark" style="left:114px;top:56px;width:130px">Board of directors</span>
@@ -91,13 +95,13 @@ import Button from '../Button.astro';
 
       <article class="tile">
         <div class="stage" data-fit-stage>
-          <img class="art stage__art" src="/art/stage.svg" alt="" width="358" height="236" />
+          <Ornament kind="half" paint="sun" size={150} float="none" i={1} class="orn-half" />
           <div class="artboard" data-fit="358" role="img" aria-label="Example contract structure: Murabahah between a customer and a financier">
             <span class="t-micro stage__cap">Contract structure</span>
             <svg class="org" width="358" height="236" viewBox="0 0 358 236" aria-hidden="true"
-              ><path d="M98 90H124M232 90H258" stroke="#9AA8C2" stroke-width="1.2" fill="none"></path><path
+              ><path d="M98 90H124M232 90H258" stroke="#CDB8A4" stroke-width="1.2" fill="none"></path><path
                 d="M119 86l5 4-5 4M253 86l5 4-5 4"
-                stroke="#9AA8C2"
+                stroke="#CDB8A4"
                 stroke-width="1.2"
                 fill="none"
                 stroke-linecap="round"
@@ -106,8 +110,8 @@ import Button from '../Button.astro';
             <span class="party" style="left:18px"><Icon name="user" size={22} />Customer</span>
             <span class="party" style="left:260px"><Icon name="bank" size={22} />Financier</span>
             <span class="contract">Murabahah</span>
-            <span class="rule" style="left:18px;top:150px"><Icon name="check" size={14} color="#2F5E9E" /><b>Profit</b> fixed at signing</span>
-            <span class="rule" style="left:18px;top:184px"><Icon name="check" size={14} color="#2F5E9E" /><b>Late charges</b> go to charity</span>
+            <span class="rule" style="left:18px;top:150px"><Icon name="check" size={14} color="#E8501C" /><b>Profit</b> fixed at signing</span>
+            <span class="rule" style="left:18px;top:184px"><Icon name="check" size={14} color="#E8501C" /><b>Late charges</b> go to charity</span>
             <span class="rule rule--dark" style="left:196px;top:150px"><Icon name="check" size={14} color="#FFC46B" /><b>Rules</b> in your system</span>
           </div>
         </div>
@@ -119,7 +123,7 @@ import Button from '../Button.astro';
 
       <article class="tile">
         <div class="stage" data-fit-stage>
-          <img class="art stage__art" src="/art/stage.svg" alt="" width="358" height="236" />
+          <Ornament kind="ring" paint="flame" size={112} float="spin" dur={28} i={1} class="orn-ring" />
           <div class="artboard" data-fit="358" role="img" aria-label="Example Shariah review report, status compliant">
             <div class="paper report">
               <div class="report__head"><b>Shariah review</b><span class="pill"><Icon name="check" size={12} />Compliant</span></div>
@@ -138,7 +142,7 @@ import Button from '../Button.astro';
 
       <article class="tile">
         <div class="stage" data-fit-stage>
-          <img class="art stage__art" src="/art/stage.svg" alt="" width="358" height="236" />
+          <Ornament kind="arc" paint="flame" size={128} float="sway" dur={10} i={1} class="orn-arc" />
           <div class="artboard" data-fit="358" role="img" aria-label="Example training plan with two modules">
             <div class="paper module" style="top:28px">
               <span class="module__n">01</span>
@@ -157,14 +161,17 @@ import Button from '../Button.astro';
       </article>
 
       <div class="cta">
-        <img class="cta__art" src="/art/cta-sun.svg" width="200" height="128" alt="" />
+        <div class="cta__art">
+          <Ornament kind="rings" paint="white" size={240} float="none" i={1} class="orn-cta-rings" />
+          <Ornament kind="disc" paint="ink" size={14} dur={7} i={3} class="orn-cta-dot" />
+        </div>
         <div class="cta__copy">
           <h3 class="h-title-l">Not sure where to start?</h3>
           <p>Tell us what you’re building and we’ll point you to the right service.</p>
         </div>
         <div class="cta__btns">
           <Button href="#contact" size="m">Let’s talk</Button>
-          <Button href="/our-services/" size="m" variant="ghost">All services</Button>
+          <Button href="/expertise/" size="m" variant="ghost">All services</Button>
         </div>
       </div>
     </div>
@@ -172,6 +179,10 @@ import Button from '../Button.astro';
 </section>
 
 <style>
+  .services {
+    --stage: linear-gradient(180deg, #fff6ee 0%, #ffe8d3 100%);
+    --paper-line: #f1e9e1;
+  }
   .bento {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -183,15 +194,17 @@ import Button from '../Button.astro';
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--line-200);
-    border-radius: var(--radius-16);
+    border-radius: var(--radius-24);
     background: var(--white);
     transition:
       border-color 0.25s ease,
-      box-shadow 0.25s ease;
+      box-shadow 0.35s ease,
+      transform 0.45s var(--ease-spring);
   }
   .tile:hover {
     border-color: var(--line-300);
-    box-shadow: 0 18px 40px rgba(11, 24, 56, 0.06);
+    box-shadow: 0 22px 44px rgba(120, 60, 10, 0.09);
+    transform: translateY(-4px);
   }
   .tile__text {
     padding: var(--space-32);
@@ -232,16 +245,17 @@ import Button from '../Button.astro';
     gap: var(--space-8);
     height: 30px;
     padding: 0 12px;
-    border: 1px solid var(--line-300);
     border-radius: var(--radius-pill);
+    background: var(--peach-100);
+    color: var(--rust);
     font-size: 13px;
-    font-weight: 500;
+    font-weight: 600;
   }
   .flag b {
-    width: 6px;
-    height: 6px;
-    border-radius: 3px;
-    background: var(--orange);
+    width: 7px;
+    height: 7px;
+    border-radius: 4px;
+    background: var(--tangerine);
   }
   .tile--wide .tile__desc {
     margin-top: var(--space-16);
@@ -268,18 +282,19 @@ import Button from '../Button.astro';
     padding-top: var(--space-32);
     border-bottom: 0;
     text-decoration: underline;
+    text-decoration-color: var(--tangerine);
     text-underline-offset: 6px;
-    text-decoration-thickness: 1px;
+    text-decoration-thickness: 1.5px;
     font-size: 15px;
   }
 
-  /* stages: a pale morning sky behind each artboard */
+  /* stages: a peach field behind each artboard, with one shape of its own */
   .stage {
     position: relative;
     overflow: hidden;
     margin: 12px 12px 0;
-    border-radius: var(--radius-12);
-    background: linear-gradient(180deg, #e3edfb 0%, #f2f7fe 58%, #ffffff 100%);
+    border-radius: var(--radius-16);
+    background: var(--stage);
     height: 236px;
   }
   .stage--wide {
@@ -287,16 +302,32 @@ import Button from '../Button.astro';
     height: auto;
     min-height: 536px;
   }
-  .stage__art {
-    left: 0;
+  /* ornaments are placed through :global(), since a scoped class does not reach a child component */
+  .stage :global(.orn-cert-rings) {
+    left: calc(50% - 240px);
     bottom: 0;
-    width: 100%;
-    height: auto;
+    opacity: 0.55;
   }
-  .stage--wide .stage__art {
-    height: 100%;
-    object-fit: cover;
-    object-position: bottom;
+  .stage :global(.orn-cert-sun) {
+    right: 34px;
+    top: 30px;
+  }
+  .stage :global(.orn-dots) {
+    right: -18px;
+    top: -14px;
+    opacity: 0.55;
+  }
+  .stage :global(.orn-half) {
+    left: -26px;
+    bottom: 0;
+  }
+  .stage :global(.orn-ring) {
+    right: -34px;
+    bottom: -40px;
+  }
+  .stage :global(.orn-arc) {
+    right: -22px;
+    bottom: 0;
   }
   .artboard {
     position: absolute;
@@ -318,7 +349,7 @@ import Button from '../Button.astro';
     position: absolute;
     left: 16px;
     top: 16px;
-    color: var(--ink-500);
+    color: var(--rust);
   }
   .org {
     position: absolute;
@@ -331,8 +362,8 @@ import Button from '../Button.astro';
     border-radius: var(--radius-12);
     background: var(--white);
     box-shadow:
-      0 1px 2px rgba(11, 24, 56, 0.05),
-      0 16px 40px rgba(11, 24, 56, 0.1);
+      0 1px 2px rgba(120, 60, 10, 0.05),
+      0 18px 40px rgba(120, 60, 10, 0.1);
   }
 
   /* certificate */
@@ -347,7 +378,8 @@ import Button from '../Button.astro';
   .cert--back {
     left: 86px;
     top: 76px;
-    box-shadow: 0 1px 2px rgba(11, 24, 56, 0.04);
+    transform: rotate(3deg);
+    box-shadow: 0 1px 2px rgba(120, 60, 10, 0.05);
   }
   .cert__top {
     display: flex;
@@ -367,14 +399,15 @@ import Button from '../Button.astro';
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: #9a5a0c;
+    color: var(--rust);
   }
   .cert__title {
     margin-top: var(--space-8);
     font-family: var(--font-head);
-    font-size: 24px;
+    font-size: 26px;
     line-height: 28px;
-    letter-spacing: -0.01em;
+    font-weight: 500;
+    letter-spacing: -0.03em;
   }
   .cert__for {
     margin-top: 14px;
@@ -397,12 +430,24 @@ import Button from '../Button.astro';
     height: 6px;
     margin-top: var(--space-8);
     border-radius: 3px;
-    background: #e9edf4;
+    background: var(--paper-line);
   }
   .cert__seal {
     position: absolute;
     right: 20px;
     bottom: 88px;
+  }
+  /* the ripple a stamp leaves: a ring that spreads from the seal once, when it lands */
+  .cert__ripple {
+    position: absolute;
+    right: 20px;
+    bottom: 88px;
+    width: 76px;
+    height: 76px;
+    border: 2px solid var(--tangerine);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
   }
   .cert__sigs {
     position: absolute;
@@ -432,15 +477,15 @@ import Button from '../Button.astro';
     display: flex;
     align-items: center;
     gap: var(--space-8);
-    height: 36px;
-    padding: 0 14px 0 10px;
+    height: 38px;
+    padding: 0 16px 0 10px;
     border-radius: var(--radius-pill);
     background: var(--navy-900);
     color: var(--white);
     font-size: 13px;
     line-height: 16px;
     font-weight: 500;
-    box-shadow: 0 8px 24px rgba(11, 24, 56, 0.22);
+    box-shadow: 0 10px 26px rgba(11, 24, 56, 0.22);
   }
 
   /* the endorsement, played once (.is-pending until it is reached, then .is-endorsed). The
@@ -453,7 +498,7 @@ import Button from '../Button.astro';
     opacity: 0;
   }
   .is-pending .stamp {
-    transform: translateY(10px);
+    transform: translateY(14px) scale(0.9);
   }
   .is-endorsed .cert__sigs img {
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), 100% calc(100% - 5px), 100% 100%, 0 100%);
@@ -464,28 +509,45 @@ import Button from '../Button.astro';
   }
   .is-endorsed .cert__seal {
     opacity: 1;
-    animation: stamp 0.45s var(--ease-out) 0.95s both;
+    animation: stamp 0.7s var(--ease-out) 0.95s both;
+  }
+  .is-endorsed .cert__ripple {
+    animation: ripple 0.9s var(--ease-out) 1.3s both;
   }
   .is-endorsed .stamp {
     opacity: 1;
     transform: none;
     transition:
-      opacity 0.4s ease 1.35s,
-      transform 0.6s var(--ease-out) 1.35s;
+      opacity 0.3s ease 1.55s,
+      transform 0.7s var(--ease-spring) 1.55s;
   }
-  /* pressed down onto the paper: in from above, a hair past flat, then settled */
+  /* pressed down onto the paper: in from above and tilted, squashed past flat, a small bounce,
+     then settled */
   @keyframes stamp {
     0% {
       opacity: 0;
-      transform: scale(1.5) rotate(-14deg);
+      transform: scale(1.9) rotate(-24deg);
     }
-    60% {
+    45% {
       opacity: 1;
-      transform: scale(0.96) rotate(1deg);
+      transform: scale(0.88) rotate(4deg);
+    }
+    70% {
+      transform: scale(1.06) rotate(-1.5deg);
     }
     100% {
       opacity: 1;
       transform: none;
+    }
+  }
+  @keyframes ripple {
+    0% {
+      opacity: 0.7;
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.9);
     }
   }
 
@@ -503,11 +565,11 @@ import Button from '../Button.astro';
     line-height: 14px;
     font-weight: 500;
     white-space: nowrap;
-    box-shadow: 0 1px 2px rgba(11, 24, 56, 0.05);
+    box-shadow: 0 1px 2px rgba(120, 60, 10, 0.06);
   }
   .node--key {
-    border-color: var(--orange);
-    box-shadow: 0 0 0 3px rgba(244, 152, 48, 0.16);
+    border-color: var(--tangerine);
+    box-shadow: 0 0 0 3px rgba(244, 123, 32, 0.18);
   }
   .node--dark {
     border-color: var(--navy-900);
@@ -556,7 +618,7 @@ import Button from '../Button.astro';
     height: 28px;
     padding: 0 10px;
     border: 1px solid var(--line-200);
-    border-radius: 6px;
+    border-radius: var(--radius-pill);
     background: var(--white);
     font-size: 11px;
     line-height: 14px;
@@ -570,7 +632,7 @@ import Button from '../Button.astro';
   .rule--dark {
     border-color: var(--navy-900);
     background: var(--navy-900);
-    color: var(--mist-300);
+    color: #d9dce6;
   }
   .rule--dark b {
     color: var(--white);
@@ -600,8 +662,8 @@ import Button from '../Button.astro';
     height: 24px;
     padding: 0 10px;
     border-radius: var(--radius-pill);
-    background: #e8f1fc;
-    color: var(--blue-ink);
+    background: var(--peach-100);
+    color: var(--rust);
     font-size: 11px;
     font-weight: 600;
   }
@@ -628,12 +690,13 @@ import Button from '../Button.astro';
     margin-top: 12px;
     overflow: hidden;
     border-radius: 3px;
-    background: #e9edf4;
+    background: var(--paper-line);
   }
   .meter i {
     display: block;
     height: 6px;
-    background: linear-gradient(90deg, var(--blue), var(--orange));
+    border-radius: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--tangerine));
   }
 
   /* training */
@@ -653,7 +716,7 @@ import Button from '../Button.astro';
     justify-content: center;
     width: 44px;
     height: 44px;
-    border-radius: 10px;
+    border-radius: 50%;
     background: var(--navy-900);
     color: var(--white);
     font-family: var(--font-head);
@@ -661,7 +724,7 @@ import Button from '../Button.astro';
     font-weight: 500;
   }
   .module__n--orange {
-    background: var(--orange);
+    background: var(--tangerine);
     color: var(--navy-900);
   }
   .module b {
@@ -688,36 +751,44 @@ import Button from '../Button.astro';
     background: var(--line-200);
   }
   .dots5 i.on {
-    background: var(--orange);
+    background: var(--tangerine);
   }
 
-  /* closing strip */
+  /* closing strip: an orange field with the sunrise in rings at its left */
   .cta {
+    position: relative;
     grid-column: 1 / -1;
     display: flex;
     align-items: center;
     gap: var(--space-24);
-    min-height: 128px;
+    min-height: 136px;
     padding-right: var(--space-32);
     overflow: hidden;
-    border-radius: var(--radius-16);
-    background: var(--navy-900);
-    color: var(--white);
+    border-radius: var(--radius-24);
+    background: linear-gradient(100deg, #ffc46b 0%, #f9a23b 38%, #f47b20 78%, #ee6a1e 100%);
+    color: var(--navy-900);
   }
   .cta__art {
+    position: relative;
     flex: none;
     align-self: stretch;
-    width: 200px;
-    height: auto;
-    object-fit: cover;
-    object-position: bottom;
+    width: 220px;
+  }
+  .cta__art :global(.orn-cta-rings) {
+    left: -10px;
+    bottom: 0;
+    opacity: 0.7;
+  }
+  .cta__art :global(.orn-cta-dot) {
+    left: 103px;
+    bottom: 37px;
   }
   .cta__copy {
+    position: relative;
     flex: 1;
   }
   .cta__copy p {
     margin-top: var(--space-4);
-    color: var(--mist-300);
   }
   .cta__btns {
     display: flex;
@@ -742,10 +813,16 @@ import Button from '../Button.astro';
       padding: 0 var(--space-24) var(--space-24);
     }
     .cta__art {
-      align-self: auto;
-      width: 100%;
-      height: 96px;
-      margin-bottom: -8px;
+      align-self: stretch;
+      width: auto;
+      height: 104px;
+      margin: 0 calc(-1 * var(--space-24)) -8px;
+    }
+    .cta__art :global(.orn-cta-rings) {
+      left: calc(50% - 120px);
+    }
+    .cta__art :global(.orn-cta-dot) {
+      left: calc(50% - 7px);
     }
     .cta__btns {
       flex-wrap: wrap;
@@ -769,6 +846,11 @@ import Button from '../Button.astro';
     }
     .tile__text {
       padding: var(--space-24);
+    }
+  }
+  @media (hover: none) {
+    .tile:hover {
+      transform: none;
     }
   }
 </style>

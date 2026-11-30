@@ -1,0 +1,212 @@
+---
+/* Ornaments, skin B: shapes cut from the logo's arc (disc, half disc, quarter, ring, thick arc,
+   concentric arcs) plus the globe's dots, a pill and a striped disc. Decorative only.
+
+   Three nested layers so their movements never fight: the outer box is placed by the section's
+   CSS and drifts with scroll or pointer (--px, --py, set by src/scripts/motion.js); .orn__pop is
+   the entrance (it pops in with a spring when its section arrives, see home.css); .orn__shape
+   floats on a long loop. The arc and the rings draw themselves on entrance.
+
+   Usage: <Ornament kind="half" paint="sun" size={180} turn={-20} float="bob" depth={0.12} class="my-spot" /> */
+interface Props {
+  kind: 'disc' | 'half' | 'quarter' | 'ring' | 'arc' | 'rings' | 'dots' | 'pill' | 'stripes';
+  paint?: 'sun' | 'flame' | 'peach' | 'gold' | 'tangerine' | 'ink' | 'white' | 'line';
+  /** width in px (the half disc and arc are half as tall, the pill a third) */
+  size?: number;
+  /** rotation in degrees */
+  turn?: number;
+  float?: 'bob' | 'spin' | 'sway' | 'none';
+  /** seconds per float loop */
+  dur?: number;
+  /** seconds before the float starts (keeps neighbours out of step) */
+  delay?: number;
+  /** scroll parallax: 0.1 drifts gently, 0.3 a lot; negative moves against the scroll */
+  depth?: number;
+  /** order in the entrance stagger */
+  i?: number;
+  class?: string;
+  style?: string;
+}
+const {
+  kind,
+  paint = 'sun',
+  size = 120,
+  turn = 0,
+  float = 'bob',
+  dur = 9,
+  delay = 0,
+  depth,
+  i = 0,
+  class: className,
+  style = '',
+} = Astro.props;
+
+const h = kind === 'half' || kind === 'arc' || kind === 'rings' ? size / 2 : kind === 'pill' ? size / 3 : size;
+const id = `o${Math.random().toString(36).slice(2, 8)}`;
+const stops: Record<string, [string, string, string]> = {
+  sun: ['#FFD27F', '#F9A23B', '#F47B20'],
+  flame: ['#FF9A45', '#F47B20', '#E8501C'],
+  peach: ['#FFF0E3', '#FFDFC4', '#FFC999'],
+  gold: ['#FFE2A8', '#FFC46B', '#FFB24A'],
+  tangerine: ['#F47B20', '#F47B20', '#F47B20'],
+  ink: ['#0B1838', '#0B1838', '#0B1838'],
+  white: ['#FFFFFF', '#FFFFFF', '#FFFFFF'],
+  line: ['#F49830', '#F47B20', '#E8501C'],
+};
+const [c0, c1, c2] = stops[paint];
+// the stroke of the arc and the ring: about a sixth of the shape, like the logo's arc
+const sw = Math.max(3, Math.round(size / 9));
+---
+
+<span
+  class:list={['orn', `orn--${kind}`, `orn--${paint}`, `orn--${float}`, className]}
+  style={`--w:${size}px;--h:${h}px;--turn:${turn}deg;--dur:${dur}s;--delay:${-delay}s;--i:${i};${style}`}
+  data-depth={depth}
+  aria-hidden="true"
+>
+  <span class="orn__pop">
+    {
+      kind === 'arc' || kind === 'ring' ? (
+        <svg class="orn__shape" width={size} height={h} viewBox={`0 0 ${size} ${h}`} fill="none">
+          <defs>
+            <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color={c0} />
+              <stop offset="0.5" stop-color={c1} />
+              <stop offset="1" stop-color={c2} />
+            </linearGradient>
+          </defs>
+          {kind === 'arc' ? (
+            <path
+              d={`M${sw / 2} ${h}A${size / 2 - sw / 2} ${size / 2 - sw / 2} 0 0 1 ${size - sw / 2} ${h}`}
+              stroke={`url(#${id})`}
+              stroke-width={sw}
+              stroke-linecap="round"
+              pathLength="1"
+            />
+          ) : (
+            <circle
+              cx={size / 2}
+              cy={size / 2}
+              r={size / 2 - sw / 2}
+              stroke={`url(#${id})`}
+              stroke-width={paint === 'line' ? 1.5 : sw}
+              pathLength="1"
+              transform={`rotate(-90 ${size / 2} ${size / 2})`}
+            />
+          )}
+        </svg>
+      ) : (
+        <span class="orn__shape" style={`--c0:${c0};--c1:${c1};--c2:${c2}`} />
+      )
+    }
+  </span>
+</span>
+
+<style>
+  .orn {
+    position: absolute;
+    width: var(--w);
+    height: var(--h);
+    pointer-events: none;
+    user-select: none;
+    transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(var(--turn));
+    will-change: transform;
+  }
+  .orn__pop {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .orn__shape {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    animation: var(--anim, none) var(--dur) ease-in-out var(--delay) infinite;
+  }
+  span.orn__shape {
+    background: linear-gradient(150deg, var(--c0) 0%, var(--c1) 50%, var(--c2) 100%);
+  }
+
+  /* shapes */
+  .orn--disc span.orn__shape {
+    border-radius: 50%;
+  }
+  .orn--half span.orn__shape {
+    border-radius: var(--h) var(--h) 0 0;
+  }
+  .orn--quarter span.orn__shape {
+    border-radius: 100% 0 0 0;
+  }
+  .orn--pill span.orn__shape {
+    border-radius: 999px;
+  }
+  /* concentric arcs: a half disc of rings, the sunrise in five bands */
+  .orn--rings span.orn__shape {
+    background: none;
+    border-radius: var(--h) var(--h) 0 0;
+    background-image: repeating-radial-gradient(
+      circle at 50% 100%,
+      var(--c1) 0 calc(var(--h) / 10),
+      transparent calc(var(--h) / 10) calc(var(--h) / 5)
+    );
+    -webkit-mask: linear-gradient(0deg, #000 30%, rgba(0, 0, 0, 0.35));
+    mask: linear-gradient(0deg, #000 30%, rgba(0, 0, 0, 0.35));
+  }
+  /* the globe's dots */
+  .orn--dots span.orn__shape {
+    background: radial-gradient(circle, var(--c1) 0 2px, transparent 2.5px) 0 0 / 16px 16px;
+    -webkit-mask: radial-gradient(circle, #000 45%, transparent 72%);
+    mask: radial-gradient(circle, #000 45%, transparent 72%);
+  }
+  .orn--stripes span.orn__shape {
+    border-radius: 50%;
+    background: repeating-linear-gradient(-45deg, var(--c1) 0 6px, transparent 6px 14px);
+  }
+  .orn--line span.orn__shape {
+    background: none;
+    border: 1.5px solid var(--c1);
+  }
+
+  /* floats: a slow bob, a slow turn, a sway; each ornament keeps its own period */
+  .orn--bob {
+    --anim: orn-bob;
+  }
+  .orn--spin {
+    --anim: orn-spin;
+  }
+  .orn--sway {
+    --anim: orn-sway;
+  }
+  .orn--spin .orn__shape {
+    animation-timing-function: linear;
+  }
+  @keyframes orn-bob {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(calc(var(--h) * -0.12)) rotate(4deg);
+    }
+  }
+  @keyframes orn-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes orn-sway {
+    0%,
+    100% {
+      transform: rotate(-7deg);
+    }
+    50% {
+      transform: rotate(7deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .orn__shape {
+      animation: none;
+    }
+  }
+</style>

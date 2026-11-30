@@ -1,0 +1,38 @@
+---
+/* About Masryef, on the polish rules (src/styles/polish.css, docs/09). Sections and content follow
+   the whole-site plan (docs/10, section 6.2) with the designer's decisions of 1 November; the
+   company-profile item is folded into the close because there is no PDF yet. The direction
+   contract lives in the surface brief (.impeccable/surfaces/src-pages-about-astro.md). */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AboutHero from '../components/about/AboutHero.astro';
+import Story from '../components/about/Story.astro';
+import Beyond from '../components/about/Beyond.astro';
+import Leaders from '../components/about/Leaders.astro';
+import Presence from '../components/about/Presence.astro';
+import Governance from '../components/about/Governance.astro';
+import Registered from '../components/about/Registered.astro';
+import Close from '../components/about/Close.astro';
+import SiteFooter from '../components/polish/SiteFooter.astro';
+import '../styles/polish.css';
+import '../styles/about.css';
+---
+
+<BaseLayout
+  title="About Masryef — Business savvy, Shariah ready"
+  description="Masryef is a global, agile Shariah advisory firm, native to both business and Shariah: who we are, how far we go, who leads us, where we are and who checks the Shariah."
+  rules="polish"
+>
+  <AboutHero />
+  <Story />
+  <Beyond />
+  <Leaders />
+  <Presence />
+  <Governance />
+  <Registered />
+  <Close />
+  <Fragment slot="footer"><SiteFooter path="/about/" /></Fragment>
+</BaseLayout>
+
+<script>
+  import '../scripts/polish/about.js';
+</script>

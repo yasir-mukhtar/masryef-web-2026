@@ -1,0 +1,35 @@
+---
+/* Expertise, on the polish rules (src/styles/polish.css, docs/09). The hub of the advisory
+   services, the firsts and Fast-Track. Sections and content follow the whole-site plan (docs/10,
+   section 6.3) as revised in the revamp brief (docs/13): Fast-Track has a section of its own, and
+   "Which service do I need?" is part of How we work. Content comes from src/data/site.ts, so the
+   service pages, the firsts and this page say the same thing. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/expertise/Hero.astro';
+import Firsts from '../../components/expertise/Firsts.astro';
+import Services from '../../components/expertise/Services.astro';
+import HowWeWork from '../../components/expertise/HowWeWork.astro';
+import FastTrack from '../../components/expertise/FastTrack.astro';
+import Close from '../../components/expertise/Close.astro';
+import SiteFooter from '../../components/polish/SiteFooter.astro';
+import '../../styles/polish.css';
+import '../../styles/expertise.css';
+---
+
+<BaseLayout
+  title="Masryef Expertise — From concept to certificate"
+  description="End-to-end Shariah advisory from Masryef: the firsts we advised on, our four services, how an engagement runs, and Fast-Track, a Shariah certificate in 3 days."
+  rules="polish"
+>
+  <Hero />
+  <Firsts />
+  <Services />
+  <HowWeWork />
+  <FastTrack />
+  <Close />
+  <Fragment slot="footer"><SiteFooter path="/expertise/" /></Fragment>
+</BaseLayout>
+
+<script>
+  import '../../scripts/polish/expertise.js';
+</script>

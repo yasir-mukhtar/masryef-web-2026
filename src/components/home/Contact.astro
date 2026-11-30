@@ -1,6 +1,7 @@
 ---
-/* 09 · Contact, "dusk" (Figma 08.09). The sun has set behind the Earth; the curve of the planet
-   carries on into the footer. Picking what you're working on fills the "About" line of the form,
+/* 09 · Contact, skin B: a warm orange field, peach at the top and tangerine at the horizon, with
+   soft blobs of light drifting across it; a white planet rises at the bottom and carries on into
+   the footer. Picking what you're working on fills the "About" line of the form,
    and the office clocks show the time in each city (both in src/scripts/home.js). The form opens
    the visitor's email app until a form service is connected. The About line folds into the form
    when a topic is picked, and a question handed over from the FAQ glows briefly in the message
@@ -8,6 +9,7 @@
 import SunMark from '../SunMark.astro';
 import Icon from '../Icon.astro';
 import Button from '../Button.astro';
+import Ornament from '../Ornament.astro';
 
 const intents = [
   'Launching a fintech',
@@ -25,12 +27,15 @@ const offices = [
 ];
 ---
 
-<section class="sec sec--dark contact" id="contact" aria-labelledby="contact-title" data-contact>
+<section class="sec sec--field contact" id="contact" aria-labelledby="contact-title" data-contact data-motion>
+  <div class="contact__glow" aria-hidden="true"><i></i><i></i><i></i></div>
   <img class="art contact__sky" src="/art/contact-sky.svg" width="1440" height="1040" alt="" loading="lazy" />
+  <Ornament kind="ring" paint="white" size={120} float="bob" dur={12} class="contact__ring" i={0} />
+  <Ornament kind="dots" paint="white" size={150} float="none" depth={-0.06} class="contact__dots" i={1} />
   <div class="container contact__grid">
     <div class="contact__intro">
       <p class="sec-label"><SunMark t={0.96} tone="dark" />Get in touch</p>
-      <h2 class="h-heading contact__title" id="contact-title">Turn your vision into a Shariah-compliant success story.</h2>
+      <h2 class="h-heading contact__title" id="contact-title" data-rise>Turn your vision into a Shariah-compliant success story.</h2>
       <p class="t-lede contact__lede">We’d love to hear from you. Tell us what you’re working on and we’ll take it from there.</p>
 
       <div class="intent">
@@ -56,7 +61,7 @@ const offices = [
                 <span class="office__icon" aria-hidden="true">
                   {phases.map((ph) => (
                     <span data-ph={ph}>
-                      <Icon name={ph} size={18} color="#FFC46B" />
+                      <Icon name={ph} size={18} color={ph === 'moon' ? '#0B1838' : '#F47B20'} />
                     </span>
                   ))}
                 </span>
@@ -84,7 +89,7 @@ const offices = [
             <b data-about-text></b>
             <input type="hidden" name="about" value="" data-about-input />
             <button class="about__clear" type="button" aria-label="Clear the topic" data-about-clear>
-              <Icon name="close" size={16} color="#5F6B85" />
+              <Icon name="close" size={16} color="#5F6880" />
             </button>
           </div>
         </div>
@@ -122,16 +127,64 @@ const offices = [
   .contact {
     overflow: hidden;
     /* the colours of the 1040px design frame, pinned to the bottom so taller (stacked) layouts
-       keep the dusk at the horizon and simply add night sky on top */
+       keep the tangerine at the horizon and simply add peach on top */
     background: linear-gradient(
       180deg,
-      #081338 0,
-      #081338 calc(100% - 1040px),
-      #0a1744 calc(100% - 645px),
-      #1d2559 calc(100% - 312px),
-      #3a3170 100%
+      #ffffff 0,
+      #fff3e7 calc(100% - 1040px),
+      #ffdcb5 calc(100% - 700px),
+      #ffb468 calc(100% - 380px),
+      #f88a33 calc(100% - 150px),
+      #f47b20 100%
     );
     padding-bottom: max(296px, calc(13.9vw + 96px));
+  }
+  /* soft blobs of light drifting slowly across the field, like the sky moving */
+  .contact__glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .contact__glow i {
+    position: absolute;
+    border-radius: 50%;
+    animation: drift 26s ease-in-out infinite alternate;
+  }
+  .contact__glow i:nth-child(1) {
+    left: -12%;
+    top: 22%;
+    width: 760px;
+    height: 760px;
+    background: radial-gradient(circle, rgba(255, 210, 127, 0.75), rgba(255, 210, 127, 0) 68%);
+  }
+  .contact__glow i:nth-child(2) {
+    right: -14%;
+    top: 8%;
+    width: 820px;
+    height: 820px;
+    background: radial-gradient(circle, rgba(255, 240, 227, 0.95), rgba(255, 240, 227, 0) 66%);
+    animation-duration: 32s;
+    animation-delay: -9s;
+  }
+  .contact__glow i:nth-child(3) {
+    left: 38%;
+    bottom: 4%;
+    width: 640px;
+    height: 640px;
+    background: radial-gradient(circle, rgba(232, 80, 28, 0.38), rgba(232, 80, 28, 0) 66%);
+    animation-duration: 22s;
+    animation-delay: -4s;
+  }
+  @keyframes drift {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+      transform: translate3d(6%, -5%, 0) scale(1.08);
+    }
+    100% {
+      transform: translate3d(-5%, 4%, 0) scale(0.96);
+    }
   }
   .contact__sky {
     left: 50%;
@@ -139,6 +192,17 @@ const offices = [
     width: max(1440px, 100%);
     height: auto;
     transform: translateX(-50%);
+  }
+  /* the ring bleeds half off the right edge; the dots sit inside the left margin */
+  .contact :global(.contact__ring) {
+    right: -60px;
+    top: 168px;
+    opacity: 0.9;
+  }
+  .contact :global(.contact__dots) {
+    left: max(24px, calc(50% - 680px));
+    bottom: 240px;
+    opacity: 0.8;
   }
   .contact__grid {
     position: relative;
@@ -152,7 +216,7 @@ const offices = [
   }
   .contact__lede {
     margin-top: var(--space-24);
-    color: var(--mist-300);
+    max-width: 520px;
   }
 
   .intent {
@@ -162,7 +226,6 @@ const offices = [
     font-size: 14px;
     line-height: 20px;
     font-weight: 500;
-    color: var(--mist-500);
   }
   .intent__chips {
     display: flex;
@@ -172,10 +235,7 @@ const offices = [
   }
   .intent__chip {
     min-height: 40px;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      color 0.2s ease;
+    box-shadow: 0 4px 12px rgba(150, 60, 0, 0.08);
   }
   /* the check grows into a picked chip rather than popping in */
   .intent__chip :global(svg) {
@@ -184,19 +244,20 @@ const offices = [
     margin-right: -8px;
     opacity: 0;
     transform: scale(0.4);
+    stroke: var(--gold);
     transition:
-      width 0.25s var(--ease-out),
-      margin-right 0.25s var(--ease-out),
+      width 0.3s var(--ease-spring),
+      margin-right 0.3s var(--ease-spring),
       opacity 0.2s ease,
-      transform 0.25s var(--ease-out);
+      transform 0.35s var(--ease-spring);
   }
   .intent__chip:hover {
-    border-color: rgba(255, 255, 255, 0.5);
+    border-color: transparent;
+    background: var(--white);
   }
   .intent__chip[aria-pressed='true'] {
-    border-color: var(--orange);
-    background: var(--orange);
-    color: var(--navy-900);
+    background: var(--navy-900);
+    color: var(--white);
   }
   .intent__chip[aria-pressed='true'] :global(svg) {
     width: 16px;
@@ -208,14 +269,18 @@ const offices = [
   .offices {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 180px));
-    gap: var(--space-24);
+    gap: var(--space-16);
     margin-top: 56px;
   }
   .office {
     padding: 18px 18px 16px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: var(--radius-12);
-    background: rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-16);
+    background: var(--white);
+    box-shadow: 0 14px 30px -12px rgba(150, 60, 0, 0.3);
+    transition: transform 0.35s var(--ease-spring);
+  }
+  .office:hover {
+    transform: translateY(-3px) rotate(-1deg);
   }
   .office__city {
     display: flex;
@@ -240,38 +305,50 @@ const offices = [
   .office[data-ph='moon'] [data-ph='moon'] {
     display: flex;
   }
+  /* the sun turns slowly in its card */
+  .office__icon [data-ph='sun'] :global(svg) {
+    animation: turn 18s linear infinite;
+  }
+  @keyframes turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
   .office__time {
     min-height: 36px;
     margin-top: 10px;
     font-family: var(--font-head);
-    font-size: 32px;
+    font-size: 34px;
     line-height: 36px;
-    letter-spacing: -0.02em;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
   }
   .office__time :global(small) {
     margin-left: 4px;
-    font-size: 16px;
+    font-size: 15px;
+    font-weight: 400;
     letter-spacing: 0;
-    color: var(--mist-300);
+    color: var(--ink-500);
   }
   .office__tel {
     display: inline-block;
     margin-top: 6px;
     font-size: 13px;
     line-height: 18px;
-    color: var(--mist-500);
+    color: var(--ink-500);
   }
   .office__tel:hover {
-    color: var(--white);
+    color: var(--rust);
   }
 
   .form {
     position: relative;
     padding: 32px;
-    border-radius: var(--radius-16);
+    border-radius: var(--radius-24);
     background: var(--white);
     color: var(--navy-900);
-    box-shadow: 0 30px 80px rgba(4, 9, 28, 0.45);
+    box-shadow: 0 40px 80px -30px rgba(150, 50, 0, 0.45);
   }
   .form__title {
     margin-bottom: 20px;
@@ -280,7 +357,7 @@ const offices = [
   .about {
     display: grid;
     grid-template-rows: 1fr;
-    transition: grid-template-rows 0.4s var(--ease-out);
+    transition: grid-template-rows 0.45s var(--ease-spring);
   }
   .about.is-off {
     grid-template-rows: 0fr;
@@ -301,10 +378,10 @@ const offices = [
     align-items: center;
     gap: 10px;
     margin-bottom: var(--space-24);
-    padding: 6px 6px 6px 12px;
-    border: 1px solid #fbd9ae;
-    border-radius: 10px;
-    background: #fff4e6;
+    padding: 6px 6px 6px 14px;
+    border: 1px solid var(--peach-200);
+    border-radius: var(--radius-12);
+    background: var(--peach-50);
     font-size: 14px;
     line-height: 20px;
     transition: opacity 0.3s ease 0.05s;
@@ -332,7 +409,7 @@ const offices = [
     cursor: pointer;
   }
   .about__clear:hover {
-    background: rgba(11, 24, 56, 0.06);
+    background: var(--peach-100);
   }
   @keyframes about-in {
     from {
@@ -346,11 +423,11 @@ const offices = [
   }
   @keyframes handed {
     25% {
-      background-color: #fff7ec;
-      box-shadow: 0 0 0 4px rgba(244, 152, 48, 0.32);
+      background-color: var(--peach-50);
+      box-shadow: 0 0 0 4px rgba(244, 123, 32, 0.35);
     }
     100% {
-      box-shadow: 0 0 0 4px rgba(244, 152, 48, 0);
+      box-shadow: 0 0 0 4px rgba(244, 123, 32, 0);
     }
   }
   .row2 {
@@ -369,40 +446,44 @@ const offices = [
     font-weight: 500;
   }
   .field label span {
-    color: var(--ink-500);
+    color: var(--rust);
   }
   .field input,
   .field textarea {
     display: block;
     width: 100%;
-    height: 48px;
-    padding: 0 14px;
-    border: 1px solid var(--line-400);
-    border-radius: var(--radius-8);
+    height: 50px;
+    padding: 0 16px;
+    border: 1px solid var(--line-300);
+    border-radius: var(--radius-12);
     background: var(--white);
     color: var(--navy-900);
     font: inherit;
     font-size: 16px;
-    transition: border-color 0.15s ease;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.2s ease,
+      background-color 0.2s ease;
   }
   .field textarea {
-    height: 112px;
-    padding: 12px 14px;
+    height: 116px;
+    padding: 12px 16px;
     line-height: 24px;
     resize: vertical;
   }
   .field input:hover,
   .field textarea:hover {
-    border-color: var(--ink-500);
+    border-color: var(--line-400);
   }
   .field input:focus,
   .field textarea:focus {
-    border-color: var(--navy-900);
-    outline: 2px solid var(--blue);
-    outline-offset: 1px;
+    border-color: var(--tangerine);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(244, 123, 32, 0.2);
   }
   .field [aria-invalid='true'] {
-    border-color: #c4361c;
+    border-color: var(--flame);
+    background: #fff6f1;
   }
   .form__error:empty,
   .form__done:empty {
@@ -416,16 +497,17 @@ const offices = [
     margin: -4px 0 16px;
     font-size: 14px;
     line-height: 20px;
-    color: #b02e16;
+    font-weight: 500;
+    color: var(--rust);
   }
   .form__done {
     margin-top: 14px;
-    padding: 10px 12px;
-    border-radius: var(--radius-8);
-    background: #eef6ee;
+    padding: 12px 14px;
+    border-radius: var(--radius-12);
+    background: var(--peach-100);
     font-size: 14px;
     line-height: 20px;
-    color: #1f5a2a;
+    color: var(--navy-900);
   }
   .form :global(.form__send) {
     width: 100%;
@@ -442,8 +524,20 @@ const offices = [
   .form__foot a {
     color: var(--navy-900);
     font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--tangerine);
+    text-underline-offset: 3px;
+  }
+  .form__foot a:hover {
+    color: var(--rust);
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .contact__glow i,
+    .office__icon [data-ph='sun'] :global(svg) {
+      animation: none;
+    }
+  }
   @media (max-width: 1023px) {
     .contact__grid {
       grid-template-columns: 1fr;
@@ -455,8 +549,25 @@ const offices = [
     .form {
       max-width: 640px;
     }
+    .contact :global(.contact__ring) {
+      right: -60px;
+      top: 96px;
+    }
   }
   @media (max-width: 599px) {
+    .contact {
+      padding-bottom: 64px;
+    }
+    .contact__sky {
+      transform: translate(-50%, 160px);
+    }
+    .contact :global(.contact__ring) {
+      right: -60px;
+      top: 40px;
+    }
+    .contact :global(.contact__dots) {
+      display: none;
+    }
     .offices {
       grid-template-columns: 1fr;
       gap: 8px;
@@ -473,7 +584,7 @@ const offices = [
       grid-column: 2;
       grid-row: 1 / span 2;
       margin: 0;
-      font-size: 26px;
+      font-size: 28px;
       line-height: 30px;
       min-height: 30px;
       text-align: right;

@@ -1,0 +1,65 @@
+---
+/* Case study template (docs/10, 6.3): one short page per first. */
+import WireLayout from '../../../layouts/WireLayout.astro';
+import Hero from '../../../components/wire/Hero.astro';
+import Sec from '../../../components/wire/Sec.astro';
+import Cta from '../../../components/wire/Cta.astro';
+import Todo from '../../../components/wire/Todo.astro';
+import { firsts, sectorBy, serviceBy, type First } from '../../../data/site';
+
+export function getStaticPaths() {
+  return firsts.map((f) => ({ params: { first: f.slug }, props: { f } }));
+}
+const { f } = Astro.props as { f: First };
+const sector = sectorBy(f.sector);
+---
+
+<WireLayout
+  title={f.title}
+  description={`Case study: ${f.title}.`}
+  crumbs={[{ label: 'Expertise', href: '/expertise/' }, { label: 'Our firsts', href: '/expertise/firsts/' }]}
+>
+  <Hero eyebrow="Case study" title={f.title} visual="Client logo or product image">
+    <p class="w-lede">{f.client} · {f.market} · Year <Todo /></p>
+  </Hero>
+
+  <Sec name="The client" q="Who was it for?">
+    <p class="w-lede">The client and their market, in two lines <Todo text="to write" /></p>
+  </Sec>
+
+  <Sec name="The challenge" q="Why had nobody done it?">
+    <p class="w-lede">Why this product had no Shariah precedent <Todo text="to write" /></p>
+  </Sec>
+
+  <Sec name="What Masryef did" q="What was your part?">
+    <div class="w-grid" style="--cols:3">
+      {
+        f.services.map((slug) => {
+          const s = serviceBy(slug);
+          return (
+            <a class="w-card" href={`/expertise/${s.slug}/`}>
+              <h3 class="w-h3">{s.name}</h3>
+              <p class="w-small">What we did in this service <Todo /></p>
+            </a>
+          );
+        })
+      }
+    </div>
+  </Sec>
+
+  <Sec name="The outcome" q="What happened?">
+    <p class="w-lede">One line of outcome <Todo /></p>
+    <blockquote class="w-card" style="margin:24px 0 0">
+      <p class="w-p">“Client quote, if available.”</p>
+      <p class="w-small">Name, role <Todo /></p>
+    </blockquote>
+  </Sec>
+
+  <Sec name="More in this sector" q="Have you done this for others like me?">
+    <a class="w-link" href={`/who-we-serve/${sector.slug}/`}>{sector.name}</a>
+    <br />
+    <a class="w-link" href="/expertise/firsts/">All firsts</a>
+  </Sec>
+
+  <Cta path="advisory" />
+</WireLayout>

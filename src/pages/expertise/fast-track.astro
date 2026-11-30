@@ -1,0 +1,73 @@
+---
+/* Fast-Track (docs/10, 6.3 and 4.4). Every specific is a placeholder until Masryef answers. */
+import WireLayout from '../../layouts/WireLayout.astro';
+import Hero from '../../components/wire/Hero.astro';
+import Sec from '../../components/wire/Sec.astro';
+import Cta from '../../components/wire/Cta.astro';
+import Faqs from '../../components/wire/Faqs.astro';
+import Todo from '../../components/wire/Todo.astro';
+import { faqs } from '../../data/site';
+---
+
+<WireLayout title="Fast-Track Certification" description="Your Shariah certificate in 3 days." crumbs={[{ label: 'Expertise', href: '/expertise/' }]}>
+  <Hero
+    eyebrow="New"
+    title="Your Shariah certificate in 3 days."
+    lede="For Islamic financing and Ar-Rahnu products built on structures we have already approved."
+    actions={[{ label: 'Start Fast-Track', href: '/contact/?path=fast-track#form' }]}
+  >
+    <p class="w-small">Eligible products <Todo /></p>
+  </Hero>
+
+  <Sec name="Who it’s for" q="Is this for me?">
+    <div class="w-split">
+      <div class="w-card">
+        <h3 class="w-h3">For you if</h3>
+        <ul class="w-list">
+          <li>You offer Islamic financing: a money lender, credit company or cooperative</li>
+          <li>You run Ar-Rahnu (Islamic pawn)</li>
+          <li>Your product follows a common structure, such as murabahah or tawarruq</li>
+        </ul>
+      </div>
+      <div class="w-card">
+        <h3 class="w-h3">Not for you if</h3>
+        <ul class="w-list">
+          <li>Your product is new or complex: it goes to a <a href="/expertise/shariah-endorsement/">standard engagement</a></li>
+        </ul>
+      </div>
+    </div>
+  </Sec>
+
+  <Sec name="The 3 days" q="What happens when?">
+    <ol class="w-steps" style="--cols:4">
+      <li>Day 0 · You send a complete pack</li>
+      <li>Day 1 · Review</li>
+      <li>Day 2 · Questions and fixes</li>
+      <li>Day 3 · Certificate</li>
+    </ol>
+    <p class="w-small">When the clock starts <Todo /></p>
+  </Sec>
+
+  <Sec name="What you need to send" q="What do I prepare?">
+    <ul class="w-list">
+      <li>Product description <Todo /></li>
+      <li>Contracts and terms <Todo /></li>
+      <li>Process flow <Todo /></li>
+    </ul>
+    <a class="w-btn w-btn--ghost" style="margin-top:24px" href="#">Download the checklist (PDF to come)</a>
+  </Sec>
+
+  <Sec name="What you get" q="What does the certificate cover?">
+    <p class="w-lede">The certificate, and what it covers <Todo /></p>
+  </Sec>
+
+  <Sec name="Price" q="How much is it?">
+    <p class="w-lede">From RM — <Todo text="price, or whether to show one" /></p>
+  </Sec>
+
+  <Sec name="Questions" q="What do people usually ask?">
+    <Faqs items={faqs.filter((f) => f.group === 'fast-track')} />
+  </Sec>
+
+  <Cta title="Start Fast-Track." text="Tell us about your product and whether your pack is ready." path="fast-track" label="Start Fast-Track" />
+</WireLayout>

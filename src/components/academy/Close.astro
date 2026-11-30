@@ -1,0 +1,444 @@
+---
+/* The close (docs/15, section 7): the first step, made specific, and the whole form on this page.
+   A brief in numbered questions on hairlines, the way Büro's brief and Ploy's "Which best describes
+   you?" open the conversation with the offer itself: who it is for (the Academy path of the form,
+   in its words), what interests you, for a group how many people, then how to reach you. When the
+   visitor has chosen in the hero's "Who's learning?", the first answer is already ticked here and
+   its sunrise line, the hero's own mark, draws as the brief comes into view: the page ends where it
+   began. Who replies is named, as Serus and Calendly name theirs: the Academy team, which its
+   director leads; email is the quieter way, as Savor sets its address beside its form.
+   Until a form service is connected, Let's talk opens the visitor's email app with the brief
+   written out, to info@masryef.com, as the home page's form does. It is a real mailto form, so
+   without JavaScript it still sends every answer. On sand, the form box's tint; not About's orange
+   tile, Expertise's centred sentence with chips or Who we serve's dome. Links elsewhere on the page
+   that say which interest they are about (data-pick, "Plan a study visit") tick it here. */
+import Button from '../Button.astro';
+import { enquiry, director } from '../../data/academy';
+---
+
+<section class="asec close" id="plan" aria-labelledby="close-title" data-close>
+  <div class="container">
+    <div class="brief">
+      <div class="brief__intro">
+        <h2 class="t-heading" id="close-title">Start with who’s learning.</h2>
+        <p class="t-lede">
+          Tell us who it’s for and what interests you. The Academy team, led by {director.name}, plans the programme
+          with you and replies by email. Fees are on request.
+        </p>
+        <p class="brief__mail">
+          Prefer to write? <a class="alink" href="mailto:info@masryef.com">info@masryef.com</a>
+        </p>
+      </div>
+
+      <form
+        class="brief__box"
+        action="mailto:info@masryef.com"
+        method="post"
+        enctype="text/plain"
+        aria-labelledby="close-title"
+        data-brief
+      >
+        <fieldset class="q">
+          <legend class="q__k"><span class="q__n" aria-hidden="true">01</span> Who is it for?</legend>
+          <div class="q__opts">
+            {
+              enquiry.who.map((w) => (
+                <label class="opt">
+                  <input type="radio" name="for" value={w.label} data-learner={w.learner} required />
+                  <span class="opt__t">{w.label}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <fieldset class="q">
+          <legend class="q__k">
+            <span class="q__n" aria-hidden="true">02</span> What interests you? <span class="q__opt">Optional, one or more</span>
+          </legend>
+          <div class="q__opts">
+            {
+              enquiry.interest.map((t) => (
+                <label class="opt">
+                  <input type="checkbox" name="interest" value={t.label} data-pick={t.id} />
+                  <span class="opt__t">{t.label}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <div class="q q--size">
+          <label class="q__k" for="brief-size">
+            <span class="q__n" aria-hidden="true">03</span> How many people? <span class="q__opt">Optional</span>
+          </label>
+          <input class="in in--num" id="brief-size" name="group size" type="text" inputmode="numeric" autocomplete="off" />
+        </div>
+
+        <fieldset class="q">
+          <legend class="q__k"><span class="q__n" aria-hidden="true">04</span> How do we reach you?</legend>
+          <div class="q__fields">
+            <div class="fld">
+              <label for="brief-name">Name <span aria-hidden="true">*</span></label>
+              <input class="in" id="brief-name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div class="fld">
+              <label for="brief-email">Email <span aria-hidden="true">*</span></label>
+              <input class="in" id="brief-email" name="email" type="email" autocomplete="email" required />
+            </div>
+            <div class="fld fld--wide">
+              <label for="brief-org">University or organisation <span class="q__opt">Optional</span></label>
+              <input class="in" id="brief-org" name="organisation" type="text" autocomplete="organization" />
+            </div>
+            <div class="fld fld--wide">
+              <label for="brief-msg">Anything else we should know? <span class="q__opt">Optional</span></label>
+              <textarea class="in in--area" id="brief-msg" name="message" rows="3"></textarea>
+            </div>
+          </div>
+        </fieldset>
+
+        <p class="brief__error" id="brief-error" role="alert" data-brief-error></p>
+        <div class="brief__go">
+          <Button type="submit">Let’s talk</Button>
+          <p class="brief__next">Opens your email app with your answers, to info@masryef.com.</p>
+        </div>
+        <p class="brief__done" role="status" data-brief-done></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .brief {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: var(--sp-48) var(--sp-64);
+  }
+  /* the intro stays in view while the brief is filled in */
+  .brief__intro {
+    position: sticky;
+    top: var(--sp-96);
+  }
+  .brief__intro .t-lede {
+    max-width: 480px;
+    margin-top: var(--head-gap);
+  }
+  .brief__mail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 var(--sp-8);
+    margin-top: var(--sp-24);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+  }
+
+  /* the brief, on the form box's sand */
+  .brief__box {
+    display: grid;
+    gap: var(--sp-32);
+    padding: var(--sp-48);
+    border-radius: var(--r-24);
+    background: var(--sand);
+  }
+  .q {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .q__k {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-4) var(--sp-12);
+    margin-bottom: var(--sp-8);
+    padding: 0;
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .q__n {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--rust);
+    font-variant-numeric: tabular-nums;
+  }
+  .q__opt {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--mist);
+  }
+  .q__opts {
+    display: grid;
+  }
+
+  /* each answer a row on a hairline, the way a brief is filled in */
+  .opt {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-12);
+    min-height: 48px;
+    border-bottom: 1px solid var(--hairline-strong);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+    cursor: pointer;
+    transition: color var(--t-hover) ease;
+  }
+  .opt input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--tangerine);
+    cursor: pointer;
+  }
+  .opt:hover,
+  .opt:has(input:checked) {
+    color: var(--ink);
+  }
+  .opt:has(input:checked) {
+    font-weight: 500;
+  }
+  /* the chosen learner carries the hero's mark, a sunrise line under its words; only "who it is
+     for" means the learner, so only it is marked */
+  .opt__t {
+    position: relative;
+  }
+  .opt input[name='for'] + .opt__t::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -3px;
+    left: 0;
+    height: 3px;
+    border-radius: var(--r-pill);
+    background: var(--sunrise);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--t-state) var(--ease-arrive);
+  }
+  .opt input[name='for']:checked + .opt__t::after {
+    transform: scaleX(1);
+  }
+
+  /* the fields: white on the sand, the same as the home page's form */
+  .q__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-16) var(--sp-24);
+    margin-top: var(--sp-8);
+  }
+  .fld {
+    display: grid;
+    gap: var(--sp-8);
+    min-width: 0;
+  }
+  .fld--wide {
+    grid-column: 1 / -1;
+  }
+  .fld label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--sp-8);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .in {
+    width: 100%;
+    min-height: 48px;
+    padding: var(--sp-12) var(--sp-16);
+    border: 1px solid var(--hairline-strong);
+    border-radius: var(--r-12);
+    background: var(--white);
+    font: inherit;
+    font-size: var(--fs-body);
+    line-height: 22px;
+    color: var(--ink);
+    transition: border-color var(--t-hover) ease;
+  }
+  .in:hover {
+    border-color: var(--slate);
+  }
+  .in[aria-invalid='true'] {
+    border-color: var(--rust);
+  }
+  .in--num {
+    width: 160px;
+  }
+  .in--area {
+    min-height: 104px;
+    resize: vertical;
+  }
+  .brief:has(input[name='for'][data-learner='individuals']:checked) .q--size {
+    display: none;
+  }
+
+  .brief__error:empty,
+  .brief__done:empty {
+    display: none;
+  }
+  .brief__error {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--rust);
+  }
+  .brief__go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-12) var(--sp-24);
+  }
+  .brief__next {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+    text-wrap: pretty;
+  }
+  .brief__done {
+    font-size: var(--fs-body);
+    line-height: 26px;
+    font-weight: 500;
+  }
+
+  /* the moment: a learner carried from the hero waits unmarked until the brief comes into view,
+     then its sunrise line draws */
+  .brief__box.is-waiting .opt input[name='for']:checked + .opt__t::after {
+    transform: scaleX(0);
+  }
+  .brief__box.is-drawing .opt input[name='for']:checked + .opt__t::after {
+    transition: transform var(--t-enter) var(--ease-arrive) 200ms;
+  }
+
+  @media (max-width: 1023px) {
+    .brief {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .brief__intro {
+      position: static;
+    }
+    .brief__box {
+      max-width: 720px;
+    }
+  }
+  @media (max-width: 599px) {
+    .brief__box {
+      padding: var(--sp-32) var(--sp-24);
+    }
+    .q__fields {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .brief__go :global(.btn) {
+      width: 100%;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .opt__t::after {
+      transition: none !important;
+    }
+  }
+</style>
+
+<script>
+  /* The brief: carries a choice made in the hero, ticks an interest a link on the page names, and,
+     until a form service is connected, opens the visitor's email app with the brief written out
+     (as the home page's form does). Without this script the form posts to mailto as plain text. */
+  const root = document.querySelector<HTMLElement>('[data-close]');
+  const brief = root?.querySelector<HTMLFormElement>('[data-brief]');
+  const learn = document.querySelector<HTMLFormElement>('[data-learn]');
+  if (root && brief) {
+    const still = /[?&]still/.test(location.search) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const field = (n: string) => brief.elements.namedItem(n) as HTMLInputElement;
+    const error = brief.querySelector<HTMLElement>('[data-brief-error]')!;
+    const done = brief.querySelector<HTMLElement>('[data-brief-done]')!;
+    const inView = () => {
+      const r = brief.getBoundingClientRect();
+      return r.top < innerHeight && r.bottom > 0;
+    };
+
+    /* a choice the visitor makes in the hero is carried here, until they answer here themselves */
+    let touched = false;
+    brief.querySelectorAll<HTMLInputElement>("input[name='for']").forEach((r) =>
+      r.addEventListener('change', () => {
+        touched = true;
+      }),
+    );
+    learn?.addEventListener('change', (e) => {
+      const chosen = (e.target as HTMLInputElement).value;
+      const match = brief.querySelector<HTMLInputElement>(`input[name='for'][data-learner='${chosen}']`);
+      if (!match || touched) return;
+      match.checked = true;
+      if (!still && !inView()) brief.classList.add('is-waiting');
+    });
+    /* the moment: the carried learner's line draws as the brief comes into view */
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(
+        (es) => {
+          if (!es.some((e) => e.isIntersecting) || !brief.classList.contains('is-waiting')) return;
+          brief.classList.add('is-drawing');
+          requestAnimationFrame(() => brief.classList.remove('is-waiting'));
+        },
+        { threshold: 0.3 },
+      ).observe(brief);
+    }
+
+    /* links that name an interest ("Plan a study visit") tick it here */
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLElement>('a[data-pick]');
+      const pick = a && brief.querySelector<HTMLInputElement>(`input[name='interest'][data-pick='${a.dataset.pick}']`);
+      if (!pick) return;
+      pick.checked = true;
+      pick.focus({ preventScroll: true });
+    });
+
+    /* send: check what is needed, then open the email app with the brief written out */
+    brief.noValidate = true;
+    ['name', 'email'].forEach((n) => field(n).addEventListener('input', () => field(n).removeAttribute('aria-invalid')));
+    brief.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = (n: string) => (field(n)?.value ?? '').trim();
+      const who = brief.querySelector<HTMLInputElement>("input[name='for']:checked");
+      const interests = [...brief.querySelectorAll<HTMLInputElement>("input[name='interest']:checked")].map((i) => i.value);
+      const bad = ['name', 'email'].filter((n) => !val(n) || !field(n).validity.valid);
+      const radios = [...brief.querySelectorAll<HTMLInputElement>("input[name='for']")];
+      const mark = (el: HTMLInputElement, on: boolean) => {
+        if (on) {
+          el.setAttribute('aria-invalid', 'true');
+          el.setAttribute('aria-describedby', 'brief-error');
+        } else {
+          el.removeAttribute('aria-invalid');
+          el.removeAttribute('aria-describedby');
+        }
+      };
+      ['name', 'email'].forEach((n) => mark(field(n), bad.includes(n)));
+      radios.forEach((r) => mark(r, !who));
+      if (!who || bad.length) {
+        const need = [!who && 'choose who it’s for', bad.length && 'add your name and a valid email address'].filter(Boolean);
+        error.textContent = `Please ${need.join(', and ')}.`;
+        done.textContent = '';
+        (who ? field(bad[0]) : radios[0]).focus();
+        return;
+      }
+      error.textContent = '';
+      const individual = who.dataset.learner === 'individuals';
+      const size = individual ? '' : val('group size');
+      const lines = [`Name: ${val('name')}`, `Email: ${val('email')}`];
+      if (val('organisation')) lines.push(`University or organisation: ${val('organisation')}`);
+      lines.push(`For: ${who.value.toLowerCase()}${size ? `, ${size} people` : ''}`);
+      if (interests.length) lines.push(`Interested in: ${interests.join(', ')}`);
+      if (val('message')) lines.push('', val('message'));
+      const subject = `Masryef Academy enquiry${interests.length ? `: ${interests.join(', ')}` : ''}`;
+      window.location.href = `mailto:info@masryef.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      done.textContent = `Thanks, ${val('name').split(' ')[0]}. Your email app should open with your brief to info@masryef.com; press send there and the Academy team will reply.`;
+    });
+  }
+</script>

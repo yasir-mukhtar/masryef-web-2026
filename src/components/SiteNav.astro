@@ -1,20 +1,31 @@
 ---
-/* Hero / Nav (Figma 71:133), "on sky" version: white text over the moving sky. Below 1024px the
-   links and languages move into a menu panel. */
+/* Navigation, skin B: ink on the white hero. Below 1024px the links and languages move into a
+   menu panel. The links are the whole-site plan's sections (docs/10, section 5.3); pages not built
+   yet answer with the "still being built" page. The language links keep the visitor on the same
+   page (decision of 1 November). */
 import Button from './Button.astro';
 
+interface Props {
+  /** where the header's Let's talk goes: the home page's form unless a page holds its own (the
+      Academy page's brief, #plan) */
+  talk?: string;
+}
+const { talk = '/#contact' } = Astro.props;
+
 const links = [
-  { label: 'About', href: '/about-us/' },
-  { label: 'Services', href: '/our-services/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Expertise', href: '/expertise/' },
+  { label: 'Who we serve', href: '/who-we-serve/' },
+  { label: 'Academy', href: '/academy/' },
   { label: 'Insights', href: '/insights/' },
-  { label: 'Contact', href: '/contact-us/' },
 ];
-// the languages today's site offers (docs/01-current-ia.md)
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => path === href || path.startsWith(href);
 const languages = [
-  { label: 'English', short: 'EN', lang: 'en', href: '/', current: true },
-  { label: 'العربية', short: 'AR', lang: 'ar', href: '/ar/home-arabic/' },
-  { label: 'O‘zbek', short: 'UZ', lang: 'uz', href: '/uz/home-uzbek/' },
-  { label: 'Русский', short: 'RU', lang: 'ru', href: '/ru/home-russian/' },
+  { label: 'English', short: 'EN', lang: 'en', href: path, current: true },
+  { label: 'العربية', short: 'AR', lang: 'ar', href: `/ar${path}` },
+  { label: 'O‘zbek', short: 'UZ', lang: 'uz', href: `/uz${path}` },
+  { label: 'Русский', short: 'RU', lang: 'ru', href: `/ru${path}` },
 ];
 ---
 
@@ -25,7 +36,7 @@ const languages = [
     </a>
 
     <ul class="nav__links">
-      {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      {links.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
     </ul>
 
     <div class="nav__actions">
@@ -47,7 +58,7 @@ const languages = [
           }
         </ul>
       </div>
-      <Button href="/#contact" size="m">Let’s talk</Button>
+      <Button href={talk} size="m">Let’s talk</Button>
       <button class="nav__menu" type="button" aria-expanded="false" aria-controls="nav-panel" data-menu-toggle>
         <img class="nav__menu-open" src="/icons/menu.svg" width="20" height="20" alt="" />
         <img class="nav__menu-close" src="/icons/close.svg" width="20" height="20" alt="" />
@@ -59,7 +70,7 @@ const languages = [
   <div class="nav-panel" id="nav-panel" hidden>
     <div class="container">
       <ul class="nav-panel__links">
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {links.map((l) => <li><a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>{l.label}</a></li>)}
       </ul>
       <ul class="nav-panel__langs" aria-label="Language">
         {
@@ -136,10 +147,71 @@ const languages = [
     margin-left: var(--space-64);
     font-size: 16px;
     line-height: 26px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
-  .nav__links a:hover,
+  .nav__links a {
+    position: relative;
+  }
+  /* a small arc rises under the link, the logo's arc in miniature */
+  .nav__links a::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -9px;
+    width: 16px;
+    height: 8px;
+    border: 2px solid var(--tangerine);
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+    transform: translate(-50%, 6px) scale(0.4);
+    opacity: 0;
+    transition:
+      transform 0.35s var(--ease-spring),
+      opacity 0.2s ease;
+  }
+  .nav__links a:hover::after {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+  }
+  /* polish rules: the mark under a link is the logo's own arc, a lens with pointed ends, and it
+     rises without overshoot */
+  :global([data-rules='polish']) .nav__links a::after {
+    bottom: -10px;
+    width: 20px;
+    height: 7px;
+    border: 0;
+    border-radius: 0;
+    background: var(--logo);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    transform: translate(-50%, 4px) scaleX(0.3);
+    transition:
+      transform var(--t-state) var(--ease-arrive),
+      opacity var(--t-hover) ease;
+  }
+  :global([data-rules='polish']) .nav-panel__links a {
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  :global([data-rules='polish']) .nav__links a:hover::after,
+  :global([data-rules='polish']) .nav__links a:focus-visible::after,
+  :global([data-rules='polish']) .nav__links a[aria-current]::after {
+    transform: translate(-50%, 0) scaleX(1);
+    opacity: 1;
+  }
+  .nav-panel__links a[aria-current] {
+    color: var(--rust);
+  }
+  @media (max-width: 1199px) {
+    .nav__links {
+      gap: var(--space-24);
+      margin-left: var(--space-48);
+    }
+  }
   .nav-panel a:hover {
-    color: var(--amber);
+    color: var(--rust);
   }
 
   .nav__actions {
@@ -180,12 +252,10 @@ const languages = [
     animation: menu-in 0.18s var(--ease-out);
     min-width: 168px;
     padding: var(--space-8);
-    border-radius: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    background: rgba(7, 17, 42, 0.92);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    box-shadow: 0 12px 32px rgba(4, 10, 28, 0.4);
+    border-radius: var(--radius-16);
+    border: 1px solid var(--line-200);
+    background: var(--white);
+    box-shadow: 0 14px 36px rgba(120, 60, 10, 0.12);
   }
   .lang__menu a {
     display: block;
@@ -195,11 +265,11 @@ const languages = [
     line-height: 20px;
   }
   .lang__menu a:hover {
-    background: rgba(255, 255, 255, 0.08);
+    background: var(--peach-50);
   }
   .lang__menu a[aria-current] {
     font-weight: 500;
-    color: var(--amber);
+    color: var(--rust);
   }
 
   .nav__menu {
@@ -230,10 +300,8 @@ const languages = [
     height: calc(100vh - 72px);
     height: calc(100dvh - 72px);
     overflow-y: auto;
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
-    background: rgba(7, 17, 42, 0.96);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line-200);
+    background: var(--white);
   }
   .nav-panel .container {
     padding-block: var(--space-16) var(--space-24);
@@ -241,8 +309,10 @@ const languages = [
   .nav-panel__links a {
     display: block;
     padding: var(--space-12) 0;
-    font-size: 20px;
-    line-height: 30px;
+    font-size: 28px;
+    line-height: 36px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
   }
   .nav-panel__links li {
     animation: link-in 0.4s var(--ease-out) both;
@@ -255,6 +325,9 @@ const languages = [
   }
   .nav-panel__links li:nth-child(4) {
     animation-delay: 0.09s;
+  }
+  .nav-panel__links li:nth-child(5) {
+    animation-delay: 0.12s;
   }
   @keyframes menu-in {
     from {
@@ -286,13 +359,13 @@ const languages = [
     gap: var(--space-8) var(--space-24);
     margin-top: var(--space-16);
     padding-top: var(--space-16);
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid var(--line-200);
     font-size: 14px;
     line-height: 20px;
   }
   .nav-panel__langs a[aria-current] {
     font-weight: 500;
-    color: var(--amber);
+    color: var(--rust);
   }
 
   @media (max-width: 1023px) {

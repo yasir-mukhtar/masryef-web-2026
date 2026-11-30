@@ -1,36 +1,48 @@
-import { createSunrise } from './sunrise.js';
+import { createGlobe } from './globe.js';
 
-/* Hero B2 · Globe, iteration 2: the whole planet rises from the bottom right, lit from behind its
-   upper right edge, with no sun disc. Numbers are in the 1440 x 860 design frame (Figma 78:1170). */
+/* Hero, skin B "Orbit": a light globe rising from the bottom right, lit from behind its upper
+   right edge by a sun that rises once the page loads. Numbers are in the 1440 x 860 design frame. */
 const SCENE = {
-  width: 1440, height: 860, startHour: 5.4, stars: 230, bandScale: 0.72,
-  earth: { cx: 1110, cy: 834, r: 404, tilt: -34, lon0: 100, spin: 1.2,
-    spacing: 1.05, dot: 1.4, latBand: [-60, 80], shade: 800, tiltRange: 24, grabPad: 8, landBoost: 2.2 },
-  sun: { x0: 1090, y0: 482, y1: 184, x2: 1400, y2: 600, below: 260 },
-  // the light stays still behind the globe, 34 degrees round from the top
-  light: { angle: 34, depth: 70 },
-  // the glow is rings around the globe, so the haze keeps the planet's round shape
-  haloReach: 600, haloMid: 0.3, haloLight: 1.9,
-  // a brighter blue at noon; morning and golden hour lifted to sit between night and noon
-  tweak: {
-    morning: { zen: '#123F96', mid: '#2A6CCB', hor: '#7FB4EE' },
-    midday: { zen: '#1A63D6', mid: '#3B86E8', hor: '#8CC4F6', glow: '#FFFFFF', glowA: 0.36, glowR: 640,
-      band: ['#F2F8FF', '#FFFFFF', '#D4E9FF', '#9CCBF5'], bandH: 230, bandA: 0.9, spread: 1300,
-      wing: ['#D4E9FF', '#B5DAFF', '#6FB0F0'], wingA: 0.7,
-      earthTop: '#173C7E', earthBot: '#0D2656', land: '#DCE7F7', landA: 0.22 },
-    golden: { zen: '#133C8C', mid: '#2C62B8', hor: '#86AEDF' },
+  width: 1440,
+  height: 860,
+  light: 34,
+  earth: {
+    cx: 1110, cy: 834, r: 404, tilt: -30, lon0: 96, spin: 2.4,
+    spacing: 1.1, dot: 1.7, seaSpacing: 2.6, seaDot: 1.05, latBand: [-60, 80], tiltRange: 24, grabPad: 8,
   },
+  palette: {
+    haze: 'rgba(246, 132, 44, 0.42)',
+    body: [[0, '#FFFFFF'], [0.45, '#FFF8F1'], [0.8, '#FFEBDA'], [1, '#FFDDC2']],
+    sea: '#EFA770', seaA: 0.36,
+    land: '#EE6A1A', landA: 0.92,
+    lit: '#FFB24A', litR: 240,
+    rim: 'rgba(232, 80, 28, 0.22)', rimLit: 'rgba(255, 178, 74, 0.95)',
+    flight: '#E8501C',
+  },
+  // two orbits: an ink one tipped across the face, a dotted orange one looping over the top
+  orbits: [
+    { r: 1.16, inc: 76, roll: -9, color: 'rgba(11, 24, 56, 0.22)', colorBack: 'rgba(11, 24, 56, 0.08)', width: 1.1,
+      speed: 0.32, phase: 0.6, sat: 4.5, satColor: '#0B1838' },
+    { r: 1.26, inc: 24, roll: 24, color: 'rgba(244, 123, 32, 0.75)', colorBack: 'rgba(244, 123, 32, 0.32)', width: 1.6,
+      dash: [1, 7], speed: -0.2, phase: 1.9, sat: 6, satColor: '#F47B20' },
+  ],
+  // Kuala Lumpur to Dubai and to Perth
+  flights: [
+    { from: [3.14, 101.69], to: [25.2, 55.27], lift: 0.16, every: 6, offset: 0 },
+    { from: [3.14, 101.69], to: [-31.95, 115.86], lift: 0.13, every: 6, offset: 3 },
+  ],
 };
+
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function init(root) {
   const canvas = root.querySelector('[data-sky]');
-  const inner = root.querySelector('[data-inner]'), copy = root.querySelector('[data-copy]');
+  const inner = root.querySelector('[data-inner]'),
+    copy = root.querySelector('[data-copy]');
 
-  // Where the globe sits. Wide screens follow the Figma frame: the globe's centre 210px in from
-  // the content's right edge and just above the bottom, at full size from 1440px. Narrower screens
-  // stack the copy above the globe, which rises from the bottom of the hero (the stage in
-  // HeroGlobe.astro keeps room for it), and the sky behind the copy stays deep so the white text
-  // reads at every hour, even when the bright noon glow sits just below it.
+  // Where the globe sits. Wide screens: its centre 210px in from the content's right edge and just
+  // above the bottom, at full size from 1440px. Narrower screens stack the copy above the globe,
+  // which rises from the bottom of the hero (HeroGlobe.astro's stage keeps room for it).
   const layout = (w, h) => {
     const host = canvas.parentElement.getBoundingClientRect();
     if (w >= 1024) {
@@ -38,29 +50,54 @@ function init(root) {
       const right = inner.getBoundingClientRect().right - host.left - parseFloat(getComputedStyle(inner).paddingRight);
       return { cx: right - 210 * s, cy: h - 26 * s, r: 404 * s };
     }
-    const r = Math.min(w * 0.78, 380), s = r / 404, cy = h - 26 * s;
-    const copyBottom = copy.getBoundingClientRect().bottom - host.top;
-    return { cx: w * (w < 600 ? 0.6 : 0.64), cy, r, scrim: { y0: copyBottom + 4, y1: cy - r + 28 } };
+    const r = Math.min(w * 0.78, 380),
+      s = r / 404;
+    return { cx: w * (w < 600 ? 0.56 : 0.6), cy: h - 26 * s, r };
   };
 
-  // ?h=12 holds a moment of the day (for reviews and screenshots), ?lon=100 turns the globe
+  // ?still holds the scene (for reviews and screenshots)
   const params = new URLSearchParams(location.search);
   const scene = { ...SCENE, layout, mask: root.dataset.mask };
-  const num = key => (params.has(key) && Number.isFinite(+params.get(key)) ? +params.get(key) : null);
-  if (num('h') !== null) { scene.startHour = num('h'); scene.autoplay = false; }
-  if (num('lon') !== null) scene.earth = { ...scene.earth, lon0: num('lon') };
+  if (params.has('still')) scene.autoplay = false;
 
-  const hero = createSunrise(canvas, scene);
+  const globe = createGlobe(canvas, scene);
+
+  /* the sun: placed where the light meets the globe's edge, a little outside it, and sized with the
+     globe. It rises from behind the globe once; "Back to sunrise" in the footer plays it again. */
+  const sun = root.querySelector('[data-sun]');
+  const placeSun = () => {
+    const g = globe.geometry();
+    const dx = Math.sin(g.light),
+      dy = -Math.cos(g.light);
+    const size = g.r * 0.74,
+      out = g.r + size * 0.08;
+    sun.style.transform = `translate(${(g.cx + dx * out).toFixed(1)}px, ${(g.cy + dy * out).toFixed(1)}px)`;
+    sun.style.setProperty('--sun', `${size.toFixed(1)}px`);
+    // where the rise starts: back along the light, hidden behind the globe
+    sun.style.setProperty('--from-x', `${(-dx * size * 0.95).toFixed(1)}px`);
+    sun.style.setProperty('--from-y', `${(-dy * size * 0.95).toFixed(1)}px`);
+    sun.classList.add('is-placed');
+  };
+  const rise = () => {
+    sun.classList.remove('is-rising');
+    if (reduce) return;
+    void sun.offsetWidth;
+    sun.classList.add('is-rising');
+  };
 
   /* city pins follow the globe as it turns. Hidden on the far side and below the hero's edge;
      the label moves to the dot's left when it would run off the screen. */
-  const pins = [...root.querySelectorAll('[data-pin]')].map(el => ({ el, lat: +el.dataset.lat, lon: +el.dataset.lon, w: 0 }));
+  const pins = [...root.querySelectorAll('[data-pin]')].map((el) => ({ el, lat: +el.dataset.lat, lon: +el.dataset.lon, w: 0 }));
   let measured = false;
-  hero.on('frame', () => {
-    const { width, height } = hero.size();
-    if (!measured) { for (const p of pins) p.w = p.el.offsetWidth; measured = true; }
+  globe.on('frame', () => {
+    const { width, height } = globe.size();
+    if (!measured) {
+      for (const p of pins) p.w = p.el.offsetWidth;
+      measured = true;
+      placeSun();
+    }
     for (const p of pins) {
-      const q = hero.project(p.lat, p.lon);
+      const q = globe.project(p.lat, p.lon);
       const flip = q.x + p.w > width - 8;
       const x = flip ? q.x - p.w : q.x;
       p.el.classList.toggle('is-flipped', flip);
@@ -68,13 +105,48 @@ function init(root) {
       p.el.style.opacity = q.z > 0.12 && q.y < height - 14 ? Math.min(1, (q.z - 0.12) * 6) : 0;
     }
   });
-  new ResizeObserver(() => { measured = false; }).observe(root);
-  document.fonts && document.fonts.ready.then(() => { measured = false; });
-  hero.ready.then(() => hero.renderAt(hero.state.hour));
+  new ResizeObserver(() => {
+    measured = false;
+    globe.redraw();
+  }).observe(root);
+  document.fonts && document.fonts.ready.then(() => (measured = false));
 
-  // the home page sections below continue the globe and can restart the day (src/scripts/home.js)
-  window.masryefHero = hero;
-  document.dispatchEvent(new CustomEvent('masryef:hero', { detail: hero }));
+  /* the ornaments lean towards the pointer, each by its own depth */
+  const orns = [...root.querySelectorAll('[data-orns] .orn')];
+  if (!reduce && window.matchMedia('(pointer: fine)').matches) {
+    const depth = [18, 10, 26, 14];
+    let target = { x: 0, y: 0 },
+      now = { x: 0, y: 0 },
+      raf = 0;
+    const step = () => {
+      now.x += (target.x - now.x) * 0.08;
+      now.y += (target.y - now.y) * 0.08;
+      orns.forEach((o, i) => {
+        o.style.setProperty('--px', `${(now.x * depth[i % depth.length]).toFixed(2)}px`);
+        o.style.setProperty('--py', `${(now.y * depth[i % depth.length]).toFixed(2)}px`);
+      });
+      sun.style.setProperty('translate', `${(now.x * -6).toFixed(2)}px ${(now.y * -6).toFixed(2)}px`);
+      raf = Math.abs(target.x - now.x) + Math.abs(target.y - now.y) > 0.002 ? requestAnimationFrame(step) : 0;
+    };
+    root.addEventListener('pointermove', (e) => {
+      const r = root.getBoundingClientRect();
+      target = { x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 };
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+    root.addEventListener('pointerleave', () => {
+      target = { x: 0, y: 0 };
+      if (!raf) raf = requestAnimationFrame(step);
+    });
+  }
+
+  globe.ready.then(() => {
+    placeSun();
+    rise();
+  });
+  globe.rise = rise;
+
+  // "Back to sunrise" in the footer replays the sunrise (src/scripts/home.js)
+  window.masryefHero = globe;
 }
 
 const root = document.querySelector('[data-hero-globe]');

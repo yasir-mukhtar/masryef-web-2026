@@ -1,32 +1,17 @@
 ---
-/* The section label's marker (Figma pages 08.01 to 08.10): a small horizon with the sun's arc.
-   The sun climbs section by section down the page, so the page reads as one day; t runs from 0
-   (sunrise) to 1 (sunset), and t > 1 draws a moon below the horizon for the night (footer). */
+/* The section label's marker, skin B: the logo's arc in miniature, always drawn whole. Down the
+   page it tips a little, like the arc rising and setting: t runs from 0 (first section) to 1
+   (last), and anything past 1 holds the last angle. Tangerine on white; ink on an orange field. */
 interface Props {
   t: number;
   tone?: 'light' | 'dark' | 'sky';
 }
 const { t, tone = 'light' } = Astro.props;
-const line = { light: '#CBD3E1', dark: 'rgba(255,255,255,.28)', sky: 'rgba(255,255,255,.4)' }[tone];
-const cx = 14, cy = 12.5, r = 10.5;
-const night = t > 1;
-const a = Math.PI * (1 - Math.min(1, Math.max(0, t)));
-const sx = (cx + r * Math.cos(a)).toFixed(1);
-const sy = (cy - r * Math.sin(a)).toFixed(1);
-const arc = `M${cx - r} ${cy}A${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+const stroke = tone === 'dark' ? '#0B1838' : '#F47B20';
+const turn = ((Math.min(1, Math.max(0, t)) - 0.5) * 36).toFixed(1);
 ---
 
-<svg class="sunmark" width="28" height="14" viewBox="0 0 28 14" fill="none" aria-hidden="true">
-  <path d={`M1 ${cy}H27`} stroke={line} stroke-width="1.2" stroke-linecap="round"></path>
-  <path d={arc} stroke={line} stroke-width="1.2" stroke-dasharray="1.5 2.5"></path>
-  {
-    night ? (
-      <path d="M15.8 3.2a4 4 0 1 0 3.4 6.1a3.2 3.2 0 1 1 -3.4 -6.1Z" fill="#FFC46B" />
-    ) : (
-      <>
-        <path d={`M${cx - r} ${cy}A${r} ${r} 0 0 1 ${sx} ${sy}`} stroke="#F49830" stroke-width="1.5" stroke-linecap="round" />
-        <circle cx={sx} cy={sy} r="3" fill="#F49830" />
-      </>
-    )
-  }
+<svg class="sunmark" width="20" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true">
+  <path d="M3 10a7 7 0 0 1 14 0" stroke={stroke} stroke-width="2.4" stroke-linecap="round" transform={`rotate(${turn} 10 10)`}
+  ></path>
 </svg>

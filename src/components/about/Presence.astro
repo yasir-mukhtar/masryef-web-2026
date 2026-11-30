@@ -1,0 +1,460 @@
+---
+/* Global presence, "Six places" (docs/12, section 5). The places are the picture: six names set as
+   one stacked block of type, close together and with no rules between them, so the spread reads in
+   one look and it looks nothing like the record's rows (Craft Agency, Sana). The open place is ink,
+   marked with a sunrise dot in the gutter; the others wait in mist. Beside the names, one sand card
+   answers for the open place in a fixed order: who leads it and their role, the local time (are
+   they awake when I am? Instrument), then the address with directions and the phone or email
+   (YLLW). The card fills the height of the names, so it never floats away from a lower place. One
+   place opens at a time (Airtable). It is built on <details>, so it works without JavaScript, from
+   the keyboard and with a screen reader; the script fills in the times (without it each card shows
+   its GMT offset), keeps the open place open when it is chosen again on wide screens and lets the
+   list grow if a card is taller than the names. Below 1024px it is a list that opens in place, each
+   name with a plus that turns into a sunrise minus, and Kuala Lumpur starts open. The moment: the
+   card settles in when a place is chosen (on phones the place unfolds), where motion is allowed.
+
+   Addresses and phone numbers are the three on today's masryef.com (decision of 1 November); the
+   other countries show their representative only. Roles from the Academy deck (HQ, hub,
+   representatives); directors from the brief (page 1), with the two given only as "Abdulla" marked
+   as being added. */
+interface Place {
+  label: string;
+  /** said beside the role when the name is a city */
+  country?: string;
+  role: 'Headquarters' | 'Hub' | 'Representative';
+  tz: string;
+  gmt: string;
+  tzCity?: string;
+  lead: { title: string; names: string[]; confirm?: boolean };
+  address?: string;
+  tel?: { text: string; href: string };
+}
+const places: Place[] = [
+  {
+    label: 'Kuala Lumpur',
+    country: 'Malaysia',
+    role: 'Headquarters',
+    tz: 'Asia/Kuala_Lumpur',
+    gmt: 'GMT+8',
+    lead: { title: 'Principals', names: ['Khairil Anuar', 'Hilmi Hithir'] },
+    address: '17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur, Malaysia',
+    tel: { text: '+603 2697 2692', href: 'tel:+60326972692' },
+  },
+  {
+    label: 'Dubai',
+    country: 'UAE',
+    role: 'Hub',
+    tz: 'Asia/Dubai',
+    gmt: 'GMT+4',
+    lead: { title: 'Country director', names: ['Abdulla'], confirm: true },
+    address: 'Garhoud Community, Office 302, Dubai, United Arab Emirates',
+    tel: { text: '+971 4 235 9909', href: 'tel:+97142359909' },
+  },
+  {
+    label: 'Perth',
+    country: 'Australia',
+    role: 'Representative',
+    tz: 'Australia/Perth',
+    gmt: 'GMT+8',
+    lead: { title: 'Country director', names: ['Edham Abdul Rahman'] },
+    address: '202/37 Barrack St, Perth WA 6000, Australia',
+    tel: { text: '+61 414 009 804', href: 'tel:+61414009804' },
+  },
+  {
+    label: 'Singapore',
+    role: 'Representative',
+    tz: 'Asia/Singapore',
+    gmt: 'GMT+8',
+    lead: { title: 'Country director', names: ['Hamrey Mohamad'] },
+  },
+  {
+    label: 'Indonesia',
+    role: 'Representative',
+    tz: 'Asia/Jakarta',
+    gmt: 'GMT+7',
+    tzCity: 'Jakarta',
+    lead: { title: 'Country director', names: ['Nurul Meirama Irsyan'] },
+  },
+  {
+    label: 'Uzbekistan',
+    role: 'Representative',
+    tz: 'Asia/Tashkent',
+    gmt: 'GMT+5',
+    tzCity: 'Tashkent',
+    lead: { title: 'Country director', names: ['Abdulla'], confirm: true },
+  },
+];
+const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p.address ?? '')}`;
+---
+
+<section class="asec presence" id="presence" aria-labelledby="presence-title">
+  <div class="container">
+    <div class="pres__head">
+      <h2 class="t-heading" id="presence-title">One team in six countries.</h2>
+      <p class="t-lede">
+        Kuala Lumpur is our headquarters and Dubai our hub. Country directors look after the UAE, Australia, Singapore,
+        Indonesia and Uzbekistan. Choose a place to see how to reach them.
+      </p>
+    </div>
+
+    <div class="places" data-places>
+      {
+        places.map((p, i) => (
+          <details class="place" name="place" open={i === 0}>
+            <summary class="place__sum">
+              <span class="place__name">{p.label}</span>
+              <span class="place__mark" aria-hidden="true" />
+            </summary>
+            <div class="place__card">
+              <div class="place__who">
+                <p class="place__role">{p.country ? `${p.country} · ${p.role}` : p.role}</p>
+                <p class="place__people">{p.lead.names.join(' and ')}</p>
+                <p class="place__title">{p.lead.title}</p>
+                {p.lead.confirm && <p class="place__confirm">Full name being added.</p>}
+              </div>
+              <p class="place__clock">
+                <time class="place__time" data-tz={p.tz} />
+                <span class="place__gmt">
+                  Local time{p.tzCity ? ` in ${p.tzCity}` : ''}, {p.gmt}
+                </span>
+              </p>
+              <dl class="place__facts">
+                {p.address && (
+                  <div>
+                    <dt>Address</dt>
+                    <dd>
+                      {p.address}
+                      <a class="place__link" href={maps(p)} target="_blank" rel="noopener">
+                        Get directions
+                        <span class="sr-only"> to {p.label} (opens Google Maps in a new tab)</span>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M8 16L16 8M9 8h7v7" />
+                        </svg>
+                      </a>
+                    </dd>
+                  </div>
+                )}
+                <div>
+                  <dt>{p.tel ? 'Phone' : 'Email'}</dt>
+                  <dd>
+                    {p.tel ? (
+                      <a class="place__tel" href={p.tel.href}>
+                        {p.tel.text}
+                      </a>
+                    ) : (
+                      <a class="place__tel" href="mailto:info@masryef.com">
+                        info@masryef.com
+                      </a>
+                    )}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .pres__head {
+    max-width: 680px;
+    margin-bottom: var(--head-to-content);
+  }
+  .pres__head .t-lede {
+    margin-top: var(--head-gap);
+  }
+
+  /* below 1024px: a list that opens in place, each name with a plus that turns into a sunrise minus */
+  .places {
+    interpolate-size: allow-keywords;
+  }
+  .place__sum {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-16);
+    padding: var(--sp-8) 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  .place__sum::-webkit-details-marker {
+    display: none;
+  }
+  .place__name {
+    font-size: var(--fs-title-l);
+    line-height: 1.15;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    color: var(--mist);
+    transition: color var(--t-hover) ease;
+  }
+  @media (hover: hover) {
+    .place__sum:hover .place__name {
+      color: var(--slate);
+    }
+  }
+  .place[open] .place__name {
+    color: var(--ink);
+  }
+  .place__mark {
+    position: relative;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline-strong);
+    transition:
+      background var(--t-state) ease,
+      border-color var(--t-state) ease;
+  }
+  .place__mark::before,
+  .place__mark::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 12px;
+    height: 2px;
+    margin: -1px 0 0 -6px;
+    border-radius: 1px;
+    background: var(--ink);
+    transition: transform var(--t-state) var(--ease-arrive);
+  }
+  .place__mark::after {
+    transform: rotate(90deg);
+  }
+  .place[open] .place__mark {
+    border-color: transparent;
+    background: var(--sunrise);
+  }
+  .place[open] .place__mark::after {
+    transform: rotate(0deg);
+  }
+
+  /* the card: who leads the place, the local time, then how to reach them */
+  .place__card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto 1fr;
+    grid-template-areas: 'who clock' 'facts facts';
+    column-gap: var(--sp-24);
+    margin: var(--sp-4) 0 var(--sp-16);
+    padding: var(--card-pad);
+    border-radius: var(--r-24);
+    background: var(--sand);
+  }
+  .place__who {
+    grid-area: who;
+    min-width: 0;
+  }
+  .place__who p {
+    margin: 0;
+  }
+  .place__role {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--rust);
+  }
+  .place__who .place__people {
+    margin-top: var(--sp-12);
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    text-wrap: balance;
+  }
+  .place__who .place__title {
+    margin-top: var(--sp-4);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+  }
+  .place__who .place__confirm {
+    margin-top: var(--sp-4);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+  }
+  .place__clock {
+    grid-area: clock;
+    display: grid;
+    justify-items: end;
+    align-content: start;
+    margin: 0;
+    text-align: right;
+  }
+  .place__time {
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    font-variant-numeric: tabular-nums;
+    color: var(--slate);
+  }
+  .place__time:empty {
+    display: none;
+  }
+  .place__gmt {
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--mist);
+  }
+  .place__facts {
+    grid-area: facts;
+    align-self: end;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--sp-32);
+    row-gap: var(--sp-16);
+    margin: var(--sp-32) 0 0;
+    padding-top: var(--sp-24);
+    border-top: 1px solid var(--hairline-strong);
+  }
+  .place__facts dt {
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--mist);
+  }
+  .place__facts dd {
+    margin: var(--sp-4) 0 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--ink);
+  }
+  .place__link,
+  .place__tel {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-color: var(--hairline-strong);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color var(--t-hover) ease;
+  }
+  .place__link {
+    display: flex;
+    width: fit-content;
+    font-size: var(--fs-small);
+    line-height: 20px;
+  }
+  .place__link:hover,
+  .place__tel:hover {
+    text-decoration-color: var(--tangerine);
+  }
+
+  /* 1024px and up: the names are one stacked block of type on the left, and the open place's card
+     fills the right-hand seven columns, as tall as the names */
+  @media (min-width: 1024px) {
+    .places {
+      position: relative;
+      min-height: 368px; /* the tallest card (Dubai) at 1200px; about.js grows it if a card needs more */
+      padding-right: calc((100% - var(--sp-64)) * 7 / 12 + var(--sp-64));
+    }
+    .place__sum {
+      display: block;
+      padding: 2px 0;
+    }
+    .place__name {
+      font-size: var(--fs-heading);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+    }
+    .place__mark {
+      display: none;
+    }
+    /* the open place's sunrise dot hangs in the gutter, so names never shift */
+    .place[open] .place__sum::before {
+      content: '';
+      position: absolute;
+      left: -28px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      margin-top: -7px;
+      border-radius: 999px;
+      background: var(--sunrise);
+    }
+    .place__card {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: calc((100% - var(--sp-64)) * 7 / 12);
+      min-height: 100%;
+      margin: 0;
+    }
+  }
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .places {
+      min-height: 416px;
+    }
+    .place__facts {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* the moment: the card settles in when a place is chosen; on phones the place unfolds */
+  @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+    .place[open] .place__card {
+      animation: place-card-in var(--t-state) var(--ease-arrive);
+    }
+  }
+  @keyframes place-card-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  @media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+    .place::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size var(--t-state) var(--ease-arrive),
+        content-visibility var(--t-state) allow-discrete;
+    }
+    .place[open]::details-content {
+      block-size: auto;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .places {
+      max-width: 720px;
+    }
+  }
+  @media (max-width: 599px) {
+    .place__card {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'who' 'clock' 'facts';
+    }
+    .place__clock {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: var(--sp-8);
+      margin-top: var(--sp-12);
+      text-align: left;
+    }
+    .place__time {
+      font-size: var(--fs-body);
+      line-height: 22px;
+    }
+    .place__facts {
+      grid-template-columns: 1fr;
+      margin-top: var(--sp-16);
+      padding-top: var(--sp-16);
+    }
+  }
+</style>

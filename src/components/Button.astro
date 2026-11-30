@@ -1,6 +1,7 @@
 ---
-/* Button v2.1 (Figma 71:56). Primary = orange; Ghost = on dark or sky; Secondary = white with a
-   line, for light sections. Sizes: L (48px), M (40px). Without href it renders a <button>. */
+/* Button, skin B. Primary = ink with a rising sun on hover; Ghost = an ink line, for white or
+   orange grounds; Secondary = white with a warm line. Sizes: L (52px), M (42px). Without href it
+   renders a <button>. */
 interface Props {
   href?: string;
   variant?: 'primary' | 'ghost' | 'secondary';
@@ -27,61 +28,108 @@ const classes = ['btn', `btn--${variant}`, `btn--${size}`, className];
 
 <style>
   .btn {
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-8);
+    overflow: hidden;
     border: 0;
-    border-radius: var(--radius-8);
+    border-radius: var(--radius-pill);
     font-family: var(--font-body);
     font-weight: 500;
+    letter-spacing: -0.01em;
     white-space: nowrap;
     cursor: pointer;
     transition:
-      background-color 0.15s ease,
-      border-color 0.15s ease,
-      transform 0.1s ease;
+      color 0.25s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.3s var(--ease-spring);
   }
-  /* pressed: a hair down, so a click is felt before the page responds */
+  /* pressed: a small squeeze, so a click is felt before the page responds */
   .btn:active {
-    transform: translateY(1px);
+    transform: scale(0.97);
   }
-  /* v2.1/Button L */
   .btn--l {
-    height: 48px;
+    height: 52px;
     padding: 0 var(--space-24);
     font-size: 16px;
     line-height: 16px;
   }
-  /* v2.1/Button M */
   .btn--m {
-    height: 40px;
-    padding: 0 var(--space-16);
+    height: 42px;
+    padding: 0 18px;
     font-size: 14px;
     line-height: 14px;
   }
+  /* primary: ink, and on hover the logo's sun rises inside it from the bottom edge */
   .btn--primary {
-    background: var(--orange);
-    color: var(--navy-900);
-  }
-  .btn--primary:hover {
-    background: #f6a648;
-  }
-  .btn--ghost {
-    border: 1px solid rgba(255, 255, 255, 0.5);
-    background: transparent;
+    background: var(--navy-900);
     color: var(--white);
   }
-  .btn--ghost:hover {
-    border-color: var(--white);
-    background: rgba(255, 255, 255, 0.06);
+  .btn--primary::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 100%;
+    width: 140%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--grad-sun);
+    transform: translate(-50%, 0) scale(0.4);
+    transition: transform 0.5s var(--ease-out);
   }
-  .btn--secondary {
-    border: 1px solid var(--line-300);
-    background: var(--white);
+  .btn--primary:hover {
     color: var(--navy-900);
   }
+  .btn--primary:hover::before {
+    transform: translate(-50%, -62%) scale(1);
+  }
+  /* ghost and secondary: a line on white or on an orange field */
+  .btn--ghost,
+  .btn--secondary {
+    border: 1.5px solid var(--navy-900);
+    background: transparent;
+    color: var(--navy-900);
+  }
+  .btn--secondary {
+    border-color: var(--line-300);
+    background: var(--white);
+  }
+  .btn--ghost:hover,
   .btn--secondary:hover {
-    border-color: var(--line-400);
+    border-color: var(--navy-900);
+    background: var(--white);
+  }
+  /* polish rules (src/styles/polish.css): 44px medium buttons, quick presses, no overshoot */
+  :global([data-rules='polish']) .btn {
+    transition:
+      color var(--t-hover) ease,
+      border-color var(--t-hover) ease,
+      background-color var(--t-hover) ease,
+      transform var(--t-press) var(--ease-arrive);
+  }
+  :global([data-rules='polish']) .btn:active {
+    transform: scale(0.98);
+  }
+  :global([data-rules='polish']) .btn--m {
+    height: 44px;
+    padding: 0 20px;
+  }
+  :global([data-rules='polish']) .btn--primary::before {
+    background: var(--sunrise);
+    transition: transform var(--t-state) var(--ease-arrive);
+  }
+  :global([data-rules='polish']) .btn--ghost {
+    border-color: var(--ink);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .btn,
+    .btn--primary::before {
+      transition: none;
+    }
   }
 </style>

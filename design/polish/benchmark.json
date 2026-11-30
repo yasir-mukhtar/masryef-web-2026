@@ -1,0 +1,1140 @@
+{
+ "about": "Polish benchmark for skin B: 6 Mobbin references per section, plus the live stripe.com and jeton.com pages (captured 17 Oct 2026 at 1440 x 900). Mobbin images are third-party and not committed; each reference keeps its Mobbin link.",
+ "sections": [
+  {
+   "key": "hero",
+   "name": "Hero",
+   "question": "Who are you, and can you help me?",
+   "today": "A tagline pill above an 84px headline, an orange haze, four floating shapes, a sun, two orbits and the globe all compete for the eye. The shapes float with nothing holding them in place.",
+   "stripe": {
+    "frame": "sd-v00",
+    "note": "Headline 48px in a light weight on the left, its second sentence in a quieter colour. A coloured ribbon fills the top right and runs behind the menu, cut by the page edge. The text never moves; the ribbon flows slowly. A row of customer logos closes the first screen."
+   },
+   "jeton": {
+    "frame": "jd-v00",
+    "note": "One short headline, about 105px, bottom left; one line and the app buttons bottom right on the same baseline. The whole screen is one colour that fades into a slow video of a glass disc. The menu floats as a pill at the bottom."
+   },
+   "refs": [
+    {
+     "n": 1,
+     "site": "Sketch",
+     "mobbin_url": "https://mobbin.com/sites/sections/7af57a90-8baa-46a3-8009-9c4f353abc4b",
+     "file": "01-sketch.jpg",
+     "what": "Headline on the left over four short lines, the intro and two buttons in a right column, on a near-white page.",
+     "type": "Headline about 56px bold. Intro about 22px. Buttons about 14px.",
+     "spacing": "About 120px from the nav to the headline. About 32px from intro to buttons.",
+     "decoration": "One thick arc bleeds off the top right corner and one soft shape sits in the bottom left corner. Both are cut by the page edge. Nothing sits behind the words.",
+     "motion": "still capture",
+     "borrow": "Anchor the one big shape to an edge and let the edge cut it, so it never floats."
+    },
+    {
+     "n": 2,
+     "site": "Oyster",
+     "mobbin_url": "https://mobbin.com/sites/sections/1ffeb8d0-b486-4dab-b51c-00c75ebe0747",
+     "file": "02-oyster.jpg",
+     "what": "Copy on the left of a pale rounded panel, with the Earth on the right, cut by the panel's edge.",
+     "type": "Headline about 46px. Intro about 18px.",
+     "spacing": "About 80px of padding inside the panel. About 24px between headline and intro.",
+     "decoration": "The globe is the only picture. It sits right and is cut by the panel's right edge, well clear of the text.",
+     "motion": "still capture",
+     "borrow": "Keep the globe as the one picture, cut by an edge and well clear of the copy."
+    },
+    {
+     "n": 3,
+     "site": "Coinbase",
+     "mobbin_url": "https://mobbin.com/sites/sections/6a7e0cd7-b860-4cea-91bb-ef16b482fc9d",
+     "file": "03-coinbase.jpg",
+     "what": "A globe drawn from flat half circles and colour blocks, with one grey arc behind it and a few small marks around it. Text on the right.",
+     "type": "Headline about 36px regular. Body about 16px.",
+     "spacing": "Generous: the picture and the text each take half the width with about 80px between them.",
+     "decoration": "Every shape is flat and crisp and cut from a circle. No glow, no blur.",
+     "motion": "still capture",
+     "borrow": "Draw the picture from flat, crisp shapes cut from circles, with no haze."
+    },
+    {
+     "n": 4,
+     "site": "Jeton",
+     "mobbin_url": "https://mobbin.com/sites/sections/21fcb8eb-4325-4c03-8a0d-2e39a62eb33f",
+     "file": "04-jeton.jpg",
+     "what": "A full colour field with the headline in the bottom left and one line plus one button in the bottom right, on the same baseline.",
+     "type": "Headline about 72px medium in Sequel Sans. Side line about 16px.",
+     "spacing": "The copy sits about 64px above the bottom edge. Lots of open colour above it.",
+     "decoration": "No shapes at all: the colour is the decoration. The menu floats as a pill at the bottom.",
+     "motion": "The live page fades the colour into a slow video of one turning object.",
+     "borrow": "Big type with short lines and one clear baseline, and only one idea on the screen."
+    },
+    {
+     "n": 5,
+     "site": "Anchor",
+     "mobbin_url": "https://mobbin.com/sites/sections/285cedf4-73fb-4545-a8da-85ae312ff9c7",
+     "file": "05-anchor.jpg",
+     "what": "Copy on the left of a pale tinted panel; on the right, thin arcs fan out from the panel's right edge with tilted logo tiles sitting on them.",
+     "type": "Headline about 40px regular. Button about 14px.",
+     "spacing": "About 64px of padding inside the panel.",
+     "decoration": "The arcs start at the right edge and stay in the right half. The tiles sit on the arcs, not on the text.",
+     "motion": "still capture",
+     "borrow": "Repeat one arc outwards in lighter steps, like the logo's arc echoing."
+    },
+    {
+     "n": 6,
+     "site": "TinyWins",
+     "mobbin_url": "https://mobbin.com/sites/sections/e657a7b5-18e0-4e8e-8b5e-a00021350adc",
+     "file": "06-tinywins.jpg",
+     "what": "A huge centred headline, and under it a globe rising from the bottom edge in a darker tint of the same yellow, with dashed flight paths.",
+     "type": "Headline about 100px heavy capitals. Intro about 16px.",
+     "spacing": "About 100px from nav to headline. The globe starts right under the link.",
+     "decoration": "The globe is cut by the bottom edge, so it rises like a sunrise. One colour family only.",
+     "motion": "still capture",
+     "borrow": "Let the globe rise from the hero's bottom line, in our own orange family."
+    }
+   ],
+   "note": {
+    "layout": "The best ones put the copy on one side and one picture on the other, and the picture is held by an edge: cut by the page, the panel or the bottom line.",
+    "type": "Headlines run from about 40px to 100px, most between 56px and 72px, on three or four short lines. Intros are 16px to 22px. Stripe sets its headline at 48px light; Jeton at about 105px.",
+    "spacing": "About 100px to 150px from the nav to the headline, about 24px from headline to intro, and 32px to 48px from intro to buttons.",
+    "decoration": "One picture or one shape group per hero, placed right or at the bottom, cut by an edge. None of them put shapes behind the headline, and none scatter small shapes around.",
+    "motion": "The captures are still. On the live sites, Stripe keeps its text still and lets its ribbon move slowly; Jeton fades a colour field into a slow video. Nothing bounces.",
+    "borrow": [
+     "One composition only: the globe with the logo's arc on its lit edge, held by the bottom right corner.",
+     "Remove the orange haze and the four floating shapes.",
+     "Headline at 76px on three lines, a little less tight; the tagline moves out of the headline's way.",
+     "One opening moment: the arc lights the globe's edge, then the three offices appear."
+    ]
+   }
+  },
+  {
+   "key": "credentials",
+   "name": "Credentials",
+   "question": "Are you legitimate?",
+   "today": "A clean row of five columns on hairlines. It works, but the logos are different sizes and the claim on the left is set smaller than it needs to be.",
+   "stripe": {
+    "frame": "sd-v00",
+    "crop": [
+     0,
+     600,
+     1440,
+     900
+    ],
+    "note": "The proof strip is part of the hero: one row of customer logos in one colour along the bottom of the first screen. It drifts slowly sideways."
+   },
+   "jeton": {
+    "frame": "jd-v13",
+    "note": "Licences and badges sit in the footer: a row of small greyed certification marks next to the app buttons, and the legal text in small print."
+   },
+   "refs": [
+    {
+     "n": 1,
+     "site": "Revolut",
+     "mobbin_url": "https://mobbin.com/sites/sections/09ae3406-2495-4c11-94b4-843ac935049b",
+     "file": "01-revolut.jpg",
+     "what": "A centred grey line of text over four proof marks in a row (app store icons, Trustpilot, Fast Company, FStech), each with a one or two line caption centred under it.",
+     "type": "Top line about 24px medium in grey. Captions about 14px regular in near black, two lines at most, about 21px line height.",
+     "spacing": "About 60px from the top of the capture to the top line, about 84px from that line to the logos, about 40px from logos to captions. Logos about 36px tall, in four columns about 245px apart. Wide white margins either side.",
+     "decoration": "None. The only colour is inside the marks themselves (the green Trustpilot star, the red FStech word). White ground, no boxes, no lines.",
+     "motion": "still capture",
+     "borrow": "Put one short role line under each regulator logo, centred, at about 14px, so each mark says what it proves."
+    },
+    {
+     "n": 2,
+     "site": "Miro",
+     "mobbin_url": "https://mobbin.com/sites/sections/49ef29d7-9efd-4672-9784-cef76f57ebe1",
+     "file": "02-miro.jpg",
+     "what": "A centred heading and grey subline, then four columns, each with a certificate logo, a name and a grey one-line caption, and one text link under the whole row.",
+     "type": "Heading about 40px regular. Subline about 20px grey. Item name about 22px regular. Caption about 18px in light grey. Link about 20px, blue and underlined.",
+     "spacing": "About 87px from subline to logos. Logos about 70 to 90px tall, then 28px to the name, 15px to the caption and about 47px to the link. Four equal columns across about 1380px.",
+     "decoration": "Colour only inside the logos (the blue and orange CSA mark, the blue SOC badges). One item name, CSA, is blue and underlined as a link. No cards, no lines.",
+     "motion": "still capture",
+     "borrow": "Use the same three-line stack per regulator (logo, name, role line) and make the link text sit in the stack itself, as Miro does with CSA."
+    },
+    {
+     "n": 3,
+     "site": "Stripe",
+     "mobbin_url": "https://mobbin.com/sites/sections/033e268c-5938-4b45-97c3-4f355f1a63c8",
+     "file": "03-stripe.jpg",
+     "what": "A single row of customer logos sits in a thin band right under the hero, boxed by hairlines above and below that meet the page's vertical frame lines.",
+     "type": "No heading in the band. The hero above uses about 44px regular with a 53px line height and a 14px kicker line. Logos are about 20 to 30px tall.",
+     "spacing": "The band is about 68px tall between two 1px hairlines. About 130px of white between the hero buttons and the band. A logo about every 160px.",
+     "decoration": "The hero's colour ribbon (orange, pink, violet) runs down the right side, covers the right end of the band and stops at the band's bottom line. Logos are in their own colours on white. Nothing else sits in the band.",
+     "motion": "Still capture. The last logo fades out under the ribbon, which suggests the row moves or swaps.",
+     "borrow": "Frame the credentials strip with two hairlines tied to the page grid, and let the hero's orange arc stop at a strip line instead of running through the logos."
+    },
+    {
+     "n": 4,
+     "site": "Attio",
+     "mobbin_url": "https://mobbin.com/sites/sections/e084ac8f-73d7-47e5-b1e9-22a7bd938f82",
+     "file": "04-attio.jpg",
+     "what": "A wide band split in half: heading, two lines of body and two buttons on the left, four certification badges in a row on the right, all inside a grid of thin lines.",
+     "type": "Heading about 36px semibold, the second word in grey. Body about 18px with a 28px line height. Button labels about 15px.",
+     "spacing": "Inner band about 210px tall inside outer lines about 290px apart. Each half about 600px wide. Text starts about 70px in from the left line. Badges about 50 to 90px tall, about 30px apart.",
+     "decoration": "Only 1px light grey lines, which run past the band's edges like a drawing grid. Badges are black and white. No colour fills.",
+     "motion": "still capture",
+     "borrow": "If the strip needs a short claim, put it in the left half and the five logos in the right half, held by hairlines instead of cards."
+    },
+    {
+     "n": 5,
+     "site": "Windsurf",
+     "mobbin_url": "https://mobbin.com/sites/sections/061f9977-70ff-4ac3-8fbb-68e932262551",
+     "file": "05-windsurf.jpg",
+     "what": "A centred heading over a three by three grid of cream cards on a plum ground. Each card has a logo on the left and a name, a two-line description and a 'Learn more' link on the right.",
+     "type": "Heading about 44px light in pale pink. Card name about 18px medium. Description about 15px with a 20px line height. Link about 13px monospace capitals, underlined, with an arrow.",
+     "spacing": "Cards about 385px wide and 155 to 190px tall, only about 12px apart. About 24px padding inside. The text column starts about 120px from the card's left edge.",
+     "decoration": "One strong brand colour fills the whole section. Cards are flat cream with square corners and no shadow. Logos keep their own colours.",
+     "motion": "still capture",
+     "borrow": "Give every regulator the same small card layout: logo on the left, role line and an underlined 'Check the register' link on the right, with tight even gaps."
+    },
+    {
+     "n": 6,
+     "site": "Superhuman",
+     "mobbin_url": "https://mobbin.com/sites/sections/98052bc5-d646-4992-b75d-516a78dfd92b",
+     "file": "06-superhuman.jpg",
+     "what": "One small centred line of text over a single row of six logos, each in its own cell of a thin-lined table.",
+     "type": "Caption line about 16px regular. Logos about 22px tall, all in black.",
+     "spacing": "About 37px from the caption line to the cells. Cells about 217px wide and 80px tall with 1px lines, the row about 1300px wide. The whole band is under 200px tall.",
+     "decoration": "Off-white ground, every logo in the same black, thin grey cell lines. Faint diagonal hatching sits in the page margins outside the band.",
+     "motion": "still capture",
+     "borrow": "Use equal cells with 1px lines and all logos in one navy ink, so five very different regulator marks read as one set."
+    }
+   ],
+   "note": {
+    "layout": "The best ones give every mark an equal column or cell in one row of four to six, centred. When an item has text, it stacks under the logo (Revolut, Miro) or sits beside it in a small card (Windsurf).",
+    "type": "The section line or heading runs from about 16px (Superhuman) to about 40px (Miro). Item captions are about 14 to 18px, grey or near black, never bold.",
+    "spacing": "Logo-only strips are about 68 to 80px tall (Stripe, Superhuman). With captions they need about 200 to 250px. Logos are about 22 to 36px tall, with about 28 to 40px from logo to caption.",
+    "decoration": "Colour stays inside the logos, or one flat fill covers the whole band (Windsurf). Stripe, Attio and Superhuman frame the row with 1px lines. None of them put shapes, glows or gradients between or behind single logos.",
+    "motion": "All six captures are still. Stripe's last logo fades out under the hero ribbon, which hints that its row moves.",
+    "borrow": [
+     "One row of five equal cells, logos in navy ink, between two hairlines that line up with the page grid.",
+     "Under each logo, a role line at 14px and an underlined 'Check the register' link.",
+     "No shapes or gradients inside the strip. The hero's orange arc may stop at the strip's line.",
+     "Keep it slim: about 200 to 240px tall with captions."
+    ]
+   }
+  },
+  {
+   "key": "services",
+   "name": "Services",
+   "question": "What exactly do you do?",
+   "today": "A flagship card and four cards, each with an artefact on its own peach stage, then a full orange gradient strip. Every card carries its own wash and arcs, so nothing leads.",
+   "stripe": {
+    "frame": "sd-v01",
+    "note": "A one-sentence heading at 32px with its second half quieter, then a grid of cards that each show a real piece of product. Colour sits at the card edges as gradient blades, cut by the corners. Card titles 26px, light."
+   },
+   "jeton": {
+    "frame": "jd-v04",
+    "note": "One service per screen: a huge word in its own colour (Add, Send, Exchange) beside a small icon tile. The words arrive one by one as you scroll."
+   },
+   "refs": [
+    {
+     "n": 1,
+     "site": "Mercury",
+     "mobbin_url": "https://mobbin.com/sites/sections/f50e8194-be8b-4932-95ec-f9fa18d7be72",
+     "file": "01-mercury.jpg",
+     "what": "A centred heading over two rows of tiles: one full-width tile with text on the left and a white portfolio panel on the right, then two half-width tiles, each with a white artefact panel (a balance bar, a signed SAFE note) above its text.",
+     "type": "Heading about 32px regular. Subline about 18px grey. Tile text about 24px regular with a 32px line height. Pill links about 13px. Artefact labels about 13px, with one figure at about 20px.",
+     "spacing": "Grid about 1030px wide. About 30px between tiles and about 32px padding inside them. The white panels sit 32px in from the tile edge. Top tile about 370px tall, lower tiles about 515px.",
+     "decoration": "Tiles are a pale grey-lilac fill on a near-white page, about 12px corners, no shadow. The only colour is a muted violet in the artefacts and the pill links.",
+     "motion": "still capture",
+     "borrow": "Show each service's artefact as a small white panel inside a tinted tile, the way the signed SAFE note is drawn, with a pill link under the text."
+    },
+    {
+     "n": 2,
+     "site": "Cursor",
+     "mobbin_url": "https://mobbin.com/sites/sections/8fa0fbbb-f6a2-4a50-9b65-1e76bc2b31d8",
+     "file": "02-cursor.jpg",
+     "what": "One wide tile on top with a short text block on the left and a large product scene (painted backdrop with app windows) on the right, then three equal tiles below, each with a title, one line, an orange link and a window preview.",
+     "type": "Big tile text about 20px with a 27px line height, the title in dark and the rest in grey. Small tiles about 15px for title and line. Links about 15px in orange with an arrow.",
+     "spacing": "About 10px between tiles. Big tile about 1240 by 666px; small tiles about 405 by 495px. About 22px padding inside. Previews start about 30px under the link and run off the tile's bottom edge.",
+     "decoration": "Tiles are a faint warm grey, one shade off the page. Colour lives only in the previews (painted backdrops) and the orange links. Text never sits on an image.",
+     "motion": "still capture",
+     "borrow": "Make Shariah Endorsement the full-width tile with its certificate on the right, and run the other four as equal tiles below, each with an orange text link."
+    },
+    {
+     "n": 3,
+     "site": "Ramp",
+     "mobbin_url": "https://mobbin.com/sites/sections/c8c9661e-ffe2-4090-95f3-4b3ea4ae089a",
+     "file": "03-ramp.jpg",
+     "what": "A centred two-line heading over a three by two grid of warm grey tiles. Five tiles hold a title, a small icon top right and a short description at the bottom; the top middle tile is filled by the black Ramp card.",
+     "type": "Heading about 40px regular with a 40px line height. Tile title about 24px regular. Description about 13px with an 18px line height.",
+     "spacing": "Tiles about 406 by 255px with about 16px gaps. About 33px top padding and 23px side padding. About 75px between heading and grid.",
+     "decoration": "Tiles are flat warm grey with about 16px corners. The one dark object breaks the grid; everything else is grey on white. Icons are small black line icons.",
+     "motion": "Still capture. The card tile has a drop shadow the other tiles lack, which suggests it lifts or moves.",
+     "borrow": "Let one tile be the object itself (a Masryef certificate) instead of a card about it, and keep the other tiles on one flat tint so the object stands out."
+    },
+    {
+     "n": 4,
+     "site": "incident.io",
+     "mobbin_url": "https://mobbin.com/sites/sections/73b24277-7af8-4268-ad64-e1f994fd24c1",
+     "file": "04-incidentio.jpg",
+     "what": "A centred serif heading and subline over a three by two grid. Each item is a short warm off-white panel holding a cropped UI snippet, with a bold title and one grey line under the panel.",
+     "type": "Heading about 40px serif regular. Subline about 16px grey. Item title about 16px semibold. Item line about 16px grey.",
+     "spacing": "Panels about 368 by 152px with 16px gaps across. About 28px from panel to title and about 40px between rows. About 60px from subline to grid.",
+     "decoration": "Panels are a warm off-white fill. Snippets are white cards with soft shadows, cropped at the panel edge. Orange appears only as small accents inside the snippets (the 'Suggested summary' label, one avatar ring).",
+     "motion": "still capture",
+     "borrow": "Crop each artefact (the review checklist, the training plan) into a short tinted panel and put the title and one line under it, outside the panel."
+    },
+    {
+     "n": 5,
+     "site": "Retool",
+     "mobbin_url": "https://mobbin.com/sites/sections/0daad8f7-cdde-4ef2-a454-2a26d2bbe0a5",
+     "file": "05-retool.jpg",
+     "what": "A bento of tiles in pairs of unequal width: a narrow purple tile next to a wide white one, then a wide white tile next to a narrow magenta one. Each has a small label, a bold two or three line statement and an illustration.",
+     "type": "Label about 16px. Statement about 24px bold with a 33px line height; on the colour tiles part of it is in a lighter tint.",
+     "spacing": "Tiles about 480px and 690px wide with about 26px gaps, about 290px tall, about 30px padding inside. The page ground is light grey.",
+     "decoration": "The colour tile swaps sides from row to row, so each row has one solid colour tile and one white tile. In the white tiles the illustration sits in a pastel panel on the side away from the text.",
+     "motion": "still capture",
+     "borrow": "Use solid orange as the fill of one or two tiles only, swapping sides, and keep the rest white."
+    },
+    {
+     "n": 6,
+     "site": "Intercom",
+     "mobbin_url": "https://mobbin.com/sites/sections/f0f01729-5240-4efb-917f-52491f99c437",
+     "file": "06-intercom.jpg",
+     "what": "A wide rounded light blue panel with a three-line question on the left and one blue 'Contact sales' button on the right, set between a testimonial and the next section.",
+     "type": "Question about 36px bold with a 44px line height. Button label about 15px semibold.",
+     "spacing": "Panel about 1220px wide and 335px tall with about 18px corners. Text starts about 175px in from the panel edge. Button about 168 by 52px.",
+     "decoration": "One flat pale blue fill, no image or shape inside. The button is the only strong colour.",
+     "motion": "still capture",
+     "borrow": "Run 'Not sure where to start?' as one flat pale orange panel under the grid, with the question on the left and a single button on the right."
+    }
+   ],
+   "note": {
+    "layout": "The best ones use one big tile over a row of equal tiles (Mercury, Cursor), or an even grid broken by one standout tile (Ramp). The artefact sits in its own panel inside the tile, and the text sits beside it or under it, never on top.",
+    "type": "Section headings are about 32 to 44px regular (Mercury, Ramp, incident.io). Tile titles are about 16 to 24px, and descriptions about 13 to 16px in grey, one or two lines.",
+    "spacing": "Tiles sit about 10 to 30px apart with about 22 to 33px padding inside. Heading to grid is about 60 to 75px.",
+    "decoration": "Colour is either a solid tile fill (Retool), inside the artefact (Mercury, incident.io), or in the links (Cursor's orange). Tiles have no borders; only the objects inside get a shadow (Ramp's card, incident.io's snippets). None of them put a gradient behind text.",
+    "motion": "All six captures are still. Only Ramp hints at movement, with a raised shadow on the card tile.",
+    "borrow": [
+     "Shariah Endorsement gets the full-width top tile, with its certificate as a white panel on the right.",
+     "The other four sit in equal tiles below, each with its artefact cropped in a tinted panel, then a title and one line.",
+     "Orange goes in one or two solid tiles or in the links, not as a wash on every card.",
+     "'Not sure where to start?' becomes one flat panel under the grid: question left, one button right."
+    ]
+   }
+  },
+  {
+   "key": "audience",
+   "name": "Who we work with",
+   "question": "Do you understand my business?",
+   "today": "Six tall panels from pale gold to deep rust, one open. A strong idea, but six gradients plus a shape in every panel put a lot of orange in one place.",
+   "stripe": {
+    "frame": "sd-v06",
+    "note": "Each segment (enterprises, startups, platforms) gets a short heading, one button and one large real story: a photo, three facts under it, and a list of more stories with a + to open."
+   },
+   "jeton": {
+    "frame": null,
+    "note": "No audience section on the home page. Personal and Business are split in the floating menu instead."
+   },
+   "refs": [
+    {
+     "n": 1,
+     "site": "Heron AI",
+     "mobbin_url": "https://mobbin.com/sites/sections/7fb39024-7787-4326-9985-98fa69c6b46b",
+     "file": "01-heronai.jpg",
+     "what": "A split section with a tall picture on the left half, and on the right an uppercase heading over a list of eight user types where one row is open and the rest show a plus sign.",
+     "type": "Heading in bold uppercase, about 43px with tight lines. List rows in medium uppercase, about 20px. The open row's line of text about 14px. A small mono label above the heading, about 10px.",
+     "spacing": "Rows about 62px tall with dashed lines between them. The text column starts about 130px in from the centre line. About 195px of empty space between the heading and the list.",
+     "decoration": "All the colour is in the left picture: a flat orange circle about 270px wide and a tall orange bar about 175px wide, set behind a grey photo of a building. The right side is only type on a cream ground with thin grid lines.",
+     "motion": "Still capture. The plus and minus icons show the rows open and close.",
+     "borrow": "Put the six client types in a vertical list beside one large panel of flat orange shapes, with one row open at a time."
+    },
+    {
+     "n": 2,
+     "site": "Ploy",
+     "mobbin_url": "https://mobbin.com/sites/sections/2c493008-c3a6-42fc-b5a9-ed736484cb85",
+     "file": "02-ploy.jpg",
+     "what": "A heading on the left and a stack of three boxes on the right, one per customer type; the top box is open on a light blue fill with bullets and two buttons, and the other two show only the name and one short line.",
+     "type": "Section heading semibold, about 48px. Box names in heavy condensed uppercase, about 70px. Short lines and bullets about 15px. A small dark pill label above the heading, about 13px.",
+     "spacing": "Open box about 420px tall, closed boxes about 160px, with only about 6px between them. Boxes about 535px wide with about 23px inner padding.",
+     "decoration": "Colour is only the fill of the open box. Small dots sit in the four corners of each box, like selection handles. The left column has no decoration.",
+     "motion": "Still capture. One open box over two closed ones implies the boxes open on click.",
+     "borrow": "Make the open client type a filled orange box with big type, and keep the closed ones as short outlined boxes under it."
+    },
+    {
+     "n": 3,
+     "site": "Spade",
+     "mobbin_url": "https://mobbin.com/sites/sections/24be4dcb-f6d5-4d86-96fb-eac6eb912911",
+     "file": "03-spade.jpg",
+     "what": "A small label and heading on the left third, and two square cards on the right, fintechs on light green and banks on dark green, each with a tag, title, short text, a link and a line drawing.",
+     "type": "Heading regular weight, about 30px. Card titles about 28px. Body about 15px. Tags and links in small mono type, about 10px to 13px.",
+     "spacing": "Cards about 400px wide and 470px tall with about 23px between them. Text inset about 30px from the card edge.",
+     "decoration": "Each card has a line drawing of one object, set low and to the right and cut off by the card edge. Card corners are clipped at an angle. The text at the top of each card stays clear of the drawing.",
+     "motion": "Still capture.",
+     "borrow": "Give each client card one orange arc shape bleeding off its bottom corner, with the text kept to the top half."
+    },
+    {
+     "n": 4,
+     "site": "Reducto",
+     "mobbin_url": "https://mobbin.com/sites/sections/10341123-49d0-4872-826e-2e6d1aac32f8",
+     "file": "04-reducto.jpg",
+     "what": "A centred serif heading and subline, then a row of folder-style tabs (Finance, Healthcare, Insurance, Legal) over one wide panel split into text on the left and a product table on the right.",
+     "type": "Heading serif regular, about 70px. Subline about 19px in grey. Tab labels about 16px with small icons. Panel title serif about 35px, panel body about 19px.",
+     "spacing": "About 110px between the subline and the tabs. Panel about 1,095px wide. Text side padded about 30px.",
+     "decoration": "The right half of the panel is a yellow to peach field with the product table set on top. The active tab has a coloured icon square. The text half stays on plain grey.",
+     "motion": "Still capture. The tabs imply the panel changes for each industry.",
+     "borrow": "Use one tab row of the six client types over a single panel, with an orange field on one half and plain text on the other."
+    },
+    {
+     "n": 5,
+     "site": "Acctual",
+     "mobbin_url": "https://mobbin.com/sites/sections/854560da-d735-4f7b-929e-b75ecb4193ab",
+     "file": "05-acctual.jpg",
+     "what": "A small coloured label, a centred two-line heading, and a 3 by 2 grid of six light grey cards, each with a small coloured icon, a name and two or three lines of text.",
+     "type": "Heading semibold, about 40px. Card names medium, about 20px. Body about 15px in grey. Label about 16px in blue.",
+     "spacing": "Cards about 310px wide and 155px tall with about 24px gaps and about 23px inner padding. About 55px between heading and grid.",
+     "decoration": "Colour sits only in the small icon beside each card name, one colour per card. Cards are flat light grey with rounded corners and no shadow.",
+     "motion": "Still capture.",
+     "borrow": "Show all six client types at once in a 3 by 2 grid of equal cards, with one small orange mark per card."
+    },
+    {
+     "n": 6,
+     "site": "Cohere",
+     "mobbin_url": "https://mobbin.com/sites/sections/67216acf-375e-430d-b218-a463f7a2613d",
+     "file": "06-cohere.jpg",
+     "what": "A left-aligned one-line heading with arrow buttons on the right, and a row of square photo cards, one per industry, that runs past the right edge of the page.",
+     "type": "Heading regular, about 32px. Card labels in white, about 23px, over the photo.",
+     "spacing": "Cards about 400px square with about 20px gaps and corners rounded about 20px. About 40px between heading and cards, and about 140px of white above the heading.",
+     "decoration": "Each card is a full photo with its label in the top left corner. A thin bar under the row has a short red to blue segment on a grey track.",
+     "motion": "Carousel: the arrows, the card cut off at the right edge and the progress bar show the row slides sideways.",
+     "borrow": "Swap the tall accordion for a sideways row of six even cards with arrows and a thin orange progress bar."
+    }
+   ],
+   "note": {
+    "layout": "The strongest ones show one client type open while the others stay short and readable: a list beside a big panel (Heron AI), a stack of boxes (Ploy) or tabs over a panel (Reducto). Acctual and Spade show every type at once on equal cards.",
+    "type": "Headings sit at about 30px to 48px, with Reducto at about 70px. Item names are about 20px to 28px, body about 15px to 19px, and small labels about 10px to 16px; Ploy alone pushes item names to about 70px.",
+    "spacing": "Gaps between items stay small, about 6px to 24px, while the space above a section runs about 110px to 140px. Cards are padded about 23px to 30px.",
+    "decoration": "Colour sits in one place per section: one panel (Heron AI, Reducto), one open box (Ploy), or one icon or drawing per card (Acctual, Spade). None of them put colour or shapes behind the heading or body text.",
+    "motion": "All captures are still; Cohere's arrows and progress bar show a sideways carousel, and the open rows in Heron AI and Ploy imply click to open.",
+    "borrow": [
+     "One client type open at a time, the other five as short rows or tabs.",
+     "One panel of flat orange arc shapes beside the list, while the list itself stays white.",
+     "Item names at 24px, body at 16px, and one small label style.",
+     "Small gaps between items and the standard 96px of white above and below the section."
+    ]
+   }
+  },
+  {
+   "key": "process",
+   "name": "How we work",
+   "question": "What would working with you look like?",
+   "today": "The whole section is an orange gradient wash with the steps on a rising line. The wash puts every line of text on colour, and the white tags float.",
+   "stripe": {
+    "frame": "sd-v11",
+    "note": "On a navy band, a diagram of boxes joined by lines; the lines draw themselves as the band comes into view. Heading 32px with a quieter second sentence."
+   },
+   "jeton": {
+    "frame": "jd-v06",
+    "note": "A pinned sequence: a small counter (01 Account, 02, 03 …) at the top, and each step fills the screen in turn as you scroll."
+   },
+   "refs": [
+    {
+     "n": 1,
+     "site": "Runway",
+     "mobbin_url": "https://mobbin.com/sites/sections/bcbe23c6-95ea-467d-abc5-d913d2bc3667",
+     "file": "01-runway.jpg",
+     "what": "A heading on the left with a short line of text on the right, then one white card holding a card title, an orange button and three steps in columns on a line, each with a numbered chip, a title, two lines of text and a time estimate.",
+     "type": "Heading medium, about 58px. Card title about 24px. Step titles semibold about 16px, step text about 16px, time estimates about 16px in grey. Chip labels about 16px.",
+     "spacing": "Card about 1,280px wide with about 62px inner padding and corners rounded about 14px. Steps about 400px apart. About 26px from line to chip, 32px from chip to title, and 36px from text to time estimate.",
+     "decoration": "The line over the steps is dark up to the current step and light grey after it, with small square markers. The only strong colour is the orange button in the card's top right corner. The card sits on an off-white ground with a faint shadow.",
+     "motion": "Still capture. The dark part of the line implies progress through the steps.",
+     "borrow": "Put the steps in one white card on a single line, with a chip label and a time estimate under each step."
+    },
+    {
+     "n": 2,
+     "site": "Zaro",
+     "mobbin_url": "https://mobbin.com/sites/sections/8c5f87b3-8ee0-4662-857f-ab40416365c1",
+     "file": "02-zaro.jpg",
+     "what": "A small label, a two-line heading with the second line in a lighter brown, and a tinted panel with four steps on a dotted line, then a row under a divider that says what the client keeps either way, with two buttons.",
+     "type": "Heading medium, about 38px. Step names medium about 17px, step text about 14px. Step labels in spaced mono caps, about 10px. Subline about 16px.",
+     "spacing": "Panel padded about 30px to 40px inside a thin outer frame. Steps about 315px apart. About 58px between subline and panel.",
+     "decoration": "Small black dots mark steps 1 to 3, and the last step, Day 30, has an orange dot. That dot is the only colour. The outer frame and inner tint make a double border.",
+     "motion": "Still capture.",
+     "borrow": "Mark the final Shariah endorsement with the one orange dot, and use a row under a divider for review and audit after launch."
+    },
+    {
+     "n": 3,
+     "site": "Ramp",
+     "mobbin_url": "https://mobbin.com/sites/sections/329c945f-4a02-48ca-ab03-3a668e4e4d47",
+     "file": "03-ramp.jpg",
+     "what": "Two columns on a light grey band: a two-line heading and a yellow-green video button on the left, and four numbered steps stacked on the right, each with a small boxed number, a title, one short line and a rule under it.",
+     "type": "Heading regular, about 39px. Step titles about 20px, step text about 15px in grey. Numbers about 12px in small bordered boxes.",
+     "spacing": "Each step takes about 124px of height. The left column starts about 200px in, the right column about 730px in and about 507px wide. About 89px above the heading.",
+     "decoration": "The only colour is the yellow-green button under the heading. The step list has no colour or shapes.",
+     "motion": "Still capture.",
+     "borrow": "List all six steps as plain numbered rows on the right, with the heading and one button on the left."
+    },
+    {
+     "n": 4,
+     "site": "Kalstore",
+     "mobbin_url": "https://mobbin.com/sites/sections/7b55840d-17ad-4087-938e-b2dae6ad48a5",
+     "file": "04-kalstore.jpg",
+     "what": "A heading, short text and an amber button on the left, and on the right a stack of tall coloured cards, one per step, each with a circled number at the top and a title and text at the bottom.",
+     "type": "Heading regular, about 35px. Card titles about 35px, card text about 17px. Left body text about 17px in grey. Circled numbers about 15px.",
+     "spacing": "Cards about 700px wide and 380px tall, about 13px apart, padded about 37px. Most of each card is empty space between the number and the title.",
+     "decoration": "Each card has its own flat fill: light beige, then a warm tan, then a dark card that peeks in at the bottom. No shapes or images. The left column is plain.",
+     "motion": "Still capture. The third card cut off at the bottom shows the stack carries on down the page.",
+     "borrow": "Give each step a tall card in its own shade of orange, going from light to dark down the stack toward the final endorsement."
+    },
+    {
+     "n": 5,
+     "site": "Fruitful",
+     "mobbin_url": "https://mobbin.com/sites/sections/b6807166-b6b4-44f5-9040-1bfdf61ceb43",
+     "file": "05-fruitful.jpg",
+     "what": "A rounded grey panel with a centred heading, a line with four time labels (Today, Day 1, Day 7, Life), four cards under it with the first one filled green, then a button and a small note.",
+     "type": "Heading bold, about 47px. Time labels semibold about 16px. Card titles bold about 17px, checklist text about 14px. The note under the button about 11px in italic.",
+     "spacing": "Cards about 280px wide and 260px tall, about 46px apart. About 137px between heading and time line, and about 29px from the line to the cards.",
+     "decoration": "Colour sits in the first card's green fill, the first filled circle on the line and the green check marks. The other cards are white with a soft shadow.",
+     "motion": "Still capture.",
+     "borrow": "Fill only the first or current step card with orange, keep the rest white, and put a short time label over each step."
+    },
+    {
+     "n": 6,
+     "site": "Craft Agency",
+     "mobbin_url": "https://mobbin.com/sites/sections/698886b8-377c-40e9-97e1-767a59eb9f28",
+     "file": "06-craftagency.jpg",
+     "what": "A label and intro paragraph at the top, then four full-width rows split by thin rules, each with a green number on the left, a large step name in the middle and a short paragraph on the right.",
+     "type": "Step names in condensed regular, about 48px. Numbers light, about 50px, in green. Paragraphs about 17px. Top label uppercase, about 14px.",
+     "spacing": "Each row about 180px to 200px tall, with text starting about 26px under the rule. Paragraph column about 290px wide.",
+     "decoration": "The green numbers are the only colour. No shapes or images. The ground is a warm grey.",
+     "motion": "Still capture.",
+     "borrow": "Set the six step names large in full-width rows, with an orange number on the left and a short paragraph on the right."
+    }
+   ],
+   "note": {
+    "layout": "Each one puts every step in the same fixed slot, either columns on a line (Runway, Zaro, Fruitful) or stacked rows and cards next to a short heading block (Ramp, Kalstore, Craft Agency). Every step has the same parts in the same order: number, name, short text.",
+    "type": "Section headings sit at about 35px to 47px, with Runway at about 58px. Step names are about 16px to 20px in the column and list layouts, and about 35px to 48px where each step gets a full card or row (Kalstore, Craft Agency); step text stays at about 14px to 17px.",
+    "spacing": "Steps sit about 315px to 400px apart in a row and about 124px to 200px apart when stacked. Panels and cards carry about 30px to 62px of inner padding.",
+    "decoration": "Colour marks one thing only: the current step (Runway, Fruitful), the last step (Zaro's orange dot), one button (Ramp), or the numbers (Craft Agency). None put shapes behind the step text, and each keeps to one accent hue.",
+    "motion": "All captures are still; Runway's half-dark line implies progress, and Kalstore's cut-off card shows the stack continues on scroll.",
+    "borrow": [
+     "One fixed slot for all six steps: number, name, one or two lines of text.",
+     "One orange marker for the final Shariah endorsement, with plain dots or squares for the other five.",
+     "A separate row under a divider for review and audit after launch.",
+     "Step names at 24px in a row layout, or 32px if each step gets its own full-width row."
+    ]
+   }
+  },
+  {
+   "key": "why",
+   "name": "Why Masryef",
+   "question": "Why you and not another adviser?",
+   "today": "A white card and an orange gradient card side by side, then three facts under small arcs. The orange card's ring and corner shape crowd its text.",
+   "stripe": {
+    "frame": "sd-v07",
+    "crop": [
+     0,
+     300,
+     1440,
+     900
+    ],
+    "note": "Three equal columns, each with a small line icon, a lead-in in a heavier weight, one sentence and a text link. No cards and no fills."
+   },
+   "jeton": {
+    "frame": "jd-v07",
+    "note": "Short questions answered in one line each (Contactless payments? Sure.), centred, in large orange type on white."
+   },
+   "refs": [
+    {
+     "n": 1,
+     "site": "V7",
+     "mobbin_url": "https://mobbin.com/sites/sections/17e4b22d-7c8d-45ff-a87c-47b61b089da6",
+     "file": "01-v7.jpg",
+     "what": "Two equal panels side by side: 'Before' with a grey headline over a black panel, and 'With V7' with a dark headline over an orange panel, each holding four short points as small cards in a 2 by 2 grid.",
+     "type": "Column headlines about 32px, regular weight, grey on the before side and near black on the after side. Small labels about 13px. Card text about 15px.",
+     "spacing": "Side margins about 84px. Each panel about 630px wide and 420px tall, with a 13px gap between them. About 72px from headline to panel.",
+     "decoration": "All colour sits inside the two panels: black with faint vertical stripes on the left, orange with stripes and a soft glow on the right. The headlines sit on plain white.",
+     "motion": "still capture",
+     "borrow": "An orange panel for the Masryef way next to a dark panel for the usual way, with the points set as small cards inside each."
+    },
+    {
+     "n": 2,
+     "site": "Zaro",
+     "mobbin_url": "https://mobbin.com/sites/sections/c0ae2a9c-2077-43e1-8054-390c0a670de7",
+     "file": "02-zaro.jpg",
+     "what": "A centred statement in two tones, then 'Before' and 'With Zaro' columns, each with a large headline and a coloured panel holding three stacked cards that line up row by row.",
+     "type": "Top statement about 43px, first line dark and the rest grey. Column headlines about 37px. Small labels about 14px. Card text about 18px with a 13px label above it.",
+     "spacing": "About 150px from the statement to the columns and about 90px from column headline to panel. Panels about 650px wide and 570px tall with a 23px gap. Cards stacked about 9px apart.",
+     "decoration": "Colour lives only in the panels: muted khaki with grey stripes for before, lilac with a blurred photo for after. The cards on top are pale. The headlines sit on the plain page.",
+     "motion": "still capture",
+     "borrow": "Three paired cards (too late and digital-first, fragmented and holistic, static and dynamic) at the same height on both sides, so each pair reads straight across."
+    },
+    {
+     "n": 3,
+     "site": "Ploy",
+     "mobbin_url": "https://mobbin.com/sites/sections/9138eef2-4217-4b65-bdac-b9f7909c6d40",
+     "file": "03-ploy.jpg",
+     "what": "A pill label on the left, a very large headline and short paragraph on the right, then a two-column table of 'Your website today' against 'Your website on Ploy', six rows each with a bold line and a grey line under it.",
+     "type": "Headline about 84px in heavy condensed capitals. Paragraph about 18px. Row titles about 17px bold, row notes about 14px grey. Column headers about 13px.",
+     "spacing": "The headline starts about a third of the way across, leaving the left third for the label. About 82px from paragraph to table. Table about 1095px wide, rows about 95 to 115px tall.",
+     "decoration": "Almost none. The right column has a faint pink tint, and the header row has a minus icon, a plus icon and a round black arrow on the middle line. The table is a white card with thin grey rules on a light grey page.",
+     "motion": "still capture",
+     "borrow": "A plain two-column table with a small round arrow on the middle line and a faint orange tint on the Masryef column only."
+    },
+    {
+     "n": 4,
+     "site": "Humble",
+     "mobbin_url": "https://mobbin.com/sites/sections/1fec47d5-1742-48f1-a207-e43f3d5c2d37",
+     "file": "04-humble.jpg",
+     "what": "A centred pill label, headline and paragraph, then a comparison table where the Humble column is a solid orange band that rises above the table with the logo, set against three grey columns.",
+     "type": "Headline about 40px, medium weight, two lines. Pill label about 15px. Paragraph about 17px grey. Column headings about 17px, table cells about 14px.",
+     "spacing": "About 100px above the label. About 115px from paragraph to table. Table about 1077px wide with rows about 64px tall. The orange column is about 215px wide.",
+     "decoration": "One block of solid orange for Humble's column. The only other colour is the pale orange pill label. Short vertical rules frame the paragraph.",
+     "motion": "still capture",
+     "borrow": "One solid orange column for the Masryef way that rises above the table, so orange marks the answer and nothing else."
+    },
+    {
+     "n": 5,
+     "site": "incident.io",
+     "mobbin_url": "https://mobbin.com/sites/sections/b62e6475-4e85-4571-a9ff-e61cada4635d",
+     "file": "05-incidentio.jpg",
+     "what": "A centred serif headline and subline, then two equal beige cards, 'The PagerDuty way' and 'The incident.io way', each with a title, one sentence and a small picture.",
+     "type": "Headline about 42px serif, regular weight. Subline about 22px grey. Card titles about 22px medium. Card text about 17px grey.",
+     "spacing": "About 65px from subline to cards. Cards about 560px wide and 580px tall with a 16px gap. Titles sit about 60px below the card top.",
+     "decoration": "Each card carries one picture: a messy pile of overlapping alert cards on the left, and a tidy column of cards joined by a line on the right. The cards are flat beige on white with no border.",
+     "motion": "still capture",
+     "borrow": "A simple drawing in each card, with scattered shapes for 'fragmented' and shapes joined on one line for 'holistic', cut from the orange arc."
+    },
+    {
+     "n": 6,
+     "site": "Zipline",
+     "mobbin_url": "https://mobbin.com/sites/sections/6e233999-9583-4e82-b105-04aa479c985d",
+     "file": "06-zipline.jpg",
+     "what": "A wide dark green panel with rounded corners and three facts in a row, each a very large figure with a bold label and two lines of text, split by thin vertical rules.",
+     "type": "Figures about 72px, bold condensed. Labels about 16px bold. Text about 16px.",
+     "spacing": "Panel about 1180px wide and 300px tall. Inner side padding about 90px. Columns about 350px apart. About 25px from figure to label.",
+     "decoration": "The panel is the only colour. The rules between columns are a lighter green. No icons or images.",
+     "motion": "still capture",
+     "borrow": "The three Masryef facts in one row with thin rules between them, figures large and labels short; Zipline also sets words ('1 minute', '10x faster') at figure size."
+    }
+   ],
+   "note": {
+    "layout": "V7, Zaro, Ploy and incident.io put the two ways side by side at equal width, with the same number of points on each side. Zipline puts its three facts in one row inside one panel.",
+    "type": "Comparison headlines run about 32 to 43px at regular or medium weight, and Ploy goes to about 84px for a single statement. Point text is about 15 to 18px, small labels 13 to 14px, and Zipline's figures about 72px.",
+    "spacing": "Panels and cards are 560 to 650px wide each and sit 13 to 23px apart. There is about 65 to 90px between a headline and its panel, and 100 to 150px above the section.",
+    "decoration": "Colour sits inside the panel or column for the new way (V7 orange, Zaro lilac, Humble orange), and the old way is grey, khaki or black. None of the six put colour behind the headlines or scatter shapes around the text.",
+    "motion": "All six captures are still. None shows a carousel, ticker or hover state.",
+    "borrow": [
+     "One orange panel for the Masryef way beside a grey or navy panel for the usual way, at equal width.",
+     "Three paired points at the same height on both sides: too late and digital-first, fragmented and holistic, static and dynamic.",
+     "Usual-way title in grey and Masryef-way title in navy, both at 32px.",
+     "The three facts in one row with thin rules between them, figures at 48px."
+    ]
+   }
+  },
+  {
+   "key": "impact",
+   "name": "Impact and reach",
+   "question": "Can you prove it?",
+   "today": "A map tile, four number cards with dot pictures, and an orange gradient band for RM 15bn+. Five different number styles in one section.",
+   "stripe": {
+    "frame": "sd-v04",
+    "note": "On a navy band, four figures in a row between thin rules: 48px light figures and 14px labels. The first is white and the rest quieter, so the eye reads one at a time."
+   },
+   "jeton": {
+    "frame": "jd-v12",
+    "note": "One number as a statement: 1 million users, plus you. About 155px, centred, in the brand orange on white."
+   },
+   "refs": [
+    {
+     "n": 1,
+     "site": "Zipline",
+     "mobbin_url": "https://mobbin.com/sites/sections/36469115-cc4f-4511-bfe2-5ba65b31f0ec",
+     "file": "01-zipline.jpg",
+     "what": "An eyebrow and a wide headline, then a large beige panel with three stacked figures on the left and a world map on the right with red square pins and labels, then a row of four smaller facts under the panel.",
+     "type": "Eyebrow about 12px capitals. Headline about 58px bold condensed. Panel figures about 43px bold condensed with 16px labels. Pin labels about 13px in red. Bottom-row figures about 23px bold with 16px text.",
+     "spacing": "Panel about 1330px wide and 525px tall, corners about 14px. Stacked figures about 130px apart. About 120px from the panel to the bottom row, whose columns sit about 300px apart.",
+     "decoration": "Red is used only for the pins, their leader lines and their labels. The map is white land on the beige panel with faint grid lines. Each stacked figure has a thin grey rule on its left.",
+     "motion": "still capture",
+     "borrow": "Figures stacked on the left and a map on the right inside one panel, with each office as a small orange square on a leader line with its city name."
+    },
+    {
+     "n": 2,
+     "site": "Cloudflare",
+     "mobbin_url": "https://mobbin.com/sites/sections/4a3af847-6d8c-4930-b00d-04ff8d11c2cd",
+     "file": "02-cloudflare.jpg",
+     "what": "A centred headline and one line of text, a globe drawn in orange dots with round orange pins and one boxed 'HQ' callout, then a 3-column grid of office names and addresses.",
+     "type": "Headline about 43px, medium weight. Subline about 19px grey. City names about 17px medium, addresses about 14px grey. Callout title about 17px with 14px text.",
+     "spacing": "About 140px from subline to globe. Office grid about 1140px wide with rows about 100px tall. The lower edge of the globe runs into the top of the grid.",
+     "decoration": "The only colour is orange: the dots that make the land, the pins, and the dashed border of the callout box. The sea is plain white with faint grid lines, and faint dots fill the page edges.",
+     "motion": "still capture",
+     "borrow": "A map drawn in small orange dots with round orange pins for the three offices, one short callout for Kuala Lumpur, and the office list in a thin-ruled grid under it."
+    },
+    {
+     "n": 3,
+     "site": "Sana",
+     "mobbin_url": "https://mobbin.com/sites/sections/6ab74ca3-c6b1-4b6c-b10b-a7ee6050158c",
+     "file": "03-sana.jpg",
+     "what": "A full-width blue field split into a 3 by 2 grid by thin light lines, with a figure at the top of each cell and a short label at the bottom.",
+     "type": "Figures about 37px serif, light weight. Labels about 14px in a lighter blue.",
+     "spacing": "Cells about 420px wide and 380px tall, with about 270px of empty space between figure and label. Padding inside each cell about 45px.",
+     "decoration": "The whole section is one flat colour. The only marks are hairline rules between cells. No icons, images or shapes.",
+     "motion": "still capture",
+     "borrow": "Six figures in a 3 by 2 grid with hairline rules, figure at the top and label at the bottom of each cell, on one flat orange field."
+    },
+    {
+     "n": 4,
+     "site": "Aave",
+     "mobbin_url": "https://mobbin.com/sites/sections/fd814c66-d371-40ae-939e-4f574df586f2",
+     "file": "04-aave.jpg",
+     "what": "A centred headline, two lines of text and two buttons, then six pale grey tiles in a 3 by 2 grid, each with a small icon, a figure and one line of text.",
+     "type": "Headline about 72px, medium weight. Subline about 20px grey. Tile figures about 23px medium. Tile text about 16px grey.",
+     "spacing": "Tiles about 295px wide and 158px tall with gaps of about 24px. About 95px from the buttons to the tiles. Padding inside tiles about 22px.",
+     "decoration": "Pale grey tiles, a small grey icon above each figure, and a faint grey wash behind the block. The only colour is the small logo above the headline.",
+     "motion": "still capture",
+     "borrow": "A tight 3 by 2 block of six tiles with even 24px gaps and one line of plain text under each figure, with a small orange arc mark in place of the icon."
+    },
+    {
+     "n": 5,
+     "site": "Robot.com",
+     "mobbin_url": "https://mobbin.com/sites/sections/f85060f2-e490-4793-b11f-86d41a6a2cd0",
+     "file": "05-robotcom.jpg",
+     "what": "A grid of rounded cream tiles: a large tile on the left with the section headline, three figure tiles on the right, and one black tile with a white dot drawing in the fourth slot.",
+     "type": "Headline about 39px medium. Figures about 55px medium. Labels about 16px at the bottom of each tile.",
+     "spacing": "Figure tiles about 355px wide; the headline tile about 720px wide and two rows tall. Gaps about 7px, corners about 20px, about 25px padding to the figure.",
+     "decoration": "Tiles are flat cream on white. One tile is black with a white dot drawing and takes a figure's place in the grid. No other ornament.",
+     "motion": "still capture",
+     "borrow": "Put the office map in one tile of the figures grid, so the map and the six figures share one block."
+    },
+    {
+     "n": 6,
+     "site": "Altitude",
+     "mobbin_url": "https://mobbin.com/sites/sections/5978c7c4-7d0d-4bab-a275-7314cfd15f5c",
+     "file": "06-altitude.jpg",
+     "what": "Three columns under a full-width rule: a section name on the left, three large figures in the middle each on its own row with a small label beside it and a rule under it, and body text on the right.",
+     "type": "Section name about 29px. Figures about 65px, regular weight. Labels about 13px, set beside the foot of each figure. Body text about 16px.",
+     "spacing": "Rows about 150px apart. Figures column about 600px wide, body column about 300px, with about 60px between columns.",
+     "decoration": "None. Black type on white with thin dark rules. No colour, icons or images.",
+     "motion": "still capture",
+     "borrow": "Large navy figures in rows with a thin rule under each and the label set small beside the figure."
+    }
+   ],
+   "note": {
+    "layout": "Zipline and Cloudflare keep the map and the figures in one block, with figures or an office list beside or under the map. Sana, Aave and Robot.com hold their figures in a fixed grid, so each one gets the same box.",
+    "type": "Large figures run about 37 to 65px, with Zipline's stacked figures at about 43px and Robot.com's at about 55px. Labels stay small at about 13 to 16px, and headlines sit between about 39 and 72px.",
+    "spacing": "Tiles sit either close (7 to 24px gaps) or touch with hairline rules between them, and cells are tall: Sana leaves about 270px between figure and label. There is about 95 to 140px between the headline and the figures.",
+    "decoration": "Colour sits in one place: on the map pins and labels (Zipline red, Cloudflare orange) or as the whole field (Sana blue). The figures stay black or white in all six, and none scatter shapes around them.",
+    "motion": "All six captures are still. None shows figures counting up, a turning globe or hover states.",
+    "borrow": [
+     "Map and figures in one block, with the three offices as orange pins and city labels.",
+     "Six figures in a 3 by 2 grid with hairline rules or even 24px gaps: figures at 48px in navy, RM 15bn+ alone at 96px, labels at 14px.",
+     "Orange only on the pins and the map dots, or as one flat field, never on the figures.",
+     "Tall empty space inside each cell in place of extra ornaments."
+    ]
+   }
+  },
+  {
+   "key": "awards",
+   "name": "Awards",
+   "question": "Who else says you are good?",
+   "today": "A peach panel with a big 6 in laurels, an award list and a photo that follows the pointer. The big arcs in the corner sit under the copy column.",
+   "stripe": {
+    "frame": "sd-v08",
+    "note": "Customer stories as a row of tall image cards, each with a logo, a short line and a link; arrow buttons move the row."
+   },
+   "jeton": {
+    "frame": "jd-v10",
+    "note": "Testimonials as short cards over one large photo, each with a name and a coloured initial. No awards list."
+   },
+   "refs": [
+    {
+     "n": 1,
+     "site": "Büro",
+     "mobbin_url": "https://mobbin.com/sites/sections/70c3a42f-4d7d-4142-b657-5d512360f7f5",
+     "file": "01-buro.jpg",
+     "what": "A white table of awards with a giant count at the top left, two narrow columns of intro text at the top right, then rows of year, contest, distinction and project in four columns.",
+     "type": "The count is a light numeral with figures about 200px tall (font about 280px). Contest names are regular weight at about 28px, distinction and project about 22px, grey column labels about 13px, intro text about 14px.",
+     "spacing": "Rows are about 53px apart with a thin black rule between them. About 110px of white sits between the count and the table. Side margins are only about 17px, so the table runs nearly edge to edge. The year column takes about a quarter of the width and shows each year once, at the top of its group.",
+     "decoration": "No colour at all, only black type and black rules on white. The one ornament is a small drawn hand icon sitting on the top edge of the count.",
+     "motion": "still capture",
+     "borrow": "Masryef takes the table with the year shown once per group, award name and programme in fixed columns on thin rules, and one large figure for the total."
+    },
+    {
+     "n": 2,
+     "site": "Mews",
+     "mobbin_url": "https://mobbin.com/sites/sections/f7142163-10b9-4240-965f-838853100c8b",
+     "file": "02-mews.jpg",
+     "what": "Five award columns in one row on white, each with the badge image on top, the award name in bold under it, and a row of year chips for every year that award was won.",
+     "type": "Award names are bold at about 16px, centred, on two lines. Year chips use about 12px text.",
+     "spacing": "Columns are about 225px wide with about 22px between them. Thin grey rules run along the top and bottom of each column, about 235px apart. Badges are about 95px tall, with about 20px from badge to name and about 20px from name to chips.",
+     "decoration": "Colour comes only from the badge images. Year chips are pale grey pills about 55 by 23px. No background shapes.",
+     "motion": "still capture",
+     "borrow": "Masryef takes the year chips under one award name, so a back-to-back win shows as one item with two or three years instead of repeated rows."
+    },
+    {
+     "n": 3,
+     "site": "MindMarket",
+     "mobbin_url": "https://mobbin.com/sites/sections/97ddd86e-d36f-426a-81b3-d1d138dc8bdc",
+     "file": "03-mindmarket.jpg",
+     "what": "A two-column list of sector names on a cream background, each row ending in a small arrow, with one row in its hover state: the row turns white and a tilted photo appears over its right end.",
+     "type": "Row labels are regular weight at about 28px. The paragraph below is about 18px with a 24px line height.",
+     "spacing": "Rows are about 75px apart with a thin dark rule under each. Each column is about 575px wide with about 70px between them. About 160px of empty space separates the list from the photo and paragraph below.",
+     "decoration": "The hovered row gets a white rounded fill and a grey round arrow button. The photo, about 130 by 160px with rounded corners, is tilted a few degrees and overlaps the row. A second rounded photo sits at the bottom left.",
+     "motion": "The capture shows a hover state: the row fills white and a tilted photo appears near the arrow. How the photo moves in is not visible.",
+     "borrow": "Masryef takes the hover state: a plain text row that fills on hover and shows a tilted photo of that award, so photos stay hidden until someone points at a row."
+    },
+    {
+     "n": 4,
+     "site": "Hims",
+     "mobbin_url": "https://mobbin.com/sites/sections/c30e9ea3-98bc-4f93-9620-0171ac97cbc5",
+     "file": "04-hims.jpg",
+     "what": "A heading on the left with two lines of intro on the right, then three grey cards, each with a small year chip, a two or three line award title, and a pale lilac panel holding the award logo.",
+     "type": "The heading is a medium weight at about 48px. Card titles are about 22px with a 27px line height. Intro text is about 18px in grey. Year chips use about 11px white text on purple.",
+     "spacing": "Cards are about 405px wide with about 16px between them and about 15px inner padding. The logo panel is about 210px tall. About 48px sits between the heading block and the cards.",
+     "decoration": "Colour sits in two places only: the purple year chip at the top left of each card and the lilac gradient behind each logo. The heading area has no decoration.",
+     "motion": "still capture",
+     "borrow": "Masryef takes the card order of year chip, title, then a framed image panel, with the accent colour kept to the chip and the panel behind the award photo."
+    },
+    {
+     "n": 5,
+     "site": "Revolut",
+     "mobbin_url": "https://mobbin.com/sites/sections/fe2855ba-d425-4440-aae5-2309ce937cf5",
+     "file": "05-revolut.jpg",
+     "what": "A centred heading and short intro over a three by two grid of cards, one per year, where the top of each card is a solid colour block with the year set very large.",
+     "type": "The heading is extra bold capitals at about 50px. Year numerals in the blocks are extra bold at about 76px. Card labels are about 22px and bullet text about 15px in grey. Intro text is about 17px with a 23px line height.",
+     "spacing": "Cards are about 297px wide with about 30px between them in both directions. Colour blocks are about 228px tall, a little under half the card. About 80px sits between the intro and the grid.",
+     "decoration": "Each block uses a different shade from one blue family, plus one lime. The numeral is a lighter or darker tint of its own block. The lower half of every card is plain light grey. No shapes or photos.",
+     "motion": "still capture",
+     "borrow": "Masryef takes the year as a large numeral on a solid colour block, using orange tints for 2024, 2025 and 2026 so the three years read at a glance."
+    },
+    {
+     "n": 6,
+     "site": "Ragged Edge",
+     "mobbin_url": "https://mobbin.com/sites/sections/145b0e1c-3e0d-4565-b3d8-e82646927497",
+     "file": "06-raggededge.jpg",
+     "what": "A large two-line heading across the top, then a single list of awards in the right half, each entry with the award name in bold, the projects in a serif line under it, and the year at the far right.",
+     "type": "The heading is a wide bold sans at about 72px with an 85px line height. Award names are a wide semibold at about 19px. Project lines are a serif at about 19px, and years are about 19px.",
+     "spacing": "About 340px of empty space sits between the heading and the list. Thin rules split the entries, with about 17px from rule to name and about 56px below each entry's last line. The list starts at the page centre and is about 690px wide.",
+     "decoration": "The whole section is one flat olive field with dark type. No images, icons or shapes.",
+     "motion": "still capture",
+     "borrow": "Masryef takes the entry format of award name, programme line under it and year at the right edge, with the list held to the right half and open space on the left."
+    }
+   ],
+   "note": {
+    "layout": "Each award gets one row or one card, with the year in a fixed spot: its own column (Büro, Ragged Edge) or a chip (Mews, Hims). Photos sit in a frame of their own or appear on hover (MindMarket), never behind the award names.",
+    "type": "Award names run about 16 to 28px, and headings about 48px (Hims) to 72px (Ragged Edge). When the year or count is the main element it goes very large: about 76px in Revolut's colour blocks and figures about 200px tall at Büro.",
+    "spacing": "Rows sit about 53 to 75px apart on thin rules. Cards keep 16 to 30px gaps, and every section leaves at least 45px, often 80 to 110px, between its heading and the awards.",
+    "decoration": "Colour sits in one place per section: a chip, a year block, a logo panel, a hover fill, or one flat background (Ragged Edge). None of them scatters shapes between rows or puts a gradient behind the award names.",
+    "motion": "Only MindMarket shows motion, a hover state where the row turns white and a tilted photo appears; the other five captures are still.",
+    "borrow": [
+     "One row per award on thin rules, with the year in a fixed column or chip.",
+     "Back-to-back wins merged into one item with two or three year chips.",
+     "Award photos hidden until hover, then one tilted photo beside the row.",
+     "Orange in one place only, such as the year block or the year chip."
+    ]
+   }
+  },
+  {
+   "key": "faq",
+   "name": "FAQ",
+   "question": "I still have a question.",
+   "today": "Topic chips, a chat-style answer, question pills in loose rows, and an orange Ask a Shariah advisor card. The pills read as scattered.",
+   "stripe": {
+    "frame": "sd-v07",
+    "crop": [
+     0,
+     0,
+     1440,
+     330
+    ],
+    "note": "No FAQ on the home page. Its nearest pattern is the row list: one line per item on thin rules, with a small + button at the right to open it."
+   },
+   "jeton": {
+    "frame": null,
+    "note": "Questions go to a chat button that floats in the bottom right corner of every screen."
+   },
+   "refs": [
+    {
+     "n": 1,
+     "site": "Superpower",
+     "mobbin_url": "https://mobbin.com/sites/sections/c0a3a641-da17-4002-8d69-20ffd0f9a374",
+     "file": "01-superpower.jpg",
+     "what": "A centred heading with a row of pill tabs under it, one per topic, then the chosen topic's name and question count on the left and its accordion on the right, with the first question open.",
+     "type": "The heading is regular weight at about 54px. Tabs use about 14px text. The topic name is about 30px with a small orange count beside it. Questions are about 18px and answers about 15px in grey.",
+     "spacing": "About 128px from heading to tabs and about 150px from the tab row to the questions. Tabs are pills about 45px tall with about 13px between them. Question rows are about 69px apart on thin grey rules. The question column is about 850px wide, and the topic name sits about 144px from the left edge.",
+     "decoration": "Orange appears only in the question count next to the topic name and the minus icon of the open question. A thin rule runs full width under the tab row. Everything else is black and grey on white.",
+     "motion": "still capture",
+     "borrow": "Masryef takes the pill tabs for its five topics, with the topic name and count on the left, the questions on the right, and orange kept to the count and the open icon."
+    },
+    {
+     "n": 2,
+     "site": "Altitude",
+     "mobbin_url": "https://mobbin.com/sites/sections/17e2dea2-6d10-44f8-b7fd-f11dc717ffd4",
+     "file": "02-altitude.jpg",
+     "what": "A two-column FAQ on white: the heading, a two-line 'Still got questions?' note and an outline 'Get in touch' button on the left, and an accordion of five questions on the right with the first one open.",
+     "type": "The heading is regular weight at about 28px over two lines. Questions, answers and the note on the left are all about 15px.",
+     "spacing": "Question rows are about 66px apart on thin dark rules. The left column starts about 95px from the edge, and the question column runs from about 630px to 1345px. About 35px sits between the heading and the note, and about 35px between the note and the 30px-tall button.",
+     "decoration": "None. Black type, thin rules, a plus or minus icon at the right end of each row, and a small outline pill button.",
+     "motion": "still capture",
+     "borrow": "Masryef takes the split: a short heading and one contact line with a button on the left, and only the questions on the right."
+    },
+    {
+     "n": 3,
+     "site": "Fiasco",
+     "mobbin_url": "https://mobbin.com/sites/sections/2de9e891-6d2b-4142-a089-d499cfd54521",
+     "file": "03-fiasco.jpg",
+     "what": "A light two-line heading on the left and an accordion on the right; the open answer ends with a small round photo, a first name and an email link for the person to contact.",
+     "type": "The heading is a light sans at about 42px with a 49px line height. Questions are a serif at about 20px. The answer is a sans at about 18px with a 27px line height.",
+     "spacing": "Question rows are about 60px apart on thin grey rules. The question column starts about 735px from the left edge, just past the centre, and is about 670px wide. About 60px sits between the answer text and the contact line.",
+     "decoration": "Off-white background with no accent colour. The only image is the round contact photo, about 43px, inside the open answer.",
+     "motion": "still capture",
+     "borrow": "Masryef takes the named contact inside an answer: a small photo, name and email of a Shariah advisor right under the text that raises the question."
+    },
+    {
+     "n": 4,
+     "site": "Lemon Squeezy",
+     "mobbin_url": "https://mobbin.com/sites/sections/754ee4d4-3a41-4292-a2f6-c4d834d20e4b",
+     "file": "04-lemonsqueezy.jpg",
+     "what": "A small coloured eyebrow and a three-line heading on the left, a grey intro paragraph on the right, then a full-width list of numbered questions below.",
+     "type": "The eyebrow is spaced-out capitals at about 13px in purple. The heading is regular weight at about 52px with a 64px line height. The intro is about 17px grey with a 31px line height. Questions are about 24px, each with a small purple number of about 13px before it.",
+     "spacing": "About 200px sits between the heading block and the first question. Question rows are about 105px apart on thin rules. The content is about 1150px wide with side margins of about 144px.",
+     "decoration": "A pale pink tint fills the whole section. Purple appears only in the eyebrow, the question numbers and the plus icons. No shapes or images.",
+     "motion": "still capture",
+     "borrow": "Masryef takes the tall question rows with small numbers in the accent colour, and a short intro set beside the heading instead of under it."
+    },
+    {
+     "n": 5,
+     "site": "Sketch",
+     "mobbin_url": "https://mobbin.com/sites/sections/bbca5e2f-31ab-4cd5-ad88-977dd43bef77",
+     "file": "05-sketch.jpg",
+     "what": "A three by two grid of grey cards, one per topic, each with a bold topic name, an arrow and three linked questions; the sixth slot is a dark contact card with a 'Contact us' button.",
+     "type": "Topic names are bold at about 18px. Questions are about 15px. The contact card heading is bold white at about 18px with a grey line of the same size under it.",
+     "spacing": "Cards are about 367px wide with about 22px gaps and about 27px inner padding. A thin rule splits each topic name from its questions. One-line questions sit about 46px apart.",
+     "decoration": "Topic cards are light grey with corners of about 14px. The contact card is near black, with a glossy green and orange speech-bubble shape cut off by its top right corner and a full-width white button at its foot.",
+     "motion": "still capture",
+     "borrow": "Masryef takes the contact card as one tile inside the topic grid, with a single orange shape cropped by its corner and a full-width button at the bottom."
+    },
+    {
+     "n": 6,
+     "site": "Kajabi",
+     "mobbin_url": "https://mobbin.com/sites/sections/93c2b4c3-51d7-485a-ad79-2909c292f801",
+     "file": "06-kajabi.jpg",
+     "what": "The end of a ruled FAQ list, followed by a wide light grey card with three overlapping round photos, the line 'Still have questions?', an email line and a dark 'Get in Touch' button, all centred.",
+     "type": "The card heading is bold at about 23px. The email line is about 14px. The questions above are about 16px.",
+     "spacing": "The card is about 1140px wide and about 350px tall, with about 80px between the last question and the card. Inside, photos, heading, text and button are stacked with about 27 to 32px between each.",
+     "decoration": "Light grey fill with corners of about 17px. Three round photos overlap, the middle one about 57px and larger than the two beside it. The button is a dark pill.",
+     "motion": "still capture",
+     "borrow": "Masryef takes the overlapping advisor photos above a short question and one button, in place of the chat-style box."
+    }
+   ],
+   "note": {
+    "layout": "Most put the heading or topic name in a left column and the questions on the right (Superpower, Altitude, Fiasco), and split topics into tabs or cards (Superpower, Sketch). The contact offer sits in the left column, in its own card after the list, or as one tile of the grid.",
+    "type": "Headings run about 42 to 54px in a regular or light weight, and Altitude goes down to 28px. Questions are about 15 to 24px, answers about 15 to 18px in grey.",
+    "spacing": "Question rows sit about 60 to 105px apart on thin rules. Where the heading sits above the list, about 130 to 200px separates them.",
+    "decoration": "Accent colour stays small: a count, a number, an open icon, an eyebrow. The one larger shape is cropped inside the contact card (Sketch), and apart from one even tint across the whole section (Lemon Squeezy), nothing coloured sits behind the questions.",
+    "motion": "All six captures are still; the only state shown is an open question with its minus or close icon.",
+    "borrow": [
+     "Pill tabs for the five topics, with the topic name and count on the left and its questions on the right.",
+     "Plain rows on thin rules, questions at 20px, and orange only on the open icon and small numbers.",
+     "An 'Ask a Shariah advisor' card with one button in place of the chat styling (advisor photos only if Masryef can supply them).",
+     "One orange shape cut from the logo arc, cropped by that card's corner and used nowhere else in the section."
+    ]
+   }
+  },
+  {
+   "key": "contact",
+   "name": "Contact",
+   "question": "How do I start?",
+   "today": "An orange gradient wash with a horizon globe, a white form card, office clocks and chips. The wash sits behind every line of text.",
+   "stripe": {
+    "frame": "sd-v16",
+    "crop": [
+     0,
+     300,
+     1440,
+     700
+    ],
+    "note": "Ready to get started? as a short block: 32px heading, one line, two buttons, and two small columns (pricing, start building) with icons and links."
+   },
+   "jeton": {
+    "frame": "jd-v06",
+    "note": "The closing call to action fills one colour field: a 72px line, one sentence and one white button."
+   },
+   "refs": [
+    {
+     "n": 1,
+     "site": "Jasper",
+     "mobbin_url": "https://mobbin.com/sites/sections/dc8de370-bc88-4d86-9db3-93ba09af0b30",
+     "file": "01-jasper.jpg",
+     "what": "Two columns: a big navy serif headline with a short bullet list on the left, and the form in a pale peach box on the right.",
+     "type": "Headline about 76px serif, regular weight, very tight line spacing, four lines. Lead-in and bullets about 16px. Field labels and field text about 15px.",
+     "spacing": "Left edge about 73px. About 130px between the headline column and the form box. The box is about 630px wide with about 54px of padding inside. Fields about 45px tall, about 24px between field groups. About 56px from the headline down to the bullets.",
+     "decoration": "Colour sits only in the form box, as one flat pale peach fill. The headline sits on plain white with nothing behind it. Orange shows once more, in the small \"Start Free Trial\" link at the foot of the box.",
+     "motion": "still capture",
+     "borrow": "A flat pale orange box behind the form, with navy type and white fields, and plain white behind the headline."
+    },
+    {
+     "n": 2,
+     "site": "Robot.com",
+     "mobbin_url": "https://mobbin.com/sites/sections/d72d39a9-65f4-47a1-bd64-faf51e27af8b",
+     "file": "02-robot.com.jpg",
+     "what": "A headline and four short points on the left, centred against a rounded grey form card on the right that asks \"What's your primary goal?\" with two pill buttons.",
+     "type": "Headline about 48px, medium weight, two lines. Points about 15px. Card title \"Request a demo\" about 26px, helper line about 14px in grey.",
+     "spacing": "Card about 635px wide with about 30px rounded corners and about 32px of padding inside. Pill-shaped fields about 45px tall with about 15px between them. Goal pills about 38px tall. Points about 38px apart.",
+     "decoration": "No colour fields. The goal pills are white with a dark outline. The only colour is the pale yellow full-width send button.",
+     "motion": "still capture",
+     "borrow": "Put the \"what are you working on?\" chips inside the form as outlined pills, just above the send button."
+    },
+    {
+     "n": 3,
+     "site": "Vercel",
+     "mobbin_url": "https://mobbin.com/sites/sections/03eb69bc-6e85-4c07-91d1-38e44fe1e104",
+     "file": "03-vercel.jpg",
+     "what": "A box drawn in thin grey lines and split into two equal halves: headline, proof numbers and a quote in pale grey cells on the left, a labelled form on white on the right.",
+     "type": "Headline about 32px, semibold. Body about 15px. Proof lines about 20px with the number in bold. Field labels about 14px semibold, above each field.",
+     "spacing": "Box about 1030px wide, each half about 514px. About 46px of padding inside each half. Fields about 39px tall, about 40px from one field to the next label. A band of empty grid cells about 86px tall above and below the box.",
+     "decoration": "Decoration is only thin grey lines: empty grid cells above and below, small plus marks at two corners, and lines that cut the left half into cells. The only colour is the blue full-width button.",
+     "motion": "still capture",
+     "borrow": "Use thin navy lines to split the left half into cells, one per office, in place of gradients or loose shapes."
+    },
+    {
+     "n": 4,
+     "site": "Jeton",
+     "mobbin_url": "https://mobbin.com/sites/sections/a88761d5-7a05-4341-af7e-a0e428183a20",
+     "file": "04-jeton.jpg",
+     "what": "A white contact panel sits on the right over the darkened home page, with a title, four tinted fields, and a full-width orange-red Send button at the bottom.",
+     "type": "Title \"Contact Form\" about 36px, semibold, in a dark maroon. Placeholder text about 15px in a muted rose grey.",
+     "spacing": "Panel about 700px wide with about 28px of padding inside. Fields about 45px tall, about 10px apart, with about 12px rounded corners. Send button about 45px tall.",
+     "decoration": "Fields have no border, only a very pale pink fill. The close button is a pale pink square with an orange-red cross. A dark red tint covers the page behind the panel.",
+     "motion": "The panel over a darkened page suggests it slides or fades in; still capture.",
+     "borrow": "Borderless fields with a very light orange tint, and a full-width orange send button."
+    },
+    {
+     "n": 5,
+     "site": "Instrument",
+     "mobbin_url": "https://mobbin.com/sites/sections/ed75584c-e262-4a42-8477-056273e59bb9",
+     "file": "05-instrument.jpg",
+     "what": "A full orange-yellow section: a huge centred \"Contact Us\", a row of three dark pill buttons for the kind of enquiry, a wide photo, then two offices with their local time.",
+     "type": "Headline about 180px in a narrow display face, regular weight. Pill text about 22px, uppercase. City names about 24px with the local time beside them at the same size in a lighter brown. Addresses about 15px.",
+     "spacing": "Side margins about 48px. About 133px above the headline and about 174px from the headline to the pill row. Pills about 52px tall, about 13px apart. Photo about 1340px wide and 754px tall with about 17px rounded corners. About 62px from the photo to the office names.",
+     "decoration": "The whole section is one flat orange-yellow field, with dark pills and dark type on it. The photo has a small play button in its lower left corner.",
+     "motion": "The play button suggests the photo is a video, and the local times suggest a live clock. Otherwise still capture.",
+     "borrow": "Put the local time next to each city name, at the same size as the city, in a lighter colour."
+    },
+    {
+     "n": 6,
+     "site": "Pentagram",
+     "mobbin_url": "https://mobbin.com/sites/sections/1046fdf6-61e6-4987-be32-89316b8e2515",
+     "file": "06-pentagram.jpg",
+     "what": "A white page with a small \"Contact\" heading, two large photo blocks side by side, and under each photo the city, its local time, contact details and a short note about the building.",
+     "type": "Heading about 54px, regular weight. City about 32px with the local time under it in grey at the same size. Contact details and notes about 15px, with underlined email and \"Get directions\" links.",
+     "spacing": "Side margins about 23px. About 12px between the photos. Photos about 970px tall. About 27px from photo to city name. Each office's text splits into two columns.",
+     "decoration": "No colour of its own. All colour comes from the photos. Text sits below the photos, never on them.",
+     "motion": "The local time per office suggests a live clock; still capture.",
+     "borrow": "Give each office the same block: city, local time in grey at the same size, then phone, email and address in small type."
+    }
+   ],
+   "note": {
+    "layout": "The strongest ones use two columns of about equal width: the headline on the left and the form in its own box on the right. Offices sit in a row of their own, one equal block per city, with the city name large and the local time next to it.",
+    "type": "Headlines run from about 32px (Vercel) to about 76px (Jasper), with Instrument's 180px as the loud outlier. Body text, labels and fields sit at 14px to 16px, and city names at about 24px to 32px.",
+    "spacing": "The form box is about 630px to 700px wide with about 28px to 54px of padding inside. Fields are about 39px to 45px tall with 10px to 24px between them, and Jasper leaves about 130px between headline and form.",
+    "decoration": "Colour sits in one flat field: behind the form (Jasper's peach box, Jeton's tinted fields) or across the whole section (Instrument). None of them put gradients, shapes or tints behind the headline or over the fields.",
+    "motion": "All captures are still. Jeton's panel over a darkened page suggests it slides in, and the local times at Instrument and Pentagram suggest a live clock.",
+    "borrow": [
+     "One flat sand box behind the form, white fields, and a full-width send button.",
+     "The \"what are you working on?\" chips as outlined pills inside the form, above the send button.",
+     "Three equal office blocks: city at 24px, local time beside it in a lighter colour, then the phone number in small type.",
+     "Plain white behind the headline, with nothing else around it."
+    ]
+   }
+  },
+  {
+   "key": "footer",
+   "name": "Footer",
+   "question": "Where are the details?",
+   "today": "A closing line beside a half sun of rings, then link columns and the offices. The dotted maps at the top corners float.",
+   "stripe": {
+    "frame": "sd-v17",
+    "note": "Many link columns at 14px on a very pale grey, with small column headings. Quiet and dense."
+   },
+   "jeton": {
+    "frame": "jd-v14",
+    "note": "The wordmark set huge across the full width, with the link columns and legal text above it, all in the brand orange."
+   },
+   "refs": [
+    {
+     "n": 1,
+     "site": "Notion",
+     "mobbin_url": "https://mobbin.com/sites/sections/8abed1a3-73c3-46af-a057-9e45bf8840bf",
+     "file": "01-notion.jpg",
+     "what": "A short centred closing block (\"Let's talk\", one line, one button), a thin rule, the logo on the left with five link columns, and a bottom row with a language menu, cookie settings, copyright and social icons.",
+     "type": "Headline about 44px, bold. Subline about 18px in grey. Column headings about 16px semibold, links about 15px in grey.",
+     "spacing": "About 60px above the headline and about 120px from the button down to the rule. About 72px from the rule to the columns. Columns about 214px apart, links about 26px apart. About 48px from the bottom rule to the bottom row. Content about 1260px wide.",
+     "decoration": "No decoration. The only colour is the coral \"Contact sales\" button. Thin grey rules separate the closing block, the columns and the bottom row.",
+     "motion": "still capture",
+     "borrow": "The closing block kept to one headline, one line and one button, and a language menu with a globe icon at the start of the bottom row."
+    },
+    {
+     "n": 2,
+     "site": "folk",
+     "mobbin_url": "https://mobbin.com/sites/sections/6cdb722a-cc4b-4bb1-b145-fda8d84b88f1",
+     "file": "02-folk.jpg",
+     "what": "A centred two-line closing line with a black pill button, then two overlapping half circles in pale peach and yellow with a small black dot, then a heavy black rule and a white footer with logo and five link columns.",
+     "type": "Closing line about 38px, medium weight. Column headings about 15px in grey, links about 15px in black.",
+     "spacing": "About 50px from the button down to the half circles, which are about 330px wide and 110px tall. About 120px of white under them before the rule. About 50px from the rule to the columns, links about 30px apart.",
+     "decoration": "The half circles sit centred under the button, between the call to action and the footer, and never behind text. Where they overlap the colours mix into a darker orange.",
+     "motion": "still capture",
+     "borrow": "A small group of half circles cut from the orange arc, centred under the \"Let's talk\" button, as the only shape in the closing block."
+    },
+    {
+     "n": 3,
+     "site": "Mother Design",
+     "mobbin_url": "https://mobbin.com/sites/sections/23a43fc2-e616-4b49-945c-4a0dd97df268",
+     "file": "03-motherdesign.jpg",
+     "what": "The company name set as a huge wordmark across the full width, then a thin black rule, with offices and their local time in columns on the left and an email signup on the right, behind a vertical rule.",
+     "type": "Wordmark about 220px, regular weight, edge to edge. City names about 13px bold, with a small weather icon and the local time in a monospaced face. Addresses about 14px, emails in grey.",
+     "spacing": "About 220px of white above the wordmark and about 68px under it to the rule. Text inset about 19px from the page edge. Office columns about 296px apart. An empty band of about 330px between the addresses and the bottom row.",
+     "decoration": "No colour. The wordmark is the decoration. Two thin black lines, one across and one down, split the footer into two areas.",
+     "motion": "The weather icons and local times suggest live data; still capture.",
+     "borrow": "Set \"Masryef\" very large across the full width, with the three offices and their local time in columns right under it."
+    },
+    {
+     "n": 4,
+     "site": "United Carriers",
+     "mobbin_url": "https://mobbin.com/sites/sections/59327bcc-6028-4dbc-9beb-3ba7cc935191",
+     "file": "04-unitedcarriers.jpg",
+     "what": "A white footer in bands split by thin rules: tagline, link columns and a payments note, a line of industry names, a block with head office, email, hotline, hours and a dotted world map, a legal row, then a dotted wordmark.",
+     "type": "Small labels about 10px, uppercase, monospaced. Links and values about 15px. The industry line about 28px in light grey. Legal links about 9px, uppercase, monospaced.",
+     "spacing": "Side margins about 33px. About 57px from each rule to the labels under it. Links about 26px apart. Dotted wordmark about 105px tall and close to the full width.",
+     "decoration": "The world map is grey dots with a few blue dots marking places, to the right of the address block. A small black and white photo sits on the left. The wordmark at the bottom is drawn in light grey dots.",
+     "motion": "The industry line is cut off and fades at both edges, with \"Industries\" and \"Services\" tabs above it, which suggests a moving ticker.",
+     "borrow": "Small uppercase labels (\"Head office\", \"Hotline\", \"Office hours\") over each company detail, with a dotted map marking the three offices."
+    },
+    {
+     "n": 5,
+     "site": "Visitors",
+     "mobbin_url": "https://mobbin.com/sites/sections/17c6b36b-7e35-4efa-8000-9c5fdf472dc3",
+     "file": "05-visitors.jpg",
+     "what": "A short footer, with a grey blurb, status and copyright on the left and three link columns on the right, above two large lavender arcs cut flat by the bottom of the page.",
+     "type": "All text about 14px. Column headings in black, links and blurb in grey.",
+     "spacing": "Text starts about 250px from the left edge. Columns about 172px apart, links about 23px apart. About 95px from the last link to the top of the arcs. Outer arc about 857px wide and 364px tall, with a band about 200px thick.",
+     "decoration": "Two nested arcs in two tints of one colour, centred under all the text and cut by the page edge. Nothing overlaps the links. A thin gradient line runs along the very bottom.",
+     "motion": "still capture",
+     "borrow": "End the page with the logo's orange arc, large and centred, in two tints of orange, cut off by the bottom edge and clear of all text."
+    },
+    {
+     "n": 6,
+     "site": "TravelPerk",
+     "mobbin_url": "https://mobbin.com/sites/sections/338aab87-bc64-496c-9ab5-a716e5da4f2f",
+     "file": "06-travelperk.jpg",
+     "what": "The whole footer is one bright lime field: eight link columns in two rows, a huge black wordmark with the logo mark, and one row of legal links.",
+     "type": "Column headings about 13px in a muted green, links about 16px in black. Wordmark letters about 170px tall. Legal links about 13px.",
+     "spacing": "Side margins about 100px. Columns about 314px apart, links about 28px apart, about 57px between the two rows of columns. About 47px from the wordmark to the legal row.",
+     "decoration": "One flat brand colour fills the footer edge to edge, with black type and the wordmark on it. No shapes, images or gradients.",
+     "motion": "still capture",
+     "borrow": "One flat orange field for the whole footer, with only navy type and the wordmark on it."
+    }
+   ],
+   "note": {
+    "layout": "The best ones stack three bands: a short closing block, a brand moment (wordmark, arcs or half circles), and the links and company details, split by thin rules. Offices, when shown, sit in equal columns (Mother Design) or in a labelled details block (United Carriers).",
+    "type": "Closing headlines are about 38px to 44px. Links and details sit at 13px to 16px, with small labels at about 10px. Wordmarks run very large, with letters about 170px to 220px tall across the full width.",
+    "spacing": "About 50px to 120px of white around the closing button, about 50px to 72px from each rule to the columns, and links about 23px to 30px apart. Side margins range from about 19px (Mother Design) to about 100px (TravelPerk).",
+    "decoration": "Decoration gets its own band: under the call to action (folk), at the very bottom (Visitors, United Carriers), or as the wordmark (Mother Design, TravelPerk). It never sits behind links, addresses or legal text.",
+    "motion": "All captures are still. Only United Carriers suggests motion, with a line of industry names cut off at both edges like a ticker.",
+    "borrow": [
+     "A short closing block: \"Your journey in Islamic finance begins here.\", one line and one \"Let's talk\" button.",
+     "One shape from the orange arc as the brand moment, in its own band and clear of text.",
+     "Three offices in equal columns with small labels, and the language switch at the start of the bottom row.",
+     "Thin hairlines between bands in place of tinted washes."
+    ]
+   }
+  }
+ ]
+}

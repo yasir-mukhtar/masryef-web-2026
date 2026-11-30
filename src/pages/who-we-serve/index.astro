@@ -1,0 +1,32 @@
+---
+/* Who we serve, on the polish rules (src/styles/polish.css, docs/09). The hub of the six sector
+   pages (docs/10, section 6.4), redesigned section by section in docs/14. Its job: let every kind
+   of buyer find their own business on the page within seconds, show that Masryef knows their
+   world, and send them to their sector page or to Let's talk. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/serve/Hero.astro';
+import Sectors from '../../components/serve/Sectors.astro';
+import Challenges from '../../components/serve/Challenges.astro';
+import Fit from '../../components/serve/Fit.astro';
+import Close from '../../components/serve/Close.astro';
+import SiteFooter from '../../components/polish/SiteFooter.astro';
+import '../../styles/polish.css';
+import '../../styles/serve.css';
+---
+
+<BaseLayout
+  title="Who we serve — Masryef"
+  description="Shariah advice for Islamic banks, fintechs, funds, digital assets, Ar-Rahnu and cooperatives, and corporates: find your sector, the problems we solve in it and the work we have done."
+  rules="polish"
+>
+  <Hero />
+  <Sectors />
+  <Challenges />
+  <Fit />
+  <Close />
+  <Fragment slot="footer"><SiteFooter path="/who-we-serve/" /></Fragment>
+</BaseLayout>
+
+<script>
+  import '../../scripts/polish/serve.js';
+</script>

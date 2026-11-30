@@ -1,18 +1,12 @@
-import { landDots } from './sunrise.js';
+/* Home page sections, skin B: the small interactions that make each one more than a picture.
+   Every part checks for its own markup, so the file is safe to load anywhere. Without JavaScript
+   the page still reads in full: the first panel, question and award are open, the numbers show
+   their final values and the contact form falls back to a mailto: action. */
 
-/* Home page sections (Figma pages 08.01 to 08.10): the small interactions that make each one
-   more than a picture. Every part checks for its own markup, so the file is safe to load anywhere.
-   Without JavaScript the page still reads in full: the first panel, question and award are open,
-   the numbers show their final values and the contact form falls back to a mailto: action. */
+import { productTypes } from '../data/products.js';
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
-
-// the hero globe (src/scripts/hero-globe.js) may start before or after this file
-function withHero(fn) {
-  if (window.masryefHero) fn(window.masryefHero);
-  else document.addEventListener('masryef:hero', e => fn(e.detail), { once: true });
-}
 
 /* A moment that plays once, the first time something comes into view. It is only armed (.is-pending,
    which may hold parts back) when the element starts below the fold, so nothing is ever hidden
@@ -27,88 +21,6 @@ function armOnce(el, play, { target = el, ...io } = {}) {
     play();
   }, io);
   obs.observe(target);
-}
-
-/* 01 · Credentials: the hero's globe carries on under the band, turning with it */
-function credentialsGlobe(hero) {
-  const canvas = document.querySelector('[data-cred-globe]');
-  const root = document.querySelector('[data-hero-globe]');
-  const sky = root && root.querySelector('[data-sky]');
-  if (!canvas || !sky) return;
-  const ctx = canvas.getContext('2d');
-  let dots = null, W = 0, H = 0, dpr = 1, visible = true, queued = 0;
-
-  const size = () => {
-    const r = canvas.getBoundingClientRect();
-    W = r.width; H = r.height;
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    canvas.width = Math.max(1, Math.round(W * dpr));
-    canvas.height = Math.max(1, Math.round(H * dpr));
-  };
-  const draw = () => {
-    queued = 0;
-    if (!W || !H) return;
-    const g = hero.geometry();
-    const a = canvas.getBoundingClientRect(), b = sky.getBoundingClientRect();
-    const cx = g.cx + b.left - a.left, cy = g.cy + b.top - a.top, R = g.r;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, W, H);
-    if (cy + R < 0) return;
-
-    // the night side of the planet, with a faint rim (the same paint as the Figma band)
-    const body = ctx.createRadialGradient(cx, cy, 0, cx, cy, R);
-    body.addColorStop(0, '#12234F');
-    body.addColorStop(0.86, '#0A1636');
-    body.addColorStop(1, '#0A1636');
-    ctx.beginPath();
-    ctx.arc(cx, cy, R, 0, Math.PI * 2);
-    ctx.fillStyle = body;
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(44, 74, 138, 0.55)';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-
-    if (dots) {
-      const sl0 = Math.sin(g.lon0), cl0 = Math.cos(g.lon0), st = Math.sin(g.tilt), ct = Math.cos(g.tilt);
-      const size = 1.4 * g.scale;
-      const near = new Path2D(), far = new Path2D();
-      for (let i = 0; i < dots.n; i++) {
-        const sinD = dots.so[i] * cl0 - dots.co[i] * sl0;
-        const cosD = dots.co[i] * cl0 + dots.so[i] * sl0;
-        const z1 = dots.cl[i] * cosD;
-        const z = dots.sl[i] * st + z1 * ct;
-        if (z <= 0.02) continue;
-        const y = cy - R * (dots.sl[i] * ct - z1 * st);
-        if (y < -4 || y > H + 4) continue;
-        const x = cx + R * dots.cl[i] * sinD;
-        if (x < -4 || x > W + 4) continue;
-        const w = size * 2 * (0.55 + 0.45 * z), h = Math.max(0.7, size * 2 * Math.max(0.35, z));
-        (z > 0.55 ? near : far).rect(x - w / 2, y - h / 2, w, h);
-      }
-      ctx.fillStyle = 'rgba(79, 111, 176, 0.5)';
-      ctx.fill(far);
-      ctx.fillStyle = 'rgba(111, 143, 208, 0.62)';
-      ctx.fill(near);
-    }
-
-    // fade into the band's navy towards the bottom
-    const fade = ctx.createLinearGradient(0, 0, 0, H);
-    fade.addColorStop(0, 'rgba(7, 17, 42, 0)');
-    fade.addColorStop(0.55, 'rgba(7, 17, 42, 0.35)');
-    fade.addColorStop(1, 'rgba(7, 17, 42, 0.85)');
-    ctx.fillStyle = fade;
-    ctx.fillRect(0, 0, W, H);
-  };
-  const queue = () => { if (visible && !queued) queued = requestAnimationFrame(draw); };
-
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; queue(); }).observe(canvas);
-  }
-  new ResizeObserver(() => { size(); queue(); }).observe(canvas);
-  hero.on('frame', queue);
-  landDots(root.dataset.mask, hero.scene.earth.spacing || 1.05).then(d => { dots = d; queue(); });
-  size();
-  queue();
 }
 
 /* 02 · Services: the small artboards keep their designed size and scale down in narrow tiles */
@@ -390,6 +302,14 @@ function contact() {
     setAbout('');
     field('message').focus();
   });
+  // a link with ?path= (the About page's three ways in) opens the form with its About line set;
+  // the Expertise page's close also sends ?product= on the advisory path (src/data/products.js);
+  // the Insights page asks for a talk with ?path=speaking (docs/16)
+  const PATHS = { advisory: 'Shariah advisory', 'fast-track': 'Fast-Track certification', academy: 'Masryef Academy', speaking: 'A talk at an event' };
+  const params = new URLSearchParams(location.search);
+  const p = params.get('path');
+  const product = productTypes.find(t => t.id === params.get('product') && t.phrase);
+  if (p && Object.hasOwn(PATHS, p)) setAbout(p === 'advisory' && product ? `${PATHS[p]} · ${product.label}` : PATHS[p]);
 
   // the time in each office, with a sunrise, sun, sunset or moon for the hour
   const offices = $$('[data-clock]', root).map(el => ({
@@ -456,7 +376,8 @@ function contact() {
   };
 }
 
-/* 10 · Footer: a greeting for the hour in Kuala Lumpur, and "Back to sunrise" */
+/* 10 · Footer: a greeting for the hour in Kuala Lumpur, and "Back to sunrise", which scrolls to the
+   top and lets the hero's sun rise again */
 function footer() {
   const greet = document.querySelector('[data-greeting]');
   if (greet) {
@@ -468,8 +389,7 @@ function footer() {
     if (!hero) return; // the link still goes to the top of the page
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
-    hero.renderAt(reduce ? hero.scene.stillHour || 6.15 : hero.scene.startHour ?? 5.4);
-    if (!reduce) hero.play();
+    if (hero.rise) setTimeout(hero.rise, reduce ? 0 : 450);
     const title = document.getElementById('hero-title');
     if (title) {
       title.setAttribute('tabindex', '-1');
@@ -486,4 +406,3 @@ countUp();
 awards();
 faq(contact());
 footer();
-withHero(credentialsGlobe);

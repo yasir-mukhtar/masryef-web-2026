@@ -1,0 +1,359 @@
+---
+/* Our story, "The record" (docs/12, section 2). The figures are the section: three full-width rows,
+   each a number at figure size with its noun beside it and a short note at the far end, split by
+   hairlines (Instrument, Customer.io). Under them, the growth: six named steps on one track, each
+   with a small tag for its year (Hims, fal), and above each step a stack of the places Masryef had
+   reached by then, each one named: the earliest at the foot, the places that step adds on top on
+   the sunrise, so the track rises from one city to six countries like a bar chart (V7, AngelList).
+   The step where Masryef became a registered Shariah adviser is marked in the logo's blue, the
+   page's colour for the Shariah side.
+   The moment (src/scripts/motion.js arms it): the stacks rise one step after another when the
+   track arrives; reduced motion shows them in place.
+
+   Sources: the figures are the Academy deck's ("200+ deals and projects", "100+ clients and
+   partners"); "more than ten countries" agrees with the deck (13) and today's site (10+), which
+   Masryef still has to reconcile (docs/10, section 9). Only the founding year can be dated (2018 in
+   the deck, 2019 in the company number), so the other steps keep a "year to confirm" tag. The
+   order of the steps and the places come from today's About page and the Academy deck. */
+const rows = [
+  { n: '200', plus: true, label: 'deals and projects', note: 'Many of them the first of their kind.' },
+  { n: '100', plus: true, label: 'clients and partners', note: 'Banks, fintechs and funds among them.' },
+  { n: '10', plus: true, label: 'countries with clients', note: 'Served by a team in six countries.' },
+];
+const steps = [
+  { when: '2018', name: 'Founded', text: 'In Kuala Lumpur, and incorporated as Masryef Advisory Sdn Bhd in 2019.', add: ['Kuala Lumpur'] },
+  { name: 'Registered', text: 'As a Shariah adviser with the Securities Commission Malaysia.', add: [], shariah: true },
+  { name: 'A first of its kind', text: 'The first product of its kind Masryef advised on. Many more followed.', add: [] },
+  { name: 'Dubai', text: 'A hub in Dubai, United Arab Emirates.', add: ['Dubai'] },
+  { name: 'Perth', text: 'A representative in Perth, Australia.', add: ['Perth'] },
+  { when: 'Today', name: 'Six countries', text: 'Representatives in Singapore, Indonesia and Uzbekistan, and Masryef Academy.', add: ['Singapore', 'Indonesia', 'Uzbekistan'] },
+];
+let so_far: string[] = [];
+const path = steps.map((s) => {
+  const before = so_far;
+  so_far = [...so_far, ...s.add];
+  return { ...s, before, count: so_far.length };
+});
+---
+
+<section class="asec story" id="story" aria-labelledby="story-title">
+  <div class="container">
+    <div class="story__head">
+      <h2 class="t-heading" id="story-title">Since 2018, from one office in Kuala Lumpur.</h2>
+      <p class="t-lede">
+        Masryef was founded by industry veterans with more than five decades of combined experience in Islamic banking
+        and investment. We give agile, business-driven advice that strengthens governance, drives innovation and creates
+        lasting value.
+      </p>
+    </div>
+
+    <dl class="rec">
+      {
+        rows.map((r) => (
+          <div class="rec__row">
+            <dt class="rec__label t-title-l">{r.label}</dt>
+            <dd class="rec__n">
+              {r.n}
+              {r.plus && <span class="rec__plus">+</span>}
+            </dd>
+            <dd class="rec__note">{r.note}</dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <ol class="path" aria-label="How Masryef grew" data-motion>
+      {
+        path.map((s, i) => (
+          <li class:list={['path__step', { 'path__step--now': s.when === 'Today', 'path__step--shariah': s.shariah }]} style={`--i: ${i}`}>
+            <div class="path__stack" aria-hidden="true">
+              {s.before.map((p) => (
+                <span class="path__place">{p}</span>
+              ))}
+              {s.add.map((p) => (
+                <span class="path__place path__place--new">{p}</span>
+              ))}
+              <span class="path__count">{s.count === 1 ? '1 country' : `${s.count} countries`}</span>
+            </div>
+            <span class="path__mark" aria-hidden="true" />
+            {s.when ? <span class="path__when">{s.when}</span> : <span class="path__when path__when--todo" aria-hidden="true" />}
+            <h3 class="path__name t-title">{s.name}</h3>
+            <p class="path__text">{s.text}</p>
+            <p class="sr-only">
+              {s.count === 1 ? 'Present in one country.' : `Present in ${s.count} countries.`}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="anote">The dates between 2018 and today are being added.</p>
+  </div>
+</section>
+
+<style>
+  .story__head {
+    max-width: 760px;
+  }
+  .story__head .t-lede {
+    max-width: 600px;
+    margin-top: var(--head-gap);
+  }
+
+  /* the record: three rows, the number at figure size with its noun beside it and a note at the
+     far end, on hairlines */
+  .rec {
+    margin: var(--head-to-content) 0 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .rec__row {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr) 360px;
+    grid-template-areas: 'n label note';
+    align-items: baseline;
+    column-gap: var(--sp-32);
+    padding: var(--sp-16) 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .rec__n {
+    grid-area: n;
+    margin: 0;
+    font-size: var(--fs-figure);
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+  }
+  .rec__plus {
+    color: var(--rust);
+  }
+  .rec__label {
+    grid-area: label;
+    margin: 0;
+    color: var(--ink);
+  }
+  .rec__note {
+    grid-area: note;
+    margin: 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+
+  /* the growth: six steps on one track; above each, the places reached by then, rising from the
+     track like bars, the new place filled */
+  .path {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    column-gap: var(--sp-24);
+    margin: var(--sp-64) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .path__step {
+    position: relative;
+    display: grid;
+    grid-template-rows: 184px auto auto auto 1fr;
+    align-content: start;
+  }
+  /* the stack builds up from the track: the earliest place at the foot, the newest on top */
+  .path__stack {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: var(--sp-4);
+    padding-bottom: var(--sp-16);
+  }
+  /* every block is the same width, so each stack is a clean bar: places reached earlier are quiet
+     (white, a hairline edge, mist words), the places this step adds are on the sunrise */
+  .path__place {
+    display: flex;
+    align-items: center;
+    width: min(100%, 120px);
+    height: 24px;
+    padding: 0 var(--sp-12);
+    border-radius: var(--r-pill);
+    border: 1px solid var(--hairline-strong);
+    background: var(--white);
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--mist);
+    white-space: nowrap;
+  }
+  .path__place--new {
+    border-color: transparent;
+    background: var(--sunrise);
+    color: var(--ink);
+  }
+  /* the track: one hairline through all six steps, with a small mark at each */
+  .path__mark {
+    position: relative;
+    height: 16px;
+    margin-bottom: var(--sp-16);
+  }
+  .path__mark::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: calc(-1 * var(--sp-24));
+    top: 7px;
+    height: 2px;
+    background: var(--hairline-strong);
+  }
+  .path__step:last-child .path__mark::before {
+    right: 0;
+  }
+  .path__mark::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+  .path__step--now .path__mark::after {
+    background: var(--tangerine);
+    box-shadow: none;
+  }
+  /* the Shariah milestone takes the logo's blue */
+  .path__step--shariah .path__mark::after {
+    background: var(--sky);
+    box-shadow: none;
+  }
+  .path__when {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .path__when--todo {
+    min-height: 20px;
+  }
+  .path__step--now .path__when {
+    color: var(--rust);
+  }
+  .path__name {
+    margin: var(--sp-4) 0 0;
+  }
+  .path__text {
+    margin: var(--sp-8) 0 0;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+  }
+
+  .path__count {
+    display: none;
+    align-self: center;
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+
+  /* the moment: when the track arrives from below the fold (motion.js arms it with .is-pending,
+     then plays it with .is-in), the stacks rise from the track one step after another. A track
+     already on screen, reduced motion and no script all show the final state. */
+  .path:global(.is-pending) .path__place {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .path:global(.is-in) .path__place {
+    transition:
+      opacity var(--t-enter) var(--ease-arrive),
+      transform var(--t-enter) var(--ease-arrive);
+    transition-delay: calc(var(--i) * 100ms);
+  }
+
+  @media (max-width: 1199px) {
+    .rec__row {
+      grid-template-columns: 224px minmax(0, 1fr);
+      grid-template-areas: 'n label' '. note';
+      row-gap: var(--sp-8);
+    }
+    .path {
+      column-gap: var(--sp-16);
+    }
+    .path__mark::before {
+      right: calc(-1 * var(--sp-16));
+    }
+  }
+  @media (max-width: 767px) {
+    .rec__row {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'n' 'label' 'note';
+      row-gap: var(--sp-4);
+      padding: var(--sp-16) 0;
+    }
+    .rec__label {
+      font-size: var(--fs-title);
+      line-height: 1.25;
+    }
+  }
+  /* below 1024px the steps run down one line; each step shows only the place it adds and a count */
+  @media (max-width: 1023px) {
+    .path {
+      grid-template-columns: 1fr;
+      row-gap: 0;
+      margin-top: var(--sp-64);
+    }
+    .path__step {
+      grid-template-columns: 16px minmax(0, 1fr);
+      grid-template-rows: auto;
+      column-gap: var(--sp-16);
+      padding-bottom: var(--sp-32);
+    }
+    .path__mark {
+      grid-column: 1;
+      grid-row: 1 / span 5;
+      height: auto;
+      margin: 0;
+    }
+    .path__mark::before {
+      left: 7px;
+      right: auto;
+      top: 4px;
+      bottom: calc(-1 * var(--sp-32));
+      width: 2px;
+      height: auto;
+    }
+    .path__step:last-child .path__mark::before {
+      display: none;
+    }
+    .path__mark::after {
+      top: 4px;
+    }
+    .path__step > :not(.path__mark) {
+      grid-column: 2;
+    }
+    .path__stack {
+      order: 5;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      padding: var(--sp-12) 0 0;
+    }
+    .path__stack:empty,
+    .path__step:not(:has(.path__place--new)) .path__stack {
+      display: none;
+    }
+    .path__place:not(.path__place--new) {
+      display: none;
+    }
+    .path__place--new {
+      width: auto;
+    }
+    .path__count {
+      display: block;
+    }
+    .path__when--todo {
+      display: none;
+    }
+  }
+</style>

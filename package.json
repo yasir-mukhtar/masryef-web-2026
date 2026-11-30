@@ -8,8 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro build && wrangler dev",
-    "deploy": "astro build && wrangler deploy"
+    "preview": "astro build && wrangler dev --env b",
+    "deploy": "astro build && wrangler deploy --env b"
   },
   "dependencies": {
     "astro": "7.3.8"

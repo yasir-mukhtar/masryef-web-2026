@@ -19,7 +19,7 @@
           "design/hifi-v2/page.src.html"
         ],
         "createdAt": "2026-10-15T13:42:17.900Z",
-        "reason": "Claude (designer): Inter is not the interface font here; it renders only the single Cyrillic word '\u0420\u0443\u0441\u0441\u043a\u0438\u0439' in the language switcher, because Mona Sans has no Cyrillic."
+        "reason": "Claude (designer): Inter is not the interface font here; it renders only the single Cyrillic word 'Русский' in the language switcher, because Mona Sans has no Cyrillic."
       },
       {
         "rule": "oversized-h1",
@@ -123,12 +123,12 @@
       {
         "rule": "overused-font",
         "value": "mona sans",
-        "createdAt": "2026-10-16T06:13:58.225Z",
-        "reason": "Claude (designer): Mona Sans stays the heading face of the locked hero and v2 ('Mona sans is only for headings', 15 Oct brief); body text is Funnel Sans. Whether to replace Mona Sans is still an open question for the client (docs/06, section 6).",
         "files": [
           "design/section-boards/kit.css",
           "design/section-boards/board.css"
-        ]
+        ],
+        "createdAt": "2026-10-16T06:13:58.225Z",
+        "reason": "Claude (designer): Mona Sans stays the heading face of the locked hero and v2 ('Mona sans is only for headings', 15 Oct brief); body text is Funnel Sans. Whether to replace Mona Sans is still an open question for the client (docs/06, section 6)."
       },
       {
         "rule": "low-contrast",
@@ -138,6 +138,63 @@
         ],
         "createdAt": "2026-10-16T06:15:08.829Z",
         "reason": "Measured on the render: panel labels sit above the bright horizon strip; worst real contrast 4.5:1 (midday panel), others 6.8 to 13.5:1. The detector compares text with each gradient's lightest stop, which no text overlaps."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "src/styles/global.css"
+        ],
+        "createdAt": "2026-10-17T01:22:10.000Z",
+        "reason": "Claude (designer), skin B: the brief asks for type close to Sequel Sans (Jeton's face, a paid font). Of 16 free faces measured against Sequel Sans Display, Inter Tight scored 0.55 glyph overlap at the same width; the next best was 0.29. It is the only one that answers the brief."
+      },
+      {
+        "rule": "bounce-easing",
+        "value": "*",
+        "files": [
+          "src/styles/tokens.css",
+          "src/components/HeroGlobe.astro",
+          "src/components/home/Awards.astro",
+          "src/components/home/Faq.astro"
+        ],
+        "createdAt": "2026-10-17T01:22:10.000Z",
+        "reason": "Claude (designer), skin B: the brief asks for a playful, animated page. The one overshoot curve (--ease-spring, 0.34 1.56 0.64 1) is used only for shapes popping in and small presses; reading content still arrives on ease-out, and reduced motion removes it."
+      },
+      {
+        "rule": "design-system-color",
+        "value": "#000",
+        "files": [
+          "src/components/HeroGlobe.astro",
+          "src/components/Ornament.astro",
+          "src/components/home/Impact.astro",
+          "src/components/home/Process.astro",
+          "src/components/home/Audience.astro",
+          "src/components/home/Contact.astro",
+          "src/components/home/Awards.astro",
+          "src/components/home/Services.astro",
+          "src/components/home/Why.astro",
+          "src/components/home/Faq.astro"
+        ],
+        "createdAt": "2026-10-17T01:41:28.000Z",
+        "reason": "Claude (designer), skin B: #000 here is mask paint (CSS mask-image stops say where a layer shows), never a colour anyone sees."
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/components/academy/Hero.astro"
+        ],
+        "createdAt": "2026-11-06T03:51:20.875Z",
+        "reason": "Claude, from the code: L244 is .who::after, the hero's selected-learner underline (a 3px sunrise line along the bottom edge of the chosen tab, full width), reviewed twice in docs/15 section 1; not a side border on a card"
+      },
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "src/components/insights/Library.astro"
+        ],
+        "createdAt": "2026-11-06T09:54:49.106Z",
+        "reason": "Claude (designer): the 3px tangerine rule runs the full width over the top of an open entry with no box, marking the reader's own shelf (asked for by the section critique); it is the site's coloured-rule pattern (Expertise and Who we serve set coloured rules over their columns), not a stripe on one side of a card. Documented in docs/16, section 2."
       }
     ]
   }

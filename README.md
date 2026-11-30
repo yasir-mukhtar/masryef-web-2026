@@ -1,5 +1,7 @@
 # Masryef.com home page redesign (2026)
 
+> **This branch is skin B, "Orbit"**: an alternative look for the same home page, for the client to compare with the main proposal at [masryef.luncur.in](https://masryef.luncur.in). Same sections, same words, same interactions; a light page where orange lives in soft moving fields and in shapes cut from the logo's arc, with type in Inter Tight (the free face closest to Sequel Sans). It is published as its own Cloudflare Worker, `masryef-web-2026-b`, at **b-masryef.luncur.in** (`npm run deploy` here runs `wrangler deploy --env b`), so it never replaces the main proposal. See [Skin B](#skin-b-orbit) below.
+
 A proposal for a new home page for [masryef.com](https://masryef.com/). The design work lives in Figma. This repository keeps the written research and the source of the high-fidelity page, so the work can be reviewed, changed and rebuilt.
 
 **Figma file:** https://www.figma.com/design/2kL8SAhMsU5vAjs8qwzu49/Masryef
@@ -8,7 +10,19 @@ A proposal for a new home page for [masryef.com](https://masryef.com/). The desi
 
 Full-page previews: [current site](design/previews/current-home-desktop.jpg) · [lo-fi wireframe](design/previews/lofi-home-desktop.jpg) · [hi-fi v1](design/previews/hifi-home-desktop.jpg) · [hi-fi v2](design/previews/hifi-v2-home-desktop.jpg) · [sections v3](design/previews/sections-v3-home-desktop.jpg)
 
-**Latest: the section benchmark.** Every section after the locked hero, benchmarked on Mobbin (60 references) and redesigned with a layout of its own, on Figma pages 08.00 to 08.10: [notes](docs/07-section-benchmark.md) · [full page preview](design/previews/sections-v3-home-desktop.jpg).
+**Latest: the Masryef Academy page**, at `/academy/`, revamped on the polish rules section by section, like the About, Expertise and Who we serve pages before it: a brief of what the page and each section must do, six Mobbin references per section, a design, and an independent review before the next section ([docs/15](docs/15-academy-revamp.md)). The hero asks "Who's learning?" and answers with the programme that fits, lighting the four programmes in four bands of time; the choice carries down to four programme tickets on the same terms; the Micro‑Credential's fintech syllabus is drawn joined to the firsts Masryef advised on; the trainers stand as a bill of names; the study week is one span of about six days on the page's orange field, "or we come to you"; an intern's own words; and a short brief that opens the home page's form with the answers filled in. Page: [`src/pages/academy/index.astro`](src/pages/academy/index.astro) · sections: [`src/components/academy/`](src/components/academy) · data: [`src/data/academy.ts`](src/data/academy.ts).
+
+**Before it, the Insights page**, at `/insights/`, revamped the same way, section by section: a brief of what the page and each section must do, six Mobbin references per section, a design, and an independent review before the next ([docs/16](docs/16-insights-revamp.md)). It opens like a front page: "Know what's changing before it reaches your product.", the lead article on a sunrise cover whose picture is the guide's own idea (capital, technology and governance overlapping on 2026), and the three other articles beside it, each led by the reader it is for ("If you lend to consumers in Malaysia"). Then a library in two shelves: tabs for the six kinds of client, one line in words ("3 articles written for fintechs"), the reader's own pieces under tangerine rules, and one dated index of everything else, the news included; the filter is CSS, so it works without JavaScript, and `?for=fintech` links straight to a kind's pieces. Then calendar pages, the next public date and three ways to have Masryef in the room; and a close where a sample of the email rises out of the second sunrise field and follows the library's choice. The four articles are today's masryef.com articles, at their old addresses (sent to masryef.com by `public/_redirects` until they move here); every piece lives in [`src/data/insights.ts`](src/data/insights.ts). Page: [`src/pages/insights/index.astro`](src/pages/insights/index.astro) · sections: [`src/components/insights/`](src/components/insights) · boards: Figma pages 13.00 to 13.04 (`tools/build_insights_boards.py`).
+
+**Before that, the Expertise page**, at `/expertise/`, revamped on the polish rules section by section: a brief of what the page and each section must do, six Mobbin references per section, a design, and an independent review before the next section ([docs/13](docs/13-expertise-revamp.md)). The logo's own arc spans "From concept to certificate."; the eleven firsts stack their rust "First" into one record you can filter by field; the four services stand under the two halves of "Business savvy, Shariah ready"; one path shows three ways in; Fast-Track is the same span in three hops; and the close lets the visitor finish "Let's talk about what you're building" with their own product, which the home page's form then carries. Page: [`src/pages/expertise/index.astro`](src/pages/expertise/index.astro) · sections: [`src/components/expertise/`](src/components/expertise) · direction: [`.impeccable/surfaces/src-pages-expertise-index-astro.md`](.impeccable/surfaces/src-pages-expertise-index-astro.md). The Who we serve page followed the same way ([docs/14](docs/14-who-we-serve-revamp.md)).
+
+**Before that: the About page**, at `/about/`, built on the polish rules from the plan's section 6.2. It opens on the name: Masryef's two Arabic root words, مصرف (masraf, bank) and مشرف (mushrif, principal), are one letter apart and line up with the two halves of "Business savvy, Shariah ready." Then the record since 2018, the four ways Masryef goes beyond the expected role, the leaders, a globe that turns to each of the six countries, the Shariah officers, registrations and awards, and the close. Light blue, the logo's wordmark blue, marks the Shariah side. Page: [`src/pages/about.astro`](src/pages/about.astro) · sections: [`src/components/about/`](src/components/about) · direction: [`.impeccable/surfaces/src-pages-about-astro.md`](.impeccable/surfaces/src-pages-about-astro.md).
+
+**Before that: the whole-site plan for v2.0.** Masryef's content brief studied, its gaps filled, and every page of the site structured on skin B: [`docs/10-site-ia-v2.md`](docs/10-site-ia-v2.md).
+
+**Before that: the skin B polish.** Skin B's structure and content stay; its looks, motion and interaction are being finished section by section. Every section was benchmarked again (6 Mobbin references each, plus the live Stripe and Jeton pages), one page of rules was fixed before anything was built, and the hero is the first section rebuilt on them. Rebuilt sections are shown at `/polish/` (kept out of search) until the client approves them; the home page does not change until then. [Benchmark notes](docs/08-polish-benchmark.md) · [the rules](docs/09-polish-rules.md) · rules in code: [`src/styles/polish.css`](src/styles/polish.css) · hero: [`src/components/polish/Hero.astro`](src/components/polish/Hero.astro), [`src/scripts/polish/hero.js`](src/scripts/polish/hero.js).
+
+**Before that: the section benchmark.** Every section after the locked hero, benchmarked on Mobbin (60 references) and redesigned with a layout of its own, on Figma pages 08.00 to 08.10: [notes](docs/07-section-benchmark.md) · [full page preview](design/previews/sections-v3-home-desktop.jpg).
 
 **Before that: B2, an iteration on the globe hero** (no sun disc, a brighter noon): [`design/hero-sunrise/alt-b2-globe.html`](design/hero-sunrise/alt-b2-globe.html) · [notes](docs/06-hero-sunrise.md#7-iteration-b2--globe).
 
@@ -18,7 +32,7 @@ Full-page previews: [current site](design/previews/current-home-desktop.jpg) · 
 
 ## The website
 
-The new site is being built in this repository with [Astro](https://astro.build) and deployed to Cloudflare. The home page is complete: the hero, **Hero v3.1 · B2 · Globe · iteration 2** from Figma (page 07, frames `B2 · Globe / 01 Sunrise` to `/ 08 Predawn`), followed by the ten sections of the page rhythm (Figma page 08.00, one section per page 08.01 to 08.10).
+The new site is being built in this repository with [Astro](https://astro.build) and deployed to Cloudflare. This section describes the main proposal; on this branch the same page wears skin B (see [Skin B](#skin-b-orbit)), so where the two differ (the sky, the colours, the fonts) skin B wins. The home page is complete: the hero, **Hero v3.1 · B2 · Globe · iteration 2** from Figma (page 07, frames `B2 · Globe / 01 Sunrise` to `/ 08 Predawn`), followed by the ten sections of the page rhythm (Figma page 08.00, one section per page 08.01 to 08.10).
 
 The sections read as one day: the sun marker beside each section label climbs from sunrise under the hero to night in the footer, and the backgrounds follow it from navy to midday blue, dusk and night. The globe under the hero carries on beneath the credentials band, turning with the hero. Other interactions: the audience panels open one at a time, the FAQ is a chat where the questions are chips, its "Ask a Shariah advisor" box fills in the contact form, the contact section shows the time in each office, the impact numbers count up once, and "Back to sunrise" in the footer scrolls to the top and starts the day again. The contact form opens the visitor's email app until a form service is connected.
 
@@ -30,26 +44,67 @@ The sky is drawn live, so the eight Figma frames are eight moments of one 60-sec
 npm install
 npm run dev       # local site at http://localhost:4321
 npm run build     # static site in dist/
-npm run deploy    # build and publish to Cloudflare (needs a Cloudflare login or API token)
+npm run deploy    # build and publish skin B to its own Worker (needs a Cloudflare login or API token)
 ```
 
-Add `?h=12` to the address to hold a moment of the day (any hour from 0 to 24), for reviews and screenshots.
+On the main proposal, add `?h=12` to the address to hold a moment of the day. On skin B, add `?still` to hold the globe.
 
 | Path | What it holds |
 |---|---|
-| [`src/components/HeroGlobe.astro`](src/components/HeroGlobe.astro) | The hero section: sky, city pins and copy |
+| [`src/components/HeroGlobe.astro`](src/components/HeroGlobe.astro) | The hero section: the orange field, the sun, the floating shapes, city pins and copy |
 | [`src/components/SiteNav.astro`](src/components/SiteNav.astro) | The navigation, with the language menu and a menu panel for small screens |
-| [`src/scripts/sunrise.js`](src/scripts/sunrise.js) | The sky and globe engine, ported from the prototype so it fits any screen size |
-| [`src/scripts/hero-globe.js`](src/scripts/hero-globe.js) | The B2 scene settings, where the globe sits at each screen size, and the pins |
+| [`src/scripts/globe.js`](src/scripts/globe.js) | Skin B's light globe engine: dots, orbits, flight paths, dragging (it replaces the main proposal's `sunrise.js`) |
+| [`src/scripts/hero-globe.js`](src/scripts/hero-globe.js) | The hero's scene settings, where the globe sits at each screen size, the pins, the sun's rise and the pointer drift |
+| [`src/components/Ornament.astro`](src/components/Ornament.astro), [`src/scripts/motion.js`](src/scripts/motion.js) | Skin B's shapes and the motion every section shares |
 | [`src/components/home/`](src/components/home) | The ten home page sections, from `Credentials.astro` to `SiteFooter.astro` |
 | [`src/scripts/home.js`](src/scripts/home.js) | The section interactions listed above |
 | [`src/styles/home.css`](src/styles/home.css) | What the sections share: section label, type sizes, chips, section head |
+| [`src/pages/about.astro`](src/pages/about.astro), [`src/components/about/`](src/components/about) | The About page and its eight sections, on the polish rules |
+| [`src/pages/expertise/index.astro`](src/pages/expertise/index.astro), [`src/components/expertise/`](src/components/expertise) | The Expertise page and its six sections, on the polish rules; the product types its close asks about are in [`src/data/products.js`](src/data/products.js) |
+| [`src/pages/insights/index.astro`](src/pages/insights/index.astro), [`src/components/insights/`](src/components/insights) | The Insights page and its four sections; every article, news item, event and in-person session is in [`src/data/insights.ts`](src/data/insights.ts), its script is [`src/scripts/polish/insights.js`](src/scripts/polish/insights.js) |
+| [`src/components/polish/`](src/components/polish) | Pieces built on the polish rules: the hero, `Arcs.astro` (the logo's arc and its echoes, drawn from [`src/scripts/polish/lens.js`](src/scripts/polish/lens.js)) and the site footer from the plan |
+| [`src/scripts/polish/`](src/scripts/polish) | The polish hero, the arcs that draw themselves (`arcs.js`), the About page (`about.js`) and its globe of the six countries (`presence.js`) |
 | [`src/data/art.json`](src/data/art.json) | Positions for the process steps and the map labels, written with the artwork |
-| [`src/styles/tokens.css`](src/styles/tokens.css) | Colours, spacing and type from the Figma variables |
+| [`src/styles/tokens.css`](src/styles/tokens.css) | Colours, spacing and type (skin B's light palette and Inter Tight) |
 | [`public/`](public) | Fonts, icons and images exported from Figma, the land map, and the section artwork in `public/art/` |
-| [`wrangler.jsonc`](wrangler.jsonc) | Cloudflare settings: the built site is served as static files |
+| [`wrangler.jsonc`](wrangler.jsonc) | Cloudflare settings: the built site is served as static files; environment `b` is skin B's own Worker |
 
-Pages that are not built yet (About, Services, and so on) show a short "still being built" page.
+The navigation now follows the plan's sections (About, Expertise, Who we serve, Academy, Insights). Pages that are not built yet show a short "still being built" page.
+
+## Wireframes for the rest of the site
+
+Every page in the site plan (`docs/10-site-ia-v2.md`, sections 5 and 6) now exists as a low-fidelity wireframe, so the structure, the content and the links can be reviewed before design rounds. The home page and About stay high fidelity.
+
+- **Pages:** Expertise and its 4 service pages, Fast-Track, Our firsts and the 11 case studies; Who we serve and its 6 sector pages; Masryef Academy and its 4 programme pages; Insights, News, Events and a sample article; Our people; Careers; Contact; FAQ; Privacy policy; Terms of use.
+- **How they are built:** `src/layouts/WireLayout.astro` (the real navigation and footer, a "wireframe" banner), the pieces in `src/components/wire/`, greys from `src/styles/wire.css`. All content comes from one file, `src/data/site.ts` (FAQ answers in `src/data/faqs.json`), so a service, sector, first or programme reads the same everywhere. Each section carries a note with its name and the visitor question it answers; anything still to come from Masryef is marked "to confirm".
+- **The form:** the Contact page has the one inquiry form (docs/10, section 7). Links with `?path=advisory`, `fast-track`, `academy` or `other` open it on that path. Nothing is sent yet.
+- **Languages and old links:** `public/_redirects` sends `/ar`, `/uz` and `/ru` addresses to the English page until translations exist, and today's `/about-us/`, `/our-services/` and `/contact-us/` to their new pages.
+- **Turning a wireframe into a designed page:** build it on the polish rules like `src/pages/about.astro`, keeping the section order and content from the wireframe.
+
+## Skin B, "Orbit"
+
+**Brief:** keep the structure of masryef.luncur.in, but make it light; use orange in decorative backgrounds and ornaments; playful and animated, with thoughtful animation and ornament placement; modern abstract; typography close to Sequel Sans. References: [stripe.com](https://stripe.com) and [jeton.com](https://www.jeton.com).
+
+**What changed from the main proposal**
+
+- **Light page.** Pure white ground (no broken white), navy ink for all text. No dark sections.
+- **Orange as fields and ornaments.** Soft orange gradients drift behind the hero and fill a few panels; ornaments are shapes cut from the logo's arc: discs, half discs, quarter discs, rings, thick arcs, concentric arcs, plus the globe's dots. They are built by one component, [`src/components/Ornament.astro`](src/components/Ornament.astro).
+- **Type.** Jeton sets everything in Sequel Sans Display, a paid font. We measured 16 free fonts against it letter by letter; Inter Tight was by far the closest (about twice as similar as the next one, with the same width). It is self-hosted from `public/fonts/` under the SIL Open Font License.
+- **Hero.** The globe stays, with the three offices pinned, but it is light: orange dots for land, a faint dot grid for the sea, two orbits with satellites, and dotted flight paths from Kuala Lumpur to Dubai and Perth. An orange sun rises from behind it when the page opens. Floating shapes lean towards the pointer. The globe can still be dragged.
+- **Motion.** One grammar for the whole page ([`src/scripts/motion.js`](src/scripts/motion.js) and [`src/styles/home.css`](src/styles/home.css)): as a section arrives its shapes pop in with a small spring, its arcs draw themselves and its heading rises from behind a line, the way the sun does. Shapes float on slow loops and drift a little with the scroll. Each section keeps its own moment from the main proposal (the certificate being endorsed, the path being drawn, the numbers counting up, the award photo following the pointer, the FAQ question travelling). People who ask for reduced motion see everything still, in its final state.
+
+**Publishing it.** Skin B has its own Cloudflare Worker, `masryef-web-2026-b`, with the custom domain `b-masryef.luncur.in`. In `wrangler.jsonc` it is the environment `b`; the top level stays the main proposal's Worker, exactly as on `main`, so the main project's Git builds can still make a preview of this branch (their link appears on the pull request) without ever publishing it to masryef.luncur.in.
+
+To put skin B online at b-masryef.luncur.in, once, in the Cloudflare dashboard:
+
+1. Go to **Workers & Pages**, then **Create**, then **Import a repository**, and pick this repository.
+2. Set **Project name** to `masryef-web-2026-b`, **Build command** to `npm run build` and **Deploy command** to `npx wrangler deploy --env b`. Under **Advanced settings**, leave **Path** as `/` (the project sits at the top of the repository). Deploy.
+3. The create screen has no branch choice, so that first build uses the repository's default branch on GitHub. That branch (`claude/bold-planck-y90lae`) holds only the early design files, so the build stops with "Could not read package.json"; nothing is published. Open the new Worker, go to **Settings**, then **Build**, then **Branch control**, and set **Production branch** to `claude/amazing-brahmagupta-lulbvb`.
+4. The next push to this branch builds and publishes skin B. If `b-masryef.luncur.in` does not appear under the Worker's **Settings**, then **Domains & Routes**, add it there as a **Custom domain**.
+
+Or, from a computer signed in to Cloudflare: `npm run deploy` on this branch (it runs `wrangler deploy --env b`). Never run a plain `wrangler deploy` from this branch: without `--env b` it would publish skin B over the main proposal.
+
+Add `?still` to the address to hold the globe still, for screenshots.
 
 ## What the client asked for
 
@@ -78,11 +133,22 @@ Next, the hero: keep the sunrise, but make it move. The sun rises from behind th
 
 | Folder | Contents |
 |---|---|
-| [`docs/`](docs) | The research written out: [current IA](docs/01-current-ia.md), [new IA](docs/02-new-ia.md), [benchmark](docs/03-benchmark.md), [design decisions (v1)](docs/04-design-decisions.md), [visual style benchmark and v2](docs/05-visual-style-benchmark.md), [sunrise hero](docs/06-hero-sunrise.md), [section benchmark](docs/07-section-benchmark.md) |
+| [`docs/`](docs) | The research written out: [current IA](docs/01-current-ia.md), [new IA](docs/02-new-ia.md), [benchmark](docs/03-benchmark.md), [design decisions (v1)](docs/04-design-decisions.md), [visual style benchmark and v2](docs/05-visual-style-benchmark.md), [sunrise hero](docs/06-hero-sunrise.md), [section benchmark](docs/07-section-benchmark.md), [polish benchmark](docs/08-polish-benchmark.md), [polish rules](docs/09-polish-rules.md), [whole-site plan for v2.0](docs/10-site-ia-v2.md), [About benchmark](docs/11-about-benchmark.md), [About revamp](docs/12-about-revamp.md), [Expertise revamp](docs/13-expertise-revamp.md), [Who we serve revamp](docs/14-who-we-serve-revamp.md), [Insights revamp](docs/16-insights-revamp.md), [Academy revamp](docs/15-academy-revamp.md) |
 | [`design/hifi/`](design/hifi) | Version 1: source of the hi-fi page (`page.src.html`), the built single-file page (`index.html`, open it in a browser), the v1 cover (`cover.html`), and the assets, fonts and map data they use |
 | [`design/hifi-v2/`](design/hifi-v2) | Version 2: page source, design tokens (`tokens.json`), the built page (`index.html`), the current Figma cover (`cover.html`), assets, fonts and map data |
 | [`design/style-benchmark/`](design/style-benchmark) | Data and styles for the visual style benchmark board (page 06) |
-| [`design/section-boards/`](design/section-boards) | The section benchmark (pages 08.00 to 08.10): references and synthesis (`boards.json`), the ten proposed sections (`sections/`), their styles (`kit.css`) and the benchmark sheet styles (`board.css`) |
+| [`design/polish/`](design/polish) | The polish benchmark: every reference with its Mobbin link and notes, and the Stripe and Jeton notes per section (`benchmark.json`) |
+| [`design/section-boards/`](design/section-boards) | The polish review page (references, notes, rules and the rebuilt sections) and docs/08:
+
+```bash
+npm run build
+python3 -I tools/bundle_page.py dist/polish/index.html <work>/review/hero.html   # the rebuilt section as one file
+python3 -I tools/build_polish_review.py <work> <out>                            # review.html + images, and docs/08
+```
+
+`<work>` holds the captures the script lists at its top (Mobbin images, Stripe and Jeton screens, today's sections, the rebuilt section); they are not committed.
+
+The section benchmark (pages 08.00 to 08.10): references and synthesis (`boards.json`), the ten proposed sections (`sections/`), their styles (`kit.css`) and the benchmark sheet styles (`board.css`) |
 | [`design/hero-sunrise/`](design/hero-sunrise) | The sunrise hero: single-file prototypes (`alt-a-horizon.html` … `alt-d-live.html`, plus `alt-b2-globe.html`), an overview page (`index.html`), the engine (`src/sunrise.js`), the land map and Funnel Sans |
 | [`design/previews/`](design/previews) | Full-page images: the current site, the lo-fi wireframe, hi-fi v1 and hi-fi v2, both covers, and the hero alternatives (key frame and a day of eight moments each) |
 | [`src/`](src), [`public/`](public) | The website (see [The website](#the-website)) |

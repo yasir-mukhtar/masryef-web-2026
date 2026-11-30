@@ -1,0 +1,31 @@
+---
+/* Insights, on the polish rules (src/styles/polish.css, docs/09). The hub of Masryef's articles,
+   news and events (docs/10, section 6.6), redesigned section by section in docs/16. Its job: show a
+   buyer that Masryef knows what is changing in their world, right now; let them find the pieces
+   written for their own business and market; show what is new at Masryef; and turn a reader into a
+   conversation, or a subscriber. All content comes from src/data/insights.ts. */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/insights/Hero.astro';
+import Library from '../../components/insights/Library.astro';
+import InPerson from '../../components/insights/InPerson.astro';
+import Close from '../../components/insights/Close.astro';
+import SiteFooter from '../../components/polish/SiteFooter.astro';
+import '../../styles/polish.css';
+import '../../styles/insights.css';
+---
+
+<BaseLayout
+  title="Insights — Masryef"
+  description="What is changing in Islamic finance, and what it means for your product: articles, news and events from the advisers behind 11 first-of-their-kind products."
+  rules="polish"
+>
+  <Hero />
+  <Library />
+  <InPerson />
+  <Close />
+  <Fragment slot="footer"><SiteFooter path="/insights/" /></Fragment>
+</BaseLayout>
+
+<script>
+  import '../../scripts/polish/insights.js';
+</script>

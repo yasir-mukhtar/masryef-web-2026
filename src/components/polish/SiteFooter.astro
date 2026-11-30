@@ -1,0 +1,302 @@
+---
+/* The site footer on the polish rules, laid out from the whole-site plan (docs/10, section 5.3):
+   the line and how to reach Masryef, the four parts of the site, the countries with an address,
+   then the companies, the legal links and the languages. White, ink and hairlines; no shapes. Pages
+   that are not built yet answer with the "still being built" page. The language links keep the
+   visitor on the same page (decision of 1 November). */
+interface Props {
+  /** the current page's path, for the language links */
+  path?: string;
+}
+const { path = '/' } = Astro.props;
+
+const columns = [
+  {
+    title: 'Company',
+    links: [
+      ['About', '/about/'],
+      ['Our people', '/about/people/'],
+      ['Careers', '/about/careers/'],
+      ['Insights', '/insights/'],
+      ['FAQ', '/faq/'],
+      ['Contact', '/contact/'],
+    ],
+  },
+  {
+    title: 'Expertise',
+    links: [
+      ['Shariah Endorsement & Certification', '/expertise/shariah-endorsement/'],
+      ['Business & Operational Strategy', '/expertise/strategy/'],
+      ['Product & System Development', '/expertise/product-system-development/'],
+      ['Shariah Review & Audit', '/expertise/shariah-review-audit/'],
+      ['Fast-Track Certification', '/expertise/fast-track/'],
+      ['Our firsts', '/expertise/firsts/'],
+    ],
+  },
+  {
+    title: 'Who we serve',
+    links: [
+      ['Banks & Islamic financial institutions', '/who-we-serve/banks/'],
+      ['Fintech & digital finance', '/who-we-serve/fintech/'],
+      ['Funds & capital markets', '/who-we-serve/funds/'],
+      ['Digital assets & tokenisation', '/who-we-serve/digital-assets/'],
+      ['Financing, Ar-Rahnu & cooperatives', '/who-we-serve/financing-ar-rahnu/'],
+      ['Corporates & technology providers', '/who-we-serve/corporates/'],
+    ],
+  },
+  {
+    title: 'Masryef Academy',
+    links: [
+      ['Micro-Credential', '/academy/micro-credential/'],
+      ['Masterclass Series', '/academy/masterclass/'],
+      ['Elective course', '/academy/elective-course/'],
+      ['University & industry engagement', '/academy/engagement/'],
+    ],
+  },
+];
+const places = [
+  { city: 'Kuala Lumpur', role: 'Headquarters', address: '17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur', tel: '+603 2697 2692', href: 'tel:+60326972692' },
+  { city: 'Dubai', role: 'Hub', address: 'Garhoud Community, Office 302, Dubai, United Arab Emirates', tel: '+971 4 235 9909', href: 'tel:+97142359909' },
+  { city: 'Perth', role: 'Representative', address: '202/37 Barrack St, Perth WA 6000', tel: '+61 414 009 804', href: 'tel:+61414009804' },
+];
+const languages = [
+  { label: 'English', lang: 'en', prefix: '' },
+  { label: 'العربية', lang: 'ar', prefix: '/ar' },
+  { label: 'O‘zbek', lang: 'uz', prefix: '/uz' },
+  { label: 'Русский', lang: 'ru', prefix: '/ru' },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="pfoot">
+  <div class="container">
+    <div class="pfoot__top">
+      <div class="pfoot__brand">
+        <a href="/" aria-label="Masryef home"><img src="/icons/masryef-logo.svg" width="104" height="54" alt="Masryef" loading="lazy" /></a>
+        <p class="pfoot__line">Business savvy, Shariah ready.</p>
+        <p class="pfoot__reg">
+          A registered Shariah adviser with the Securities Commission Malaysia, Labuan FSA and Suruhanjaya Koperasi
+          Malaysia.
+        </p>
+        <ul class="pfoot__reach">
+          <li><a href="mailto:info@masryef.com">info@masryef.com</a></li>
+          <li><a href="https://www.linkedin.com/in/masryef-group-327116171/" target="_blank" rel="noopener">Masryef Group on LinkedIn</a></li>
+        </ul>
+      </div>
+      <nav class="pfoot__nav" aria-label="Footer">
+        {
+          columns.map((c) => (
+            <div>
+              <h2 class="pfoot__title">{c.title}</h2>
+              <ul>
+                {c.links.map(([label, href]) => (
+                  <li>
+                    <a href={href} aria-current={href === path ? 'page' : undefined}>
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </div>
+
+    <div class="pfoot__places">
+      {
+        places.map((p) => (
+          <div>
+            <h2 class="pfoot__title">
+              {p.city} <span>{p.role}</span>
+            </h2>
+            <p>{p.address}</p>
+            <p>
+              <a href={p.href}>{p.tel}</a>
+            </p>
+          </div>
+        ))
+      }
+      <div>
+        <h2 class="pfoot__title">Representatives</h2>
+        <p>Singapore, Indonesia and Uzbekistan, through <a href="mailto:info@masryef.com">info@masryef.com</a></p>
+      </div>
+    </div>
+
+    <div class="pfoot__legal">
+      <p>© {year} Masryef Advisory Sdn Bhd, 201901030636 (1339966-H) · Masryef Advisors LLC-FZ, Dubai</p>
+      <ul class="pfoot__row">
+        <li><a href="/privacy-policy/">Privacy policy</a></li>
+        <li><a href="/terms-of-use/">Terms of use</a></li>
+      </ul>
+      <ul class="pfoot__row" aria-label="Language">
+        {
+          languages.map((l) => (
+            <li>
+              <a
+                href={`${l.prefix}${path}`}
+                lang={l.lang}
+                hreflang={l.lang}
+                aria-current={l.lang === 'en' ? 'true' : undefined}
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pfoot {
+    border-top: 1px solid var(--hairline);
+    background: var(--white);
+    color: var(--ink);
+  }
+  .pfoot__top {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    column-gap: var(--sp-64);
+    padding-top: var(--sp-96);
+    padding-bottom: var(--sp-64);
+  }
+  .pfoot__line {
+    margin-top: var(--sp-24);
+    font-size: var(--fs-title);
+    line-height: 1.25;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .pfoot__reg {
+    margin-top: var(--sp-16);
+    max-width: 32ch;
+    color: var(--slate);
+    font-size: var(--fs-small);
+    line-height: 20px;
+  }
+  .pfoot__reach {
+    display: grid;
+    gap: var(--sp-8);
+    margin-top: var(--sp-24);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+
+  .pfoot__nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--sp-24);
+  }
+  .pfoot__title {
+    margin-bottom: var(--sp-16);
+    color: var(--mist);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+  }
+  .pfoot__title span {
+    margin-left: 6px;
+    color: var(--rust);
+    font-size: var(--fs-micro);
+    letter-spacing: 0.01em;
+  }
+  .pfoot__nav li + li {
+    margin-top: var(--sp-8);
+  }
+  .pfoot__nav a,
+  .pfoot__places p {
+    color: var(--slate);
+    font-size: var(--fs-small);
+    line-height: 20px;
+  }
+  .pfoot__nav a[aria-current] {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .pfoot a {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition:
+      color var(--t-hover) ease,
+      text-decoration-color var(--t-hover) ease;
+  }
+  .pfoot a:hover {
+    color: var(--ink);
+    text-decoration-color: var(--tangerine);
+  }
+
+  .pfoot__places {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: var(--sp-24);
+    padding-top: var(--sp-32);
+    padding-bottom: var(--sp-32);
+    border-top: 1px solid var(--hairline);
+  }
+  .pfoot__places p + p {
+    margin-top: var(--sp-8);
+  }
+  .pfoot__places p a {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .pfoot__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--sp-12) var(--sp-32);
+    padding-top: var(--sp-24);
+    padding-bottom: var(--sp-32);
+    border-top: 1px solid var(--hairline);
+    color: var(--mist);
+    font-size: var(--fs-small);
+    line-height: 20px;
+  }
+  .pfoot__legal > p {
+    margin-right: auto;
+  }
+  .pfoot__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sp-8) var(--sp-24);
+  }
+  .pfoot__legal [aria-current] {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  @media (max-width: 1199px) {
+    .pfoot__top {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-48);
+    }
+  }
+  @media (max-width: 899px) {
+    .pfoot__nav,
+    .pfoot__places {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--sp-32);
+    }
+  }
+  @media (max-width: 767px) {
+    .pfoot__top {
+      padding-top: var(--sp-64);
+      padding-bottom: var(--sp-48);
+    }
+    .pfoot__legal {
+      flex-direction: column;
+    }
+  }
+  @media (max-width: 479px) {
+    .pfoot__nav,
+    .pfoot__places {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
