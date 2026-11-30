@@ -9,8 +9,6 @@ import Story from '../components/about/Story.astro';
 import Beyond from '../components/about/Beyond.astro';
 import Leaders from '../components/about/Leaders.astro';
 import Presence from '../components/about/Presence.astro';
-import Governance from '../components/about/Governance.astro';
-import Registered from '../components/about/Registered.astro';
 import Close from '../components/about/Close.astro';
 import SiteFooter from '../components/polish/SiteFooter.astro';
 import '../styles/polish.css';
@@ -19,7 +17,7 @@ import '../styles/about.css';
 
 <BaseLayout
   title="About Masryef — Business savvy, Shariah ready"
-  description="Masryef is a global, agile Shariah advisory firm, native to both business and Shariah: who we are, how far we go, who leads us, where we are and who checks the Shariah."
+  description="Masryef is a global, agile Shariah advisory firm, native to both business and Shariah: who we are, how far we go, who leads us and where we are."
   rules="polish"
 >
   <AboutHero />
@@ -27,8 +25,6 @@ import '../styles/about.css';
   <Beyond />
   <Leaders />
   <Presence />
-  <Governance />
-  <Registered />
   <Close />
   <Fragment slot="footer"><SiteFooter path="/about/" /></Fragment>
 </BaseLayout>

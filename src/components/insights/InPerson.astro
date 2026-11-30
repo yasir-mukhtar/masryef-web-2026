@@ -7,7 +7,8 @@
    smaller pages: the ways to have Masryef in your own room, each from a service or programme it
    already offers, shown by where it happens and how long it takes (Notion's and Humble's sessions
    by their length), with one way to ask, the inquiry form on the right path (Mailchimp, Figma). The
-   big page wears the sunrise; the three wear sand, so blue keeps meaning the Shariah side. A format
+   big page wears the sunrise; the three wear sand, except the board briefing, governance advice, in
+   light blue, so blue keeps meaning the Shariah side. A format
    not known yet says so on its page ("Format to confirm"), as other pages mark what is still to come.
    The moment (src/scripts/polish/insights.js): as the pages arrive, their bands fill in one after
    another, left to right, like time on a calendar; only for a reader who scrolls to them. */
@@ -154,6 +155,10 @@ const next = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeC
   }
   .next .page__band::before {
     background: var(--sunrise);
+  }
+  /* the board briefing is governance advice, the Shariah side: its band is light blue */
+  .way:first-child .page__band::before {
+    background: var(--sky-200);
   }
   .next .page__band::before,
   .way .page__band::before {

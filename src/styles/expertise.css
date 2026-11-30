@@ -27,28 +27,6 @@
   margin: var(--head-gap) 0 0;
   max-width: 600px;
 }
-/* split: heading left, lede right, on one bottom line (stacked below 1200px, where the heading
-   would otherwise run to three lines). The firsts' own head: the other sections stack theirs */
-.xhead--split {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  column-gap: var(--sp-64);
-  align-items: end;
-  max-width: none;
-}
-.xhead--split .t-lede {
-  margin-top: 0;
-}
-@media (max-width: 1199px) {
-  .xhead--split {
-    grid-template-columns: 1fr;
-    max-width: 720px;
-  }
-  .xhead--split .t-lede {
-    margin-top: var(--head-gap);
-  }
-}
-
 /* a compound word that must not break at its hyphen at the end of a line ("Shariah-ready") */
 .nobr {
   white-space: nowrap;

@@ -6,7 +6,7 @@ import faqData from './faqs.json';
 export type Link = { label: string; href: string };
 
 export const definition =
-  'Masryef is a global, agile Shariah advisory firm, native to both business and Shariah. Founded in Kuala Lumpur in 2018, with a hub in Dubai and representatives across Asia and Australia, we help banks, fintechs and funds in more than ten countries design, certify and run Shariah-compliant products, many of them the first of their kind.';
+  'Masryef is a global, agile Shariah advisory firm, native to both business and Shariah. Founded in Kuala Lumpur in 2018, with a hub in Dubai and representatives in Australia, Uzbekistan, Singapore and Indonesia, we help banks, funds and fintechs in 13+ countries design, certify and run Shariah-compliant products, many of them the first of their kind.';
 
 /* ---------- Expertise ---------- */
 export type Service = {
@@ -56,7 +56,7 @@ export const services: Service[] = [
     gets: ['Business model roadmap', 'Governance and compliance alignment', 'Board-level advice', 'Regulatory and market entry'],
     steps: ['Workshop on the idea', 'Business model and roadmap', 'Governance set-up', 'Regulatory route', 'Hand-over to product build'],
     firsts: ['islamic-digital-bank', 'crevistone-private-credit'],
-    sectors: ['banks', 'corporates', 'funds'],
+    sectors: ['banks', 'funds', 'system-providers'],
     faq: ['What makes Masryef different from other Shariah advisors?', 'Does Masryef work on global Islamic finance projects?'],
   },
   {
@@ -70,7 +70,7 @@ export const services: Service[] = [
     gets: ['Shariah product structuring', 'Workflow and system development', 'System integration', 'Contracts, term sheets and transaction guides'],
     steps: ['Product brief', 'Shariah structure', 'Workflow and system design', 'Contracts and documents', 'Endorsement'],
     firsts: ['choco-up-rbf', 'lyte-commission', 'ieo-platform'],
-    sectors: ['fintech', 'digital-assets', 'corporates'],
+    sectors: ['fintech', 'digital-assets', 'system-providers'],
     faq: ['Does Masryef only provide advisory, or also implementation?', 'How does Masryef support product development?'],
   },
   {
@@ -84,7 +84,7 @@ export const services: Service[] = [
     gets: ['Independent Shariah review', 'Shariah audit', 'Help applying the guidelines in daily operations'],
     steps: ['Scope and sample', 'Review or audit', 'Findings', 'Fixes and follow-up', 'Report'],
     firsts: ['asset-based-p2p'],
-    sectors: ['banks', 'funds', 'fintech'],
+    sectors: ['banks', 'funds', 'fintech', 'digital-assets'],
     faq: ['Does Masryef provide Shariah audit services?'],
   },
 ];
@@ -118,16 +118,6 @@ export const sectors: Sector[] = [
     regulators: ['Securities Commission Malaysia', 'Bank Negara Malaysia (framework we work under)'],
   },
   {
-    slug: 'fintech',
-    name: 'Fintech & digital finance',
-    forYou: 'For you if you build P2P, crowdfunding, BNPL, EWA, e-wallets, payments or embedded finance.',
-    includes: 'P2P, crowdfunding, BNPL, EWA, e-wallets, payments, embedded finance, robo-advisers',
-    challenges: ['Structures nobody has approved before', 'Launching fast without cutting corners', 'Regulators and users who need proof'],
-    services: ['product-system-development', 'shariah-endorsement', 'strategy'],
-    firsts: ['paywatch-ewa', 'split-bnpl', 'lyte-commission', 'choco-up-rbf', 'p2p-crowdfunding'],
-    regulators: ['Securities Commission Malaysia', 'MDEC Shariah advisor panel'],
-  },
-  {
     slug: 'funds',
     name: 'Funds & capital markets',
     forYou: 'For you if you manage funds, private credit or private equity.',
@@ -138,12 +128,22 @@ export const sectors: Sector[] = [
     regulators: ['Securities Commission Malaysia', 'Labuan FSA'],
   },
   {
+    slug: 'fintech',
+    name: 'Fintech & digital finance',
+    forYou: 'For you if you build P2P, crowdfunding, BNPL, EWA, e-wallets, payments or embedded finance.',
+    includes: 'P2P, crowdfunding, BNPL, EWA, e-wallets, payments, embedded finance, robo-advisers',
+    challenges: ['Structures nobody has approved before', 'Launching fast without cutting corners', 'Regulators and users who need proof'],
+    services: ['product-system-development', 'shariah-endorsement', 'strategy', 'shariah-review-audit'],
+    firsts: ['paywatch-ewa', 'split-bnpl', 'lyte-commission', 'choco-up-rbf', 'p2p-crowdfunding'],
+    regulators: ['Securities Commission Malaysia'],
+  },
+  {
     slug: 'digital-assets',
     name: 'Digital assets & tokenisation',
     forYou: 'For you if you run an exchange, an IEO platform or tokenise real-world assets.',
     includes: 'Exchanges, IEO platforms, tokenised real-world assets',
     challenges: ['Deciding which tokens are permissible', 'New asset classes with no precedent', 'Disclosure for Muslim investors'],
-    services: ['product-system-development', 'shariah-endorsement'],
+    services: ['product-system-development', 'shariah-endorsement', 'shariah-review-audit'],
     firsts: ['tokenised-art', 'ieo-platform'],
     regulators: ['Securities Commission Malaysia'],
   },
@@ -158,14 +158,14 @@ export const sectors: Sector[] = [
     regulators: ['Suruhanjaya Koperasi Malaysia (SKM)'],
   },
   {
-    slug: 'corporates',
-    name: 'Corporates & technology providers',
-    forYou: 'For you if you are a corporate entering Islamic finance or sell core-banking or software.',
-    includes: 'Corporates entering Islamic finance, core-banking and software vendors',
-    challenges: ['Entering a market you do not know', 'Making software Shariah-ready for clients', 'Explaining compliance to buyers'],
-    services: ['strategy', 'product-system-development'],
+    slug: 'system-providers',
+    name: 'System & technology providers',
+    forYou: 'For you if you build core-banking, payment or other software that Islamic financial institutions run on.',
+    includes: 'Core-banking vendors, payment and software providers, system integrators',
+    challenges: ['Making software Shariah-ready for clients', 'Shariah rules that live inside the system', 'Explaining compliance to buyers'],
+    services: ['product-system-development', 'strategy'],
     firsts: [],
-    regulators: ['MDEC Shariah advisor panel'],
+    regulators: [],
   },
 ];
 
@@ -286,6 +286,7 @@ export const places = [
 export const faqGroups = [
   { id: 'about', name: 'About Masryef' },
   { id: 'regulation', name: 'Regulation' },
+  { id: 'funds', name: 'Funds' },
   { id: 'services', name: 'Services' },
   { id: 'fintech', name: 'Fintech' },
   { id: 'fast-track', name: 'Fast-Track' },

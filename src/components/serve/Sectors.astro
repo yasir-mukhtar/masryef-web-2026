@@ -1,58 +1,43 @@
 ---
-/* Six sectors, "Six doors" (docs/14, section 2, round 2). The six kinds of client as six equal
-   cards on one grid, because no client matters more than another (Canva, Spade). Each door leads
-   with the visitor's own word for their business, large, the same word the hero's sentence uses
-   ("Fintechs", "Funds"), so the six read at a glance; then its "for you if" line, in the plan's
-   words (Giga). At its foot, one fact that proves this is real work for that kind of client: its
-   firsts, Fast-Track for financing and Ar-Rahnu, or its registration (Square's one fact per door),
-   marked ink for proof and light blue for the Shariah side. The whole door opens the sector page;
-   pointing at it washes it in sand and fills its arrow with the sunrise. Each door also carries a
-   small line drawing of its kind of business on a sand tile (a bank, a phone, a chart, a token,
-   gold bars, an office), so the six are told apart at a glance (Canva's directory icons), drawn in
-   the site's icon style. The moment: as the doors arrive, they rise in one after another. */
-import Icon from '../Icon.astro';
-import { serveSectors, proofOf } from '../../data/serve';
+/* Six sectors, "Six doors" (docs/14, section 2, round 2; docs/17, 4.1). The six kinds of client as
+   six equal cards on one grid, because no client matters more than another (Canva, Spade). Each card
+   leads with the visitor's own word for their business, large, the same word the hero's sentence
+   uses ("Fintechs", "Funds"), so the six read at a glance; then its "for you if" line, in the plan's
+   words (Giga). Since Masryef's feedback of 24 November the cards are not links and carry no proof
+   line: they say who each kind of client is, and "Sound familiar?" below takes over. Each card
+   carries a small line drawing of its kind of business on a sand tile (a bank, a chart, a phone, a
+   token, gold bars, a server stack), drawn in the site's icon style; the two sectors whose work
+   starts on the Shariah side (banks, and financing and Ar-Rahnu, where the certificate is the offer)
+   have their tile in the logo's light blue. The moment: as the cards arrive, they rise in one after
+   another. */
+import { serveSectors } from '../../data/serve';
 import { sectorGlyphs } from '../../data/glyphs';
 
 /* 24px line drawings in the site's icon style, shared with the Insights library (src/data/glyphs.ts) */
 const glyphs = sectorGlyphs;
+const SHARIAH_LED = new Set(['banks', 'financing-ar-rahnu']);
 ---
 
 <section class="ssec doors" id="sectors" aria-labelledby="sectors-title">
   <div class="container">
     <div class="doors__head">
-      <h2 class="t-heading" id="sectors-title">Pick the one closest to you.</h2>
-      <p class="t-lede">
-        Each has a page of its own: the problems we solve there, the services that fit, the firsts and the regulators.
-      </p>
+      <h2 class="t-heading" id="sectors-title">Who we work with.</h2>
+      <p class="t-lede">Each kind of client meets its own Shariah questions. Below are the ones we hear most.</p>
     </div>
 
     <ul class="doors__grid" role="list" data-doors>
       {
-        serveSectors.map((s, i) => {
-          const proof = proofOf(s);
-          return (
-            <li style={`--i:${i}`}>
-              <a class="door" href={`/who-we-serve/${s.slug}/`}>
-                <span class="door__glyph" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={glyphs[s.slug]} />
-                </span>
-                <span class="door__word">{s.short}</span>
-                <span class="sr-only">: {s.name}.</span>
-                <span class="door__for">{s.forYou}</span>
-                <span class="door__foot">
-                  <span class:list={['door__proof', `door__proof--${proof.side}`]}>
-                    <span class="door__dot" aria-hidden="true" />
-                    {proof.text}
-                  </span>
-                  <span class="door__go" aria-hidden="true">
-                    <Icon name="arrow" size={18} />
-                  </span>
-                </span>
-              </a>
-            </li>
-          );
-        })
+        serveSectors.map((s, i) => (
+          <li style={`--i:${i}`}>
+            <div class="door">
+              <span class:list={['door__glyph', { 'door__glyph--shariah': SHARIAH_LED.has(s.slug) }]} aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={glyphs[s.slug]} />
+              </span>
+              <h3 class="door__word">{s.short}<span class="sr-only">: {s.name}</span></h3>
+              <p class="door__for">{s.forYou}</p>
+            </div>
+          </li>
+        ))
       }
     </ul>
   </div>
@@ -88,24 +73,12 @@ const glyphs = sectorGlyphs;
     display: flex;
     flex-direction: column;
     width: 100%;
-    min-height: 296px;
     padding: var(--card-pad);
     border: 1px solid var(--hairline);
     border-radius: var(--r-24);
     background: var(--white);
-    transition:
-      border-color var(--t-hover) ease,
-      background var(--t-hover) ease;
   }
-  .door:hover {
-    border-color: var(--hairline-strong);
-    background: var(--sand);
-  }
-  .door:focus-visible {
-    outline-color: var(--ink);
-    outline-offset: 4px;
-  }
-  /* the line drawing of the business, on a sand tile that turns white when the door is washed sand */
+  /* the line drawing of the business, on a sand tile (light blue for the Shariah-led sectors) */
   .door__glyph {
     display: grid;
     place-items: center;
@@ -115,81 +88,25 @@ const glyphs = sectorGlyphs;
     border-radius: var(--r-12);
     background: var(--sand);
     color: var(--ink);
-    transition: background var(--t-hover) ease;
   }
-  .door:hover .door__glyph {
-    background: var(--white);
+  .door__glyph--shariah {
+    background: var(--sky-tint);
+    color: var(--sky-ink);
   }
   /* the visitor's own word for their business, large */
   .door__word {
+    margin: 0;
     font-size: var(--fs-title-l);
     line-height: 1.15;
     font-weight: 500;
     letter-spacing: -0.01em;
   }
   .door__for {
-    margin: var(--sp-12) 0 var(--sp-32);
+    margin: var(--sp-12) 0 0;
     font-size: var(--fs-body);
     line-height: 26px;
     color: var(--slate);
     text-wrap: pretty;
-  }
-  /* the foot: one proof and the way in, on a hairline, so the six line up */
-  .door__foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--sp-16);
-    margin-top: auto;
-    padding-top: var(--sp-24);
-    border-top: 1px solid var(--hairline);
-  }
-  .door__proof {
-    display: flex;
-    align-items: baseline;
-    gap: var(--sp-8);
-    font-size: var(--fs-small);
-    line-height: 20px;
-    font-weight: 500;
-  }
-  .door__dot {
-    flex: none;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--ink);
-    transform: translateY(-1px);
-  }
-  .door__proof--shariah {
-    color: var(--sky-ink);
-  }
-  .door__proof--shariah .door__dot {
-    background: var(--sky);
-  }
-  .door__go {
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border: 1px solid var(--hairline-strong);
-    border-radius: var(--r-pill);
-    background: var(--white);
-    transition:
-      background var(--t-hover) ease,
-      border-color var(--t-hover) ease;
-  }
-  .door__go :global(svg) {
-    transition: transform var(--t-hover) var(--ease-arrive);
-  }
-  .door:hover .door__go,
-  .door:focus-visible .door__go {
-    border-color: transparent;
-    background: var(--sunrise);
-  }
-  .door:hover .door__go :global(svg),
-  .door:focus-visible .door__go :global(svg) {
-    transform: translateX(3px);
   }
 
   /* the moment: the doors rise in one after another as they arrive */
@@ -199,9 +116,7 @@ const glyphs = sectorGlyphs;
       transform: translateY(16px);
       transition:
         opacity var(--t-enter) ease calc(var(--i) * 90ms),
-        transform var(--t-enter) var(--ease-arrive) calc(var(--i) * 90ms),
-        border-color var(--t-hover) ease,
-        background var(--t-hover) ease;
+        transform var(--t-enter) var(--ease-arrive) calc(var(--i) * 90ms);
     }
     :global(.js-doors.is-in) .door {
       opacity: 1;
@@ -224,9 +139,6 @@ const glyphs = sectorGlyphs;
   @media (max-width: 599px) {
     .doors__grid {
       grid-template-columns: 1fr;
-    }
-    .door {
-      min-height: 0;
     }
   }
 </style>

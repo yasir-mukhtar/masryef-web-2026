@@ -1,15 +1,21 @@
 ---
-/* Hero, skin B "Orbit". A light, dotted globe rises from the bottom right with the offices pinned
-   and the flights between them; an orange sun rises behind it once the page loads, inside a soft
+/* Hero, skin B "Orbit". A light, dotted globe rises from the bottom right with Masryef's six places
+   pinned (the Kuala Lumpur headquarters, the Dubai hub and the four representatives, docs/17) and
+   flights from Kuala Lumpur to each; an orange sun rises behind it once the page loads, inside a soft
    orange field that keeps moving. Drag the globe to turn it. The globe is drawn by
    src/scripts/globe.js; the sun, the field and the ornaments are HTML so they stay crisp. */
 import Button from './Button.astro';
 import Ornament from './Ornament.astro';
 
+/* side: where the label sits. Kuala Lumpur, Singapore and Jakarta share one corner of the globe,
+   so each takes its own side (left, right, below) and no two labels overlap. */
 const pins = [
-  { city: 'Kuala Lumpur', lat: 3.14, lon: 101.69, hq: true },
-  { city: 'Dubai', lat: 25.2, lon: 55.27 },
+  { city: 'Kuala Lumpur', lat: 3.14, lon: 101.69, tag: 'HQ', hq: true, side: 'left' },
+  { city: 'Dubai', lat: 25.2, lon: 55.27, tag: 'Hub' },
   { city: 'Perth', lat: -31.95, lon: 115.86 },
+  { city: 'Tashkent', lat: 41.3, lon: 69.24 },
+  { city: 'Singapore', lat: 1.35, lon: 103.82 },
+  { city: 'Jakarta', lat: -6.2, lon: 106.85, side: 'below' },
 ];
 const words = 'Your journey in Islamic finance begins here.'.split(' ');
 ---
@@ -40,11 +46,11 @@ const words = 'Your journey in Islamic finance begins here.'.split(' ');
   <div class="hero__pins" aria-hidden="true">
     {
       pins.map((p) => (
-        <span class:list={['pin', { 'pin--hq': p.hq }]} data-pin data-lat={p.lat} data-lon={p.lon}>
+        <span class:list={['pin', { 'pin--hq': p.hq, 'pin--below': p.side === 'below' }]} data-pin data-lat={p.lat} data-lon={p.lon} data-side={p.side}>
           <b />
           <em>
             {p.city}
-            {p.hq && <i>HQ</i>}
+            {p.tag && <i>{p.tag}</i>}
           </em>
         </span>
       ))
@@ -70,14 +76,14 @@ const words = 'Your journey in Islamic finance begins here.'.split(' ');
         }
       </h1>
       <p class="hero__lede">
-        Tailored Shariah solutions for fintechs, banks and businesses, backed by a proven track record and industry
+        Tailored Shariah solutions for banks, funds and fintechs, backed by a proven track record and industry
         recognition.
       </p>
       <div class="hero__ctas">
         <Button href="#contact">Let’s talk</Button>
         <Button href="#services" variant="ghost">Explore services</Button>
       </div>
-      <p class="hero__proof">Trusted by <strong>100+ clients</strong> across <strong>10+ countries</strong></p>
+      <p class="hero__proof">Trusted by <strong>100+ clients</strong> across <strong>13+ countries</strong></p>
     </div>
 
     <div class="hero__stage" aria-hidden="true"></div>
@@ -335,6 +341,17 @@ const words = 'Your journey in Islamic finance begins here.'.split(' ');
     font-weight: 500;
     letter-spacing: -0.01em;
     white-space: nowrap;
+  }
+  /* Jakarta's label hangs under its dot, centred on it */
+  .pin--below {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .pin--below b {
+    margin: -5px 0 0;
+  }
+  .pin--below em {
+    margin-top: 0;
   }
   .pin em i {
     margin-left: 6px;

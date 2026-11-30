@@ -10,7 +10,7 @@
    Usage: <Ornament kind="half" paint="sun" size={180} turn={-20} float="bob" depth={0.12} class="my-spot" /> */
 interface Props {
   kind: 'disc' | 'half' | 'quarter' | 'ring' | 'arc' | 'rings' | 'dots' | 'pill' | 'stripes';
-  paint?: 'sun' | 'flame' | 'peach' | 'gold' | 'tangerine' | 'ink' | 'white' | 'line';
+  paint?: 'sun' | 'flame' | 'peach' | 'gold' | 'tangerine' | 'ink' | 'white' | 'line' | 'sky' | 'skysoft';
   /** width in px (the half disc and arc are half as tall, the pill a third) */
   size?: number;
   /** rotation in degrees */
@@ -52,6 +52,8 @@ const stops: Record<string, [string, string, string]> = {
   ink: ['#0B1838', '#0B1838', '#0B1838'],
   white: ['#FFFFFF', '#FFFFFF', '#FFFFFF'],
   line: ['#F49830', '#F47B20', '#E8501C'],
+  sky: ['#A9C6E8', '#709CD0', '#3D6AA3'], // the logo's light blue, for Shariah-side stages (docs/17)
+  skysoft: ['#E3EDF8', '#C6DAF0', '#A9C6E8'],
 };
 const [c0, c1, c2] = stops[paint];
 // the stroke of the arc and the ring: about a sixth of the shape, like the logo's arc

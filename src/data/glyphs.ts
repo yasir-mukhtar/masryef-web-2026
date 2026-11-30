@@ -1,5 +1,5 @@
 /* The six kinds of client, each as a small line drawing in the site's icon style (24px grid, round
-   ends; src/components/Icon.astro): a bank, a phone, a chart, a token, gold bars, an office. Drawn
+   ends; src/components/Icon.astro): a bank, a chart, a phone, a token, gold bars, a server stack. Drawn
    for the Who we serve doors (docs/14) and used again by the Insights library (docs/16), so a kind
    of client looks the same wherever it appears. Keyed by the sector slugs in site.ts. */
 export const sectorGlyphs: Record<string, string> = {
@@ -9,8 +9,8 @@ export const sectorGlyphs: Record<string, string> = {
   'digital-assets': '<path d="M12 3l7.5 4.3v8.6L12 20.2l-7.5-4.3V7.3z"/><path d="M12 8.2l3.4 2v3.9L12 16l-3.4-1.9v-3.9z"/>',
   'financing-ar-rahnu':
     '<path d="M3.5 19.5h17"/><path d="M5 19.5l1.6-5h5.2l1.6 5"/><path d="M11 19.5l1.6-5h5.2l1.6 5"/><path d="M8 14.5l1.6-5h5.2l1.6 5"/>',
-  corporates:
-    '<path d="M4.5 20.5V6l7.5-2.5v17"/><path d="M12 9h7.5v11.5"/><path d="M8 8.5h1M8 12h1M8 15.5h1M15.5 12.5h1M15.5 16h1M3 20.5h18"/>',
+  'system-providers':
+    '<rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M7.5 7h1M7.5 17h1M12 10v4"/>',
 };
 
 /* "everyone": the six together, as six points in two rows */

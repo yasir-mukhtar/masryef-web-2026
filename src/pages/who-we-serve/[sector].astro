@@ -5,9 +5,8 @@ import Hero from '../../components/wire/Hero.astro';
 import Sec from '../../components/wire/Sec.astro';
 import Cta from '../../components/wire/Cta.astro';
 import Faqs from '../../components/wire/Faqs.astro';
-import Box from '../../components/wire/Box.astro';
 import Todo from '../../components/wire/Todo.astro';
-import { sectors, serviceBy, firstBy, faqs, posts, type Sector } from '../../data/site';
+import { sectors, serviceBy, faqs, posts, type Sector } from '../../data/site';
 
 export function getStaticPaths() {
   return sectors.map((s) => ({ params: { sector: s.slug }, props: { s } }));
@@ -40,7 +39,7 @@ const fintech = s.slug === 'fintech' || s.slug === 'digital-assets';
   </Sec>
 
   <Sec name="Services that fit" q="What would you do for me?">
-    <div class="w-grid" style="--cols:3">
+    <div class="w-grid" style={`--cols:${s.services.length === 4 ? 2 : 3}`}>
       {
         s.services.map((slug, i) => {
           const x = serviceBy(slug);
@@ -66,27 +65,12 @@ const fintech = s.slug === 'fintech' || s.slug === 'digital-assets';
   </Sec>
 
   {
-    s.firsts.length > 0 && (
-      <Sec name="Firsts in this sector" q="Have you done this before?">
-        <div class="w-grid" style="--cols:3">
-          {s.firsts.map((slug) => {
-            const f = firstBy(slug);
-            return (
-              <a class="w-card" href={`/expertise/firsts/${f.slug}/`}>
-                <Box label="Client logo" h={64} />
-                <h3 class="w-h3">{f.title}</h3>
-                <p class="w-p">{f.client}</p>
-              </a>
-            );
-          })}
-        </div>
+    s.regulators.length > 0 && (
+      <Sec name="Regulators we work with" q="Will this satisfy my regulator?">
+        <ul class="w-list">{s.regulators.map((r) => <li>{r}</li>)}</ul>
       </Sec>
     )
   }
-
-  <Sec name="Regulators we work with" q="Will this satisfy my regulator?">
-    <ul class="w-list">{s.regulators.map((r) => <li>{r}</li>)}</ul>
-  </Sec>
 
   <Sec name="Latest insights" q="Do you know this field?">
     <div class="w-grid" style="--cols:3">
@@ -103,7 +87,7 @@ const fintech = s.slug === 'fintech' || s.slug === 'digital-assets';
   </Sec>
 
   <Sec name="Questions" q="What do people like me ask?">
-    <Faqs items={faqs.filter((f) => (fintech ? f.group === 'fintech' : f.group === 'services')).slice(0, 4)} />
+    <Faqs items={faqs.filter((f) => f.group === (s.slug === 'funds' ? 'funds' : fintech ? 'fintech' : 'services')).slice(0, 4)} />
   </Sec>
 
   <Cta path="advisory" />

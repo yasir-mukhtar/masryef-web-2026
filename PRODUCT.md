@@ -18,7 +18,7 @@ Three groups, each with its own way in:
 
 ## Product Purpose
 
-Masryef is a global, agile Shariah advisory firm: headquartered in Kuala Lumpur, with a hub in Dubai and representatives in Australia, Singapore, Indonesia and Uzbekistan, serving clients in 13 countries. The website has to make a buyer believe Masryef is legitimate (registered with three Malaysian regulators), a pioneer (a list of first-of-their-kind products), global (six countries: the Kuala Lumpur HQ plus five country directors, one team), and easy to start with (one "Let's talk" form that routes each visitor to the right team). It also has to present Masryef Academy, the firm's training and talent arm, as a second line of business.
+Masryef is a global, agile Shariah advisory firm: headquartered in Kuala Lumpur, with a hub in Dubai and representatives in Australia, Uzbekistan, Singapore and Indonesia, serving clients in 13+ countries. The website has to make a buyer believe Masryef is legitimate (a registered Shariah adviser with the Securities Commission Malaysia, Labuan FSA and Suruhanjaya Koperasi Malaysia), able to serve them (banks, funds and fintechs, with fund management put forward since Masryef's feedback of 24 November), global (six countries: the Kuala Lumpur HQ plus five country directors, one team), and easy to start with (one "Let's talk" form that routes each visitor to the right team). It also has to present Masryef Academy, the firm's training and talent arm, as a second line of business.
 
 ## Positioning
 
@@ -49,9 +49,9 @@ The site is built in this repository (Astro, static, served by Cloudflare). The 
 
 ## Evidence on Hand
 
-- Registrations: Securities Commission Malaysia, Labuan FSA, Suruhanjaya Koperasi Malaysia; MDEC Shariah adviser panel; FinTech Association of Malaysia.
-- A list of 11 first-of-their-kind products (our count: 9 in the brief's list plus 2 only in its image; the brief adds "and more"), 7 of them shown with client logos (Paywatch, Lyte, Choco Up, Split, Azimuth Global Partners, Crevistone International and an art-tokenisation platform). Client names need Masryef's permission before they are shown.
-- Numbers, still to be reconciled: 100+ clients, 200+ products or deals and projects, 10+ or 13 countries, RM 15bn+ in Shariah-compliant transactions, 90%+ retention, 40+ Malaysian financial institutions.
+- Registrations: Securities Commission Malaysia, Labuan FSA, Suruhanjaya Koperasi Malaysia; associate member of the Fintech Association of Malaysia (FAOM). Masryef asked on 24 November that MDEC is not mentioned anywhere.
+- A list of 11 first-of-their-kind products (kept as evidence; since 24 November the site no longer lists them on Expertise or Who we serve, docs/17) (our count: 9 in the brief's list plus 2 only in its image; the brief adds "and more"), 7 of them shown with client logos (Paywatch, Lyte, Choco Up, Split, Azimuth Global Partners, Crevistone International and an art-tokenisation platform). Client names need Masryef's permission before they are shown.
+- Numbers: 100+ clients, 200+ products or deals and projects, 13+ client countries (Malaysia, Singapore, Indonesia, the Philippines, Hong Kong, China, South Korea, Japan, India, Saudi Arabia, the UK, the US and Russia), 90%+ retention, 40+ Malaysian financial institutions. RM 15bn+ was removed at Masryef's request (24 November).
 - Six awards, 2024 to 2026 (IFN Awards, IFN Investor Awards, Triple A, Global Islamic Fintech Awards).
 - Masryef Academy's programme deck: four programme families with modules, formats and four trainers.
 - No testimonials yet; none may be invented. No invented bios, partners or client names.

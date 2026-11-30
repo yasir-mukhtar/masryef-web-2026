@@ -41,7 +41,7 @@ files = {
     "path-earth": S.art_s04_sky(earth=True, path_on=False),
     "path-sun": S.art_s04_sky(earth=False, path_on=True),
     "why-glow": S.art_s05_glow(),
-    "impact-map": S.art_s06_map(),
+    # "impact-map" is drawn by tools/countrymap.py since docs/17 (the world map of client countries)
     "dots-100": S.art_dots100(),
     "dots-200": S.art_dots200(),
     "ring-90": S.art_ring90(),
@@ -58,16 +58,19 @@ files = {k: v[v.index("<svg"):v.rindex("</svg>") + 6] for k, v in files.items()}
 sizes = {k: save(k, v) for k, v in files.items()}
 
 # positions for the components
-pins = S.art_s06_map.pins
-mw, mh = 588, 330
 steps = []
 for i, ((x, y, _), (n, t, d, g)) in enumerate(zip(S.s04_points(), S.S04_STEPS)):
     side = "below" if i < 4 else ("above" if i == 4 else "sun")
     steps.append({"n": n, "title": t.replace("&amp;", "&"), "text": d, "get": g, "x": x, "y": round(y, 1), "side": side})
 data = {
     "path": {"width": S.S04["W"], "height": S.S04["H"], "steps": steps},
-    "map": {"width": mw, "height": mh, "pins": {k: [round(v[0] / mw * 100, 2), round(v[1] / mh * 100, 2)] for k, v in pins.items() if k in ("kl", "du", "pe")}},
 }
+# the Impact map and its pins come from tools/countrymap.py (docs/17): keep whatever map is there
+art_path = ROOT / "src/data/art.json"
+if art_path.exists():
+    old = json.loads(art_path.read_text())
+    if "map" in old:
+        data["map"] = old["map"]
 (ROOT / "src/data").mkdir(parents=True, exist_ok=True)
 (ROOT / "src/data/art.json").write_text(json.dumps(data, indent=2) + "\n")
 

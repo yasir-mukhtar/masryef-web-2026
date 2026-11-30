@@ -1,6 +1,6 @@
 ---
 /* 10 · Footer, skin B. The white planet from the contact section carries on, its dots fading out,
-   with the three offices lit orange. When the footer arrives the sun rises once behind the closing
+   with cities lit orange. When the footer arrives the sun rises once behind the closing
    line, the bookend to the hero's sunrise. The greeting follows the time in Kuala Lumpur and "Back
    to sunrise" takes the visitor up to the hero and starts the day again (src/scripts/home.js). */
 import SunMark from '../SunMark.astro';
@@ -28,7 +28,6 @@ const services = [
 const offices = [
   { city: 'Kuala Lumpur (HQ)', address: '17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur', tel: '+603 2697 2692', href: 'tel:+60326972692' },
   { city: 'Dubai', address: 'Garhoud Community, Office 302, Dubai, United Arab Emirates', tel: '(04) 235 9909', href: 'tel:+97142359909' },
-  { city: 'Perth', address: '202/37 Barrack St, Perth WA 6000', tel: '+61 414 009 804', href: 'tel:+61414009804' },
 ];
 const languages = [
   { label: 'English', lang: 'en', href: '/', current: true },
@@ -273,7 +272,7 @@ const year = new Date().getFullYear();
   }
   .offices {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: var(--space-24);
   }
   .offices p {

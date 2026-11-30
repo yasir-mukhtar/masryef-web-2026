@@ -7,7 +7,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/serve/Hero.astro';
 import Sectors from '../../components/serve/Sectors.astro';
 import Challenges from '../../components/serve/Challenges.astro';
-import Fit from '../../components/serve/Fit.astro';
 import Close from '../../components/serve/Close.astro';
 import SiteFooter from '../../components/polish/SiteFooter.astro';
 import '../../styles/polish.css';
@@ -16,13 +15,12 @@ import '../../styles/serve.css';
 
 <BaseLayout
   title="Who we serve — Masryef"
-  description="Shariah advice for Islamic banks, fintechs, funds, digital assets, Ar-Rahnu and cooperatives, and corporates: find your sector, the problems we solve in it and the work we have done."
+  description="Shariah advice for Islamic banks, funds, fintechs, digital assets, Ar-Rahnu and cooperatives, and system providers: find your sector and the problems we solve in it."
   rules="polish"
 >
   <Hero />
   <Sectors />
   <Challenges />
-  <Fit />
   <Close />
   <Fragment slot="footer"><SiteFooter path="/who-we-serve/" /></Fragment>
 </BaseLayout>

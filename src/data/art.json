@@ -7,7 +7,7 @@
         "n": "01",
         "title": "Idea validation & strategy",
         "text": "Test the idea and shape the strategy.",
-        "get": "Feasibility view",
+        "get": "Business review",
         "x": 190,
         "y": 762.1,
         "side": "below"
@@ -61,19 +61,11 @@
   },
   "map": {
     "width": 588,
-    "height": 330,
+    "height": 248,
     "pins": {
       "kl": [
-        59.74,
-        47.51
-      ],
-      "du": [
-        21.06,
-        21.86
-      ],
-      "pe": [
-        71.55,
-        88.31
+        80.88,
+        59.16
       ]
     }
   }

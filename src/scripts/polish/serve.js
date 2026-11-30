@@ -174,8 +174,6 @@ hero();
 pains();
 /* six doors: the doors rise in one after another */
 reveal(document.querySelector('[data-doors]'), 'js-doors', 0.2);
-/* one team, all six: the ticks draw themselves row by row */
-reveal(document.querySelector('[data-fit]'), 'js-fit', 0.25);
 
 /* somewhere in between: when the dome arrives, the sunrise piece moves through the three middle
    gaps, left to right, then comes back to rest in the middle (where the page draws it without the

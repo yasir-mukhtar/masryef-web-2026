@@ -26,10 +26,13 @@ const SCENE = {
     { r: 1.26, inc: 24, roll: 24, color: 'rgba(244, 123, 32, 0.75)', colorBack: 'rgba(244, 123, 32, 0.32)', width: 1.6,
       dash: [1, 7], speed: -0.2, phase: 1.9, sat: 6, satColor: '#F47B20' },
   ],
-  // Kuala Lumpur to Dubai and to Perth
+  // Kuala Lumpur to each of the other five places, the planes staggered round one 10-second cycle
   flights: [
-    { from: [3.14, 101.69], to: [25.2, 55.27], lift: 0.16, every: 6, offset: 0 },
-    { from: [3.14, 101.69], to: [-31.95, 115.86], lift: 0.13, every: 6, offset: 3 },
+    { from: [3.14, 101.69], to: [25.2, 55.27], lift: 0.16, every: 10, offset: 0 },
+    { from: [3.14, 101.69], to: [-31.95, 115.86], lift: 0.13, every: 10, offset: 2 },
+    { from: [3.14, 101.69], to: [41.3, 69.24], lift: 0.15, every: 10, offset: 4 },
+    { from: [3.14, 101.69], to: [-6.2, 106.85], lift: 0.06, every: 10, offset: 6 },
+    { from: [3.14, 101.69], to: [1.35, 103.82], lift: 0.04, every: 10, offset: 8 },
   ],
 };
 
@@ -86,8 +89,9 @@ function init(root) {
   };
 
   /* city pins follow the globe as it turns. Hidden on the far side and below the hero's edge;
-     the label moves to the dot's left when it would run off the screen. */
-  const pins = [...root.querySelectorAll('[data-pin]')].map((el) => ({ el, lat: +el.dataset.lat, lon: +el.dataset.lon, w: 0 }));
+     the label moves to the dot's left when it would run off the screen, or always for a pin whose
+     side is "left"; a pin whose side is "below" centres its label under the dot. */
+  const pins = [...root.querySelectorAll('[data-pin]')].map((el) => ({ el, lat: +el.dataset.lat, lon: +el.dataset.lon, side: el.dataset.side, w: 0 }));
   let measured = false;
   globe.on('frame', () => {
     const { width, height } = globe.size();
@@ -98,8 +102,9 @@ function init(root) {
     }
     for (const p of pins) {
       const q = globe.project(p.lat, p.lon);
-      const flip = q.x + p.w > width - 8;
-      const x = flip ? q.x - p.w : q.x;
+      const below = p.side === 'below';
+      const flip = !below && (p.side === 'left' || q.x + p.w > width - 8);
+      const x = below ? q.x - p.w / 2 : flip ? q.x - p.w : q.x;
       p.el.classList.toggle('is-flipped', flip);
       p.el.style.transform = `translate(${x.toFixed(1)}px, ${q.y.toFixed(1)}px)`;
       p.el.style.opacity = q.z > 0.12 && q.y < height - 14 ? Math.min(1, (q.z - 0.12) * 6) : 0;

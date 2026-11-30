@@ -62,25 +62,5 @@ function places() {
   wide.addEventListener('change', fit);
 }
 
-/* Shariah governance: the chain's line draws down to its foundation once half the chain is in view,
-   so the draw is seen arriving; a chain already on screen, reduced motion and ?still show it drawn */
-function chain() {
-  const el = document.querySelector('[data-chain]');
-  if (!el || still || !('IntersectionObserver' in window)) return;
-  if (el.getBoundingClientRect().top < innerHeight * 0.82) return;
-  el.classList.add('is-pending');
-  const io = new IntersectionObserver(
-    (es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      el.classList.add('is-in');
-      el.classList.remove('is-pending');
-    },
-    { threshold: 0.5 },
-  );
-  io.observe(el);
-}
-
 hero();
 places();
-chain();
