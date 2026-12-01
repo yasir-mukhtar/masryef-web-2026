@@ -80,6 +80,7 @@ const doors = [
   .tile {
     position: relative;
     overflow: hidden;
+    container-type: inline-size;
     padding: var(--sp-64) var(--sp-64) var(--sp-64);
     border-radius: var(--r-24);
     /* the close in the logo's light blue, so the page's two fields are one of each colour (docs/17, section 10) */
@@ -94,6 +95,7 @@ const doors = [
     height: auto;
     pointer-events: none;
   }
+
   .tile__title,
   .tile__lede,
   .tile__ctas {
@@ -110,17 +112,32 @@ const doors = [
     line-height: 1.5;
     letter-spacing: -0.005em;
   }
-  /* the buttons stop short of the sun: at least 48px clear of its arc, but never narrower than the
-     company-profile button, which would otherwise be cut off on narrow tiles */
+  /* the buttons stop short of the sun: at least 48px clear of its arc */
   .tile__ctas {
     display: flex;
     flex-wrap: wrap;
     gap: var(--sp-12);
-    max-width: max(calc(100% - 200px), 272px);
+    max-width: calc(100% - 200px);
     margin-top: var(--lede-to-actions);
   }
   .tile :focus-visible {
     outline-color: var(--ink);
+  }
+  /* a narrow tile keeps both buttons whole and 48px clear of the sun (phones have their own rule
+     below): a smaller sun beside the buttons, or, narrower still, room for the sun under them */
+  @container (max-width: 480px) {
+    .tile :global(.tile__sun) {
+      width: 170px;
+    }
+    .tile .tile__ctas {
+      max-width: calc(100% - 110px);
+    }
+  }
+  @container (max-width: 420px) {
+    .tile .tile__ctas {
+      max-width: none;
+      margin-bottom: 132px;
+    }
   }
 
   /* the three ways in: rows on hairlines, each saying what it is for */
@@ -259,6 +276,15 @@ const doors = [
     .tile__ctas :global(.btn) {
       width: 100%;
       justify-content: center;
+    }
+  }
+  /* the smallest phones: the long label may take two lines rather than run out of its button */
+  @media (max-width: 359px) {
+    .tile__ctas :global(.btn) {
+      height: auto;
+      min-height: 48px;
+      white-space: normal;
+      text-align: center;
     }
   }
 </style>
