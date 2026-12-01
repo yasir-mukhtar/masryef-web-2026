@@ -8,10 +8,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/academy/Hero.astro';
 import Programmes from '../../components/academy/Programmes.astro';
 import Practice from '../../components/academy/Practice.astro';
-/* "Taught from the work we do" joins the syllabus to the list of firsts, which Masryef asked to take
-   out (docs/17, section 9). Hidden until Academy is reviewed in mid-December; the syllabus itself
-   stays on the Micro-Credential page. Set to true to show it again. */
-const SHOW_PRACTICE = false;
 import Trainers from '../../components/academy/Trainers.astro';
 import StudyWeek from '../../components/academy/StudyWeek.astro';
 import Voice from '../../components/academy/Voice.astro';
@@ -19,6 +15,11 @@ import Close from '../../components/academy/Close.astro';
 import SiteFooter from '../../components/polish/SiteFooter.astro';
 import '../../styles/polish.css';
 import '../../styles/academy.css';
+
+/* "Taught from the work we do" joins the syllabus to the list of firsts, which Masryef asked to take
+   out (docs/17, section 9). Hidden until Academy is reviewed in mid-December; the syllabus itself
+   stays on the Micro-Credential page. Set to true to show it again. */
+const SHOW_PRACTICE = false;
 ---
 
 <BaseLayout
