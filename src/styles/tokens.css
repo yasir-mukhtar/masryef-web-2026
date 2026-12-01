@@ -37,6 +37,8 @@
   --sky-word: #6a96cb;
   --sky-200: #d6e4f4;
   --grad-sky: linear-gradient(180deg, #f3f8fd 0%, #dde9f6 100%);
+  /* a whole field in the logo's light blue, for a Shariah-side section; ink type reads on all of it */
+  --grad-sky-field: linear-gradient(160deg, #dbe8f6 0%, #b3cdeb 52%, #8fb3dd 100%);
 
   /* gradients the ornaments and fields are painted with */
   --grad-sun: linear-gradient(160deg, #ffd27f 0%, #f9a23b 48%, #f47b20 100%);

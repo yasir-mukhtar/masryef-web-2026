@@ -4,9 +4,10 @@
    it reaches your product." Under it the page opens like a front page (Maze, Mural): the lead story
    on its own cover, and beside it the next three pieces, so all four are in the first screen.
 
-   The cover is made of type and the sunrise, no photo (Kit's report cover, Mural's type covers): the
-   date and reading time first (Cohere), then who the piece is for in the piece's own words (User
-   Interviews' "how to use this report"; GitBook's "what does it mean for you?"), then its real title.
+   The cover is made of type and the logo's light blue (docs/17, section 10), no photo (Kit's report
+   cover, Mural's type covers): the date and reading time first (Cohere), then who the piece is for
+   in the piece's own words (User Interviews' "how to use this report"; GitBook's "what does it mean
+   for you?"), then its real title.
    Its picture is the piece's own idea: the 2026 guide follows three forces that "used to move
    independently", capital, technology and governance, so three circles overlap on the year, set as
    the cover's one big figure (Kit's year as the picture), with the guide's own warning under it.
@@ -179,7 +180,7 @@ const points = lead.cover?.points ?? [];
     align-items: stretch;
   }
 
-  /* the cover: the sunrise, ink type; the words on the left, the piece's idea on the right; the
+  /* the cover: the logo's light blue, ink type; the words on the left, the piece's idea on the right; the
      whole cover opens the piece */
   .cover {
     --art: 300px;
@@ -189,7 +190,8 @@ const points = lead.cover?.points ?? [];
     column-gap: var(--sp-48);
     padding: var(--sp-48);
     border-radius: var(--r-24);
-    background: var(--sunrise);
+    /* the lead piece's cover in the logo's light blue (docs/17, section 10) */
+    background: var(--grad-sky-field);
     color: var(--ink);
     isolation: isolate;
   }
@@ -289,10 +291,6 @@ const points = lead.cover?.points ?? [];
     background: rgba(255, 255, 255, 0.42);
     transition: transform var(--t-enter) var(--ease-arrive);
     transition-delay: calc(var(--i) * 90ms);
-  }
-  /* governance, the Shariah side of the three forces, in the logo's light blue */
-  .venn__set:nth-child(3) {
-    background: rgba(220, 232, 246, 0.85);
   }
   .venn__word,
   .venn__year {
