@@ -123,20 +123,23 @@ const doors = [
   .tile :focus-visible {
     outline-color: var(--ink);
   }
-  /* a narrow tile keeps both buttons whole and 48px clear of the sun (phones have their own rule
-     below): a smaller sun beside the buttons, or, narrower still, room for the sun under them */
-  @container (max-width: 480px) {
-    .tile :global(.tile__sun) {
-      width: 170px;
+  /* a narrow tile on a tablet or desktop keeps both buttons whole and 48px clear of the sun: a
+     smaller sun beside the buttons, or, narrower still, room for the sun under them. Phones (below
+     600px) have their own rule further down, so these stay out of their way. */
+  @media (min-width: 600px) {
+    @container (max-width: 480px) {
+      .tile :global(.tile__sun) {
+        width: 170px;
+      }
+      .tile .tile__ctas {
+        max-width: calc(100% - 110px);
+      }
     }
-    .tile .tile__ctas {
-      max-width: calc(100% - 110px);
-    }
-  }
-  @container (max-width: 420px) {
-    .tile .tile__ctas {
-      max-width: none;
-      margin-bottom: 132px;
+    @container (max-width: 420px) {
+      .tile .tile__ctas {
+        max-width: none;
+        margin-bottom: 132px;
+      }
     }
   }
 
