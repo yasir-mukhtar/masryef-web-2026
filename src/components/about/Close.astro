@@ -1,8 +1,8 @@
 ---
 /* The close, "The next step" (docs/12, section 8), the page's second orange moment. The orange is
    one contained tile, not a band, so it reads as the one thing to act on (Ada): the closing line,
-   the one primary button and the company profile. It is the page's sunset: the sunrise runs top to
-   bottom, lightest at the top, and the logo's sun sets into the tile's bottom-right corner with its
+   the one primary button and the company profile. It is the page's light-blue field (docs/17, 1.9): the blue runs top
+   to bottom, lightest at the top, and the logo's sun sets into the tile's bottom-right corner with its
    arc, so it never meets the words and does not repeat the Beyond field (a left-to-right field with
    a labelled diagram). Beside it, on white, the three ways in sit as rows a visitor can scan in one
    look, each saying what it is for (Stripe, Altitude, TravelPerk), a clear step below the button
@@ -76,13 +76,14 @@ const doors = [
     align-items: center;
   }
 
-  /* the tile: the sunrise top to bottom, the page's sunset; the sun sets into the bottom-right corner */
+  /* the tile: the logo's light blue top to bottom; the sun sets into the bottom-right corner */
   .tile {
     position: relative;
     overflow: hidden;
     padding: var(--sp-64) var(--sp-64) var(--sp-64);
     border-radius: var(--r-24);
-    background: linear-gradient(180deg, #ffc46b 0%, #f49830 55%, #f47b20 100%);
+    /* the close in the logo's light blue, so the page's two fields are one of each colour (docs/17, 1.9) */
+    background: var(--grad-sky-field);
     color: var(--ink);
   }
   .tile :global(.tile__sun) {

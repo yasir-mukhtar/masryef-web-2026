@@ -325,3 +325,15 @@ The questions in section 7 went to Masryef as a short list (Google Doc, "Masryef
 | 12 | Event photos for an Insights gallery | Yes, they will send them | Nothing yet; the gallery is built when the photos arrive (section 6). |
 
 Still open from round 1: the light blue share on About, Who we serve and Insights (section 1.9), a decision for the designer.
+
+## 10. The light blue on About, Who we serve and Insights (decided 1 December)
+
+Measured with `tools/colour_share.cjs` (blue ÷ blue + orange, 1440px, full page):
+
+| Page | Before | After | What changed |
+|---|---|---|---|
+| About | 3.3% | 21.4% | The close ("Let's talk about what you're building.") is a light-blue field, so the page's two fields are one of each colour. |
+| Who we serve | 2.2% | 15.8% | The hero's panel ("What our clients run and build") is a light-blue field. Turning "Sound familiar?" blue instead, as first proposed, was tried and measured 82% blue (it is nearly all of the page's colour), so it stays orange. |
+| Insights | 1.3% | 44.2% | The lead article's cover is a light-blue field. Over the 25% Masryef named; the cover can go back to the sunrise if the page should stay mostly orange. |
+
+All three use one new token, `--grad-sky-field` (the same light-blue field as the home page's "Ask a Shariah Advisor" card). Academy's "Taught from the work we do", which joins the syllabus to the firsts, is hidden (`SHOW_PRACTICE` in `src/pages/academy/index.astro`) until Academy is reviewed in mid-December.
