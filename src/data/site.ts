@@ -289,7 +289,7 @@ export const people = {
 export const places = [
   { country: 'Malaysia', city: 'Kuala Lumpur', role: 'Headquarters', lead: 'The principals', address: '17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur', tel: '+603 2697 2692' },
   { country: 'United Arab Emirates', city: 'Dubai', role: 'Hub', lead: 'Abdulla (full name to confirm)', address: 'Garhoud Community, Office 302, Dubai', tel: '+971 4 235 9909' },
-  { country: 'Australia', city: 'Perth', role: 'Representative', lead: 'Edham Reza Shah Abdul Rahman', address: '202/37 Barrack St, Perth WA 6000', tel: '+61 414 009 804' },
+  { country: 'Australia', city: 'Perth', role: 'Representative', lead: 'Edham Reza Shah Abdul Rahman', address: '', tel: '' },
   { country: 'Singapore', city: '', role: 'Representative', lead: 'Hamrey Mohamad', address: '', tel: '' },
   { country: 'Indonesia', city: '', role: 'Representative', lead: 'Nurul Meirama Irsyan', address: '', tel: '' },
   { country: 'Uzbekistan', city: '', role: 'Representative', lead: 'Abdulla (full name to confirm)', address: '', tel: '' },

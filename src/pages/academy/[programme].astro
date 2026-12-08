@@ -14,7 +14,7 @@ const { p } = Astro.props as { p: Programme };
 ---
 
 <WireLayout title={p.name} description={p.overview} crumbs={[{ label: 'Masryef Academy', href: '/academy/' }]}>
-  <Hero eyebrow="Masryef Academy" title={p.name} lede={p.overview} actions={[{ label: 'Enquire', href: '/contact/?path=academy#form' }]} />
+  <Hero eyebrow="Masryef Academy" title={p.name} lede={p.overview} actions={[{ label: 'Enquire', href: '/?path=academy#contact' }]} />
 
   <Sec name="Who it’s for" q="Is this for me?">
     <p class="w-lede">{p.forWho}</p>
