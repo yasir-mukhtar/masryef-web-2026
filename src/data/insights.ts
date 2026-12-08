@@ -14,6 +14,10 @@
    - Events: none yet. They show here as soon as Masryef gives real ones.
    - Words new to this page (who each piece is for, what a news item means for a buyer, the
      headlines of the news) are drawn from the articles and the brief; for Masryef to review.
+   - Each news item has its own page, /insights/news/<slug>/, with a short story (`body`) drafted
+     only from what this site already says (the services in site.ts, Fast-Track and the awards on
+     the Expertise and home pages, the country directors on About, the Academy's programmes). Every
+     news page says it is a draft for Masryef to review.
 
    Who a piece is for uses the six kinds of client in site.ts (their slugs), so the library's
    choice reads the same as Who we serve; 'all' means every kind of client. */
@@ -59,8 +63,14 @@ export type Insight = {
   markets: string[];
   /** news: who gave the award */
   source?: string;
-  /** news: the page that tells the full story, as its link reads ("Fast-Track certification") */
+  /** news: the section of the site that covers the subject, as its link reads ("Fast-Track
+      certification"), and its address (`goHref`); the news page ends with it */
   go?: string;
+  goHref?: string;
+  /** news: the story itself, a few short paragraphs. Drafted from what this site already says,
+      nothing new; shown on its own page (src/pages/insights/news/[slug].astro), marked there for
+      Masryef to review */
+  body?: string[];
   /** news written for no one in particular: what the "For…" column says instead ("About Masryef") */
   forLabel?: string;
   href: string;
@@ -166,7 +176,14 @@ export const insights: Insight[] = [
     topics: ['shariah-contracts'],
     markets: ['Malaysia', 'Labuan'],
     go: 'Fund Development and Asset Management',
-    href: '/expertise/#fund-development',
+    goHref: '/expertise/#fund-development',
+    href: '/insights/news/fund-services/',
+    body: [
+      'Masryef now offers two services for Islamic funds, one for each stage of a fund’s life: Fund Development, for when you set up a fund, and Asset Management, for while it invests.',
+      'With Fund Development, we shape a new fund with you: its model, its Shariah rules and the documents investors read, so it is ready for endorsement before the first investment. It is for fund and asset managers launching an Islamic fund, a private credit or a private equity vehicle.',
+      'With Asset Management, we act as the Shariah adviser to asset managers running Islamic funds, mandates and portfolios. We set the screening criteria, screen what they hold, keep reviewing it while it is held, and guide the purification of any income outside the rules.',
+      'Masryef is a registered Shariah adviser with the Securities Commission Malaysia and the Labuan Financial Services Authority, so it can be appointed as the Shariah adviser for funds under either.',
+    ],
     confirm: 'The launch date.',
   },
   {
@@ -182,7 +199,13 @@ export const insights: Insight[] = [
     markets: [],
     source: 'IFN Awards',
     go: 'Our awards',
-    href: '/#awards',
+    goHref: '/#awards',
+    href: '/insights/news/ifn-investor-best-consultancy/',
+    body: [
+      'Masryef received IFN Investor Best Consultancy for the Islamic funds industry at the IFN Awards 2025.',
+      'It was one of two awards from Islamic Finance News that year: Masryef was also named Best Islamic Finance Consultancy, for the second year running.',
+      'Masryef advises funds from their structure to their endorsement, through its Fund Development service, and acts as their Shariah adviser while they invest, through Asset Management.',
+    ],
     confirm: 'The day of the award.',
   },
   {
@@ -197,8 +220,15 @@ export const insights: Insight[] = [
     topics: ['markets'],
     markets: ['UAE', 'Australia', 'Uzbekistan', 'Singapore', 'Indonesia'],
     go: 'Our six countries',
-    href: '/about/#presence',
-    confirm: 'The date each director joined.',
+    goHref: '/about/#presence',
+    href: '/insights/news/country-directors/',
+    body: [
+      'Masryef now has a country director in each of five markets: the UAE, Australia, Uzbekistan, Singapore and Indonesia.',
+      'They work with our headquarters in Kuala Lumpur and our hub in Dubai, so Masryef is now one team in six countries.',
+      'Edham Abdul Rahman looks after Australia from Perth, Hamrey Mohamad looks after Singapore, and Nurul Meirama Irsyan looks after Indonesia. The UAE and Uzbekistan each have a country director, both named Abdulla.',
+      'For clients in these markets, it means someone from Masryef on the ground, with the full team in Kuala Lumpur and Dubai behind them.',
+    ],
+    confirm: 'The date each director joined, and the full names of the two directors given as Abdulla (UAE and Uzbekistan).',
   },
   {
     slug: 'fast-track',
@@ -212,8 +242,15 @@ export const insights: Insight[] = [
     topics: ['shariah-contracts'],
     markets: ['Malaysia'],
     go: 'Fast-Track certification',
-    href: '/expertise/#fast-track',
-    confirm: 'The launch date.',
+    goHref: '/expertise/#fast-track',
+    href: '/insights/news/fast-track/',
+    body: [
+      'Fast-Track is a new way to get a Shariah certificate in 3 days, for standard Islamic financing and Ar\u2011Rahnu products.',
+      'These products follow common structures, such as murabahah or tawarruq, so the review is quick. Fast-Track is for money lenders, credit companies and cooperatives that offer Islamic financing, and for Ar\u2011Rahnu operators.',
+      'You send a complete pack. On the first day we review it, on the second we go through questions and fixes, and on the third you have your Shariah certificate.',
+      'A product that is new or complex does not go through Fast-Track: it goes to a standard engagement instead.',
+    ],
+    confirm: 'The launch date, and the day plan (being confirmed on the Expertise page).',
   },
   {
     slug: 'masryef-academy',
@@ -227,7 +264,13 @@ export const insights: Insight[] = [
     topics: ['markets'],
     markets: ['Uzbekistan', 'Malaysia'],
     go: 'Masryef Academy',
-    href: '/academy/',
+    goHref: '/academy/',
+    href: '/insights/news/masryef-academy/',
+    body: [
+      'Masryef Academy teaches Islamic finance through the people who do the advisory work, for teams in the industry and for universities.',
+      'It starts with four programmes. The Islamic Finance Micro-Credential: three practical certificates of seven modules each. The Islamic Finance Masterclass Series: four focused masterclasses for people who teach, research or lead in Islamic finance.',
+      'The Elective Islamic Finance Course, “Islamic Finance 101”: an 18-week elective a university can add to its programme. And University & industry engagement: study visits to Malaysia, or Masryef experts visiting your country.',
+    ],
     confirm: 'The launch date.',
   },
   {
@@ -245,7 +288,14 @@ export const insights: Insight[] = [
     source: 'Triple A, IFN, Global Islamic Fintech Awards',
     forLabel: 'About Masryef',
     go: 'Our awards',
-    href: '/#awards',
+    goHref: '/#awards',
+    href: '/insights/news/six-awards/',
+    body: [
+      'Masryef has received six awards since 2024, from the Triple A Awards, the Islamic Finance News Awards (IFN) and the Global Islamic Fintech Awards.',
+      'In 2026, Best Islamic Boutique Finance Consultancy, the Islamic Finance Consulting Award at the Triple A Awards.',
+      'In 2025, Best Islamic Finance Consultancy at the IFN Awards, for the second year running, and IFN Investor Best Consultancy for the Islamic funds industry.',
+      'In 2024, Best Islamic Finance Consultancy and Best Musharakah Deal of the Year at the IFN Awards, and Best Islamic Financial Product Innovation at the Global Islamic Fintech Awards.',
+    ],
     confirm: 'The days of the awards.',
   },
 ];
