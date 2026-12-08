@@ -1,0 +1,224 @@
+---
+/* A news item's own page (docs/16; src/data/insights.ts, `body`). Until now a news item had one line
+   in the library and a link to the section of the site that covers its subject; an article had a
+   whole page. Now each news item has a short story of its own, so the two read alike: the date,
+   who it is for, the headline, what it means for a buyer, then a few short paragraphs, the section
+   that covers the subject, and the rest of the news.
+
+   The story is drafted from what this site already says, nothing new, and Masryef has not approved
+   it yet: the page says so in one plain note above the story, with what is still to confirm. Remove
+   the note once Masryef signs the words off. */
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import SiteFooter from '../../../components/polish/SiteFooter.astro';
+import Icon from '../../../components/Icon.astro';
+import { news, dateOf, type Insight } from '../../../data/insights';
+import { serveSectors } from '../../../data/serve';
+import '../../../styles/polish.css';
+import '../../../styles/insights.css';
+
+export function getStaticPaths() {
+  return news.filter((p) => p.body?.length).map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Insight };
+
+const andList = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`);
+const forText =
+  p.forLabel ??
+  (p.for === 'all'
+    ? 'For everyone'
+    : `For ${andList(serveSectors.filter((s) => (p.for as string[]).includes(s.slug)).map((s) => s.inline))}`);
+const more = news.filter((n) => n.slug !== p.slug && n.body?.length);
+const path = `/insights/news/${p.slug}/`;
+---
+
+<BaseLayout title={`${p.title} — Masryef`} description={p.means ?? p.summary} rules="polish">
+  <article class="isec story" aria-labelledby="story-title">
+    <div class="container story__grid">
+      <header class="story__head">
+        <a class="slink story__back" href="/insights/#library">Insights</a>
+        <p class="story__meta">
+          News · <time datetime={p.year ? undefined : p.date}>{dateOf(p)}</time> · {forText}
+        </p>
+        <h1 class="t-heading story__title" id="story-title">{p.title}</h1>
+        {p.means && <p class="t-lede story__lede">{p.means}</p>}
+      </header>
+
+      <aside class="review" aria-label="Draft for review">
+        <p class="review__label">Draft for Masryef to review</p>
+        <p class="review__text">
+          This story was written by the site team from what this site already says. Masryef has not approved these
+          words yet.
+        </p>
+        {p.confirm && <p class="review__text"><strong>To confirm:</strong> {p.confirm}</p>}
+      </aside>
+
+      <div class="story__body">
+        {p.body!.map((para) => <p>{para}</p>)}
+        {
+          p.go && p.goHref && (
+            <p class="story__go">
+              <a class="slink" href={p.goHref}>
+                {p.go} <Icon name="arrow" size={16} />
+              </a>
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </article>
+
+  {
+    more.length > 0 && (
+      <section class="isec more" aria-labelledby="more-title">
+        <div class="container">
+          <h2 class="t-title more__title" id="more-title">More news</h2>
+          <ol class="more__list" role="list">
+            {more.map((n) => (
+              <li>
+                <a class="more__link" href={n.href}>
+                  <span class="more__date">{dateOf(n)}</span>
+                  <span class="more__name">{n.title}</span>
+                  <Icon name="arrow" size={18} />
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  <Fragment slot="footer"><SiteFooter path={path} /></Fragment>
+</BaseLayout>
+
+<style>
+  /* the story: one reading column, clear of the header */
+  .story {
+    padding-top: calc(88px + var(--sp-64));
+  }
+  .story__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 720px);
+    row-gap: var(--sp-48);
+  }
+  .story__back {
+    margin-bottom: var(--sp-16);
+  }
+  .story__meta {
+    margin: 0 0 var(--sp-16);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  .story__title {
+    margin: 0;
+  }
+  .story__lede {
+    margin: var(--head-gap) 0 0;
+    color: var(--slate);
+  }
+
+  /* the review note: the one tint, a rust label, small words */
+  .review {
+    padding: var(--sp-24);
+    border-radius: var(--r-12);
+    background: var(--sand);
+    border: 1px solid var(--hairline);
+  }
+  .review__label {
+    margin: 0 0 var(--sp-8);
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+  .review__text {
+    margin: 0;
+    font-size: var(--fs-small);
+    line-height: 22px;
+    color: var(--slate);
+  }
+  .review__text + .review__text {
+    margin-top: var(--sp-8);
+  }
+  .review strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .story__body p {
+    margin: 0 0 var(--sp-24);
+    font-size: 18px;
+    line-height: 30px;
+    color: var(--ink);
+  }
+  .story__body .story__go {
+    margin: var(--sp-32) 0 0;
+  }
+
+  /* the rest of the news: a plain list under a hairline */
+  .more {
+    padding-top: 0;
+  }
+  .more .container {
+    padding-top: var(--sp-48);
+    border-top: 1px solid var(--hairline);
+  }
+  .more__title {
+    margin: 0 0 var(--sp-24);
+  }
+  .more__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .more__link {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    column-gap: var(--sp-24);
+    align-items: baseline;
+    padding: var(--sp-16) 0;
+    border-bottom: 1px solid var(--hairline);
+    text-decoration: none;
+  }
+  .more__date {
+    font-size: var(--fs-small);
+    color: var(--mist);
+  }
+  .more__name {
+    font-size: var(--fs-body);
+    line-height: 24px;
+    font-weight: 500;
+  }
+  .more__link :global(svg) {
+    align-self: center;
+    transition: transform var(--t-hover) var(--ease-arrive);
+  }
+  .more__link:hover .more__name {
+    text-decoration: underline;
+    text-decoration-color: var(--tangerine);
+    text-underline-offset: 4px;
+  }
+  .more__link:hover :global(svg) {
+    transform: translateX(3px);
+  }
+  @media (max-width: 767px) {
+    .story {
+      padding-top: calc(72px + var(--sp-48));
+    }
+    .story__body p {
+      font-size: var(--fs-body);
+      line-height: 27px;
+    }
+    .more__link {
+      grid-template-columns: minmax(0, 1fr) auto;
+      row-gap: var(--sp-4);
+    }
+    .more__date {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
