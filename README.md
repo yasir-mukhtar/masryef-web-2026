@@ -79,7 +79,7 @@ The navigation now follows the plan's sections (About, Expertise, Who we serve, 
 
 Every page in the site plan (`docs/10-site-ia-v2.md`, sections 5 and 6) now exists as a low-fidelity wireframe, so the structure, the content and the links can be reviewed before design rounds. The home page and About stay high fidelity.
 
-- **Pages:** Expertise and its 7 service pages, Fast-Track; Who we serve (its sector pages and the firsts' pages were taken down after Masryef's answers, docs/17); Masryef Academy and its 4 programme pages; Insights, News, Events and a sample article; Our people; Careers; Contact; FAQ; Privacy policy; Terms of use.
+- **Pages:** Expertise and its 7 service pages, Fast-Track; Who we serve (its sector pages and the firsts' pages were taken down after Masryef's answers, docs/17); Masryef Academy and its 4 programme pages; Insights, News, Events and a sample article; Our people; Careers; Contact; FAQ.
 - **How they are built:** `src/layouts/WireLayout.astro` (the real navigation and footer, a "wireframe" banner), the pieces in `src/components/wire/`, greys from `src/styles/wire.css`. All content comes from one file, `src/data/site.ts` (FAQ answers in `src/data/faqs.json`), so a service, sector, first or programme reads the same everywhere. Each section carries a note with its name and the visitor question it answers; anything still to come from Masryef is marked "to confirm".
 - **The form:** the Contact page has the one inquiry form (docs/10, section 7). Links with `?path=advisory`, `fast-track`, `academy` or `other` open it on that path. Nothing is sent yet.
 - **Languages and old links:** `public/_redirects` sends `/ar`, `/uz` and `/ru` addresses to the English page until translations exist, and today's `/about-us/`, `/our-services/` and `/contact-us/` to their new pages.
@@ -210,4 +210,4 @@ On the home page, also:
 - **Connect a form service.** The contact form and the FAQ's "Ask a Shariah advisor" box open the visitor's email app, addressed to info@masryef.com.
 - **Confirm the new copy.** The audience panels, process steps and "You get" labels, the comparison in Why Masryef and the award captions were written for the redesign.
 - **Check the register links.** Each regulator cell links to the regulator's home page; a link to Masryef's own entry would be better.
-- **Add the privacy and terms pages** linked from the footer.
+- **Have the privacy policy and terms of use reviewed.** Both pages now carry general text written for the new site (`src/pages/privacy-policy.astro`, `src/pages/terms-of-use.astro`, on `src/layouts/LegalLayout.astro`), including the Shariah disclaimer; Masryef's legal adviser should check it, especially retention periods, cookies or analytics, the governing law, the regime that applies to the Dubai entity, the name of the Data Protection Officer, and whether a Bahasa Malaysia version is needed (PDPA s7(3)), before launch. When it is approved, remove `draft` from both pages.

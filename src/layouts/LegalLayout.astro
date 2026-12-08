@@ -1,0 +1,242 @@
+---
+/* The legal pages (Privacy policy, Terms of use), on the polish rules: a quiet header with the
+   title and the date, a table of contents that stays in view on wide screens, and the text in a
+   reading column. Each page passes its sections; every section is an <h2> with an id. */
+import BaseLayout from './BaseLayout.astro';
+import SiteFooter from '../components/polish/SiteFooter.astro';
+import '../styles/polish.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  /** shown as "Last updated", e.g. "8 December 2026" */
+  updated: string;
+  /** the same date as YYYY-MM-DD, for <time datetime> */
+  updatedIso: string;
+  /** marks the text as a draft until Masryef's legal adviser has reviewed it */
+  draft?: boolean;
+  lede: string;
+  sections: { id: string; title: string }[];
+}
+const { title, description, path, updated, updatedIso, draft = false, lede, sections } = Astro.props;
+---
+
+<BaseLayout title={`${title} — Masryef`} description={description} rules="polish">
+  <header class="legal-head">
+    <div class="container">
+      <h1 class="legal-head__title">{title}</h1>
+      <p class="legal-head__lede">{lede}</p>
+      <p class="legal-head__date">
+        <span>Last updated: <time datetime={updatedIso}>{updated}</time></span>
+        {draft && <span class="legal-head__draft">Draft for legal review</span>}
+      </p>
+    </div>
+  </header>
+
+  <div class="container legal">
+    <nav class="legal__toc" aria-label="On this page">
+      <h2 class="legal__toc-title">On this page</h2>
+      <ol>
+        {
+          sections.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{s.title}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <article class="legal__body">
+      <slot />
+    </article>
+  </div>
+
+  <Fragment slot="footer"><SiteFooter path={path} /></Fragment>
+</BaseLayout>
+
+<style>
+  .legal-head {
+    padding: calc(var(--sp-128) + var(--sp-32)) 0 var(--sp-48);
+    background: linear-gradient(180deg, var(--sky-tint) 0%, var(--white) 100%);
+    border-bottom: 1px solid var(--hairline);
+    color: var(--ink);
+  }
+  .legal-head__title {
+    font-family: var(--font-head);
+    font-size: var(--fs-heading);
+    line-height: 1.08;
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .legal-head__lede {
+    max-width: 640px;
+    margin-top: var(--head-gap);
+    font-size: var(--fs-lede);
+    line-height: 30px;
+    color: var(--slate);
+  }
+  .legal-head__date {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-12);
+    margin-top: var(--sp-16);
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+  }
+  .legal-head__draft {
+    padding: var(--sp-4) var(--sp-12);
+    border-radius: var(--r-pill);
+    background: var(--sand);
+    border: 1px solid var(--hairline-strong);
+    color: var(--rust);
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+  }
+
+  .legal {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 640px);
+    gap: var(--sp-96);
+    padding-top: var(--sp-64);
+    padding-bottom: var(--sp-128);
+    color: var(--ink);
+  }
+  .legal__toc {
+    position: sticky;
+    top: var(--sp-32);
+    align-self: start;
+    max-height: calc(100vh - 2 * var(--sp-32));
+    overflow-y: auto;
+  }
+  .legal__toc-title {
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+  .legal__toc ol {
+    margin-top: var(--sp-16);
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--hairline);
+    counter-reset: toc;
+  }
+  .legal__toc li {
+    counter-increment: toc;
+  }
+  .legal__toc a {
+    display: block;
+    padding: var(--sp-4) 0 var(--sp-4) var(--sp-16);
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+    text-decoration: none;
+  }
+  .legal__toc a::before {
+    content: counter(toc) '. ';
+    color: var(--mist);
+  }
+  .legal__toc a:hover,
+  .legal__toc a:focus-visible {
+    border-left-color: var(--tangerine);
+    color: var(--ink);
+  }
+
+  .legal__body :global(h2) {
+    scroll-margin-top: var(--sp-32);
+    margin-top: var(--sp-64);
+    font-family: var(--font-head);
+    font-size: var(--fs-title);
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .legal__body :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .legal__body :global(h3) {
+    margin-top: var(--sp-32);
+    font-size: var(--fs-body);
+    line-height: 24px;
+    font-weight: 500;
+  }
+  .legal__body :global(p),
+  .legal__body :global(ul),
+  .legal__body :global(ol) {
+    margin-top: var(--sp-16);
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+  .legal__body :global(ul),
+  .legal__body :global(ol) {
+    padding-left: var(--sp-24);
+  }
+  .legal__body :global(li + li) {
+    margin-top: var(--sp-8);
+  }
+  .legal__body :global(li::marker) {
+    color: var(--tangerine);
+  }
+  .legal__body :global(strong) {
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .legal__body :global(a) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--tangerine);
+    text-underline-offset: 3px;
+  }
+  .legal__body :global(.legal-note) {
+    margin-top: var(--sp-24);
+    padding: var(--sp-24);
+    border-radius: var(--r-12);
+    background: var(--sand);
+    border: 1px solid var(--hairline);
+  }
+  .legal__body :global(.legal-note p) {
+    margin-top: 0;
+  }
+  .legal__body :global(.legal-note p + p) {
+    margin-top: var(--sp-12);
+  }
+  .legal__body :global(address) {
+    margin-top: var(--sp-16);
+    font-style: normal;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+
+  @media (max-width: 1023px) {
+    .legal {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--sp-48);
+      padding-top: var(--sp-48);
+    }
+    .legal__toc {
+      position: static;
+      max-height: none;
+    }
+  }
+  @media (max-width: 599px) {
+    .legal-head {
+      padding-top: var(--sp-128);
+    }
+    .legal-head__lede {
+      line-height: 28px;
+    }
+    .legal {
+      padding-bottom: var(--sp-96);
+    }
+  }
+</style>

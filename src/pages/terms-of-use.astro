@@ -1,14 +1,179 @@
 ---
-import WireLayout from '../layouts/WireLayout.astro';
-import Sec from '../components/wire/Sec.astro';
-import Todo from '../components/wire/Todo.astro';
+/* Terms of use. General text written for the new site (December 2026), to be reviewed by
+   Masryef's legal adviser before launch. Includes the Shariah disclaimer the site plan asks for
+   (docs/10, section 6): a certificate covers a product as reviewed, not every future change. */
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+const sections = [
+  { id: 'acceptance', title: 'Accepting these terms' },
+  { id: 'about', title: 'About this website' },
+  { id: 'not-advice', title: 'No advice through the website' },
+  { id: 'shariah', title: 'Shariah disclaimer' },
+  { id: 'services', title: 'Services and Academy programmes' },
+  { id: 'use', title: 'Using the website' },
+  { id: 'ip', title: 'Intellectual property' },
+  { id: 'submissions', title: 'What you send us' },
+  { id: 'links', title: 'Links to other websites' },
+  { id: 'warranties', title: 'No warranties' },
+  { id: 'liability', title: 'Limitation of liability' },
+  { id: 'indemnity', title: 'Indemnity' },
+  { id: 'law', title: 'Governing law' },
+  { id: 'changes', title: 'Changes to these terms' },
+  { id: 'contact', title: 'Contact us' },
+];
 ---
 
-<WireLayout title="Terms of use" description="Terms of use for the Masryef website.">
-  <Sec name="Legal text" q="">
-    <h1 class="w-h1">Terms of use</h1>
-    <p class="w-lede">The text comes from Masryef <Todo text="legal text to come" /></p>
-    <p class="w-small">Last updated: date</p>
-    <p class="w-p">Includes a short Shariah disclaimer: a certificate covers a product as reviewed, not every future change.</p>
-  </Sec>
-</WireLayout>
+<LegalLayout
+  title="Terms of use"
+  description="The terms that apply when you use the Masryef website, including our Shariah disclaimer."
+  path="/terms-of-use/"
+  updated="8 December 2026"
+  updatedIso="2026-12-08"
+  draft
+  lede="These terms set out how you may use the Masryef website and what you can, and cannot, rely on it for. Please read them, together with our privacy policy."
+  sections={sections}
+>
+  <h2 id="acceptance">1. Accepting these terms</h2>
+  <p>
+    This website is run by <strong>Masryef Advisory Sdn Bhd</strong>, registration no. 201901030636 (1339966‑H), a
+    company incorporated in Malaysia, together with Masryef Advisors LLC-FZ in Dubai, including Masryef Academy, our
+    training arm (“Masryef”, “we”, “us”, “our”). By using this website you agree to these terms. If you do not agree,
+    please do not use the website. Please also read our <a href="/privacy-policy/">privacy policy</a>, which explains
+    how we handle personal data.
+  </p>
+
+  <h2 id="about">2. About this website</h2>
+  <p>
+    The website tells you about Masryef, our Shariah advisory services, Masryef Academy, and our insights and events.
+    We may change, suspend or remove any part of it at any time without notice. We aim to keep it accurate and up to
+    date, but we do not promise that it always will be.
+  </p>
+
+  <h2 id="not-advice">3. No advice through the website</h2>
+  <p>
+    Everything on this website, including articles, insights, FAQs, guides and event material, is general information
+    only. It is <strong>not</strong> Shariah, legal, financial, tax, investment or regulatory advice, and it is not a
+    Shariah pronouncement (fatwa), opinion or certification of any product.
+  </p>
+  <p>
+    You should not act, or decide not to act, on anything on this website without advice suited to your own product and
+    circumstances. Reading the website, sending us an inquiry, or receiving a reply does not create an adviser–client
+    relationship. That relationship begins only when Masryef and the client sign an engagement letter or contract.
+  </p>
+
+  <h2 id="shariah">4. Shariah disclaimer</h2>
+  <div class="legal-note">
+    <p>
+      <strong>A Shariah certificate or opinion from Masryef covers a product as it was presented to and reviewed by us,
+        at the date it was issued.</strong>
+    </p>
+    <p>
+      It does not cover later changes to the product, its structure, documents, contracts, systems, processes or the
+      way it is operated or marketed, unless we have reviewed and approved those changes in writing. Keeping a product
+      Shariah compliant after certification is the responsibility of the product owner, supported by any ongoing review
+      or audit agreed with us.
+    </p>
+  </div>
+  <p>
+    Shariah views can differ between scholars, schools of thought, standard-setting bodies and jurisdictions. Our
+    opinions are formed by our Shariah advisers using their own judgement and the standards and regulations that apply
+    at the time, and other scholars or authorities may take a different view. Regulators’ requirements also change over
+    time. A Shariah certificate is not an approval by any regulator, a guarantee of a product’s commercial or legal
+    soundness, or a recommendation to invest in or use it.
+  </p>
+
+  <h2 id="services">5. Services and Academy programmes</h2>
+  <p>
+    Descriptions of our services, the Fast-Track certificate, and Masryef Academy programmes on this website are for
+    information and may change. Timelines, formats, modules, trainers and fees are confirmed only in a proposal,
+    engagement letter, enrolment confirmation or contract, and those documents govern the service or programme. Any
+    figures we show about our work, such as numbers of clients or products, are summaries and are not a promise of any
+    outcome.
+  </p>
+
+  <h2 id="use">6. Using the website</h2>
+  <p>You may use the website for lawful purposes only. You must not:</p>
+  <ul>
+    <li>use it in any way that breaks the law or infringes anyone’s rights;</li>
+    <li>try to gain unauthorised access to the website, its servers or any connected system;</li>
+    <li>introduce viruses or other harmful code, or disrupt the website or its security;</li>
+    <li>copy or collect content in bulk using automated tools, except for ordinary search engine indexing;</li>
+    <li>pretend to be Masryef, imply that we endorse you or your product, or use our name or logo without permission;</li>
+    <li>send spam, misleading information, or content that is unlawful or offensive.</li>
+  </ul>
+
+  <h2 id="ip">7. Intellectual property</h2>
+  <p>
+    The Masryef and Masryef Academy names and logos, and the text, design, graphics, artwork and other content of this
+    website, belong to Masryef or to those who have licensed them to us, and are protected by intellectual property
+    laws. Client and regulator names and logos belong to their owners and are shown only to describe our work or
+    registrations.
+  </p>
+  <p>
+    You may view and print pages for your own, non-commercial reference, and you may share links to them. You may
+    quote short extracts from our insights if you name Masryef as the source and link to the original page. Any other
+    use, including copying, changing, republishing or selling our content, needs our written permission.
+  </p>
+
+  <h2 id="submissions">8. What you send us</h2>
+  <p>
+    When you contact us through the website, please give accurate information and do not send confidential documents
+    until we have agreed how to handle them. We will treat your inquiry with care and in line with our
+    {" "}<a href="/privacy-policy/">privacy policy</a>, but sending information through the website does not, by itself,
+    create a duty of confidentiality beyond what the law provides. Confidentiality for an engagement is set out in its
+    engagement letter or a non-disclosure agreement.
+  </p>
+
+  <h2 id="links">9. Links to other websites</h2>
+  <p>
+    The website links to websites run by others, such as regulators, publications and social networks. We provide
+    these links for convenience only. We do not control those websites and are not responsible for their content,
+    availability or privacy practices, and a link does not mean we endorse them.
+  </p>
+
+  <h2 id="warranties">10. No warranties</h2>
+  <p>
+    The website and its content are provided “as is” and “as available”. To the extent the law allows, we make no
+    promises, express or implied, that the website or its content is complete, accurate, current, fit for a particular
+    purpose, or free of errors, interruptions or viruses.
+  </p>
+
+  <h2 id="liability">11. Limitation of liability</h2>
+  <p>
+    To the extent the law allows, Masryef and its directors, Shariah advisers, employees, trainers and representatives
+    are not liable for any loss or damage, whether direct, indirect or consequential, including loss of profit,
+    business, data or reputation, that arises from using or being unable to use this website, or from relying on its
+    content. Nothing in these terms limits liability that cannot be limited by law. Our liability for services we
+    provide to a client is governed by that client’s engagement letter or contract.
+  </p>
+
+  <h2 id="indemnity">12. Indemnity</h2>
+  <p>
+    To the extent the law allows, you agree to compensate Masryef for claims, losses and reasonable costs caused by
+    your breach of section 6 (using the website).
+  </p>
+
+  <h2 id="law">13. Governing law</h2>
+  <p>
+    These terms are governed by the laws of Malaysia. Any dispute about them or about this website is subject to the
+    jurisdiction of the courts of Malaysia, unless the law of your country gives you a right to bring it elsewhere. If
+    any part of these terms is found to be invalid, the rest remains in force. If we do not enforce a term straight
+    away, we have not given up our right to enforce it later.
+  </p>
+
+  <h2 id="changes">14. Changes to these terms</h2>
+  <p>
+    We may update these terms from time to time. The date at the top shows when they were last updated, and the version
+    on this page applies each time you use the website. These terms are written in English; if we publish them in
+    another language and the versions differ, the English version prevails.
+  </p>
+
+  <h2 id="contact">15. Contact us</h2>
+  <p>For any question about these terms, contact us at:</p>
+  <address>
+    <strong>Masryef Advisory Sdn Bhd</strong><br />
+    17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur, Malaysia<br />
+    Email: <a href="mailto:info@masryef.com">info@masryef.com</a><br />
+    Phone: <a href="tel:+60326972692">+603 2697 2692</a>
+  </address>
+</LegalLayout>

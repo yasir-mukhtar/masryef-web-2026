@@ -1,14 +1,222 @@
 ---
-import WireLayout from '../layouts/WireLayout.astro';
-import Sec from '../components/wire/Sec.astro';
-import Todo from '../components/wire/Todo.astro';
+/* Privacy policy. General text written for the new site (December 2026), to be reviewed by
+   Masryef's legal adviser before launch. It is written with Malaysia's Personal Data Protection
+   Act 2010 (as amended in 2024) in mind; the lawyer should confirm it, the regime that applies to
+   the Dubai entity, and whether a Bahasa Malaysia version is needed (PDPA s7(3)). */
+import LegalLayout from '../layouts/LegalLayout.astro';
+
+const sections = [
+  { id: 'who-we-are', title: 'Who we are' },
+  { id: 'what-we-collect', title: 'What we collect' },
+  { id: 'how-we-use', title: 'How we use it' },
+  { id: 'sharing', title: 'Who we share it with' },
+  { id: 'transfers', title: 'Transfers abroad' },
+  { id: 'retention', title: 'How long we keep it' },
+  { id: 'security', title: 'How we protect it' },
+  { id: 'rights', title: 'Your rights' },
+  { id: 'cookies', title: 'Cookies' },
+  { id: 'other-sites', title: 'Other websites' },
+  { id: 'children', title: 'Children' },
+  { id: 'changes', title: 'Changes to this policy' },
+  { id: 'contact', title: 'Contact us' },
+];
 ---
 
-<WireLayout title="Privacy policy" description="Privacy policy for the Masryef website.">
-  <Sec name="Legal text" q="">
-    <h1 class="w-h1">Privacy policy</h1>
-    <p class="w-lede">The text comes from Masryef <Todo text="legal text to come" /></p>
-    <p class="w-small">Last updated: date</p>
-    
-  </Sec>
-</WireLayout>
+<LegalLayout
+  title="Privacy policy"
+  description="How Masryef collects, uses and protects personal data when you visit our website, contact us, or join a Masryef Academy programme."
+  path="/privacy-policy/"
+  updated="8 December 2026"
+  updatedIso="2026-12-08"
+  draft
+  lede="We collect only what we need to answer you and serve you well, we never sell it, and you can ask us what we hold about you at any time. This policy explains how."
+  sections={sections}
+>
+  <h2 id="who-we-are">1. Who we are</h2>
+  <p>
+    This website is run by <strong>Masryef Advisory Sdn Bhd</strong>, registration no. 201901030636 (1339966‑H), a
+    company incorporated in Malaysia, with its office at 17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur, together
+    with <strong>Masryef Advisors LLC-FZ</strong> in Dubai, United Arab Emirates. Masryef Academy is our training
+    arm. In this policy, “Masryef”, “we”, “us” and “our” mean these companies, including Masryef Academy.
+  </p>
+  <p>
+    Masryef Advisory Sdn Bhd is responsible for the personal data collected through this website. Where you deal
+    with our Dubai entity, it is responsible for the data it handles for you.
+  </p>
+  <p>
+    This policy applies to the website, to inquiries you send us, to newsletters and events, and to Masryef Academy
+    programmes. When we advise a client, the engagement letter or contract may add terms of its own; if it does, those
+    terms apply to that engagement.
+  </p>
+
+  <h2 id="what-we-collect">2. What we collect</h2>
+  <h3>Information you give us</h3>
+  <ul>
+    <li>
+      <strong>Inquiries:</strong> details such as your name, work email, company, country, phone number if you give
+      one, what you are asking about (for example the kind of product or service, or the market you work in), and your
+      message.
+    </li>
+    <li>
+      <strong>Newsletter and events:</strong> details such as your email address, your name, the kind of business you
+      work in, and the events you register for.
+    </li>
+    <li>
+      <strong>Masryef Academy:</strong> details needed to enrol you and issue a certificate, such as your name,
+      institution, contact details, attendance and assessment results.
+    </li>
+    <li>
+      <strong>Job and internship applications:</strong> your CV and anything else you choose to send with it.
+    </li>
+  </ul>
+  <p>
+    You choose what to give us. We tell you which details we need to answer you, enrol you or consider your
+    application; if you do not give them, we may not be able to do so. Everything else is optional.
+  </p>
+  <p>
+    Please do not send us confidential product documents or sensitive personal data (such as health or religious
+    information, or identity card numbers) through the website. If an engagement needs such documents, we will agree a
+    secure way to share them.
+  </p>
+  <h3>Information collected automatically</h3>
+  <p>
+    Like most websites, our hosting provider records technical information when you visit, such as your IP address,
+    browser type, device, the pages you open and the time of your visit. We use it to keep the site running, secure and
+    fast.
+  </p>
+  <h3>Information from others</h3>
+  <p>
+    We may receive your details from a colleague or partner who introduces you to us, from event organisers, or from
+    public sources such as company registers and professional networks, when this is relevant to working with you.
+  </p>
+
+  <h2 id="how-we-use">3. How we use it</h2>
+  <p>We use personal data to:</p>
+  <ul>
+    <li>answer your inquiry and route it to the right team (advisory, Fast-Track, Masryef Academy or other);</li>
+    <li>prepare proposals, deliver our advisory services and training, and issue certificates;</li>
+    <li>send newsletters, insights and event invitations you have asked for;</li>
+    <li>manage our relationship with clients, learners and partners, including billing and records;</li>
+    <li>keep the website secure, fix problems and improve its content;</li>
+    <li>assess job and internship applications;</li>
+    <li>meet our legal, regulatory, tax and audit obligations, and protect our legal rights.</li>
+  </ul>
+  <p>
+    We process your data with your consent, or where it is necessary to take steps towards or perform a contract
+    with you, to meet a legal obligation, or for another purpose the applicable law permits. You can withdraw consent at any time; this does not affect
+    processing that has already taken place.
+  </p>
+  <p>
+    We do not sell your personal data, and we do not use it for automated decisions that have legal or similarly
+    significant effects on you.
+  </p>
+
+  <h2 id="sharing">4. Who we share it with</h2>
+  <p>We share personal data only where needed, and only with:</p>
+  <ul>
+    <li>Masryef entities and our country representatives, so the right person can help you;</li>
+    <li>
+      service providers who work for us under contract, such as website hosting, email, form, newsletter and cloud
+      storage providers, who may use the data only to provide their service to us;
+    </li>
+    <li>trainers and partner institutions involved in a Masryef Academy programme you join;</li>
+    <li>our professional advisers, such as lawyers, auditors and insurers;</li>
+    <li>
+      regulators, courts, law enforcement or other authorities, where the law requires it or to protect our rights;
+    </li>
+    <li>a buyer or successor, if all or part of our business is reorganised or transferred.</li>
+  </ul>
+
+  <h2 id="transfers">5. Transfers abroad</h2>
+  <p>
+    Masryef works across several countries, and some of our service providers store data outside Malaysia. Your data
+    may therefore be transferred to and processed in other countries, including the United Arab Emirates and countries
+    where our providers operate. When we do this, we take steps required by applicable law to make sure your data
+    receives a comparable level of protection, for example through contractual safeguards.
+  </p>
+
+  <h2 id="retention">6. How long we keep it</h2>
+  <p>
+    We keep personal data only as long as we need it for the purpose it was collected for, or as long as the law
+    requires. Inquiries that do not lead to an engagement are kept only for a limited period; client and engagement
+    records are kept for as long as tax, audit and regulatory record-keeping rules require; newsletter details are kept
+    until you ask us to stop. After that, we delete or anonymise the data.
+  </p>
+
+  <h2 id="security">7. How we protect it</h2>
+  <p>
+    We use reasonable technical and organisational measures to protect personal data against loss, misuse, and
+    unauthorised access or change. These include encrypted connections to this website, access limited to the people
+    who need it, and confidentiality duties for our staff and providers. No system is completely secure, so we cannot
+    guarantee the security of data sent over the internet. If a data breach is likely to affect you, we will notify
+    you and the authorities as the law requires.
+  </p>
+
+  <h2 id="rights">8. Your rights</h2>
+  <p>Depending on the law that applies to you, you may have the right to:</p>
+  <ul>
+    <li>ask for access to the personal data we hold about you, and a copy of it;</li>
+    <li>ask us to correct data that is inaccurate, incomplete or out of date;</li>
+    <li>withdraw your consent, or ask us to limit or stop using your data;</li>
+    <li>ask us to delete your data, where we no longer need to keep it;</li>
+    <li>ask us to transfer data you gave us to another organisation, where the law provides for this;</li>
+    <li>
+      object to direct marketing at any time, by writing to <a href="mailto:info@masryef.com">info@masryef.com</a>.
+    </li>
+  </ul>
+  <p>
+    To use any of these rights, write to us at <a href="mailto:info@masryef.com">info@masryef.com</a>, for the
+    attention of our Data Protection Officer. We may need to
+    confirm your identity first. We will reply within the time the law allows, which in Malaysia is 21 days. If you are
+    not satisfied with our answer, you may complain to the data protection authority in your country; in Malaysia, the
+    Personal Data Protection Commissioner.
+  </p>
+
+  <h2 id="cookies">9. Cookies</h2>
+  <p>
+    Cookies are small files a website stores in your browser. This website does not currently set cookies or use
+    similar storage in your browser. If we add analytics or other optional cookies, we will update this section first
+    and ask for your consent where the law requires it. You can always block or delete cookies in your browser
+    settings.
+  </p>
+
+  <h2 id="other-sites">10. Other websites</h2>
+  <p>
+    Our website links to other sites, such as regulators, publications and LinkedIn. We are not responsible for how
+    those sites handle personal data; please read their privacy policies.
+  </p>
+
+  <h2 id="children">11. Children</h2>
+  <p>
+    Our website and services are meant for businesses, professionals and students, not for children. We do not
+    knowingly collect personal data from anyone under 18 without the consent of a parent or guardian. If you believe a
+    child has sent us personal data, please contact us and we will delete it.
+  </p>
+
+  <h2 id="changes">12. Changes to this policy</h2>
+  <p>
+    We may update this policy from time to time, for example when the law or our services change. The date at the top
+    shows when it was last updated. If a change is significant, we will make it clear on this page or tell you
+    directly.
+  </p>
+  <p>
+    This policy is written in English. If we publish it in another language and the versions differ, the English
+    version prevails.
+  </p>
+
+  <h2 id="contact">13. Contact us</h2>
+  <p>
+    For any question about this policy or your personal data, write to our Data Protection Officer at
+    {" "}<a href="mailto:info@masryef.com">info@masryef.com</a>, or contact us at:
+  </p>
+  <address>
+    <strong>Masryef Advisory Sdn Bhd</strong><br />
+    17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur, Malaysia<br />
+    Phone: <a href="tel:+60326972692">+603 2697 2692</a>
+  </address>
+  <address>
+    <strong>Masryef Advisors LLC-FZ</strong><br />
+    Garhoud Community, Office 302, Dubai, United Arab Emirates<br />
+    Phone: <a href="tel:+97142359909">+971 4 235 9909</a>
+  </address>
+</LegalLayout>
