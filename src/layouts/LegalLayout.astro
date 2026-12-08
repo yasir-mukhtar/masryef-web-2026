@@ -1,0 +1,240 @@
+---
+/* The legal pages (Privacy policy, Terms of use), on the polish rules: a quiet header with the
+   title and the date, a table of contents that stays in view on wide screens, and the text in a
+   reading column. Each page passes its sections; every section is an <h2> with an id. */
+import BaseLayout from './BaseLayout.astro';
+import SiteFooter from '../components/polish/SiteFooter.astro';
+import '../styles/polish.css';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  /** shown as "Last updated", e.g. "8 December 2026" */
+  updated: string;
+  lede: string;
+  sections: { id: string; title: string }[];
+}
+const { title, description, path, updated, lede, sections } = Astro.props;
+---
+
+<BaseLayout title={`${title} — Masryef`} description={description} rules="polish">
+  <header class="legal-head">
+    <div class="container">
+      <p class="legal-head__label"><span aria-hidden="true"></span>Legal</p>
+      <h1 class="legal-head__title">{title}</h1>
+      <p class="legal-head__lede">{lede}</p>
+      <p class="legal-head__date">Last updated: <time>{updated}</time></p>
+    </div>
+  </header>
+
+  <div class="container legal">
+    <nav class="legal__toc" aria-label="On this page">
+      <h2 class="legal__toc-title">On this page</h2>
+      <ol>
+        {
+          sections.map((s) => (
+            <li>
+              <a href={`#${s.id}`}>{s.title}</a>
+            </li>
+          ))
+        }
+      </ol>
+    </nav>
+    <article class="legal__body">
+      <slot />
+    </article>
+  </div>
+
+  <Fragment slot="footer"><SiteFooter path={path} /></Fragment>
+</BaseLayout>
+
+<style>
+  .legal-head {
+    padding: 176px 0 var(--sp-48, 48px);
+    background: linear-gradient(180deg, var(--sky-tint) 0%, var(--white) 100%);
+    border-bottom: 1px solid var(--hairline);
+    color: var(--ink);
+  }
+  .legal-head__label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--mist);
+  }
+  .legal-head__label span {
+    width: 20px;
+    height: 10px;
+    border: 2px solid var(--tangerine);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+  }
+  .legal-head__title {
+    margin-top: 16px;
+    font-family: var(--font-head);
+    font-size: var(--fs-heading);
+    line-height: 1.05;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+  }
+  .legal-head__lede {
+    max-width: 680px;
+    margin-top: 24px;
+    font-size: var(--fs-lede);
+    line-height: 30px;
+    color: var(--slate);
+  }
+  .legal-head__date {
+    margin-top: 16px;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--mist);
+  }
+
+  .legal {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 720px);
+    gap: 96px;
+    padding-top: 64px;
+    padding-bottom: 128px;
+    color: var(--ink);
+  }
+  .legal__toc {
+    position: sticky;
+    top: 112px;
+    align-self: start;
+  }
+  .legal__toc-title {
+    font-size: var(--fs-micro);
+    line-height: 16px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mist);
+  }
+  .legal__toc ol {
+    margin-top: 16px;
+    padding: 0;
+    list-style: none;
+    border-left: 1px solid var(--hairline);
+    counter-reset: toc;
+  }
+  .legal__toc li {
+    counter-increment: toc;
+  }
+  .legal__toc a {
+    display: block;
+    padding: 6px 0 6px 16px;
+    margin-left: -1px;
+    border-left: 2px solid transparent;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    color: var(--slate);
+    text-decoration: none;
+  }
+  .legal__toc a::before {
+    content: counter(toc) '. ';
+    color: var(--mist);
+  }
+  .legal__toc a:hover,
+  .legal__toc a:focus-visible {
+    border-left-color: var(--tangerine);
+    color: var(--ink);
+  }
+
+  .legal__body :global(h2) {
+    scroll-margin-top: 112px;
+    margin-top: 56px;
+    font-family: var(--font-head);
+    font-size: var(--fs-title);
+    line-height: 32px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .legal__body :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .legal__body :global(h3) {
+    margin-top: 28px;
+    font-size: var(--fs-body);
+    line-height: 24px;
+    font-weight: 600;
+  }
+  .legal__body :global(p),
+  .legal__body :global(ul),
+  .legal__body :global(ol) {
+    margin-top: 16px;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+  .legal__body :global(ul),
+  .legal__body :global(ol) {
+    padding-left: 22px;
+  }
+  .legal__body :global(li + li) {
+    margin-top: 8px;
+  }
+  .legal__body :global(li::marker) {
+    color: var(--tangerine);
+  }
+  .legal__body :global(strong) {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .legal__body :global(a) {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--tangerine);
+    text-underline-offset: 3px;
+  }
+  .legal__body :global(.legal-note) {
+    margin-top: 24px;
+    padding: 20px 24px;
+    border-radius: 12px;
+    background: var(--sand);
+    border: 1px solid var(--hairline);
+  }
+  .legal__body :global(.legal-note p) {
+    margin-top: 0;
+  }
+  .legal__body :global(.legal-note p + p) {
+    margin-top: 12px;
+  }
+  .legal__body :global(address) {
+    margin-top: 16px;
+    font-style: normal;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+
+  @media (max-width: 1023px) {
+    .legal {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+      padding-top: 48px;
+    }
+    .legal__toc {
+      position: static;
+    }
+  }
+  @media (max-width: 599px) {
+    .legal-head {
+      padding-top: 128px;
+    }
+    .legal-head__title {
+      font-size: 36px;
+    }
+    .legal-head__lede {
+      font-size: 18px;
+      line-height: 28px;
+    }
+    .legal {
+      padding-bottom: 96px;
+    }
+  }
+</style>
