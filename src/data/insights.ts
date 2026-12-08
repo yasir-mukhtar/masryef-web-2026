@@ -225,10 +225,10 @@ export const insights: Insight[] = [
     body: [
       'Masryef now has a country director in each of five markets: the UAE, Australia, Uzbekistan, Singapore and Indonesia.',
       'They work with our headquarters in Kuala Lumpur and our hub in Dubai, so Masryef is now one team in six countries.',
-      'Edham Abdul Rahman looks after Australia from Perth, Hamrey Mohamad looks after Singapore, and Nurul Meirama Irsyan looks after Indonesia. Abdulla looks after the UAE and Uzbekistan.',
-      'For clients in these markets, it means someone from Masryef on the ground, in their own time zone, with the full team in Kuala Lumpur and Dubai behind them.',
+      'Edham Abdul Rahman looks after Australia from Perth, Hamrey Mohamad looks after Singapore, and Nurul Meirama Irsyan looks after Indonesia. The UAE and Uzbekistan each have a country director, both given to us as Abdulla.',
+      'For clients in these markets, it means someone from Masryef on the ground, with the full team in Kuala Lumpur and Dubai behind them.',
     ],
-    confirm: 'The date each director joined, and Abdulla’s full name.',
+    confirm: 'The date each director joined, and the full names of the two directors given as Abdulla (UAE and Uzbekistan).',
   },
   {
     slug: 'fast-track',
