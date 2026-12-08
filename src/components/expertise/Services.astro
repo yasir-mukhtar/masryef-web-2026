@@ -4,7 +4,7 @@
    other. "Business Savvy" holds the four that shape and build the business (strategy, product,
    system, fund), on an orange rule; "Shariah Ready" the three that certify it and keep it compliant
    (endorsement, review and audit, asset management), on a light blue rule (the About page's colour
-   code). Each service is a column: when you need it, its name (the link to its page), one line, and
+   code). Each service is a column: when you need it, its name (its own anchor, #slug, which the footers and other pages link to; the service pages are wireframes, docs/18), one line, and
    what you get on hairlines, so the services can be compared side by side without opening
    anything. Training points to Masryef Academy;
    Fast-Track has its own section, pointed to once, from How we work. The head is stacked. Not the home page's tiles: no illustrations, no sample
@@ -15,11 +15,6 @@ import { services } from '../../data/site';
 
 const ORDER = ['strategy', 'product-development', 'system-development', 'fund-development', 'shariah-endorsement', 'shariah-review-audit', 'asset-management'];
 const life = ORDER.map((slug) => services.find((s) => s.slug === slug)!);
-// the name without its last word, so the last word and the arrow never part
-const lastWord = (name: string) => {
-  const i = name.lastIndexOf(' ');
-  return { head: name.slice(0, i + 1), last: name.slice(i + 1) };
-};
 const sides = [
   { id: 'business', name: 'Business Savvy', items: life.filter((s) => s.side === 'business') },
   { id: 'shariah', name: 'Shariah Ready', items: life.filter((s) => s.side === 'shariah') },
@@ -46,17 +41,9 @@ const sides = [
             </p>
             <ul class="side__list">
               {side.items.map((s) => (
-                <li class="svc">
+                <li class="svc" id={s.slug}>
                   <p class="svc__stage">{s.stage}</p>
-                  <h3 class="svc__name">
-                    <a href={`/expertise/${s.slug}/`}>
-                      {lastWord(s.name).head}
-                      <span class="svc__last">
-                        {lastWord(s.name).last}
-                        <Icon name="arrow" size={20} />
-                      </span>
-                    </a>
-                  </h3>
+                  <h3 class="svc__name">{s.name}</h3>
                   <p class="svc__short">{s.short}</p>
                   <p class="svc__gets-label">What you get</p>
                   <div class="svc__body">
@@ -136,24 +123,17 @@ const sides = [
     list-style: none;
   }
 
-  /* a service: when, name, one line, what you get. The name's link covers the column */
+  /* a service: when, name, one line, what you get. Not a link: the service pages are wireframes (docs/18) */
   .svc {
     position: relative;
     padding: var(--sp-24);
     margin: calc(-1 * var(--sp-24));
     margin-top: 0;
     border-radius: var(--r-24);
-    transition: background var(--t-hover) ease;
-  }
-  .side--business .svc:hover {
-    background: var(--sand);
   }
   /* the Shariah ready half sits on the logo's light blue, so the two halves read at a glance */
   .side--shariah .svc {
     background: var(--sky-tint);
-  }
-  .side--shariah .svc:hover {
-    background: #e2ecf8;
   }
   /* a hair of white between the light blue panels, with their words still on the columns' edges */
   @media (min-width: 768px) {
@@ -187,33 +167,8 @@ const sides = [
     font-weight: 500;
     letter-spacing: -0.01em;
   }
-  .svc__name a {
-    text-wrap: balance;
-  }
-  .svc__name a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: var(--r-24);
-  }
-  .svc__name a:focus-visible {
-    outline: none;
-  }
-  .svc__name a:focus-visible::after {
-    outline: 2px solid var(--tangerine);
-    outline-offset: -2px;
-  }
-  .svc__last {
-    white-space: nowrap;
-  }
-  .svc__name :global(svg) {
-    display: inline-block;
-    margin-left: 6px;
-    vertical-align: -3px;
-    transition: transform var(--t-hover) var(--ease-arrive);
-  }
-  .svc:hover .svc__name :global(svg) {
-    transform: translateX(3px);
+  .svc {
+    scroll-margin-top: 96px;
   }
   .svc__short {
     margin: var(--sp-12) 0 0;

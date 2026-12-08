@@ -12,7 +12,7 @@ const {
   path,
   label = 'Let’s talk',
 } = Astro.props;
-const href = path ? `/contact/?path=${encodeURIComponent(path)}#form` : '/contact/#form';
+const href = path ? `/?path=${encodeURIComponent(path)}#contact` : '/#contact';
 ---
 
 <section class="w-sec w-sec--tint">

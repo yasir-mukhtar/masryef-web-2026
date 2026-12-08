@@ -1,8 +1,8 @@
 ---
 /* The site footer on the polish rules, laid out from the whole-site plan (docs/10, section 5.3):
-   the line and how to reach Masryef, the four parts of the site, the countries with an address,
-   then the companies, the legal links and the languages. White, ink and hairlines; no shapes. Pages
-   that are not built yet answer with the "still being built" page. The language links keep the
+   the line and how to reach Masryef, the four parts of the site, the two offices with an address and the
+   representatives, then the companies, the legal links and the languages. White, ink and hairlines;
+   no shapes. Links go to built sections only, never to a wireframe page (docs/18). The language links keep the
    visitor on the same page (decision of 1 November). */
 interface Props {
   /** the current page's path, for the language links */
@@ -15,31 +15,30 @@ const columns = [
     title: 'Company',
     links: [
       ['About', '/about/'],
-      ['Our people', '/about/people/'],
-      ['Careers', '/about/careers/'],
+      ['Our people', '/about/#leaders'],
       ['Insights', '/insights/'],
-      ['FAQ', '/faq/'],
-      ['Contact', '/contact/'],
+      ['FAQ', '/#faq'],
+      ['Contact', '/#contact'],
     ],
   },
   {
     title: 'Expertise',
     links: [
-      ['Shariah Endorsement & Certification', '/expertise/shariah-endorsement/'],
-      ['Business & Operational Strategy', '/expertise/strategy/'],
-      ['Product Development', '/expertise/product-development/'],
-      ['System Development', '/expertise/system-development/'],
-      ['Fund Development', '/expertise/fund-development/'],
-      ['Asset Management', '/expertise/asset-management/'],
-      ['Shariah Review & Audit', '/expertise/shariah-review-audit/'],
-      ['Fast-Track Certification', '/expertise/fast-track/'],
+      ['Shariah Endorsement & Certification', '/expertise/#shariah-endorsement'],
+      ['Business & Operational Strategy', '/expertise/#strategy'],
+      ['Product Development', '/expertise/#product-development'],
+      ['System Development', '/expertise/#system-development'],
+      ['Fund Development', '/expertise/#fund-development'],
+      ['Asset Management', '/expertise/#asset-management'],
+      ['Shariah Review & Audit', '/expertise/#shariah-review-audit'],
+      ['Fast-Track Certification', '/expertise/#fast-track'],
     ],
   },
   {
     title: 'Who we serve',
     links: [
       ['Banks & Islamic financial institutions', '/who-we-serve/?sector=banks#familiar'],
-      ['Funds & capital markets', '/who-we-serve/?sector=funds#familiar'],
+      ['Fund & asset management', '/who-we-serve/?sector=funds#familiar'],
       ['Fintech & digital finance', '/who-we-serve/?sector=fintech#familiar'],
       ['Digital assets & tokenisation', '/who-we-serve/?sector=digital-assets#familiar'],
       ['Financing, Ar-Rahnu & cooperatives', '/who-we-serve/?sector=financing-ar-rahnu#familiar'],
@@ -49,17 +48,16 @@ const columns = [
   {
     title: 'Masryef Academy',
     links: [
-      ['Micro-Credential', '/academy/micro-credential/'],
-      ['Masterclass Series', '/academy/masterclass/'],
-      ['Elective course', '/academy/elective-course/'],
-      ['University & industry engagement', '/academy/engagement/'],
+      ['Micro-Credential', '/academy/#programmes'],
+      ['Masterclass Series', '/academy/#programmes'],
+      ['Elective course', '/academy/#programmes'],
+      ['University & industry engagement', '/academy/#programmes'],
     ],
   },
 ];
 const places = [
   { city: 'Kuala Lumpur', role: 'Headquarters', address: '17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur', tel: '+603 2697 2692', href: 'tel:+60326972692' },
   { city: 'Dubai', role: 'Hub', address: 'Garhoud Community, Office 302, Dubai, United Arab Emirates', tel: '+971 4 235 9909', href: 'tel:+97142359909' },
-  { city: 'Perth', role: 'Representative', address: '202/37 Barrack St, Perth WA 6000', tel: '+61 414 009 804', href: 'tel:+61414009804' },
 ];
 const languages = [
   { label: 'English', lang: 'en', prefix: '' },
@@ -121,7 +119,7 @@ const year = new Date().getFullYear();
       }
       <div>
         <h2 class="pfoot__title">Representatives</h2>
-        <p>Singapore, Indonesia and Uzbekistan, through <a href="mailto:info@masryef.com">info@masryef.com</a></p>
+        <p>Australia (Perth), Uzbekistan, Singapore and Indonesia, through <a href="mailto:info@masryef.com">info@masryef.com</a></p>
       </div>
     </div>
 
@@ -238,7 +236,7 @@ const year = new Date().getFullYear();
 
   .pfoot__places {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     column-gap: var(--sp-24);
     padding-top: var(--sp-32);
     padding-bottom: var(--sp-32);

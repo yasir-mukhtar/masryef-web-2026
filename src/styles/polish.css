@@ -19,6 +19,9 @@
      the home page shares it */
   /* the one gradient, only inside a crisp shape or field */
   --sunrise: linear-gradient(100deg, #ffc46b 0%, #f49830 50%, #f47b20 100%);
+  /* the sunrise with the logo's light blue at its start, for orange fields that share the page with
+     the dawn field (docs/18: blue and orange mixed) */
+  --sunrise-dawn: linear-gradient(100deg, #c9dcf2 0%, #e9dfd6 16%, #ffc46b 36%, #f49830 68%, #f47b20 100%);
 
   /* type: nine sizes, nothing in between (desktop values; phones below) */
   --fs-figure: 96px;

@@ -98,12 +98,12 @@ export const services: Service[] = [
   {
     slug: 'asset-management',
     name: 'Asset Management',
-    short: 'Shariah screening and ongoing review for Islamic funds and portfolios.',
+    short: 'Shariah advisory for asset managers, with screening and ongoing review of their funds and portfolios.',
     stage: 'While the fund invests',
     side: 'shariah',
-    intro: 'We screen what a fund or portfolio holds against Shariah criteria, keep screening it while it is held, and guide the purification of any income outside the rules.',
+    intro: 'We act as the Shariah adviser to asset managers running Islamic funds, mandates and portfolios: we set the screening criteria, screen what they hold, keep reviewing it while it is held, and guide the purification of any income outside the rules.',
     forWho: 'Fund and asset managers running Islamic funds, mandates or portfolios.',
-    gets: ['Shariah compliance screening', 'Ongoing portfolio review', 'Purification guidance', 'Reports for investors'],
+    gets: ['Shariah adviser for funds and mandates', 'Shariah compliance screening', 'Ongoing portfolio review', 'Purification guidance and investor reports'],
     steps: ['Screening criteria', 'Initial screening', 'Ongoing review', 'Purification', 'Report'],
     sectors: ['funds'],
     faq: ['Do you provide Shariah screening for funds and portfolios?', 'Does Masryef advise Islamic funds and asset managers?'],
@@ -147,7 +147,7 @@ export const sectors: Sector[] = [
   },
   {
     slug: 'funds',
-    name: 'Funds & capital markets',
+    name: 'Fund & asset management',
     forYou: 'For you if you manage funds, private credit or private equity.',
     includes: 'Fund and asset managers, private credit, private equity',
     challenges: ['Screening and structuring investments', 'Fund documents that pass review', 'Ongoing compliance for investors'],
@@ -289,7 +289,7 @@ export const people = {
 export const places = [
   { country: 'Malaysia', city: 'Kuala Lumpur', role: 'Headquarters', lead: 'The principals', address: '17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur', tel: '+603 2697 2692' },
   { country: 'United Arab Emirates', city: 'Dubai', role: 'Hub', lead: 'Abdulla (full name to confirm)', address: 'Garhoud Community, Office 302, Dubai', tel: '+971 4 235 9909' },
-  { country: 'Australia', city: 'Perth', role: 'Representative', lead: 'Edham Reza Shah Abdul Rahman', address: '202/37 Barrack St, Perth WA 6000', tel: '+61 414 009 804' },
+  { country: 'Australia', city: 'Perth', role: 'Representative', lead: 'Edham Reza Shah Abdul Rahman', address: '', tel: '' },
   { country: 'Singapore', city: '', role: 'Representative', lead: 'Hamrey Mohamad', address: '', tel: '' },
   { country: 'Indonesia', city: '', role: 'Representative', lead: 'Nurul Meirama Irsyan', address: '', tel: '' },
   { country: 'Uzbekistan', city: '', role: 'Representative', lead: 'Abdulla (full name to confirm)', address: '', tel: '' },
@@ -330,6 +330,6 @@ export const serviceBy = (slug: string) => services.find((s) => s.slug === slug)
 export const sectorBy = (slug: string) => sectors.find((s) => s.slug === slug)!;
 export const firstBy = (slug: string) => firsts.find((f) => f.slug === slug)!;
 export const allServiceLinks: Link[] = [
-  ...services.map((s) => ({ label: s.name, href: `/expertise/${s.slug}/` })),
-  { label: fastTrack.name, href: '/expertise/fast-track/' },
+  ...services.map((s) => ({ label: s.name, href: `/expertise/#${s.slug}` })),
+  { label: fastTrack.name, href: '/expertise/#fast-track' },
 ];

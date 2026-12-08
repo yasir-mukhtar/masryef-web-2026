@@ -44,15 +44,6 @@
   }
 }
 
-/* a note on something still being added: one wording ("… being added"), small, in mist, directly
-   under the thing it is about and lined up with its left edge */
-.anote {
-  margin: var(--sp-16) 0 0;
-  font-size: var(--fs-small);
-  line-height: 20px;
-  color: var(--mist);
-}
-
 /* a text link, the same as every other on the page: small, ink, a hairline underline that turns
    tangerine, and an arrow that steps forward */
 .alink {
