@@ -18,8 +18,8 @@ import { serviceBy } from '../../data/site';
 const SHARIAH = new Set(['shariah-endorsement', 'shariah-review-audit', 'asset-management']);
 const serviceOf = (by: string) =>
   by === 'fast-track'
-    ? { name: 'Fast-Track Certification', href: '/expertise/fast-track/', side: 'shariah' }
-    : { name: serviceBy(by).name, href: `/expertise/${by}/`, side: SHARIAH.has(by) ? 'shariah' : 'business' };
+    ? { name: 'Fast-Track Certification', href: '/expertise/#fast-track', side: 'shariah' }
+    : { name: serviceBy(by).name, href: `/expertise/#${by}`, side: SHARIAH.has(by) ? 'shariah' : 'business' };
 ---
 
 <section class="ssec ssec--field pains" id="familiar" tabindex="-1" aria-labelledby="pains-title" data-pains>
@@ -81,13 +81,14 @@ const serviceOf = (by: string) =>
 </section>
 
 <style>
-  /* the field: the sunrise from light gold at the top left to deep orange at the bottom right */
+  /* the field: the sunrise from the logo's light blue at the top left, through gold, to deep orange
+     at the bottom right (docs/18: blue and orange mixed) */
   .field {
     position: relative;
     overflow: hidden;
     padding: var(--sp-64);
     border-radius: var(--r-24);
-    background: linear-gradient(160deg, #ffc46b 0%, #f49830 52%, #f47b20 100%);
+    background: linear-gradient(160deg, #c9dcf2 0%, #e9dfd6 14%, #ffc46b 32%, #f49830 62%, #f47b20 100%);
     color: var(--ink);
   }
   .field__head {

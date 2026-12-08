@@ -39,6 +39,11 @@
   --grad-sky: linear-gradient(180deg, #f3f8fd 0%, #dde9f6 100%);
   /* a whole field in the logo's light blue, for a Shariah-side section; ink type reads on all of it */
   --grad-sky-field: linear-gradient(160deg, #dbe8f6 0%, #b3cdeb 52%, #8fb3dd 100%);
+  /* blue and orange in one field, a dawn sky: the logo's light blue at the top left warming into the
+     sun's orange at the bottom right (docs/18: Masryef's colours mixed, not a blue field beside an
+     orange one); ink type reads on all of it */
+  --grad-dawn: radial-gradient(110% 95% at 100% 100%, #f9a23b 0%, rgba(249, 162, 59, 0.6) 26%, rgba(253, 214, 176, 0) 62%),
+    linear-gradient(155deg, #c9dcf2 0%, #d9e4f2 38%, #f6e2d0 72%, #fbd2a6 100%);
 
   /* gradients the ornaments and fields are painted with */
   --grad-sun: linear-gradient(160deg, #ffd27f 0%, #f9a23b 48%, #f47b20 100%);

@@ -8,7 +8,7 @@
 # Today's masryef.com addresses (docs/10, section 11)
 /about-us/ /about/ 301
 /our-services/ /expertise/ 301
-/contact-us/ /contact/ 301
+/contact-us/ /#contact 301
 # The four articles keep their addresses (docs/10, section 11; listed in src/data/insights.ts). Until
 # they are built on this site, each opens on today's masryef.com. Remove these lines when the
 # articles move here, or once this site is served at masryef.com, where they would loop.
@@ -40,3 +40,34 @@
 /who-we-serve/financing-ar-rahnu /who-we-serve/?sector=financing-ar-rahnu#familiar 301
 /who-we-serve/system-providers /who-we-serve/?sector=system-providers#familiar 301
 /who-we-serve/corporates /who-we-serve/?sector=system-providers#familiar 301
+# Wireframe pages taken out of the build (docs/18): their addresses open the built section instead
+/contact/ /#contact 301
+/faq/ /#faq 301
+/about/people/ /about/#leaders 301
+/about/careers/ /about/ 301
+/insights/events/ /insights/ 301
+/insights/news/ /insights/ 301
+/insights/sample-article/ /insights/ 301
+/expertise/shariah-endorsement/ /expertise/#shariah-endorsement 301
+/expertise/strategy/ /expertise/#strategy 301
+/expertise/product-development/ /expertise/#product-development 301
+/expertise/system-development/ /expertise/#system-development 301
+/expertise/fund-development/ /expertise/#fund-development 301
+/expertise/asset-management/ /expertise/#asset-management 301
+/expertise/shariah-review-audit/ /expertise/#shariah-review-audit 301
+/expertise/fast-track/ /expertise/#fast-track 301
+/contact /#contact 301
+/faq /#faq 301
+/about/people /about/#leaders 301
+/about/careers /about/ 301
+/insights/events /insights/ 301
+/insights/news /insights/ 301
+/insights/sample-article /insights/ 301
+/expertise/shariah-endorsement /expertise/#shariah-endorsement 301
+/expertise/strategy /expertise/#strategy 301
+/expertise/product-development /expertise/#product-development 301
+/expertise/system-development /expertise/#system-development 301
+/expertise/fund-development /expertise/#fund-development 301
+/expertise/asset-management /expertise/#asset-management 301
+/expertise/shariah-review-audit /expertise/#shariah-review-audit 301
+/expertise/fast-track /expertise/#fast-track 301

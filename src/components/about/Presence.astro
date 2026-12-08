@@ -13,10 +13,10 @@
    name with a plus that turns into a sunrise minus, and Kuala Lumpur starts open. The moment: the
    card settles in when a place is chosen (on phones the place unfolds), where motion is allowed.
 
-   Addresses and phone numbers are the three on today's masryef.com (decision of 1 November); the
-   other countries show their representative only. Roles from the Academy deck (HQ, hub,
-   representatives); directors from the brief (page 1), with the two given only as "Abdulla" marked
-   as being added. */
+   Addresses and phone numbers are given for the two offices only, Kuala Lumpur and Dubai (Masryef:
+   "we only have 2 office"); the four representatives, Perth among them, are reached by email. Roles from the Academy deck (HQ, hub,
+   representatives); directors from the brief (page 1), with the two given only as "Abdulla" shown as
+   given (their full names are for Masryef to send). */
 interface Place {
   label: string;
   /** said beside the role when the name is a city */
@@ -57,8 +57,6 @@ const places: Place[] = [
     tz: 'Australia/Perth',
     gmt: 'GMT+8',
     lead: { title: 'Country director', names: ['Edham Abdul Rahman'] },
-    address: '202/37 Barrack St, Perth WA 6000, Australia',
-    tel: { text: '+61 414 009 804', href: 'tel:+61414009804' },
   },
   {
     label: 'Uzbekistan',
@@ -110,7 +108,6 @@ const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${en
                 <p class="place__role">{p.country ? `${p.country} · ${p.role}` : p.role}</p>
                 <p class="place__people">{p.lead.names.join(' and ')}</p>
                 <p class="place__title">{p.lead.title}</p>
-                {p.lead.confirm && <p class="place__confirm">Full name being added.</p>}
               </div>
               <p class="place__clock">
                 <time class="place__time" data-tz={p.tz} />
@@ -273,12 +270,6 @@ const maps = (p: Place) => `https://www.google.com/maps/search/?api=1&query=${en
     font-size: var(--fs-small);
     line-height: 20px;
     color: var(--slate);
-  }
-  .place__who .place__confirm {
-    margin-top: var(--sp-4);
-    font-size: var(--fs-small);
-    line-height: 20px;
-    color: var(--mist);
   }
   .place__clock {
     grid-area: clock;

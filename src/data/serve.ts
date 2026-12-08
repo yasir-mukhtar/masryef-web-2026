@@ -32,7 +32,7 @@ const extra: Record<string, ServeExtra> = {
     answers: [
       { text: 'We design the Shariah structure and help build it into products such as commission-based and revenue-based financing.', by: 'product-development' },
       { text: 'A roadmap from idea to launch with the business model, governance and the regulatory route in it from the start.', by: 'strategy' },
-      { text: 'The Shariah endorsement regulators, partners and users ask for, and support after certification.', by: 'shariah-endorsement' },
+      { text: 'The Shariah endorsement regulators, partners and users ask for, then independent Shariah review and audit once you are live.', by: 'shariah-endorsement' },
     ],
   },
   funds: { short: 'Funds', inline: 'funds',
@@ -48,7 +48,7 @@ const extra: Record<string, ServeExtra> = {
     answers: [
       { text: 'We structure each token or offering under Shariah before it lists, and help build the rules into the platform.', by: 'product-development' },
       { text: 'Where no precedent exists yet, such as tokenised real\u2011world assets and IEO platforms, we work out the Shariah structure from first principles.', by: 'product-development' },
-      { text: 'A Shariah endorsement and a review of the documents, so what investors are told matches how the product works.', by: 'shariah-endorsement' },
+      { text: 'A Shariah endorsement and a review of the documents, then Shariah review and audit after listing, so what investors are told keeps matching how the product works.', by: 'shariah-endorsement' },
     ],
   },
   'financing-ar-rahnu': { short: 'Ar‑Rahnu & co‑ops', inline: 'Ar‑Rahnu & co‑ops',

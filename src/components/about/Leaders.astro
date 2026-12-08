@@ -7,14 +7,13 @@
    the logo, the arc over the initials, on sand (Creative Intelligence Company: stand-ins that look
    finished); the initials take the logo's blue (sky word, sky ink below 24px) under the sunrise arc,
    so each monogram reads as the logo does. The Academy's director follows on one full-width strip, a deliberate two-then-one
-   order (Pitch), then the note on what is being added and the link to all our people. The moment: the bracket draws outwards
+   order (Pitch), (the note on what is being added and the link to all our people went in docs/18). The moment: the bracket draws outwards
    from its middle to both hooks when it comes into view (src/scripts/motion.js arms it).
 
    Sources: names as given in the brief; the Academy director's full name is read from the LinkedIn
    address the brief gives for her (spelling to confirm). The principals lead the Kuala Lumpur
    headquarters (docs/10, section 6.2). The claim describes the principals, so the bracket holds only
    them; the number of years was removed at Masryef's request (docs/17). */
-import Icon from '../Icon.astro';
 
 const principals = [
   { first: 'Khairil', last: 'Anuar', linkedin: 'https://www.linkedin.com/in/khairil-anuar-mohd-noor-77040313/' },
@@ -88,8 +87,6 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
       </a>
     </article>
 
-    <p class="anote">Photos and full bios are being added.</p>
-    <a class="alink leaders__all" href="/about/people/">Meet all our people <Icon name="arrow" size={16} /></a>
   </div>
 </section>
 
@@ -260,9 +257,6 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
   .strip__link {
     align-self: center;
     margin-top: 0;
-  }
-  .leaders__all {
-    margin-top: var(--sp-16);
   }
 
   /* the moment: the bracket draws outwards from its middle to both hooks, once */
