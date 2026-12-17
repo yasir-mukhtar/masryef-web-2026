@@ -66,7 +66,9 @@ I checked both sites today:
 
 **In plain words:** b-masryef stopped updating at the end of November, before the client's feedback was applied. **If the client still opens b-masryef, they are looking at the old site and will think none of their feedback was done.**
 
-**What was planned** (30 November, session "Status dan cleanup branch repo"): make **masryef.luncur.in the one address**, and have b-masryef simply forward visitors to it. The code change is ready in [PR #13](https://github.com/yasir-mukhtar/masryef-web-2026/pull/13) (still a draft, not merged). It is waiting on two steps in Cloudflare:
+**Likely cause:** b-masryef's automatic build is still switched on (it built this handover's pull request on 17 December), but it probably still builds from the old branch `claude/amazing-brahmagupta-lulbvb` instead of `main`. On 30 November the step to change this was given, but only the GitHub step was confirmed as done. To check or fix it: in Cloudflare, open **Workers & Pages**, then `masryef-web-2026-b`, then **Settings**, then **Build**, then **Branch control**, and set **Production branch** to `main`. b-masryef will then update to the current site at the next merge.
+
+**What was planned instead** (30 November, session "Status dan cleanup branch repo"): make **masryef.luncur.in the one address**, and have b-masryef simply forward visitors to it. The code change is ready in [PR #13](https://github.com/yasir-mukhtar/masryef-web-2026/pull/13) (still a draft, not merged). It is waiting on two steps in Cloudflare:
 
 - **A. Forward b-masryef to masryef.** In Cloudflare, open the domain **luncur.in**, then **Rules**, then **Redirect Rules**, then **Create rule**:
   - If: **Hostname** equals `b-masryef.luncur.in`
