@@ -71,3 +71,7 @@
 /expertise/asset-management /expertise/#asset-management 301
 /expertise/shariah-review-audit /expertise/#shariah-review-audit 301
 /expertise/fast-track /expertise/#fast-track 301
+# The Fast-Track news item is hidden until the regulator's update (Masryef, 8 December; docs/19).
+# Remove these lines when `hidden` comes off it in src/data/insights.ts.
+/insights/news/fast-track/ /insights/ 302
+/insights/news/fast-track /insights/ 302

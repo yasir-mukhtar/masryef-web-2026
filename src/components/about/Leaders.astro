@@ -2,11 +2,8 @@
 /* Leadership, "Names first" (docs/12, section 4). The claim and the people it describes sit
    together: the experience line is the section's lede, set like every other lede, and it rests on
    the orange bracket that clamps the two principals' cards (IntegratedBio, TinyWins). Each principal is a split card, a portrait frame and the name at the
-   same weight (Siena Film Foundation), so the people are named before they are seen and a photo can
-   later take the frame without a redesign. Until photos arrive the frame holds the monogram set like
-   the logo, the arc over the initials, on sand (Creative Intelligence Company: stand-ins that look
-   finished); the initials take the logo's blue (sky word, sky ink below 24px) under the sunrise arc,
-   so each monogram reads as the logo does. The Academy's director follows on one full-width strip, a deliberate two-then-one
+   same weight (Siena Film Foundation). Since Masryef's answers of 8 December (docs/19) the frame holds
+   their own cut-out portrait on sand, and each card carries the short bio they wrote. The Academy's director follows on one full-width strip, a deliberate two-then-one
    order (Pitch), (the note on what is being added and the link to all our people went in docs/18). The moment: the bracket draws outwards
    from its middle to both hooks when it comes into view (src/scripts/motion.js arms it).
 
@@ -16,19 +13,33 @@
    them; the number of years was removed at Masryef's request (docs/17). */
 
 const principals = [
-  { first: 'Khairil', last: 'Anuar', linkedin: 'https://www.linkedin.com/in/khairil-anuar-mohd-noor-77040313/' },
-  { first: 'Hilmi', last: 'Hithir', linkedin: 'https://www.linkedin.com/in/hilmi-hithir-19960219/' },
+  {
+    first: 'Khairil',
+    last: 'Anuar',
+    photo: '/images/leaders/khairil-anuar.webp',
+    h: 844,
+    bio: 'Extensive banking and Islamic finance experience spanning 28 years, including 19 years in senior leadership roles across Malaysia and the Middle East.',
+    linkedin: 'https://www.linkedin.com/in/khairil-anuar-mohd-noor-77040313/',
+  },
+  {
+    first: 'Hilmi',
+    last: 'Hithir',
+    photo: '/images/leaders/hilmi-hithir.webp',
+    h: 965,
+    bio: 'More than 20 years of banking experience across Southeast Asia and the Middle East.',
+    linkedin: 'https://www.linkedin.com/in/hilmi-hithir-19960219/',
+  },
 ];
 const director = {
   name: 'Noor Maliana Mansor',
-  initials: 'NM',
   role: 'Director, Masryef Academy',
+  photo: '/images/leaders/noor-maliana-mansor.webp',
+  bio: 'Over 20 years of experience across Islamic banking, trade finance, takaful, sukuk, treasury instruments and capacity-building initiatives.',
   linkedin: 'https://www.linkedin.com/in/noor-maliana-mansor-860a71147/',
 };
-const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 7'%3E%3Cpath d='M0.4 6.6C5.6 0.2 14.4 0.2 19.6 6.6C14.4 3.4 5.6 3.4 0.4 6.6Z'/%3E%3C/svg%3E")`;
 ---
 
-<section class="asec leaders" id="leaders" aria-labelledby="leaders-title" style={`--arc: ${arc}`}>
+<section class="asec leaders" id="leaders" aria-labelledby="leaders-title">
   <div class="container">
     <h2 class="t-heading leaders__title" id="leaders-title">Led by practitioners.</h2>
 
@@ -41,18 +52,15 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
         {
           principals.map((p) => (
             <li class="lead">
-              <div class="lead__frame" aria-hidden="true">
-                <span class="lead__mono">
-                  <span class="lead__arc" />
-                  {p.first[0] + p.last[0]}
-                </span>
+              <div class="lead__frame">
+                <img class="lead__photo" src={p.photo} width="720" height={p.h} alt={`${p.first} ${p.last}`} loading="lazy" decoding="async" />
               </div>
               <div class="lead__body">
                 <p class="lead__role">Principal · Malaysia</p>
                 <h3 class="lead__name">
                   <span>{p.first}</span> <span>{p.last}</span>
                 </h3>
-                <p class="lead__fact">Leads the Kuala Lumpur headquarters.</p>
+                <p class="lead__fact">{p.bio}</p>
                 <a class="lead__link" href={p.linkedin} target="_blank" rel="noopener">
                   View on LinkedIn
                   <span class="sr-only"> : {p.first} {p.last} (opens in a new tab)</span>
@@ -68,15 +76,13 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
     </div>
 
     <article class="strip">
-      <div class="strip__frame" aria-hidden="true">
-        <span class="lead__mono lead__mono--small">
-          <span class="lead__arc" />
-          {director.initials}
-        </span>
+      <div class="strip__frame">
+        <img class="lead__photo" src={director.photo} width="720" height="1018" alt={director.name} loading="lazy" decoding="async" />
       </div>
       <div class="strip__body">
         <p class="lead__role">{director.role}</p>
         <h3 class="strip__name">{director.name}</h3>
+        <p class="strip__bio">{director.bio}</p>
       </div>
       <a class="lead__link strip__link" href={director.linkedin} target="_blank" rel="noopener">
         View on LinkedIn
@@ -143,41 +149,20 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
   .lead:hover {
     border-color: var(--hairline-strong);
   }
+  /* the frame fills the card's height, so the portrait always meets the card's foot */
   .lead__frame {
-    display: grid;
-    place-items: center;
-    aspect-ratio: 4 / 5;
+    min-height: 300px;
+    overflow: hidden;
     background: var(--sand);
   }
-  /* the monogram: the logo's lockup, the orange arc over letters in the logo's blue (sky word, the
-     echo of the logo's name, at 24px and up; sky ink when smaller), a step under the name (it is
-     aria-hidden; the name is said in full beside it) */
-  .lead__mono {
-    display: grid;
-    justify-items: center;
-    gap: var(--sp-8);
-    font-size: var(--fs-heading);
-    line-height: 1;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    color: var(--sky-word);
-  }
-  .lead__arc {
+  /* the portrait: Masryef's own cut-out photo, standing on the sand from the frame's foot, the head kept
+     in view at every crop */
+  .lead__photo {
     display: block;
-    width: 72px;
-    height: 25px;
-    background: var(--sunrise);
-    -webkit-mask: var(--arc) center / 100% 100% no-repeat;
-    mask: var(--arc) center / 100% 100% no-repeat;
-  }
-  .lead__mono--small {
-    gap: 6px;
-    font-size: var(--fs-title);
-    letter-spacing: -0.01em;
-  }
-  .lead__mono--small .lead__arc {
-    width: 36px;
-    height: 13px;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 0;
   }
   .lead__body {
     display: flex;
@@ -241,11 +226,18 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
     padding-right: var(--card-pad);
   }
   .strip__frame {
-    display: grid;
-    place-items: center;
+    align-self: stretch;
     width: 136px;
-    height: 136px;
+    min-height: 136px;
+    overflow: hidden;
     background: var(--sand);
+  }
+  .strip__bio {
+    max-width: 640px;
+    margin: var(--sp-8) 0 0;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
   }
   .strip__name {
     margin: var(--sp-4) 0 0;
@@ -282,12 +274,6 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
     }
     .lead__link {
       margin-top: var(--sp-8);
-    }
-  }
-  /* the small monogram drops to 20px under 768px, so its initials take sky ink */
-  @media (max-width: 767px) {
-    .lead__mono--small {
-      color: var(--sky-ink);
     }
   }
   /* below 600px: one column; the bracket turns into a rule down the left of the two principals */
@@ -332,15 +318,6 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
       align-self: start;
       height: 112px;
     }
-    .lead__mono {
-      font-size: var(--fs-title);
-      gap: 6px;
-      color: var(--sky-ink);
-    }
-    .lead__arc {
-      width: 36px;
-      height: 13px;
-    }
     .lead__body {
       padding: var(--sp-16) var(--sp-16) var(--sp-8) var(--sp-16);
     }
@@ -354,8 +331,14 @@ const arc = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' v
       padding-right: var(--sp-16);
     }
     .strip__frame {
+      align-self: start;
       width: 112px;
+      min-height: 0;
       height: 112px;
+    }
+    .strip__bio {
+      font-size: var(--fs-small);
+      line-height: 20px;
     }
     .strip__link {
       grid-column: 2;

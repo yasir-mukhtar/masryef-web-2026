@@ -9,8 +9,9 @@
      article on masryef.com.
    - The news is what the plan asks for (docs/10, 4.6): the new country directors, the brief's two
      new offers (Fast-Track and Masryef Academy), and the six awards on today's site as one entry
-     (they have their own list on the About page). Where the day is not known, only the year shows,
-     and the item is marked for Masryef to confirm.
+     (they have their own list on the About page). Masryef gave the dates on 8 December (docs/19);
+     the six awards are dated to the month only, and the Fast-Track item is hidden until the
+     regulator's update.
    - Events: none yet. They show here as soon as Masryef gives real ones.
    - Words new to this page (who each piece is for, what a news item means for a buyer, the
      headlines of the news) are drawn from the articles and the brief; for Masryef to review.
@@ -41,8 +42,10 @@ export type Insight = {
       placeholder at the start of that year, so it sorts after the pieces of that year whose day is
       known, and orders the year-only items among themselves */
   date: string;
-  /** shown instead of the full date when only the year is known */
+  /** shown instead of the full date when only the year (or the month) is known */
   year?: string;
+  /** kept out of the site for now (Fast-Track's news, until the regulator's update: Masryef, 8 December) */
+  hidden?: boolean;
   /** shown beside the date when the date itself is still to come from Masryef */
   dateNote?: string;
   /** reading time in minutes (articles) */
@@ -163,13 +166,12 @@ export const insights: Insight[] = [
     href: '/agile-shariah-advisory-for-fintech-in-malaysia/',
   },
 
-  /* ---------- news: from the brief and today's site; days to confirm ---------- */
+  /* ---------- news: from the brief and today's site; dates from Masryef's answers of 8 December (docs/19) ---------- */
   {
     slug: 'fund-services',
     kind: 'news',
     title: 'Fund Development and Asset Management: our two services for funds',
-    date: '2026-01-05',
-    year: '2026',
+    date: '2026-01-25',
     for: ['funds'],
     means: 'From a fund’s structure to its endorsement, then as its Shariah adviser while it invests.',
     summary: 'Fund structuring before launch, and screening, ongoing review and purification guidance once the fund invests.',
@@ -184,14 +186,12 @@ export const insights: Insight[] = [
       'With Asset Management, we act as the Shariah adviser to asset managers running Islamic funds, mandates and portfolios. We set the screening criteria, screen what they hold, keep reviewing it while it is held, and guide the purification of any income outside the rules.',
       'Masryef is a registered Shariah adviser with the Securities Commission Malaysia and the Labuan Financial Services Authority, so it can be appointed as the Shariah adviser for funds under either.',
     ],
-    confirm: 'The launch date.',
   },
   {
     slug: 'ifn-investor-best-consultancy',
     kind: 'news',
     title: 'IFN Investor Best Consultancy for the Islamic funds industry',
-    date: '2025-01-01',
-    year: '2025',
+    date: '2026-02-02',
     for: ['funds'],
     means: 'Recognised at the IFN Awards for our consultancy to the Islamic funds industry.',
     summary: 'IFN Investor Best Consultancy, Islamic Funds Industry, at the IFN Awards 2025.',
@@ -206,14 +206,12 @@ export const insights: Insight[] = [
       'It was one of two awards from Islamic Finance News that year: Masryef was also named Best Islamic Finance Consultancy, for the second year running.',
       'Masryef advises funds from their structure to their endorsement, through its Fund Development service, and acts as their Shariah adviser while they invest, through Asset Management.',
     ],
-    confirm: 'The day of the award.',
   },
   {
     slug: 'country-directors',
     kind: 'news',
     title: 'Country directors in the UAE, Australia, Uzbekistan, Singapore and Indonesia',
-    date: '2026-01-04',
-    year: '2026',
+    date: '2026-05-14',
     for: 'all',
     means: 'Masryef now has someone on the ground in these five markets, with Kuala Lumpur and Dubai behind them.',
     summary: 'Masryef now works in six countries: the Kuala Lumpur headquarters, a hub in Dubai and five country directors.',
@@ -225,10 +223,9 @@ export const insights: Insight[] = [
     body: [
       'Masryef now has a country director in each of five markets: the UAE, Australia, Uzbekistan, Singapore and Indonesia.',
       'They work with our headquarters in Kuala Lumpur and our hub in Dubai, so Masryef is now one team in six countries.',
-      'Edham Abdul Rahman looks after Australia from Perth, Hamrey Mohamad looks after Singapore, and Nurul Meirama Irsyan looks after Indonesia. The UAE and Uzbekistan each have a country director, both named Abdulla.',
+      'Abdulla Mohamed Aljaberi looks after the UAE from Dubai, Edham Abdul Rahman looks after Australia from Perth, Abdulla Butaev looks after Uzbekistan from Tashkent, Hamrey Mohamad looks after Singapore, and Nurul Meirama Irsyan looks after Indonesia.',
       'For clients in these markets, it means someone from Masryef on the ground, with the full team in Kuala Lumpur and Dubai behind them.',
     ],
-    confirm: 'The date each director joined, and the full names of the two directors given as Abdulla (UAE and Uzbekistan).',
   },
   {
     slug: 'fast-track',
@@ -236,6 +233,7 @@ export const insights: Insight[] = [
     title: 'Fast-Track: a Shariah certificate in 3 days',
     date: '2026-01-03',
     year: '2026',
+    hidden: true,
     for: ['financing-ar-rahnu'],
     means: 'A standard Islamic financing or Ar\u2011Rahnu product can be certified in 3 days.',
     summary: 'A new offer for Islamic financing and Ar\u2011Rahnu products that follow common structures.',
@@ -256,8 +254,7 @@ export const insights: Insight[] = [
     slug: 'masryef-academy',
     kind: 'news',
     title: 'Masryef Academy: training taught by the people who do the advisory work',
-    date: '2026-01-02',
-    year: '2026',
+    date: '2026-06-06',
     for: 'all',
     means: 'Your team, or your university, can now learn Islamic finance from practitioners.',
     summary: 'Micro-credentials, masterclasses, an elective course and study visits, starting with a programme for Uzbekistan.',
@@ -271,14 +268,13 @@ export const insights: Insight[] = [
       'It starts with four programmes. The Islamic Finance Micro-Credential: three practical certificates of seven modules each. The Islamic Finance Masterclass Series: four focused masterclasses for people who teach, research or lead in Islamic finance.',
       'The Elective Islamic Finance Course, “Islamic Finance 101”: an 18-week elective a university can add to its programme. And University & industry engagement: study visits to Malaysia, or Masryef experts visiting your country.',
     ],
-    confirm: 'The launch date.',
   },
   {
     slug: 'six-awards',
     kind: 'news',
     title: 'Six awards since 2024, the latest in 2026',
-    date: '2026-01-01',
-    year: '2024–2026',
+    date: '2026-10-01',
+    year: 'October 2026',
     for: 'all',
     means:
       'Best Islamic Boutique Finance Consultancy (Triple A Awards, 2026), Best Islamic Finance Consultancy in 2024 and 2025 (IFN), and three more.',
@@ -296,18 +292,74 @@ export const insights: Insight[] = [
       'In 2025, Best Islamic Finance Consultancy at the IFN Awards, for the second year running, and IFN Investor Best Consultancy for the Islamic funds industry.',
       'In 2024, Best Islamic Finance Consultancy and Best Musharakah Deal of the Year at the IFN Awards, and Best Islamic Financial Product Innovation at the Global Islamic Fintech Awards.',
     ],
-    confirm: 'The days of the awards.',
   },
 ];
 
 /* Events: none confirmed yet (docs/10, 4.6: "Upcoming events, shown when there are any"). */
 export const events: Event[] = [];
 
+/* Where we've been (docs/17, section 6; built in docs/19): past events, from the photos Masryef
+   shared on 8 December ("Highlight event" folder). The folder held photos only, no names, dates or
+   lines, so each event is named from what its own photos show (the slides and the backdrops), dated
+   from the camera (Tashkent) or the month the photos were sent (Hong Kong), and marked for Masryef
+   to confirm. Photos of visits that could not be named (Al Rajhi, BSAS, EXIM, CGC and a Dubai
+   portrait) wait for their names. */
+export type PastEvent = {
+  slug: string;
+  title: string;
+  /** shown as written: a full date when known, otherwise the month */
+  when: string;
+  /** ISO date, for sorting and <time> */
+  date: string;
+  city: string;
+  /** left empty where the city says it all (Hong Kong) */
+  country: string;
+  role: 'Hosted by Masryef' | 'Masryef speaking';
+  line: string;
+  photos: { src: string; w: number; h: number; alt: string }[];
+  confirm?: string;
+};
+export const pastEvents: PastEvent[] = [
+  {
+    slug: 'hong-kong-family-office-2026',
+    title: 'Global Family Office New Era Summit',
+    when: 'November 2026',
+    date: '2026-11-11',
+    city: 'Hong Kong',
+    country: '',
+    role: 'Masryef speaking',
+    line: 'On stage at the summit, marking Hong Kong’s first Shariah-compliant open-ended fund company, and at the HKFA Global Family Office Association’s 11th anniversary gala.',
+    photos: [
+      { src: '/images/events/hong-kong-2026-1.jpg', w: 1080, h: 810, alt: 'Khairil Anuar on stage in Hong Kong, his slide titled Hong Kong’s first Shariah-compliant open-ended fund company' },
+      { src: '/images/events/hong-kong-2026-2.jpg', w: 1600, h: 1067, alt: 'Masryef at the Family Office New Era Summit' },
+      { src: '/images/events/hong-kong-2026-3.jpg', w: 1600, h: 1066, alt: 'Khairil Anuar on stage at the HKFA 11th anniversary gala dinner' },
+    ],
+    confirm: 'The event’s name and day, and the line on Masryef’s part.',
+  },
+  {
+    slug: 'masryef-connect-tashkent-2026',
+    title: 'Masryef Connect Uzbekistan: an Islamic finance C-suite gathering',
+    when: '26 August 2026',
+    date: '2026-08-26',
+    city: 'Tashkent',
+    country: 'Uzbekistan',
+    role: 'Hosted by Masryef',
+    line: 'Masryef brought Islamic finance leaders together in Tashkent for an afternoon of talks and conversation.',
+    photos: [
+      { src: '/images/events/tashkent-2026-1.jpg', w: 1600, h: 1029, alt: 'Two speakers open Masryef Connect Uzbekistan in front of the event’s slide' },
+      { src: '/images/events/tashkent-2026-2.jpg', w: 1600, h: 1067, alt: 'A Masryef speaker in conversation on stage in Tashkent' },
+      { src: '/images/events/tashkent-2026-3.jpg', w: 1600, h: 1067, alt: 'Guests in conversation around a table at the Tashkent gathering' },
+    ],
+    confirm: 'The event’s name and the line on Masryef’s part.',
+  },
+];
+
 /* newest first */
 export const byDate = (a: { date: string }, b: { date: string }) => b.date.localeCompare(a.date);
-export const articles = insights.filter((p) => p.kind === 'article').sort(byDate);
-export const news = insights.filter((p) => p.kind === 'news').sort(byDate);
-export const everything = [...insights].sort(byDate);
+const shown = insights.filter((p) => !p.hidden);
+export const articles = shown.filter((p) => p.kind === 'article').sort(byDate);
+export const news = shown.filter((p) => p.kind === 'news').sort(byDate);
+export const everything = [...shown].sort(byDate);
 
 /* the lead story: the newest article (a piece can be chosen instead by giving it a cover) */
 export const lead = articles.find((a) => a.cover) ?? articles[0];

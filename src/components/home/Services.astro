@@ -124,8 +124,8 @@ import Ornament from '../Ornament.astro';
           <div class="artboard" data-fit="358" role="img" aria-label="Example Shariah screening of a portfolio: one holding passes, one is excluded, and a purification line">
             <div class="paper screen screen--sm">
               <div class="screen__head"><b>Shariah screening</b><span class="pill pill--shariah"><Icon name="check" size={12} />Q4 portfolio</span></div>
-              <div class="screen__row"><span><b>Sukuk</b>Government, 5 years</span><em class="ok">Passed</em></div>
-              <div class="screen__row screen__row--out"><span><b>Equities</b>Conventional bank</span><em class="out">Excluded</em></div>
+              <div class="screen__row screen__row--sub"><span><b>Sukuk</b>Government, 5 years</span><em class="ok">Passed</em></div>
+              <div class="screen__row screen__row--sub screen__row--out"><span><b>Equities</b>Conventional bank</span><em class="out">Excluded</em></div>
               <div class="screen__purify"><Icon name="check" size={14} color="#3D6AA3" />Purification: <b>0.8%</b> of dividends to charity</div>
             </div>
           </div>
@@ -177,7 +177,7 @@ import Ornament from '../Ornament.astro';
         </div>
         <div class="tile__text">
           <h3 class="h-title-l">System Development</h3>
-          <p class="tile__desc">Shariah rules built into your systems, workflows and integrations.</p>
+          <p class="tile__desc">System architecture, assessment, Shariah compliance and AAOIFI certification for core banking and other financial systems.</p>
         </div>
       </article>
       <article class="tile tile--shariah" style="--o-md:7">
@@ -216,6 +216,7 @@ import Ornament from '../Ornament.astro';
         <div class="tile__text">
           <h3 class="h-title-l">Training &amp; Capacity Building</h3>
           <p class="tile__desc">Islamic finance training that builds Shariah know-how inside your team.</p>
+          <a class="text-link tile__by" href="/academy/">Provided by Masryef Academy <Icon name="arrow" size={16} /></a>
         </div>
       </article>
 
@@ -273,6 +274,10 @@ import Ornament from '../Ornament.astro';
   }
   .tile__desc {
     color: var(--ink-700);
+  }
+  /* the Training tile names who provides it, Masryef Academy, and leads there (Masryef, 8 December; docs/19) */
+  .tile__by {
+    margin-top: var(--space-16);
   }
 
   /* the flagship: text beside its certificate */
@@ -825,6 +830,13 @@ import Ornament from '../Ornament.astro';
     font-size: 12px;
     line-height: 16px;
     color: var(--ink-500);
+  }
+  /* sukuk and equities are holdings screened, so they sit indented under the screening, not level
+     with it or with the purification line (Masryef, 8 December; docs/19) */
+  .screen__row--sub {
+    margin-left: 14px;
+    padding-left: 12px;
+    border-left: 2px solid var(--sky-200);
   }
   .screen__row b {
     display: block;

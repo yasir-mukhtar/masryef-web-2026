@@ -62,7 +62,7 @@ const extra: Record<string, ServeExtra> = {
   'system-providers': { short: 'System providers', inline: 'system providers',
     chips: ['Core\u2011banking vendors', 'Payment providers', 'Software vendors', 'System integrators'],
     answers: [
-      { text: 'Workflow, system development and integration, so your software is Shariah-ready before your clients ask.', by: 'system-development' },
+      { text: 'System architecture, assessment, Shariah compliance and AAOIFI certification, so your software is Shariah-ready before your clients ask.', by: 'system-development' },
       { text: 'We turn the Shariah rules into rules your system runs: profit fixed at signing, late charges to charity, checks before release.', by: 'system-development' },
       { text: 'Governance and board-level advice you can show your buyers, so compliance is part of what you sell.', by: 'strategy' },
     ],
