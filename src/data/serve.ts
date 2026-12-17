@@ -51,7 +51,7 @@ const extra: Record<string, ServeExtra> = {
       { text: 'A Shariah endorsement and a review of the documents, then Shariah review and audit after listing, so what investors are told keeps matching how the product works.', by: 'shariah-endorsement' },
     ],
   },
-  'financing-ar-rahnu': { short: 'Ar‑Rahnu & co‑ops', inline: 'Ar‑Rahnu & co‑ops',
+  'financing-ar-rahnu': { short: 'Islamic financing & Ar‑Rahnu', inline: 'Islamic financing & Ar‑Rahnu',
     chips: ['Credit companies', 'Money lenders', 'Ar\u2011Rahnu operators', 'Cooperatives'],
     answers: [
       { text: 'Fast-Track: a Shariah certificate in 3\xa0days for standard Islamic financing and Ar‑Rahnu products.', by: 'fast-track' },
@@ -62,7 +62,7 @@ const extra: Record<string, ServeExtra> = {
   'system-providers': { short: 'System providers', inline: 'system providers',
     chips: ['Core\u2011banking vendors', 'Payment providers', 'Software vendors', 'System integrators'],
     answers: [
-      { text: 'Workflow, system development and integration, so your software is Shariah-ready before your clients ask.', by: 'system-development' },
+      { text: 'System architecture, assessment, Shariah compliance and AAOIFI certification, so your software is Shariah-ready before your clients ask.', by: 'system-development' },
       { text: 'We turn the Shariah rules into rules your system runs: profit fixed at signing, late charges to charity, checks before release.', by: 'system-development' },
       { text: 'Governance and board-level advice you can show your buyers, so compliance is part of what you sell.', by: 'strategy' },
     ],

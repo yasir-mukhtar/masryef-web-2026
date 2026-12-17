@@ -1,6 +1,6 @@
 ---
 /* Our story, "The record" (docs/12, section 2; docs/17, 3.1 and 3.2). Under the heading, the growth:
-   five named steps on one track, each with a small tag for its year (Hims, fal), and above each step
+   six named steps on one track, each with a small tag for its year (Hims, fal), and above each step
    a stack of the countries Masryef had reached by then, each one named: the earliest at the foot,
    the countries that step adds on top on the sunrise, so the track rises from one country to six
    like a bar chart (V7, AngelList). The step where Masryef became a registered Shariah adviser is
@@ -11,14 +11,15 @@
    Since Masryef's feedback of 24 November the three figures (deals, clients, countries) are gone,
    the Perth step is gone (Perth is a representative, counted with the other countries today) and
    the stacks name countries, in Masryef's order: Malaysia, UAE, Australia, Uzbekistan, Singapore,
-   Indonesia. Only the founding year can be dated (2018 in the deck, 2019 in the company number),
-   so the other steps keep a "year to confirm" tag. */
+   Indonesia. Masryef's answers of 8 December (docs/19) dated every step and made it six: Founded
+   2018, Registered 2020, A first deal 2020, A first award 2024, Dubai 2026, Six countries 2026. */
 const steps = [
   { when: '2018', name: 'Founded', text: 'In Kuala Lumpur, and incorporated as Masryef Advisory Sdn Bhd in 2019.', add: ['Malaysia'] },
-  { name: 'Registered', text: 'As a Shariah adviser with the Securities Commission Malaysia.', add: [], shariah: true },
-  { name: 'A first of its kind', text: 'The first product of its kind Masryef advised on. Many more followed.', add: [] },
-  { name: 'Dubai', text: 'A hub in Dubai, United Arab Emirates.', add: ['UAE'] },
-  { when: 'Today', name: 'Six countries', text: 'Representatives in Australia, Uzbekistan, Singapore and Indonesia, and Masryef Academy.', add: ['Australia', 'Uzbekistan', 'Singapore', 'Indonesia'] },
+  { when: '2020', name: 'Registered', text: 'As a Shariah adviser with the Securities Commission Malaysia.', add: [], shariah: true },
+  { when: '2020', name: 'A first deal', text: 'The first deal Masryef advised on. Many more followed.', add: [] },
+  { when: '2024', name: 'A first award', text: 'The first of Masryef’s six industry awards so far.', add: [] },
+  { when: '2026', name: 'Dubai', text: 'A hub in Dubai, United Arab Emirates.', add: ['UAE'] },
+  { when: '2026', name: 'Six countries', now: true, text: 'Representatives in Australia, Uzbekistan, Singapore and Indonesia, and Masryef Academy.', add: ['Australia', 'Uzbekistan', 'Singapore', 'Indonesia'] },
 ];
 let so_far: string[] = [];
 const path = steps.map((s) => {
@@ -41,7 +42,7 @@ const path = steps.map((s) => {
     <ol class="path" aria-label="How Masryef grew" data-motion>
       {
         path.map((s, i) => (
-          <li class:list={['path__step', { 'path__step--now': s.when === 'Today', 'path__step--shariah': s.shariah }]} style={`--i: ${i}`}>
+          <li class:list={['path__step', { 'path__step--now': s.now, 'path__step--shariah': s.shariah }]} style={`--i: ${i}`}>
             <div class="path__stack" aria-hidden="true">
               {s.before.map((p) => (
                 <span class="path__place">{p}</span>
@@ -74,11 +75,11 @@ const path = steps.map((s) => {
     margin-top: var(--head-gap);
   }
 
-  /* the growth: five steps on one track; above each, the places reached by then, rising from the
+  /* the growth: six steps on one track; above each, the places reached by then, rising from the
      track like bars, the new place filled */
   .path {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     column-gap: var(--sp-24);
     margin: var(--head-to-content) 0 0;
     padding: 0;
@@ -122,7 +123,7 @@ const path = steps.map((s) => {
     background: var(--sunrise);
     color: var(--ink);
   }
-  /* the track: one hairline through all five steps, with a small mark at each */
+  /* the track: one hairline through all six steps, with a small mark at each */
   .path__mark {
     position: relative;
     height: 16px;

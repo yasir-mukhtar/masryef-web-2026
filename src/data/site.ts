@@ -72,13 +72,14 @@ export const services: Service[] = [
   {
     slug: 'system-development',
     name: 'System Development',
-    short: 'Shariah rules built into your systems, workflows and integrations.',
+    short: 'System architecture, assessment, Shariah compliance and AAOIFI certification for core banking and other financial systems.',
     stage: 'While you build it',
     side: 'business',
     intro: 'We help build the system that runs the product, so Shariah compliance is part of how it works, not a document on the side.',
     forWho: 'Institutions, fintechs and system providers whose software has to run Islamic finance products.',
-    gets: ['Workflow design', 'System development', 'System integration', 'Shariah rules and checks inside the system'],
-    steps: ['Process review', 'Workflow design', 'Rules in the system', 'Testing with the product', 'Go-live check'],
+    // the four points Masryef gave on 8 December (docs/19)
+    gets: ['System architecture for core banking or other financial services', 'System assessment', 'Shariah compliance of the system', 'AAOIFI certification of the system'],
+    steps: ['System brief', 'Architecture', 'Assessment', 'Shariah compliance', 'AAOIFI certification'],
     sectors: ['system-providers', 'fintech', 'digital-assets'],
     faq: ['Does Masryef only provide advisory, or also implementation?', 'Can Masryef support digital transformation in Islamic finance?'],
   },
@@ -168,7 +169,8 @@ export const sectors: Sector[] = [
   },
   {
     slug: 'financing-ar-rahnu',
-    name: 'Financing, Ar-Rahnu & cooperatives',
+    // renamed from "Financing, Ar-Rahnu & cooperatives" (Masryef, 8 December; docs/19); cooperatives stay among its clients
+    name: 'Islamic financing & Ar-Rahnu',
     forYou: 'For you if you are a credit company, money lender, Ar-Rahnu operator or cooperative.',
     includes: 'Credit companies, money lenders, Ar-Rahnu operators, cooperatives (SKM)',
     challenges: ['A certificate without a long engagement', 'Standard products, small teams', 'Cooperative rules (SKM)'],
@@ -176,7 +178,7 @@ export const sectors: Sector[] = [
   {
     slug: 'system-providers',
     name: 'System & technology providers',
-    forYou: 'For you if you build core-banking, payment or other software that Islamic financial institutions run on.',
+    forYou: 'For you if you build core-banking, payment, financing, deposit or other software that Islamic financial institutions run on.',
     includes: 'Core-banking vendors, payment and software providers, system integrators',
     challenges: ['Making software Shariah-ready for clients', 'Shariah rules that live inside the system', 'Explaining compliance to buyers'],
   },
@@ -278,21 +280,21 @@ export const people = {
     { name: 'Munira Abu Bakar', role: 'Shariah Officer', country: '' },
   ],
   directors: [
-    { name: 'Abdulla (full name to confirm)', role: 'Country director', country: 'United Arab Emirates' },
+    { name: 'Abdulla Mohamed Aljaberi', role: 'Country director', country: 'United Arab Emirates' },
     { name: 'Edham Reza Shah Abdul Rahman', role: 'Country director', country: 'Australia' },
     { name: 'Hamrey Mohamad', role: 'Country director', country: 'Singapore' },
     { name: 'Nurul Meirama Irsyan', role: 'Country director', country: 'Indonesia' },
-    { name: 'Abdulla (full name to confirm)', role: 'Country director', country: 'Uzbekistan' },
+    { name: 'Abdulla Butaev', role: 'Country director', country: 'Uzbekistan' },
   ],
 };
 
 export const places = [
   { country: 'Malaysia', city: 'Kuala Lumpur', role: 'Headquarters', lead: 'The principals', address: '17-7, Plaza 138, Jalan Ampang, 50450 Kuala Lumpur', tel: '+603 2697 2692' },
-  { country: 'United Arab Emirates', city: 'Dubai', role: 'Hub', lead: 'Abdulla (full name to confirm)', address: 'Garhoud Community, Office 302, Dubai', tel: '+971 4 235 9909' },
+  { country: 'United Arab Emirates', city: 'Dubai', role: 'Hub', lead: 'Abdulla Mohamed Aljaberi', address: 'Garhoud Community, Office 302, Dubai', tel: '+971 4 235 9909' },
   { country: 'Australia', city: 'Perth', role: 'Representative', lead: 'Edham Reza Shah Abdul Rahman', address: '', tel: '' },
   { country: 'Singapore', city: '', role: 'Representative', lead: 'Hamrey Mohamad', address: '', tel: '' },
   { country: 'Indonesia', city: '', role: 'Representative', lead: 'Nurul Meirama Irsyan', address: '', tel: '' },
-  { country: 'Uzbekistan', city: '', role: 'Representative', lead: 'Abdulla (full name to confirm)', address: '', tel: '' },
+  { country: 'Uzbekistan', city: '', role: 'Representative', lead: 'Abdulla Butaev', address: '40 Sharof Rashidov Street, Tashkent', tel: '' },
 ];
 
 /* ---------- FAQ: today's 17 answers, grouped as the plan asks (docs/10, 6.8) ---------- */

@@ -109,10 +109,19 @@ const joiner = (i: number) => (i === last ? '.' : i === last - 1 ? ' and ' : ', 
   .who__join {
     color: var(--mist);
   }
+  /* phones: "Islamic financing & Ar-Rahnu" is wider than the screen, so the names may wrap there
+     (the "& Ar-Rahnu" stays together on its no-break space) */
+  @media (max-width: 599px) {
+    .who__h1 .who__name {
+      white-space: normal;
+    }
+  }
   /* the lit name: ink, and a gold marker drawn under its lower part, left to right */
   .who__name {
     color: var(--mist);
     white-space: nowrap;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
     background-image: linear-gradient(var(--gold), var(--gold));
     background-repeat: no-repeat;
     background-position: 0 86%;

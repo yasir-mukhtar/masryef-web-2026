@@ -1,0 +1,154 @@
+---
+/* Where we've been (docs/17, section 6, proposed; built in docs/19 from the photos Masryef shared on
+   8 December). It follows the calendar: the calendar says where Masryef will be, this says where it
+   has been. Each event is one row: what it was, when and where, and Masryef's part, beside three of
+   its photos, one large and two small, so a row reads as one moment rather than a contact sheet.
+   Newest first. Photos keep their own colours on white; the only colour added is the sunrise dot on
+   Masryef's part, as elsewhere on the page. Nothing moves: the photos are the content. */
+import { pastEvents } from '../../data/insights';
+
+const list = [...pastEvents].sort((a, b) => b.date.localeCompare(a.date));
+---
+
+{
+  list.length > 0 && (
+    <section class="isec been" id="where-weve-been" aria-labelledby="been-title">
+      <div class="container">
+        <div class="ihead">
+          <h2 class="t-heading" id="been-title">Where we’ve been.</h2>
+          <p class="t-lede">The rooms we have hosted and spoken in lately, and what we brought to them.</p>
+        </div>
+
+        <ol class="been__list">
+          {list.map((e, i) => (
+            <li class="been__event">
+              <div class="been__text">
+                <p class="been__meta">
+                  <time datetime={e.date}>{e.when}</time> · {e.country ? `${e.city}, ${e.country}` : e.city}
+                </p>
+                <h3 class="been__title t-title">{e.title}</h3>
+                <p class="been__role">
+                  <span class="been__dot" aria-hidden="true" />
+                  {e.role}
+                </p>
+                <p class="been__line">{e.line}</p>
+              </div>
+              <div class="been__photos">
+                {e.photos.slice(0, 3).map((ph, j) => (
+                  <figure class:list={['been__photo', { 'been__photo--lead': j === 0 }]}>
+                    <img src={ph.src} width={ph.w} height={ph.h} alt={ph.alt} loading="lazy" decoding="async" />
+                  </figure>
+                ))}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .been__list {
+    display: grid;
+    gap: var(--sp-64);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .been__event {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--sp-64);
+    align-items: start;
+    padding-top: var(--sp-32);
+    border-top: 1px solid var(--hairline);
+  }
+  .been__text p {
+    margin: 0;
+  }
+  .been__meta {
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--slate);
+  }
+  .been__title {
+    margin: var(--sp-12) 0 0;
+    text-wrap: balance;
+  }
+  .been__role {
+    display: flex;
+    align-items: center;
+    gap: var(--sp-8);
+    margin-top: var(--sp-16) !important;
+    font-size: var(--fs-small);
+    line-height: 20px;
+    font-weight: 500;
+    color: var(--rust);
+  }
+  .been__dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--sunrise);
+  }
+  .been__line {
+    margin-top: var(--sp-8) !important;
+    font-size: var(--fs-body);
+    line-height: 26px;
+    color: var(--slate);
+  }
+
+  /* one large photo and two small ones stacked beside it */
+  .been__photos {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-12);
+    aspect-ratio: 16 / 8;
+  }
+  .been__photo {
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--r-12);
+    background: var(--sand);
+  }
+  .been__photo--lead {
+    grid-row: span 2;
+  }
+  .been__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (max-width: 1023px) {
+    .been__list {
+      gap: var(--sp-48);
+    }
+    .been__event {
+      grid-template-columns: 1fr;
+      row-gap: var(--sp-24);
+    }
+  }
+  /* phones: the large photo on top, the two small ones side by side under it */
+  @media (max-width: 599px) {
+    .been__photos {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: auto auto;
+      aspect-ratio: auto;
+      gap: var(--sp-8);
+    }
+    .been__photo--lead {
+      grid-row: auto;
+      grid-column: span 2;
+      aspect-ratio: 3 / 2;
+    }
+    .been__photo:not(.been__photo--lead) {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>
