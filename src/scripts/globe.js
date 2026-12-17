@@ -111,7 +111,7 @@ export function createGlobe(canvas, scene) {
     lon0: E.lon0 * D2R, // longitude facing the viewer
     tilt: E.tilt * D2R, // latitude of the point facing the viewer
     spin: (E.spin || 0.35) * D2R, // radians per second the Earth turns on its own
-    vel: null, // drag inertia (radians per second), decays back to spin
+    vel: null, // drag inertia (radians per second, same sign as spin), decays back to spin
     playing: !reduce && scene.autoplay !== false,
     dragging: false,
     t: scene.t0 || 0, // seconds, for the satellites and the flights
@@ -392,7 +392,7 @@ export function createGlobe(canvas, scene) {
     state.lon0 += dLon;
     if (E.tiltRange) state.tilt = clamp(state.tilt + (p.y - last.y) / E.r, (E.tilt - E.tiltRange) * D2R, (E.tilt + E.tiltRange) * D2R);
     samples.push({ t: performance.now(), d: dLon });
-    if (samples.length > 6) samples.shift();
+    if (samples.length > 8) samples.shift();
     last = p;
     if (!state.playing) draw();
   });
@@ -400,9 +400,19 @@ export function createGlobe(canvas, scene) {
     if (!state.dragging) return;
     state.dragging = false;
     canvas.style.cursor = onEarth(ev).inside ? 'grab' : '';
-    const span = samples.length > 1 ? (samples[samples.length - 1].t - samples[0].t) / 1000 : 0;
-    const sum = samples.slice(1).reduce((acc, x) => acc + x.d, 0);
-    state.vel = span > 0.01 ? clamp(sum / span, -3, 3) : 0;
+    // The flick's speed comes from the last ~120ms of the drag only, so a hand that stopped
+    // before letting go leaves the globe still. The drag adds dLon to lon0 while the clock
+    // subtracts vel, so the speed changes sign here: the globe carries on the way it was flung.
+    const now = performance.now();
+    const recent = samples.filter((x) => now - x.t < 120);
+    const span = recent.length > 1 ? (recent[recent.length - 1].t - recent[0].t) / 1000 : 0;
+    const sum = recent.slice(1).reduce((acc, x) => acc + x.d, 0);
+    state.vel = span > 0.01 ? clamp(-sum / span, -3, 3) : 0;
+    // A flick against the Earth's own turn sets the turn the other way, so the globe slows to its
+    // own speed in the flick's direction instead of stopping and turning back.
+    if (Math.abs(state.vel) > 0.01 && Math.sign(state.vel) !== Math.sign(state.spin)) {
+      state.spin = -state.spin;
+    }
     if (!state.playing) coast();
   };
   canvas.addEventListener('pointerup', end);
