@@ -80,9 +80,9 @@ I checked both sites today:
 
 **Quick fix if there's no time:** send the client the masryef.luncur.in link from now on.
 
-### 4.2 The open-items checklist never reached `main`
+### 4.2 The open-items checklist is now on this pull request
 
-On 8 December a session wrote `docs/OPEN-ITEMS.md`, one checklist of everything still open, plus a `CLAUDE.md` telling future sessions to read it. They are on the branch `claude/open-items-179671773910963`, but there was no pull request, so they never reached `main`. Section 5 below is that list, updated with what was done afterwards. **Suggestion:** merge that branch, or copy section 5 into `docs/OPEN-ITEMS.md` on `main`.
+On 8 December a session wrote `docs/OPEN-ITEMS.md`, one checklist of everything still open, and a `CLAUDE.md` telling future sessions to read it. It was left on the branch `claude/open-items-179671773910963` and never reached `main`. This pull request brings it in, updated to 17 December. Once this is merged, that branch can be deleted. **Keep `docs/OPEN-ITEMS.md` as the one live list:** tick an item in the same pull request that closes it. Section 5 below is a copy of it as of today.
 
 ### 4.3 Old branches to delete
 
