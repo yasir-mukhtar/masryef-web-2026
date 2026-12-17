@@ -1,5 +1,5 @@
 ---
-/* 03 · Who we work with, skin B: five orange fields, one step of the orange family each, from pale
+/* 03 · Who we work with, skin B: six orange fields, one step of the orange family each, from pale
    gold to deep rust (the steps belong to the positions, not to the panels). Each panel owns one shape cut from the logo's arc; closed, the shape rests
    small near the panel's foot, and when the panel opens it grows and turns into place in the top
    corner. On wide screens the open panel widens (a horizontal accordion); below 1200px the panels
@@ -33,10 +33,12 @@ const fields: Field[] = [
   { field: 'linear-gradient(170deg,#FFEAD2 0%,#FFCC99 55%,#FFB06B 100%)', base: '#FFB06B', shape: { kind: 'rings', paint: 'white', size: 520, turn: 0, float: 'sway', dur: 14 } },
   { field: 'linear-gradient(170deg,#FFD6A3 0%,#FDB360 55%,#F9A23B 100%)', base: '#F9A23B', shape: { kind: 'ring', paint: 'white', size: 300, turn: 0, float: 'bob', dur: 12 } },
   { field: 'linear-gradient(170deg,#FFBE7D 0%,#F99545 55%,#F47B20 100%)', base: '#F47B20', shape: { kind: 'quarter', paint: 'gold', size: 300, turn: 0, float: 'sway', dur: 13 } },
+  { field: 'linear-gradient(170deg,#FFA05C 0%,#EE6A1C 55%,#DC5512 100%)', base: '#DC5512', shape: { kind: 'dots', paint: 'white', size: 260, turn: 0, float: 'bob', dur: 13 } },
   { field: 'linear-gradient(170deg,#C9460F 0%,#B23B0C 55%,#982F08 100%)', base: '#982F08', light: true, shape: { kind: 'arc', paint: 'sun', size: 340, turn: 0, float: 'bob', dur: 12 } },
 ];
 /* order and names from Masryef's feedback of 24 November: banks, funds, then fintechs; the
-   fintech panel renamed and panel no. 5 removed (docs/17, 2.5) */
+   fintech panel renamed and panel no. 5 removed (docs/17, 2.5). Islamic financing & Ar-Rahnu joined as
+   no. 5 on 17 December (docs/19), so Home has the same six groups as the rest of the site */
 const panels: Panel[] = [
   {
     name: 'Banks & Islamic financial institutions',
@@ -58,6 +60,11 @@ const panels: Panel[] = [
     name: 'Digital exchanges & regulated digital asset platforms',
     desc: 'Shariah advice on the assets you list and the products you build, plus the governance to run them with confidence.',
     help: ['Shariah endorsement', 'Compliance screening', 'Governance framework'],
+  },
+  {
+    name: 'Islamic financing & Ar\u2011Rahnu',
+    desc: 'For credit companies, money lenders, Ar\u2011Rahnu operators and cooperatives: standard products certified in 3 days with Fast-Track, and review that keeps them compliant.',
+    help: ['Fast-Track certification', 'Shariah endorsement', 'Shariah review & audit'],
   },
   {
     name: 'System & technology providers',
@@ -161,12 +168,12 @@ const columns = (open: number) => panels.map((_, i) => (i === open ? 'var(--open
     color: var(--navy-900);
   }
 
-  /* wide screens: five columns, and the open field takes the room the closed ones leave. home.js
+  /* wide screens: six columns, and the open field takes the room the closed ones leave. home.js
      swaps --cols and the columns glide to their new widths. Below 1440 the closed fields slim
      down so the open one keeps the 520px its content needs. */
   .skies {
-    --closed: clamp(84px, (100% - 580px) / 4, 112px);
-    --open: calc(100% - 4 * (var(--closed) + 12px));
+    --closed: clamp(76px, (100% - 580px) / 5, 104px);
+    --open: calc(100% - 5 * (var(--closed) + 12px));
     display: grid;
     grid-template-columns: var(--cols);
     gap: 12px;

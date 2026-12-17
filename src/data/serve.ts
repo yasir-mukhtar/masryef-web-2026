@@ -51,7 +51,7 @@ const extra: Record<string, ServeExtra> = {
       { text: 'A Shariah endorsement and a review of the documents, then Shariah review and audit after listing, so what investors are told keeps matching how the product works.', by: 'shariah-endorsement' },
     ],
   },
-  'financing-ar-rahnu': { short: 'Ar‑Rahnu & co‑ops', inline: 'Ar‑Rahnu & co‑ops',
+  'financing-ar-rahnu': { short: 'Islamic financing & Ar‑Rahnu', inline: 'Islamic financing & Ar‑Rahnu',
     chips: ['Credit companies', 'Money lenders', 'Ar\u2011Rahnu operators', 'Cooperatives'],
     answers: [
       { text: 'Fast-Track: a Shariah certificate in 3\xa0days for standard Islamic financing and Ar‑Rahnu products.', by: 'fast-track' },

@@ -169,7 +169,8 @@ export const sectors: Sector[] = [
   },
   {
     slug: 'financing-ar-rahnu',
-    name: 'Financing, Ar-Rahnu & cooperatives',
+    // renamed from "Financing, Ar-Rahnu & cooperatives" (Masryef, 8 December; docs/19); cooperatives stay among its clients
+    name: 'Islamic financing & Ar-Rahnu',
     forYou: 'For you if you are a credit company, money lender, Ar-Rahnu operator or cooperative.',
     includes: 'Credit companies, money lenders, Ar-Rahnu operators, cooperatives (SKM)',
     challenges: ['A certificate without a long engagement', 'Standard products, small teams', 'Cooperative rules (SKM)'],

@@ -22,6 +22,14 @@
 | 16 | Training tile can stay, add "Provided by Masryef Academy" | Added as a link to `/academy/` under the tile's text | `home/Services.astro` |
 | — | Footer: "Masryef Advisory Sdn Bhd 201901030636 (1339966-H)" | **Already there** on every page, on masryef.luncur.in and on b-masryef: in the home footer under the logo, and in the © line of every other page. Nothing changed; ask Masryef where they expected to see it | |
 
+## 1b. Ar-Rahnu on Home (decided 17 December)
+
+Answer 17 suggested calling the sector "Islamic financing & Ar-Rahnu", with co-ops replaced by Islamic financing. Masryef then confirmed (through Yasir, 17 December) that it joins Home's "Who we work with". So:
+
+- Home "Who we work with" has **six panels**, as the rest of the site does: "Islamic financing & Ar-Rahnu" is no. 5, before System & technology providers, on a new step of the orange ramp (a dotted shape). Its line names credit companies, money lenders, Ar-Rahnu operators and cooperatives, with Fast-Track, endorsement and review. The columns are re-measured for six (`--closed`, `--open`).
+- The sector is renamed **"Islamic financing & Ar-Rahnu"** everywhere it is named: `site.ts` (was "Financing, Ar-Rahnu & cooperatives"), Who we serve (`serve.ts`, was "Ar-Rahnu & co-ops") and the footer. Cooperatives stay in its chips, its "for you" line and its SKM answer, since they are still among its clients. The slug `financing-ar-rahnu` and its links are unchanged.
+- Who we serve's hero names all six in one sentence; the longer name did not fit a phone's width, so the names may wrap below 600px (`serve/Hero.astro`).
+
 ## 2. The gallery: what the photos show
 
 The folder had photos only. Each event is named from its own photos, and is for Masryef to confirm (listed in OPEN-ITEMS A3):
@@ -33,7 +41,7 @@ The folder had photos only. Each event is named from its own photos, and is for 
 ## 3. Not done here
 
 - **The globe's flick** was fixed separately, in PR #22.
-- **Ar-Rahnu & cooperatives** (answer 17: rename to "Islamic financing & Ar-Rahnu" and drop co-ops?): status quo while Yasir asks Masryef. Nothing renamed, nothing added to Home.
+
 - **"Two fund news items" (answer 14):** Masryef asked whether they are separate from the articles. They are: two news items, not articles. Nothing to change; the answer goes back in plain words.
 
 ## 4. Checks

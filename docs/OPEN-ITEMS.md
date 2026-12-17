@@ -33,7 +33,7 @@ Who: **M** = Masryef (content or a decision), **D** = designer, **K** = us (buil
 | [ ] | B5 | Who we serve: the fintech and digital-asset answers promise review and audit after launch, but their chip names only Shariah Endorsement & Certification | K | `src/data/serve.ts` lines ~35, ~51 |
 | [x] | B6 | Home still has a "Training & Capacity Building" tile and a footer "Training" link, while Expertise says training is now part of Masryef Academy. Align **Done: the tile stays, with "Provided by Masryef Academy" linking to the Academy, this PR (docs/19), 17 Dec 2026.** | D, K | Home Services, home footer |
 | [ ] | B7 | FAQ "What industries does Masryef specialise in?" lists things that are not industries (governance systems, documentation, training) | K | `Faq.astro` + `faqs.json` |
-| [ ] | B8 | Home "Who we work with" has five panels (no Ar-Rahnu & co-ops); the rest of the site has six sectors **On hold:** Masryef suggested renaming the sector "Islamic financing & Ar-Rahnu" and dropping co-ops (8 Dec, answer 17); Yasir is checking with them. Status quo until then. | D | Home Audience |
+| [x] | B8 | Home "Who we work with" has five panels (no Ar-Rahnu & co-ops); the rest of the site has six sectors **Done: six panels, with "Islamic financing & Ar-Rahnu" (the sector renamed site-wide), this PR (docs/19), 17 Dec 2026.** | D | Home Audience |
 
 | [ ] | B9 | Footer: Masryef asked to add "Masryef Advisory Sdn Bhd 201901030636 (1339966-H)", but it is already on every page (home footer under the logo, © line elsewhere). Ask where they expected it | M | Footers |
 | [ ] | B10 | Dubai card shows two numbers: the director's +971 50 642 4236 (from the 8 Dec answers) and the office line +971 4 235 9909 (from the brief, also in the footers). Confirm the office line is still right | M | About, footers |
@@ -54,7 +54,7 @@ Who: **M** = Masryef (content or a decision), **D** = designer, **K** = us (buil
 
 ## Done
 
-- Masryef's answers of 8 December (A1, A2, A4, A5, A7, A8, A9, B3, B6): docs/19, 17 December 2026.
+- Masryef's answers of 8 December (A1, A2, A4, A5, A7, A8, A9, B3, B6, B8): docs/19, 17 December 2026.
 
 - Favicon from the Masryef logo (part of C2): PR #20, 8 December 2026.
 
