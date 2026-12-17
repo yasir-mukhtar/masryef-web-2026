@@ -13,6 +13,8 @@
      globe.project(lat, lon); globe.geometry(); globe.size(); globe.setFlights([...]);
 */
 
+import { buildDots, maskFromImage } from './globe-dots.js';
+
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const smooth = (e0, e1, x) => {
   const t = clamp((x - e0) / (e1 - e0), 0, 1);
@@ -21,60 +23,49 @@ const smooth = (e0, e1, x) => {
 const D2R = Math.PI / 180;
 
 /* ---------- land: dots on a sphere, sampled from a 1-bit equirectangular mask ---------- */
-const masks = new Map();
-function loadMask(src) {
-  if (!masks.has(src)) {
-    masks.set(
-      src,
+// One load per mask and set of spacings, shared by every globe on the page. The mask is fetched
+// here (so a <link rel="preload" as="fetch"> in the page can start it early) and read in a worker;
+// browsers without OffscreenCanvas in workers read it on the page instead.
+const dotSets = new Map();
+function loadDots(src, specs) {
+  const key = src + JSON.stringify(specs);
+  if (!dotSets.has(key)) {
+    const viaPage = () =>
       new Promise((resolve, reject) => {
         const img = new Image();
         img.onload = () => {
-          const c = document.createElement('canvas');
-          c.width = img.naturalWidth;
-          c.height = img.naturalHeight;
-          const x = c.getContext('2d');
-          x.drawImage(img, 0, 0);
-          const data = x.getImageData(0, 0, c.width, c.height).data;
-          const bits = new Uint8Array(c.width * c.height);
-          for (let i = 0; i < bits.length; i++) bits[i] = data[i * 4] > 127 ? 1 : 0;
-          resolve({ w: c.width, h: c.height, bits });
+          const mask = maskFromImage(img, document.createElement('canvas'));
+          resolve(specs.map((p) => buildDots(mask, ...p)));
         };
         img.onerror = reject;
         img.src = src;
-      }),
-    );
+      });
+    const viaWorker = () =>
+      fetch(src)
+        .then((r) => {
+          if (!r.ok) throw new Error(`${src}: ${r.status}`);
+          return r.blob();
+        })
+        .then(
+          (blob) =>
+            new Promise((resolve, reject) => {
+              const w = new Worker(new URL('./globe-dots.worker.js', import.meta.url), { type: 'module' });
+              w.onmessage = (e) => {
+                w.terminate();
+                if (e.data.error) reject(new Error(e.data.error));
+                else resolve(e.data.sets);
+              };
+              w.onerror = (e) => {
+                w.terminate();
+                reject(e);
+              };
+              w.postMessage({ blob, specs });
+            }),
+        );
+    const canWork = typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined' && 'createImageBitmap' in window;
+    dotSets.set(key, canWork ? viaWorker().catch(viaPage) : viaPage());
   }
-  return masks.get(src);
-}
-const MASK_LAT_TOP = 80,
-  MASK_LAT_BOTTOM = -60;
-
-// land = true keeps the dots on land, false keeps the sea (for the faint grid on the oceans)
-function buildDots(mask, spacing, latMin, latMax, land = true) {
-  const out = [];
-  let row = 0;
-  for (let lat = latMax; lat >= latMin; lat -= spacing, row++) {
-    const step = spacing / Math.max(0.25, Math.cos(lat * D2R));
-    const inMask = lat <= MASK_LAT_TOP && lat >= MASK_LAT_BOTTOM;
-    const py = Math.floor(((MASK_LAT_TOP - lat) / (MASK_LAT_TOP - MASK_LAT_BOTTOM)) * mask.h);
-    for (let lon = -180 + (row % 2 ? step / 2 : 0); lon < 180; lon += step) {
-      const px = Math.floor(((lon + 180) / 360) * mask.w) % mask.w;
-      const isLand = inMask && mask.bits[py * mask.w + px] === 1;
-      if (isLand === land) out.push(lat * D2R, lon * D2R);
-    }
-  }
-  const n = out.length / 2,
-    sl = new Float32Array(n),
-    cl = new Float32Array(n),
-    so = new Float32Array(n),
-    co = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
-    sl[i] = Math.sin(out[2 * i]);
-    cl[i] = Math.cos(out[2 * i]);
-    so[i] = Math.sin(out[2 * i + 1]);
-    co[i] = Math.cos(out[2 * i + 1]);
-  }
-  return { n, sl, cl, so, co };
+  return dotSets.get(key);
 }
 
 /* a point on the unit sphere, turned so lon0 faces the viewer and tilted by tilt:
@@ -111,7 +102,7 @@ export function createGlobe(canvas, scene) {
     lon0: E.lon0 * D2R, // longitude facing the viewer
     tilt: E.tilt * D2R, // latitude of the point facing the viewer
     spin: (E.spin || 0.35) * D2R, // radians per second the Earth turns on its own
-    vel: null, // drag inertia (radians per second), decays back to spin
+    vel: null, // drag inertia (radians per second, same sign as spin), decays back to spin
     playing: !reduce && scene.autoplay !== false,
     dragging: false,
     t: scene.t0 || 0, // seconds, for the satellites and the flights
@@ -363,8 +354,13 @@ export function createGlobe(canvas, scene) {
   }
 
   /* ---------- interaction: drag the globe to turn and tilt it ---------- */
+  // Signs: a drag adds to lon0 (dragging right lowers it, so the face follows the hand), while
+  // the clock subtracts spin and vel from it. A positive vel or spin therefore turns the face to
+  // the right, like a drag to the right.
   let last = null,
-    samples = [];
+    dragLon = 0, // how far this drag has turned the globe so far (radians, lon0's sign)
+    samples = [], // { t, lon }: dragLon at each move, stamped with the event's own time
+    lastDir = 0; // the way the hand was last going: +1 right, -1 left, 0 not moved yet
   function onEarth(ev) {
     const r = canvas.getBoundingClientRect();
     const x = (ev.clientX - r.left - ox) / s,
@@ -377,7 +373,9 @@ export function createGlobe(canvas, scene) {
     state.dragging = true;
     state.vel = 0;
     last = p;
-    samples = [];
+    dragLon = 0;
+    samples = [{ t: ev.timeStamp, lon: 0 }];
+    lastDir = 0;
     canvas.setPointerCapture(ev.pointerId);
     canvas.style.cursor = 'grabbing';
     emit('interact');
@@ -388,11 +386,16 @@ export function createGlobe(canvas, scene) {
       canvas.style.cursor = p.inside ? 'grab' : '';
       return;
     }
-    const dLon = -(p.x - last.x) / E.r;
+    const dx = p.x - last.x,
+      dLon = -dx / E.r;
     state.lon0 += dLon;
+    dragLon += dLon;
+    if (Math.abs(dx) > 0.5) lastDir = Math.sign(dx);
     if (E.tiltRange) state.tilt = clamp(state.tilt + (p.y - last.y) / E.r, (E.tilt - E.tiltRange) * D2R, (E.tilt + E.tiltRange) * D2R);
-    samples.push({ t: performance.now(), d: dLon });
-    if (samples.length > 6) samples.shift();
+    // the event's own time, not the time it is handled: on a busy phone moves arrive late and
+    // in bunches, and timing them on arrival would make a flick look still or far too fast
+    samples.push({ t: ev.timeStamp, lon: dragLon });
+    while (samples.length > 2 && ev.timeStamp - samples[0].t > 300) samples.shift();
     last = p;
     if (!state.playing) draw();
   });
@@ -400,9 +403,26 @@ export function createGlobe(canvas, scene) {
     if (!state.dragging) return;
     state.dragging = false;
     canvas.style.cursor = onEarth(ev).inside ? 'grab' : '';
-    const span = samples.length > 1 ? (samples[samples.length - 1].t - samples[0].t) / 1000 : 0;
-    const sum = samples.slice(1).reduce((acc, x) => acc + x.d, 0);
-    state.vel = span > 0.01 ? clamp(sum / span, -3, 3) : 0;
+    let v = 0;
+    if (ev.type === 'pointerup' && lastDir) {
+      // the flick: how fast the hand was going over the last ~100ms before letting go. A hand
+      // that stopped first throws nothing. With sparse moves, the one before the window is used.
+      const tEnd = ev.timeStamp,
+        b = samples[samples.length - 1];
+      if (tEnd - b.t < 100) {
+        let i = samples.findIndex((x) => tEnd - x.t < 100);
+        if (i === samples.length - 1 && i > 0) i--;
+        const a = samples[i],
+          span = (b.t - a.t) / 1000;
+        if (span > 0.004) v = clamp(-(b.lon - a.lon) / span, -3, 3);
+      }
+      // After a drag the globe always goes on the way the hand went: its own turn takes that
+      // direction too, so a thrown globe slows to its usual speed and a gently placed one picks
+      // its usual speed up again, both without turning back.
+      if (Math.sign(v) === -lastDir) v = 0;
+      state.spin = lastDir * Math.abs(state.spin);
+    }
+    state.vel = v;
     if (!state.playing) coast();
   };
   canvas.addEventListener('pointerup', end);
@@ -524,10 +544,13 @@ export function createGlobe(canvas, scene) {
   };
 
   measure();
-  api.ready = loadMask(scene.mask).then((mask) => {
-    const band = E.latBand || [-60, 80];
-    land = buildDots(mask, E.spacing || 1.05, band[0], band[1], true);
-    sea = buildDots(mask, E.seaSpacing || 2.4, -80, 82, false);
+  const band = E.latBand || [-60, 80];
+  api.ready = loadDots(scene.mask, [
+    [E.spacing || 1.05, band[0], band[1], true],
+    [E.seaSpacing || 2.4, -80, 82, false],
+  ]).then(([l, sv]) => {
+    land = l;
+    sea = sv;
     draw();
     if (state.playing) start();
     return api;
