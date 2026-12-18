@@ -2,8 +2,8 @@
 the site's own files: stylesheets, scripts (with their imported chunks), fonts, icons and images
 are inlined, and links to other pages become "#".
 
-Usage: python3 -I tools/bundle_page.py dist/polish/index.html out/hero.html
-Run `npm run build` first. Only the shapes Astro emits are handled: <link rel=stylesheet>,
+Usage: python3 -I tools/bundle_page.py dist/<page>/index.html out/hero.html
+Run `npm run build` first. (`/polish/` is out of the build since docs/20; see the README.) Only the shapes Astro emits are handled: <link rel=stylesheet>,
 <script type=module src>, one level of `import{x as y}from"./chunk.js"`, url(/...) in CSS and
 src/href/data-mask attributes pointing at /icons, /images or /fonts.
 """

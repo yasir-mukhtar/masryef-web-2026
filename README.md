@@ -150,7 +150,7 @@ Next, the hero: keep the sunrise, but make it move. The sun rises from behind th
 | [`design/hifi-v2/`](design/hifi-v2) | Version 2: page source, design tokens (`tokens.json`), the built page (`index.html`), the current Figma cover (`cover.html`), assets, fonts and map data |
 | [`design/style-benchmark/`](design/style-benchmark) | Data and styles for the visual style benchmark board (page 06) |
 | [`design/polish/`](design/polish) | The polish benchmark: every reference with its Mobbin link and notes, and the Stripe and Jeton notes per section (`benchmark.json`) |
-| [`design/section-boards/`](design/section-boards) | The polish review page (references, notes, rules and the rebuilt sections) and docs/08:
+| [`design/section-boards/`](design/section-boards) | The polish review page (references, notes, rules and the rebuilt sections) and docs/08. The page `/polish/` is out of the build since docs/20 (`src/pages/polish/_index.astro`); to remake the review, rename it back to `index.astro` for the build:
 
 ```bash
 npm run build
