@@ -1,10 +1,11 @@
 ---
-/* Programme page template (docs/10, 6.5). Fees on request until Masryef decides. */
+/* Programme page template (docs/10, 6.5). Fees on request until Masryef decides. Built on the
+   wireframe parts until the Academy's design round (OPEN-ITEMS B1), but shown `clean`: no wireframe
+   banner and no section notes, since these pages are live (docs/20). */
 import WireLayout from '../../layouts/WireLayout.astro';
 import Hero from '../../components/wire/Hero.astro';
 import Sec from '../../components/wire/Sec.astro';
 import Cta from '../../components/wire/Cta.astro';
-import Todo from '../../components/wire/Todo.astro';
 import { programmes, trainers, type Programme } from '../../data/site';
 
 export function getStaticPaths() {
@@ -13,7 +14,7 @@ export function getStaticPaths() {
 const { p } = Astro.props as { p: Programme };
 ---
 
-<WireLayout title={p.name} description={p.overview} crumbs={[{ label: 'Masryef Academy', href: '/academy/' }]}>
+<WireLayout clean title={p.name} description={p.overview} crumbs={[{ label: 'Masryef Academy', href: '/academy/' }]}>
   <Hero eyebrow="Masryef Academy" title={p.name} lede={p.overview} actions={[{ label: 'Enquire', href: '/?path=academy#contact' }]} />
 
   <Sec name="Who it’s for" q="Is this for me?">
@@ -52,12 +53,11 @@ const { p } = Astro.props as { p: Programme };
         ))
       }
     </div>
-    <p class="w-small">Which trainers teach this programme <Todo /></p>
   </Sec>
 
   <Sec name="Certificate" q="What do I get at the end?">
     <p class="w-lede">{p.certificate}</p>
-    <p class="w-small">Fees: on request <Todo text="show fees or not" /></p>
+    <p class="w-small">Fees: on request.</p>
   </Sec>
 
   <Cta title="Enquire about this programme." text="Tell us who it’s for, how many people and when." path="academy" label="Enquire" />

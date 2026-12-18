@@ -12,16 +12,22 @@ interface Props {
   description: string;
   /** breadcrumb trail above the page title, without the current page */
   crumbs?: { label: string; href: string }[];
+  /** a live page built on these parts: no wireframe banner, no section notes, no "(wireframe)" in the title */
+  clean?: boolean;
 }
-const { title, description, crumbs = [] } = Astro.props;
+const { title, description, crumbs = [], clean = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 ---
 
-<BaseLayout title={`${title} · Masryef (wireframe)`} description={description} rules="wire">
-  <div class="w-banner" role="note">
-    <div class="container">Wireframe: structure and content only. The design comes in later rounds.</div>
-  </div>
-  <div class="w-page">
+<BaseLayout title={clean ? `${title} — Masryef` : `${title} · Masryef (wireframe)`} description={description} rules="wire">
+  {
+    !clean && (
+      <div class="w-banner" role="note">
+        <div class="container">Wireframe: structure and content only. The design comes in later rounds.</div>
+      </div>
+    )
+  }
+  <div class:list={['w-page', { 'w-page--clean': clean }]}>
     {
       crumbs.length > 0 && (
         <nav class="container w-crumbs" aria-label="Breadcrumb">

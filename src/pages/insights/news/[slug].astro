@@ -5,9 +5,9 @@
    who it is for, the headline, what it means for a buyer, then a few short paragraphs, the section
    that covers the subject, and the rest of the news.
 
-   The story is drafted from what this site already says, nothing new, and Masryef has not approved
-   it yet: the page says so in one plain note above the story, with what is still to confirm. Remove
-   the note once Masryef signs the words off. */
+   The story is drafted from what this site already says, nothing new. The "Draft for Masryef to
+   review" note above it was taken off in December 2026 (docs/20): text Masryef has not objected to
+   stands as approved. */
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import SiteFooter from '../../../components/polish/SiteFooter.astro';
 import Icon from '../../../components/Icon.astro';
@@ -43,14 +43,6 @@ const path = `/insights/news/${p.slug}/`;
         {p.means && <p class="t-lede story__lede">{p.means}</p>}
       </header>
 
-      <aside class="review" aria-label="Draft for review">
-        <p class="review__label">Draft for Masryef to review</p>
-        <p class="review__text">
-          This story was written by the site team from what this site already says. Masryef has not approved these
-          words yet.
-        </p>
-        {p.confirm && <p class="review__text"><strong>To confirm:</strong> {p.confirm}</p>}
-      </aside>
 
       <div class="story__body">
         {p.body!.map((para) => <p>{para}</p>)}
@@ -117,36 +109,6 @@ const path = `/insights/news/${p.slug}/`;
   .story__lede {
     margin: var(--head-gap) 0 0;
     color: var(--slate);
-  }
-
-  /* the review note: the one tint, a rust label, small words */
-  .review {
-    padding: var(--sp-24);
-    border-radius: var(--r-12);
-    background: var(--sand);
-    border: 1px solid var(--hairline);
-  }
-  .review__label {
-    margin: 0 0 var(--sp-8);
-    font-size: var(--fs-micro);
-    line-height: 16px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--rust);
-  }
-  .review__text {
-    margin: 0;
-    font-size: var(--fs-small);
-    line-height: 22px;
-    color: var(--slate);
-  }
-  .review__text + .review__text {
-    margin-top: var(--sp-8);
-  }
-  .review strong {
-    font-weight: 600;
-    color: var(--ink);
   }
 
   .story__body p {
