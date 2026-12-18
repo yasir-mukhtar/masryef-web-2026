@@ -1,6 +1,6 @@
 # 20. Sweep for review marks and placeholders (18 December 2026)
 
-Yasir asked for a pass over masryef.luncur.in to find dummy content and review marks ("to be reviewed" and the like), take every mark off, and list the gaps that stay empty until Masryef provides them. Text the client does not object to counts as approved.
+A pass over masryef.luncur.in was asked for, to find dummy content and review marks ("to be reviewed" and the like), take every mark off, and list the gaps that stay empty until Masryef provides them. Text the client does not object to counts as approved.
 
 Method: the built site (`main` after PR #23) as plain text, page by page, searched for review words (draft, review, to confirm, to follow, so far, sample, wireframe, placeholder, lorem, TBC), then read through. Pages taken out of the build (`src/pages/**/_*.astro`) and hidden parts (`SHOW_NOTE`, `SHOW_PRACTICE`, the hidden Fast-Track news) were left as they are.
 
