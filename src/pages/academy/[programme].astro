@@ -42,8 +42,9 @@ const { p } = Astro.props as { p: Programme };
     <p class="w-lede">{p.format}</p>
   </Sec>
 
-  <Sec name="Trainers" q="Who teaches it?">
-    <div class="w-grid" style="--cols:4">
+  <Sec name="Academy faculty" q="Who teaches it?">
+    <p class="w-lede">Taught by practitioners from Masryef Academy’s faculty; the trainers for your group are set with you.</p>
+    <div class="w-grid" style="--cols:4; margin-top: var(--sp-32)">
       {
         trainers.map((t) => (
           <div class="w-person">

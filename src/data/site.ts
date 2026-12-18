@@ -222,7 +222,7 @@ export const programmes: Programme[] = [
     overview: 'Three practical certificates of seven modules each, taught by the people who do the advisory work.',
     outcomes: ['Explain how Islamic finance products work', 'Read a Shariah structure in a real case', 'Talk to fintech and banking teams in their language'],
     modules: [
-      { title: 'Applied Islamic Finance', items: ['Banking products', 'Dual banking and regulation, or legal issues and documentation', 'Financial system', 'Capital market', 'Funds and treasury', 'Fintech', 'Alternatives to banking'] },
+      { title: 'Applied Islamic Finance', items: ['Banking products', 'Financial system', 'Capital market', 'Funds and treasury', 'Fintech', 'Alternatives to banking'] },
       { title: 'Islamic Finance Innovation, Investments & Fintech', items: ['P2P', 'Equity crowdfunding', 'EWA and merchant financing', 'Revenue-based financing', 'BNPL', 'Takatech', 'Investment schemes'] },
       { title: 'Digital Solutions & Fintech', items: ['Fintech overview', 'Disruptive innovation', 'AI and machine learning', 'Crypto-assets and blockchain', 'IEO and STO cases', 'Digital banking', 'Governance for fintech'] },
     ],
