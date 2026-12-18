@@ -75,3 +75,6 @@
 # Remove these lines when `hidden` comes off it in src/data/insights.ts.
 /insights/news/fast-track/ /insights/ 302
 /insights/news/fast-track /insights/ 302
+# The internal polish review page, taken out of the build (docs/20, OPEN-ITEMS C7)
+/polish/ / 301
+/polish / 301

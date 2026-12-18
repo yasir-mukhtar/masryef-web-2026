@@ -222,7 +222,7 @@ export const programmes: Programme[] = [
     overview: 'Three practical certificates of seven modules each, taught by the people who do the advisory work.',
     outcomes: ['Explain how Islamic finance products work', 'Read a Shariah structure in a real case', 'Talk to fintech and banking teams in their language'],
     modules: [
-      { title: 'Applied Islamic Finance', items: ['Banking products', 'Module 2: dual banking and regulation, or legal issues and documentation (to confirm)', 'Financial system', 'Capital market', 'Funds and treasury', 'Fintech', 'Alternatives to banking'] },
+      { title: 'Applied Islamic Finance', items: ['Banking products', 'One of: dual banking and regulation, or legal issues and documentation', 'Financial system', 'Capital market', 'Funds and treasury', 'Fintech', 'Alternatives to banking'] },
       { title: 'Islamic Finance Innovation, Investments & Fintech', items: ['P2P', 'Equity crowdfunding', 'EWA and merchant financing', 'Revenue-based financing', 'BNPL', 'Takatech', 'Investment schemes'] },
       { title: 'Digital Solutions & Fintech', items: ['Fintech overview', 'Disruptive innovation', 'AI and machine learning', 'Crypto-assets and blockchain', 'IEO and STO cases', 'Digital banking', 'Governance for fintech'] },
     ],
@@ -236,7 +236,7 @@ export const programmes: Programme[] = [
     overview: 'Four focused masterclasses for people who teach, research or lead in Islamic finance.',
     outcomes: ['Go deep on one subject in one session', 'Learn from practitioners’ cases', 'Take away material to teach or apply'],
     modules: [{ title: 'Dual Banking & Regulatory Framework' }, { title: 'Islamic Treasury', items: ['Money markets', 'Liquidity', 'FX'] }, { title: 'Islamic Banking', items: ['Business model', 'Structuring', 'Deposits and consumer financing'] }, { title: 'Takaful', items: ['Governance', 'Regulation', 'Operations'] }],
-    certificate: 'Certificate of attendance (to confirm)',
+    certificate: 'Certificate of attendance',
   },
   {
     slug: 'elective-course',

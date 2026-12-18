@@ -72,7 +72,7 @@ const extra: Record<string, AcademyExtra> = {
     lengthFull: '2.5 to 3 hours a session',
     where: 'On site, with optional extended sessions',
     inside: 'Four masterclasses: dual banking, treasury, Islamic banking, takaful',
-    leaveWith: 'A certificate of attendance (to confirm)',
+    leaveWith: 'A certificate of attendance',
   },
   'elective-course': {
     short: 'Elective course',

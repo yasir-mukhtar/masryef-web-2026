@@ -512,3 +512,25 @@ a.w-card .w-h3::after {
     padding: var(--sp-16);
   }
 }
+
+/* a live page built on these parts (WireLayout `clean`): no banner, so the page clears the header
+   itself; each section keeps its name as a plain label, without the review question */
+.w-page--clean {
+  padding-top: 88px;
+}
+@media (max-width: 767px) {
+  .w-page--clean {
+    padding-top: 72px;
+  }
+}
+.w-page--clean .w-note {
+  color: var(--w-quiet);
+}
+.w-page--clean .w-note b {
+  padding: 0;
+  background: none;
+}
+.w-page--clean .w-note span,
+.w-page--clean .w-hero .w-note {
+  display: none;
+}
